@@ -79,7 +79,7 @@ def first(events):
 def describe(event):
     at = event.at
     plan = at["plan"]
-    fields = [point(at), event.role, at.get("level"), event.performance, event.guidance]
+    fields = [point(at), event.role, at.get("relationship"), at.get("level"), event.performance, event.guidance]
     if at["location"] != "quiz":
         fields.extend([event.scope, event.support])
     fields.extend([event.source, event.reason])
@@ -89,8 +89,6 @@ def describe(event):
         fields.append("knowledge " + ", ".join(event.actions))
     if event.changed_case is not None:
         fields.append("changed case" if event.changed_case else "same case")
-    if event.item.startswith("CMP:") and ("operation" in at or at["location"] == "quiz"):
-        fields.append("proficiency unresolved")
     if at.get("actor") == "staff":
         fields.append("instructor demonstration")
     elif event.legacy_intro:

@@ -274,7 +274,8 @@ Define the tool or stack component in the relevant [wiki article](../../wiki/CON
 Set `kind = "tool"` and `course-term = true`.
 Use a unique field name under `tools` and supply the kind, title and definition.
 Rebuild the wiki with `uv run python -B wiki/build.py`, then regenerate the [registry](#shared-nickel-registry) and [design reviews](../AGENTS.md#validate-from-the-repository-root).
-List environment needs on the operations where they occur.
+Declare all tools needed together on each [exact level](#edit-a-competency).
+Keep setup and conditional availability in the exercise or delivery instructions.
 A deployed service alone earns no practice credit.
 Draft exercises without activities leave tool coverage unknown.
 
@@ -589,7 +590,7 @@ The schedule owns the session budget, any routine opt-out and exercise imports.
 Each exercise owns its budget, instructions, activities and checkpoint questions.
 Select an activity by key with `source.activities.inspect` and read its ordered operations for guidance and expected results.
 Keep weekly context and sequencing in the plan.
-Record evidence limits on the check and review the environment for each solution operation.
+Record evidence limits on the check and review what the student needs to demonstrate each solution step.
 
 > **Example.**
 > In [Week 7](../plans/plan/PLAN-07/README.md#assessment-coverage), the baseline demonstration checks the starting state and request ID.
@@ -704,12 +705,12 @@ Activity `requires` names earlier activities in the same exercise or lecture.
 - A student activity contains `LearningOperation` records.
   Declare `practises`, nonempty `introduces` or both.
   Write `practises = {}` for supporting work with no learning target.
-  Its prerequisites and tools still count.
+  Its prerequisites and the tools they require still count.
 - A check contains `AssessmentOperation` records, including when a student demonstrates a procedure.
   Give a nonempty `assesses` record unless a private quiz step records a `review-gap`.
   The check supplies guidance.
 
-Group direct registry references under `concepts`, `principles`, `competencies` and `levels` inside each relationship record.
+Group direct registry references under `concepts`, `principles` and `levels` inside each relationship record.
 Each group takes a list.
 Use `levels` for exact indicator levels and omit unused groups.
 List each reference once across relationships.
@@ -730,8 +731,7 @@ Include predictions and explanations that can be shown on paper.
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | `action`, `result` | A specific action and its expected observable result                                                                                       |
 | `role`             | `assume` for a familiar action, `introduce` for a demonstration, `guided` or `independent` for practice, `practise` if guidance is unknown |
-| `tools`            | Legacy inventory and evidence bindings. Omit on migrated operations.                                                                 |
-| `requires`         | Prior knowledge, competencies or levels needed for this action                                                                             |
+| `requires`         | Prior concepts, principles or exact levels needed for this action                                                                          |
 | `introduces`       | Material modelled by staff or discovered by students                                                                                       |
 | `knowledge`        | Concept or principle records with an `item` reference and a nonempty list of distinct `actions`                                            |
 | `practises`        | Targets students apply with the stated guidance                                                                                            |
@@ -739,25 +739,18 @@ Include predictions and explanations that can be shown on paper.
 In [lecture and lab operations](../operations.md#worked-example--week-1), omit operation `tools` and reference competencies only by exact level.
 Record setup and conditional availability in the exercise instructions.
 Keep concept and principle references even when the operation has no competency target.
-The legacy environment table cannot establish provisioning.
 
 Each exact level contributes all its [declared tools](#edit-a-competency) under the relationship that references it.
-A broad competency has no implicit interface.
+A tool-free level contributes evidence of the performance without claiming an interface.
 Guidance and the student’s actual result still limit what a planned opportunity demonstrates.
-
-While operations migrate, reports still read legacy `tools.bindings` on levels with empty tool lists.
-These can record a local client, alternatives or supplied evidence.
-For levels with tools, a legacy binding may repeat one declared tool and cannot override the list.
 
 > **Example — Comparing rows.**
 > Week 7 separates `query-pgadmin` and `query-psql` from `compare-rows`.
 > The comparison itself requires only the keys and values.
 > Keep separate evidence for executing the query in each client.
 
-Legacy operations use optional `tools.evidence` entries to specify an inventory item’s local `scope`, `scope_id`, `performance`, `support`, `source` or passage `locator`.
-Give each tool at most one entry.
-In lectures, a tool inherits operation or activity support unless its entry specifies other help.
-A locator narrows the source or, by default, the activity or check reference.
+In lectures, an operation inherits activity support unless it specifies its own.
+Keep evidence of assistance and any limits on a check with the check.
 
 > **Example — Reading the weekly tool reports.**
 > In Week 1, a failed executable lookup provides only shell evidence.
@@ -784,12 +777,12 @@ In checks, describe the actual scenario in the prompt and solution.
 > Explaining the observed lookup tests a separate action on the same principle.
 
 > **Example — Lecture Polls.**
-> In the [worked activity](fixtures/operation-levels.ncl), students follow a supplied query for poll 17.
+> In the [worked activity](fixtures/operation-levels.ncl), students compare supplied query results for poll 17.
 > This practises `compare-rows/basic` with guidance.
-> To check poll 18 independently, they must already know how to adapt the filter.
-> The second query requires `compare-rows/intermediate`, so the earlier practice leaves a gap to investigate.
+> To check poll 18 independently, they must already know how to choose the comparison keys.
+> The second comparison requires `compare-rows/intermediate`, so the earlier practice leaves a gap to investigate.
 
-Use the [registry](../registry.ncl) for these learning references and tools.
+Use the [registry](../registry.ncl) for these learning references.
 Select an operation directly with `source.activities.inspect.operations.adapt-lookup`.
 Write nested record literals so the Nickel language server can follow the keys and show field documentation.
 With lab 02 exercise 04 imported as `ex`, Ctrl+click the last `staging` in `ex.activities.staging.operations.staging` to open that operation.
@@ -1022,9 +1015,7 @@ Both reports use `weekly_events(plan)` to combine scheduled activities and check
 For [operation-based checks](fixtures/operation-checks.ncl), the index records each operation’s knowledge actions and indicator levels at the time of the check.
 The preparation report counts each target once per check and retains the operations that elicited it.
 A solution’s `requires` records prior learning needed at the check.
-Incidental tools count as mentions.
-Neither field awards assessment credit.
-Bind an assessed interface to an exact level in the solution operation’s `assesses`.
+Only tools declared by levels in `assesses` contribute assessed interfaces.
 In activities, `requires` creates an assumption and `introduces` records an introduction.
 Only `practises` records student application.
 The role describes guidance.
@@ -1163,15 +1154,15 @@ uv run pytest design/helpers/tests/test_prerequisites.py
 
 The [matrix and weekly summary](../curriculum/tools.md) cover all plans in week order.
 Keep `lecture` and each literal `id` assignment on separate lines so evidence links can point to the corresponding source lines.
-Keep tool IDs in the teaching records.
+Use the wiki tool references on each exact level.
 Each category is independent.
 
 - In `lecture`, use `mentioned-tools` and `demonstrated-tools` arrays of TOOL IDs.
   An omitted array means unknown.
   An empty array means reviewed with no tools in that category.
 - Review each [operation](#activity-operations), including quiz questions and exercise checks.
-  Flat tool arrays are invalid on operations.
-  A tool-free level remains visible in the evidence list. A broad target without a legacy selection leaves completeness unknown.
+  The operation contract rejects `tools`, whole competencies and bare indicators.
+  A tool-free level remains visible in the evidence list.
   An exercise without activities leaves practice and assumptions unknown.
 - Only `Sample` profiles contribute individual practical assessments.
   Keep private quiz solutions in the assessment checkout.
@@ -1182,7 +1173,7 @@ A question mark alongside named tools means the list may be incomplete.
 The report counts each newly encountered interface once per week, even when several operations use it.
 Incomplete earlier coverage leaves the introduction count unknown.
 Positive evidence still confirms reuse across gaps.
-Prerequisite warnings distinguish missing selections, unknown practice history and reviewed records without earlier practice.
+Prerequisite warnings distinguish unknown practice history from reviewed records without earlier practice at the same level.
 Tool assumptions are checked in operation order.
 Exercise questions follow the last operation of the exercise.
 Without a checkpoint, only previous weeks establish prior practice.

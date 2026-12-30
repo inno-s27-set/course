@@ -9,9 +9,8 @@ from render.render_coverage import describe
 from render.render_scope import teaching_rows
 
 
-def bound(level, tool, *other, evidence=None):
-    return dict(environment=[*other, tool], bindings=[dict(level=level, choices=[tool])],
-                evidence=evidence or [])
+PROBE = "LVL@CMP:localize-reachability-failure//probe-curl/basic"
+CURL = "TOOL@TOPIC:networking//curl"
 
 
 @pytest.fixture
@@ -69,8 +68,7 @@ def test_trace_operations_and_count_each_assessment_once(example):
     assert len(demands) == 3
     assert demands[0].path[0].actions == ("recall", "recognize", "explain")
     assert all([e.role for e in d.earlier] == ["practise"] for d in demands)
-    assert all(e.role == "mention" for e in course.events if e.item in operation_tools(op))
-    assert not any(d.path[0].item in operation_tools(op) for d in course.demands)
+    assert not any(e.item.startswith("TOOL@") for e in course.events)
     assert [e.role for e in course.events if e.item in op["requires"]] == ["assume", "assume"]
     assert entry_requirements([activity]) == op["requires"]
     row, = [r for r in teaching_rows(plan) if r.column == "assessment"]
@@ -95,12 +93,12 @@ def test_role_and_tool_boundaries(example):
     level = op["introduces"][-1]
     course = analyze({4: plan})
     assert [e.role for e in course.events if e.item == level] == ["check", "introduce"]
-    assert not any(e.item in operation_tools(op) and e.at["location"] == "quiz" for e in course.events)
+    assert not any(e.item.startswith("TOOL@") and e.at["location"] == "quiz" for e in course.events)
     tested, = [d for d in course.demands if d.path[0].item == level]
     assert tested.path[0].at["timing"] == "quiz-start"
     assert not tested.earlier
     step["actor"] = "staff"
-    op["tools"] = bound(level, *operation_tools(op))
+    op["introduces"].append(PROBE)
     assert "No practice mapped" in "\n".join(weekly_outcomes(plan))
     assert any(e.role == "demonstrate" and e.item in operation_tools(op) for e in scheduled_events(plan))
     step["actor"] = "student"
@@ -164,16 +162,9 @@ def test_route_demo_accepts_equivalent_methods_without_testing_tools():
     assert "Accept other methods, tools and orders" in "\n".join(instructor_checkpoint(exercise))
 
     registry = load_registry(HELPERS.parent)
-    targets = check_targets(route)
-    assert all("tools" not in op and not operation_tools(op) for op in route["operations"])
-    for tools in (dict(environment=[]), dict(environment=[registry["tools"]["browser"]])):
-        verify["tools"] = tools
-        prepare_check(route, registry)
-        assert check_targets(route) == targets
-        events = list(scheduled_events(dict(id="PLAN-04", checks=[route])))
-        uses = [e for e in events if e.item.startswith("TOOL@")]
-        assert {e.item for e in uses} == set(operation_tools(verify) + operation_tools(match))
-        assert all(e.role == "mention" for e in uses)
+    prepare_check(route, registry)
+    assert check_tools(route) == ([], True)
+    assert not any(e.item.startswith("TOOL@") for e in scheduled_events(dict(id="PLAN-04", checks=[route])))
 
 
 @pytest.mark.parametrize("actor,role,expected,guidance", [
@@ -189,26 +180,22 @@ def test_tool_roles(example, actor, role, expected, guidance):
     step = example["activity"]
     step.update(actor=actor, support="Activity instructions")
     op, = step["operations"]
-    curl, = operation_tools(op)
-    docker = load_registry(HELPERS.parent)["tools"]["docker"]
-    detail = dict(item=curl, scope="Retry", performance="procedure", source="guide", locator="step 2")
-    op.update(role=role, tools=bound(op["practises"][-1], curl, docker, evidence=[detail]))
+    op.update(role=role, practises=[PROBE])
+    del op["knowledge"]
     if role == "assume":
         op["requires"].append(op["practises"].pop())
     if actor == "staff":
         op["introduces"] = op.pop("practises")
-    assert operation_tools(op) == [docker, curl]
+    assert operation_tools(op) == [CURL]
     plan = dict(id="PLAN-04", key="probe", week=4, lecture=dict(activities=[step]), activities=[])
     uses, _ = coverage(plan, {}, inventory())
     assert [(u.tool, u.category) for u in uses] == [
-        (docker, "Mentioned"), (curl, {"demonstrate": "Demonstrated", "assume": "Assumed",
-                                      "practise": "Practised"}[expected])]
-    support, target = [e for e in scheduled_events(plan) if e.item in (docker, curl)]
-    assert (support.item, support.role, support.scope) == (docker, "mention", "")
-    assert (target.item, target.role, target.guidance) == (curl, expected, guidance)
+        (CURL, {"demonstrate": "Demonstrated", "assume": "Assumed", "practise": "Practised"}[expected])]
+    target, = [e for e in scheduled_events(plan) if e.item == CURL]
+    assert (target.role, target.guidance) == (expected, guidance)
     assert target.at["operation"] == op["id"]
-    assert (target.scope, target.source, target.performance, target.support) == (
-        "Retry", "guide · step 2", "procedure", "Activity instructions")
+    assert target.at["actor"] == actor and target.at["level"] == PROBE
+    assert target.support == "Activity instructions" and target.source == target.at["anchor"]
 
 
 def test_assessed_tool_occurrences(example):
@@ -216,57 +203,44 @@ def test_assessed_tool_occurrences(example):
 
     check = example["exercise"]["checkpoint"]["checks"][0]
     registry = load_registry(HELPERS.parent)
-    curl, docker = (registry["tools"][key] for key in ("curl", "docker"))
     check.update(guidance="independent")
     plan = {"id": "PLAN-04", "checks": [check]}
     first, last = check["operations"]
-    level = last["assesses"][-1]
-    first["assesses"].append(level)
-    first["tools"] = bound(level, curl, docker, evidence=[
-        dict(item=curl, support="URL", source="prompt", scope="Send")])
-    del last["tools"]
-    assert check_tools(check) == ([curl], True)
+    for op in (first, last):
+        op["assesses"].append(PROBE)
+    assert check_tools(check) == ([CURL], True)
+    assert check_tools(dict(operations=[])) == ([], False)
     with pytest.raises(ValueError, match="tested-tools"):
         prepare_check({**check, "tested-tools": []}, registry)
-    last["tools"] = bound(level, curl)
-    assert check_tools(check) == ([curl], True)
     prepare_check(check, registry)
-    events = [e for e in scheduled_events(plan) if e.item in (curl, docker)]
-    assert [(e.item, e.role) for e in events] == [(docker, "mention"), (curl, "check"), (curl, "check")]
-    assert all(e.guidance == "independent" for e in events)
-    assert (events[1].scope, events[1].source, events[1].support) == ("Send", "prompt", "URL")
-    _, root = check_rollups(events)
+    events = [e for e in scheduled_events(plan) if e.item == CURL]
+    assert all(e.guidance == "independent" and e.source == check["id"] for e in events)
+    root, = check_rollups(events)
     assert [e.at["operation"] for e in root.occurrences] == [first["id"], last["id"]]
-    assert check_tools(dict(operations=[dict(first, tools=dict(environment=[]))])) == ([], True)
 
 
-def test_reject_invalid_tool_roles(example):
+@pytest.mark.parametrize("tools", [[], {}, dict(environment=[]), dict(environment=[CURL])])
+def test_reject_operation_tools(example, tools):
     op, = example["activity"]["operations"]
     check = example["exercise"]["checkpoint"]["checks"][0]
     registry = load_registry(HELPERS.parent)
-    curl, = operation_tools(op)
-    for tools in [dict(environment=[curl, curl]), dict(environment=[curl], optional=[curl]),
-                  dict(environment=["TOOL@TOPIC:networking//missing"]), dict(environment=curl),
-                  dict(environment=[], evidence=[dict(item=curl)]), dict(environment=[], typo=[])]:
-        with pytest.raises(ValueError):
-            validate_operation(dict(op, tools=tools), "student", "probe", registry)
-        check["operations"][0]["tools"] = tools
-        with pytest.raises(ValueError):
-            prepare_check(check, registry)
+    with pytest.raises(ValueError):
+        validate_operation(dict(op, tools=tools), "student", "probe", registry)
+    check["operations"][0]["tools"] = tools
+    with pytest.raises(ValueError):
+        prepare_check(check, registry)
 
 
-def test_weekly_claim_does_not_duplicate_migrated_procedure(example):
-    from course_coverage import weekly_events
-
-    step = example["activity"]
-    step.update(exercise="EX@LAB-04//EX-03", id="ACT@LAB-04//EX-03//probe")
-    op, = step["operations"]
-    curl, = operation_tools(op)
-    detail = dict(item=curl, source="instructions", performance="procedure", scope="Retry")
-    op["tools"] = bound(op["practises"][-1], curl, evidence=[detail])
-    claim = dict(detail, role="practise", guidance="guided", evidence="planned")
-    plan = dict(id="PLAN-04", week=4, activities=[step], exercises={step["exercise"]: {}})
-    plan["practice-evidence"] = [claim, dict(claim, scope="Compare"), dict(claim, timing="week-end")]
-    events = [e for e in weekly_events(plan) if e.item == curl]
-    assert [(e.scope, e.at.get("operation"), e.at.get("timing")) for e in events] == [
-        ("Retry", op["id"], None), ("Compare", None, None), ("Retry", None, "week-end")]
+def test_private_sampling_stays_with_the_assessed_performance(example):
+    check = example["quiz"]["checks"][0]
+    check["kind"] = "Quiz"
+    op = check["operations"][0]
+    op["assesses"] = [PROBE]
+    check["sampling"].update(scope="Private scope", support="Private help")
+    plan = {"id": "PLAN-04", "quiz-questions": [check]}
+    event, = [e for e in scheduled_events(plan) if e.item == CURL]
+    assert event.at["timing"] == "quiz-start" and event.at["operation"] == op["id"]
+    assert event.at["relationship"] == "assesses" and event.at["level"] == PROBE
+    assert event.source == check["id"]
+    assert (event.scope, event.support) == ("Private scope", "Private help")
+    assert "Private" not in describe(event)

@@ -83,9 +83,9 @@ class PrerequisiteTests(unittest.TestCase):
     def test_local_order_and_learning_roles(self):
         step = self.labs[7]["ACT@LAB-07//EX-03//inspect"]
         op = step["operations"][0]
-        step["operations"] = [dict(op, introduces=["CMP:inspect-stored-state"]), dict(op, requires=["CMP:inspect-stored-state"])]
+        step["operations"] = [dict(op, introduces=["LVL@CMP:inspect-stored-state//compare-rows/intermediate"]), dict(op, requires=["LVL@CMP:inspect-stored-state//compare-rows/intermediate"])]
         def requirement():
-            return next(row for row in trace(self.plans, self.labs) if row[0] == "CMP:inspect-stored-state")
+            return next(row for row in trace(self.plans, self.labs) if row[0] == "LVL@CMP:inspect-stored-state//compare-rows/intermediate")
         self.assertEqual(requirement()[2], "Covered")
         self.assertEqual(requirement()[1].operation, "OP@LAB-07//EX-03//ACT:inspect//run-poll-query")
         self.assertEqual(requirement()[1].operation_index, 2)

@@ -53,13 +53,12 @@ class OperationLevelTests(unittest.TestCase):
         self.assertIn("practice (guided)", report)
         self.assertIn("assume (independent)", report)
 
-    def test_unresolved_proficiency_and_invalid_references(self):
+    def test_reject_whole_competencies_and_invalid_references(self):
         op = self.step["operations"][1]
         op["practises"].remove(BASIC)
         op["requires"] = ["CMP:inspect-stored-state"]
-        course = analyze(self.plans)
-        self.assertIn("proficiency unresolved", render_coverage.render(course))
-        self.assertNotIn(BASIC, [e.item for e in course.events])
+        with self.assertRaisesRegex(ValueError, "operation references"):
+            validate_operation(op, "student", "follow-query")
         for field in ("requires", "introduces", "practises"):
             with self.assertRaisesRegex(ValueError, "Invalid level reference|operation references"):
                 validate_operation(dict(op, **{field: ["LVL@CMP:inspect-stored-state//missing/basic"]}),

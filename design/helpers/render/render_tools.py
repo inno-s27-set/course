@@ -9,7 +9,7 @@ import re
 
 from format_views import format_page
 from plans import (CURRICULUM, HELPERS, PLANS, activity_operations, course_terms, exercise_ends, exercise_part, generated_notice, load_plans,
-                   tool_claims, unresolved_tools, validate_operation_tools, load_registry, operation_tools, operation_ref_for_step, scheduled, validate_operation, wiki_path)
+                   tool_claims, validate_targets, load_registry, operation_ref_for_step, scheduled, validate_operation, wiki_path)
 from render.render_competencies import load_competencies
 
 OUTPUT = CURRICULUM / "tools.md"
@@ -63,38 +63,32 @@ def coverage(plan, profiles, tools):
 
     registry = load_registry(HELPERS.parent)
 
-    def record_operation(op, source, operation, guidance, category):
-        if unresolved_tools(op):
-            unknown.add(category)
-            uses.append(Use(category, None, source, guidance, operation))
-        claims = list(tool_claims(op, registry))
-        selected = {c.choices[0] for c in claims if len(c.choices) == 1}
-        for ref in operation_tools(op) + op.get("tools", {}).get("optional", []):
-            if ref not in selected:
-                uses.append(Use("Mentioned", ref, source, guidance, operation))
-        for claim in claims:
+    def record_operation(op, source, operation, guidance, category=None):
+        for claim in tool_claims(op, registry):
             role = {"requires": "Assumed", "introduces": "Demonstrated",
                     "practises": "Practised", "assesses": category}[claim.relationship]
-            context = f"{claim.relationship} {claim.level} · {claim.kind}"
-            if len(claim.choices) != 1 or category == "Practice check":
-                names = ", ".join(tools[t] for t in claim.choices)
+            context = f"{claim.relationship} {claim.level}"
+            if claim.tool is None or category == "Practice check":
+                name = tools[claim.tool] if claim.tool else "tool-free"
                 uses.append(Use("Evidence", None, source, " · ".join(filter(None, (
-                    role, guidance, context, names))), operation, claim.level))
+                    role, guidance, context, name))), operation, claim.level))
             else:
-                uses.append(Use(role, claim.choices[0], source, f"{guidance} · {context}",
+                uses.append(Use(role, claim.tool, source, f"{guidance} · {context}",
                                 operation, claim.level))
 
     def record_assessment(check, category, detail):
         operations = check.get("operations", [])
         for op in operations:
-            validate_operation_tools(op, registry)
-        if not operations or any(unresolved_tools(op) for op in operations):
+            if "tools" in op:
+                raise ValueError(f"Invalid solution operation at {check['id']}")
+            validate_targets(op, registry)
+        if not operations:
             uses.append(Use(category, None, check["id"]))
             unknown.add(category)
-        # Private solutions expose completeness only, even with a positive selection.
+        # Private solutions expose completeness only, regardless of the tools involved.
         if category != "Quiz":
             for op in operations:
-                record_operation(op, check["id"], op["id"], detail, category)
+                record_operation(op, check["id"], op["id"], f"{detail} · student", category)
 
     for question in plan.get("quiz-questions", []):
         record_assessment(question, "Quiz", f"Proposed, {question['guidance']}")
@@ -106,9 +100,9 @@ def coverage(plan, profiles, tools):
             if kind in ASSESSMENT:
                 guidance = check.get("guidance", "guidance unknown")
                 record_assessment(check, ASSESSMENT[kind], f"{status}, {guidance}")
-            elif kind == "Practice" and all("tools" not in op for op in check["operations"]):
+            elif kind == "Practice":
                 record_assessment(check, "Practice check", f"{status}, {check.get('guidance', 'guidance unknown')}")
-            elif any(c.relationship == "assesses" and c.choices
+            elif any(c.relationship == "assesses" and c.tool
                      for op in check["operations"] for c in tool_claims(op, registry)):
                 raise ValueError(f"Unexpected assessed tools for {key}")
 
@@ -120,16 +114,12 @@ def coverage(plan, profiles, tools):
         operations = activity_operations(activity)
         for op in operations:
             validate_operation(op, activity.get("actor", "student"), activity["id"], registry)
+            actor = activity.get("actor", "student")
             role = op["role"]
-            if role == "assume":
-                category = "Assumed"
-            elif activity.get("actor") == "staff":
-                category = "Demonstrated"
-            else:
-                category = "Practised"
-            detail = {"practise": "guidance unknown", "assume": "", "introduce": ""}.get(role, role)
+            guidance = "guidance unknown" if role == "practise" else role
+            detail = f"{guidance} · {actor}" if role in ("guided", "independent", "practise") else actor
             operation = f"{operation_ref_for_step(plan, activity, op)} · {' '.join(op['action'].splitlines())}"
-            record_operation(op, activity["id"], operation, detail, category)
+            record_operation(op, activity["id"], operation, detail)
         owner = activity.get("exercise")
         if ends.get(owner) == i:
             assess(owner)
@@ -158,7 +148,7 @@ def source_lines(path, activities=()):
 
 def render(plans, data, root=None):
     tools = inventory()
-    weekly, warnings, environments, other = [], [], [], []
+    weekly, warnings, other = [], [], []
     evidence = defaultdict(list)
     appearances = defaultdict(list)
     practised = set()
@@ -175,25 +165,6 @@ def render(plans, data, root=None):
         key, number = plan["key"], plan["week"]
         profiles = data["pilot"] if key == "count" else data.get("checks", {}).get(key, {})
         uses, unknown = coverage(plan, profiles, tools)
-        groups = defaultdict(set)
-
-        def collect_environment(actor, operations):
-            for op in operations:
-                groups[actor].update(operation_tools(op))
-                groups["optional"].update(op.get("tools", {}).get("optional", []))
-                if "tools" not in op:
-                    groups["missing"].add(actor)
-
-        if "activities" not in plan or any(not ex.get("activities") for ex in plan.get("exercises", {}).values()):
-            groups["missing"].add("student")
-        if "checks" not in plan:
-            groups["missing"].add("check")
-        for step in scheduled(plan):
-            collect_environment(step.get("actor", "student"), activity_operations(step))
-        for check in plan.get("checks", []):
-            collect_environment("check", check["operations"])
-        cells = [names(groups[k], k in groups["missing"]) for k in ("staff", "student", "check", "optional")]
-        environments.append(f"| {number} | " + " | ".join(cells) + " |")
         path = f"plan/{plan['id']}/plan.ncl"
         anchors = source_lines(root / path) if root else {}
         session = f"lectures/lecture-{number:02}/session.ncl"
@@ -218,11 +189,7 @@ def render(plans, data, root=None):
                 other.append(f"- {link} — {use.operation} · {use.detail}")
                 continue
             if ref is None:
-                issue = (f"Missing tool selection for {use.operation}" if use.operation
-                         else "Tested tools unknown")
-                warnings.append(f"- {link} — {issue} ({use.category}).")
-                if use.category == "Practised":
-                    incomplete.add("Practised")
+                warnings.append(f"- {link} — Tested tools unknown ({use.category}).")
                 continue
             if use.category in ("Assumed", *ASSESSMENT.values()) and (ref, use.level) not in practised:
                 reason = ("Prior practice unknown" if "Practised" in incomplete
@@ -260,20 +227,15 @@ def render(plans, data, root=None):
         "First recorded lists the earliest evidence available, even when earlier weeks are unknown.",
         "New interfaces counts distinct first exposures only when earlier coverage is complete.",
         "Reuse requires a positive record in an earlier week.",
-        "Each level contributes every tool it declares. Legacy client bindings still appear for levels with empty lists.",
+        "Each exact level contributes every tool it declares. Lecture summaries record exposure only. Provisioning earns no learning credit.",
         "Week 1 Docker practice is conditional on installation. A shell lookup failure gives no Docker evidence. Individual practical checks sample students. They do not establish use by everyone.", "",
         "## Weekly summary", "",
         "| " + " | ".join(columns) + " |", "|" + " --- |" * len(columns), *weekly, "",
-        "## Environment", "",
-        "Lecture and lab operations now use level declarations. This legacy inventory cannot establish provisioning. Consult the delivery and exercise instructions.",
-        "A service or wrapper may already be supplied. Private quiz solutions are excluded.",
-        "Lecture summaries record exposure only. Environment use alone earns no learning credit.", "",
-        "| Week | Staff | Students | Practical checks | Optional |", "| --- | --- | --- | --- | --- |",
-        *environments, "", "## Practice checks, alternatives and tool-free evidence", "",
-        "Practice checks do not count as individual samples. Tool-free levels require no interface. A legacy choice requires one client. Saved or supplied evidence requires no client for that performance.", "",
+        "## Practice checks and tool-free evidence", "",
+        "Practice checks do not count as individual samples. Tool-free levels require no interface.", "",
         *(other or ["None recorded."]), "",
-        "## Selections and prerequisites", "",
-        "Warnings look for earlier practice with the same interface and exact level. Quiz selections are private.",
+        "## Checks and prerequisites", "",
+        "Warnings look for earlier practice with the same interface and exact level. Quiz solutions are private.",
         "Exercise questions follow the final operation in their exercise. Quizzes take place before the week’s activities.", "",
         *(warnings or ["No warnings."]), "",
         "## Tool matrix", "",

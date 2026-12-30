@@ -215,7 +215,7 @@ class LabTests(unittest.TestCase):
         self.assertEqual(moved["activities"][0]["id"], "ACT@LAB-07//EX-05//predict")
         self.schedule.write_text(schedule)
 
-        operation = '%s = { action = "Look.", result = "Rows.", role = "guided", requires = {}, practises = {}, tools.environment = [] }'
+        operation = '%s = { action = "Look.", result = "Rows.", role = "guided", requires = {}, practises = {} }'
         source = self.exercise.read_text()
         for keys in (["first", "second"], ["second", "first"], ["first", "first"]):
             ops = ", ".join(operation % key for key in ("first", "second"))

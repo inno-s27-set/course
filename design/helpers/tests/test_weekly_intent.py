@@ -83,7 +83,7 @@ def test_prerequisites_and_within_week_order():
 
 def test_unmapped_check_unknown_action_and_authored_evidence():
     plan = week(2)
-    plan["quiz-questions"] = [quiz(dict(id="unmapped", requires=[], assesses=["CMP:inspect-stored-state"]))]
+    plan["quiz-questions"] = [quiz(dict(id="unmapped", requires=[], assesses=[], **{"review-gap": "Evidence incomplete."}))]
     assert "**Unknown indicator level**" in page(plan)
     plan["quiz-questions"] = [quiz(operation("now"))]
     earlier = week(1)

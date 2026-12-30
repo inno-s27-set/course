@@ -60,17 +60,16 @@ class ReadinessTests(unittest.TestCase):
             return [gap for gap in design_gaps(self.plan, self.profiles)[2] if "assessed tools" in gap]
 
         self.assertEqual(gaps(), [])
-        question["operations"][0]["assesses"] = ["CMP:recover-service"]
-        check["operations"][0]["assesses"] = ["CMP:recover-service"]
+        question["operations"] = []
+        check["operations"] = []
         self.assertEqual(gaps(), [f"{question['id']} assessed tools unknown", f"{check['id']} assessed tools unknown"])
         self.profiles[check["id"]] = ["Proposed", "Practice"]
         self.assertEqual(gaps(), [f"{question['id']} assessed tools unknown"])
 
-    def test_unknown_tools_and_incomplete_coverage(self):
-        self.plan["activities"][0]["operations"][0]["practises"] = ["CMP:recover-service"]
+    def test_software_needs_are_independent_of_level_tools(self):
         self.plan["activities"][0].pop("exercise")
         _, _, activities, software = design_gaps(self.plan, self.profiles)
-        self.assertIn("ACT@LAB-03//EX-01//baseline lacks tools for OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup", activities)
+        self.assertEqual(activities, [])
         self.assertIn("Specify software needs for lab ACT@LAB-03//EX-01//baseline.", software)
 
     def test_build_never_implies_review_or_rehearsal(self):
@@ -108,9 +107,9 @@ class ReadinessTests(unittest.TestCase):
         self.assertEqual(self.evaluate(self.record)[1], "Passed in 97 min")
 
     def test_unresolved_learning_links(self):
-        self.plan["checks"][0]["operations"][0]["assesses"] = ["LVL@CMP:missing//compare-rows/basic"]
-        gaps = design_gaps(self.plan, {})[1]
-        self.assertTrue(any("CMP:missing" in gap for gap in gaps))
+        with TemporaryDirectory() as folder:
+            gaps = design_gaps(self.plan, {}, Path(folder))[1]
+        self.assertTrue(any("Unresolved competency LVL@CMP:" in gap for gap in gaps))
         self.assertTrue(any("../curriculum/competencies.ncl" in gap for gap in gaps))
 
     def test_input_revision_tracks_authored_sources(self):

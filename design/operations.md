@@ -15,18 +15,18 @@ The loader supplies `key` and the scoped `id` and exports the ordered `operation
 Use the resolved activity actor (lectures specify it explicitly, labs default to student).
 A check always selects the assessment column, including a check whose own kind is `'Demonstration`.
 
-| Field                                       | Staff activity · `Demonstration`        | Student activity · `LearningOperation`    | Check · `AssessmentOperation` |
-| ------------------------------------------- | --------------------------------------- | ----------------------------------------- | ----------------------------- |
-| `action`, `result`                          | Required                                | Required                                  | Required                      |
-| `requires`                                  | Required, may be empty                  | Required, may be empty                    | Required, may be empty        |
-| `introduces`                                | Required, nonempty                      | Optional, nonempty if present             | Forbidden                     |
-| `practises`                                 | Forbidden                               | Required unless introducing, may be empty | Forbidden                     |
-| `assesses`                                  | Forbidden                               | Forbidden                                 | Required, nonempty            |
-| `observations`                              | Optional, nonempty list of descriptions | Forbidden                                 | Forbidden                     |
-| `role`                                      | Required, `introduce`                   | Required                                  | Forbidden                     |
-| `support`, `changed-case`                   | Optional                                | Optional                                  | Forbidden                     |
-| `knowledge`, `tools`                        | Optional                                | Optional                                  | Optional                      |
-| `kind`, `actor`, `guidance`, `competencies` | Forbidden                               | Forbidden                                 | Forbidden                     |
+| Field                                                | Staff activity · `Demonstration`        | Student activity · `LearningOperation`    | Check · `AssessmentOperation` |
+| ---------------------------------------------------- | --------------------------------------- | ----------------------------------------- | ----------------------------- |
+| `action`, `result`                                   | Required                                | Required                                  | Required                      |
+| `requires`                                           | Required, may be empty                  | Required, may be empty                    | Required, may be empty        |
+| `introduces`                                         | Required, nonempty                      | Optional, nonempty if present             | Forbidden                     |
+| `practises`                                          | Forbidden                               | Required unless introducing, may be empty | Forbidden                     |
+| `assesses`                                           | Forbidden                               | Forbidden                                 | Required, nonempty            |
+| `observations`                                       | Optional, nonempty list of descriptions | Forbidden                                 | Forbidden                     |
+| `role`                                               | Required, `introduce`                   | Required                                  | Forbidden                     |
+| `support`, `changed-case`                            | Optional                                | Optional                                  | Forbidden                     |
+| `knowledge`                                          | Optional                                | Optional                                  | Optional                      |
+| `kind`, `actor`, `guidance`, `competencies`, `tools` | Forbidden                               | Forbidden                                 | Forbidden                     |
 
 A forbidden field is invalid even when empty.
 Give a nonblank action and an observable result.
@@ -43,12 +43,12 @@ Neither help nor role supplies a missing target.
 
 ## References and coverage
 
-Write each relationship as a record with optional lists named `concepts`, `principles`, `competencies` and `levels`.
+Write each relationship as a record with optional lists named `concepts`, `principles` and `levels`.
 Put direct [registry](registry.ncl) references in the matching list.
 Omit unused groups.
 Nickel exports a flat list of IDs in that group order, preserving order within each list.
-Use concepts (`r.concepts`), principles (`r.principles`), whole competencies (`r.competencies`) and exact levels (`r.competencies.<key>.indicators.<indicator>.levels.<level>`).
-Exclude bare indicators, topics, strings, tool records and activity IDs.
+Use concepts (`r.concepts`), principles (`r.principles`) and exact levels (`r.competencies.<key>.indicators.<indicator>.levels.<level>`).
+Exclude whole competencies, bare indicators, topics, strings, tool records and activity IDs.
 Keep activity ordering and exercise dependencies on their owners.
 
 | Relationship | What the review may count                                                                                                                   |
@@ -62,15 +62,16 @@ Compare canonical IDs after resolving aliases.
 List each item once across the relationships of one operation.
 Requiring Basic and practising Intermediate on the same indicator is valid.
 Separate modelling and practice of the same level.
-A whole competency leaves proficiency open.
-Never expand it into levels, infer a level from guidance or count a level for a related indicator.
+Reserve whole competencies for high-level planning, such as the source competency of a quiz question.
+Never expand a competency into levels, infer a level from guidance or count a level for a related indicator.
 Only explicit exact levels feed exact-level coverage.
 Derive a check’s targets from the union of its solution targets and count the check once.
 
 For student work, `introduces` alone records discovery.
 Combine it with `practises` for application of a different item.
 With no learning target, write `practises = {}` and omit `introduces`.
-This preserves prerequisites, order and tools with zero introduction or practice credit.
+The operation keeps its place in the sequence and its prerequisites, including their tools.
+It earns no introduction or practice credit.
 Omitting both fields or supplying `introduces = {}` is invalid.
 
 - **Knowledge.**
@@ -81,14 +82,14 @@ Omitting both fields or supplying `introduces = {}` is invalid.
   Keep instructor actions out of student performance counts in the knowledge index.
   A prerequisite remains a demand even if its action is specified.
 - **Tools.**
-  Follow the [tool selection guide](helpers/README.md#activity-operations).
-  Omit `tools` on lecture and lab operations and use only exact levels for competency references.
+  Follow the [tool guide](helpers/README.md#activity-operations).
+  Omit `tools` on all operations and use only exact levels for competency references.
   Keep installation conditions in the instructions and the action.
   Only exact levels in the four learning relationships can carry an interface claim.
   Each referenced level contributes every tool it declares.
-  During migration, legacy `bindings` can still describe local clients or supplied evidence for levels with empty lists.
-  A binding cannot override a level’s declared tools.
-  An inventory entry, a broad competency or an evidence annotation alone confers no credit.
+  A level with `tools = []` records a reviewed performance that needs no interface.
+  Keep provisioning in delivery or exercise instructions.
+  Provisioning alone earns no credit.
 - **Incidental solution steps.**
   Keep setup, navigation and cleanup in the parent instructions or the action of the judged step.
   Retain relevant prerequisites there.

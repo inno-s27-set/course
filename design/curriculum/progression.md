@@ -555,8 +555,7 @@ Review entry assumptions, timing and changes in help before drawing conclusions.
 
 ## Unresolved mappings
 
-A competency reference alone leaves the level unknown.
-Checks explicitly marked as assessing no individual level are excluded.
+Checks with only knowledge targets or a review gap provide no exact indicator level.
 
 - Week 2 · CHECK@QUIZ-02//q2 · Assessment levels unknown
 - Week 2 · CHECK@QUIZ-02//q3 · Assessment levels unknown

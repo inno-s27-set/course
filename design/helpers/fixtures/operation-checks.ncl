@@ -9,7 +9,6 @@ let step = {
   ],
   assesses = { concepts = [r.concepts.published-port], principles = [r.principles.loopback-only-publication], levels = [r.competencies.trace-behavior.indicators.match-events.levels.basic] },
   requires = { concepts = [r.concepts.loopback-address] },
-  tools.environment = [r.tools.curl],
 }
 in
 let question = {
@@ -61,7 +60,7 @@ in
           requires = {},
           assesses = { concepts = [r.concepts.published-port] },
         },
-        "match" = std.record.remove "tools" step,
+        "match" = step,
       },
     }
     in

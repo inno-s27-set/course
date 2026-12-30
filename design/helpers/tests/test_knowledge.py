@@ -112,12 +112,10 @@ class KnowledgeDemandTests(unittest.TestCase):
                     checks=self.checks)
         course = analyze({3: plan})
         restart = self.registry["principles"]["restart-preserves-writable-layer"]
-        docker = self.registry["tools"]["docker"]
         basic = self.checks[1]["operations"][0]["assesses"][-1]
         self.assertIn(basic, self.registry["levels"])
         self.assertEqual(self.checks[0]["operations"][0]["assesses"], [REUSE])
         self.assertEqual([(e.item, e.role, e.actions) for e in course.events], [
-            (docker, "mention", ()),
             (restart, "assume", ()),
             (VOLUME, "introduce", ()),
             (REUSE, "practise", ("apply", "explain")),
@@ -127,9 +125,8 @@ class KnowledgeDemandTests(unittest.TestCase):
             (REUSE, "check", ("explain",)),
             (basic, "check", ()),
         ])
-        supplied, _, _, practice, _, prediction, recognition, _, _ = course.events
-        self.assertIsNone(supplied.changed_case)
-        self.assertEqual(supplied.support, "Copy the supplied command verbatim.")
+        _, _, practice, _, prediction, recognition, _, _ = course.events
+        self.assertFalse(any(e.item.startswith("TOOL@") for e in course.events))
         self.assertEqual(recognition.performance, "unknown")
         self.assertEqual(practice.support, self.activity["support"])
         self.assertIsNone(prediction.changed_case)

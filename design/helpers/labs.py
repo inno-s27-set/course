@@ -3,7 +3,7 @@ import argparse
 from pathlib import Path
 import re
 
-from plans import ROUTINE, activity_ref, activity_slug, exercise_ref, exercise_slug, export_nickel, lab_contract, lab_identity, load_registry, operation_learning, operation_tools, operation_ref, prepare_check, reject_check_definitions, validate_activity, validate_exercise
+from plans import ROUTINE, activity_ref, activity_slug, exercise_ref, exercise_slug, export_nickel, lab_contract, lab_identity, load_registry, operation_learning, operation_ref, prepare_check, reject_check_definitions, validate_activity, validate_exercise
 
 
 def check_refs(owner, refs, known):
@@ -29,7 +29,6 @@ def index_activities(scope, activities, registry, index):
         validate_activity(step, lecture=False, step_ref=ref, registry=registry)
         for op in step["operations"]:
             check_refs(ref, (item for item, _ in operation_learning(op)), registry["items"] | registry["levels"])
-            check_refs(ref, operation_tools(op), registry["tools"].values())
             add(index, operation_ref(ref, op), op)
         add(index, ref, step)
         earlier.add(activity_slug(step))

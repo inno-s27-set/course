@@ -1,36 +1,19 @@
 """Tool relationships follow the live catalogue and validated schedule."""
-import pytest
-
-from plans import (HELPERS, load_plans, load_registry, operation_tools, scheduled,
-                   scheduled_checks, tool_claims, validate_operation_tools)
-from render.render_tools import render
+from plans import load_plans, operation_tools, scheduled, scheduled_checks, tool_claims
 
 ACTIVATE = "LVL@CMP:run-known-revision//activate-shell/basic"
-COMPARE = "LVL@CMP:inspect-stored-state//compare-rows/intermediate"
 
 
 def test_same_interface_preserves_both_demands():
     higher = ACTIVATE.replace("/basic", "/intermediate")
-    claims = list(tool_claims(dict(requires=[ACTIVATE], practises=[higher])))
+    op = dict(requires=[ACTIVATE], practises=[higher])
+    claims = list(tool_claims(op))
+    assert operation_tools(op) == ["TOOL@TOPIC:shell//terminal-and-shell", "TOOL@TOPIC:devshell//nix"]
     assert claims == [
-        (relationship, level, "level", (tool,))
+        (relationship, level, tool)
         for relationship, level in (("requires", ACTIVATE), ("practises", higher))
         for tool in ("TOOL@TOPIC:shell//terminal-and-shell", "TOOL@TOPIC:devshell//nix")
     ]
-
-
-def test_legacy_binding_cannot_override_level_tools():
-    registry = load_registry(HELPERS.parent)
-    nix = registry["tools"]["nix"]
-    shell = registry["tools"]["terminal-and-shell"]
-    binding = dict(level=ACTIVATE, choices=[nix])
-    op = dict(id="activate", practises=[ACTIVATE], tools=dict(environment=[], bindings=[binding]))
-    validate_operation_tools(op, registry)
-    assert [c.choices for c in tool_claims(op, registry)] == [(shell,), (nix,)]
-    for choices in ([], [registry["tools"]["psql"]], [shell, nix]):
-        binding["choices"] = choices
-        with pytest.raises(ValueError, match="Invalid tool binding"):
-            validate_operation_tools(op, registry)
 
 
 def test_live_procedures_and_partial_performances():
@@ -42,11 +25,11 @@ def test_live_procedures_and_partial_performances():
         return list(tool_claims(op))
 
     def demands(name):
-        return [(c.relationship, c.level.split("//")[-1], [t.split("//")[-1] for t in c.choices])
+        return [(c.relationship, c.level.split("//")[-1], [c.tool.split("//")[-1]] if c.tool else [])
                 for c in claims(name)]
 
     assert claims("recover")[0].level == ACTIVATE
-    assert claims("match-control-event")[0].choices[0].endswith("//openobserve")
+    assert claims("match-control-event")[0].tool.endswith("//openobserve")
     assert demands("docker-version") == [
         ("requires", "run-command/basic", ["terminal-and-shell"]),
         ("practises", "read-docker-version/basic", ["docker"]),
@@ -67,7 +50,7 @@ def test_live_procedures_and_partial_performances():
         ("practises", "compare-rows/intermediate", []),
     ]
     assert demands("compare-choices") == [("assesses", "compare-rows/basic", [])]
-    assert claims("compare-choices")[0].kind == "tool-free"
+    assert claims("compare-choices")[0].tool is None
     assert demands("connect-and-compare-checkout") == [
         ("practises", "connect-host/basic", ["ssh"]),
         ("practises", "identify-checkout/basic", []),
@@ -85,28 +68,8 @@ def test_live_procedures_and_partial_performances():
 
 def test_migrated_operations_use_exact_levels():
     for plan in load_plans().values():
-        for step in scheduled(plan) + plan.get("checks", []):
+        for step in scheduled(plan) + scheduled_checks(plan):
             for op in step["operations"]:
                 assert "tools" not in op
                 for field in ("requires", "introduces", "practises", "assesses"):
                     assert not any(ref.startswith(("CMP:", "IND@")) for ref in op.get(field, []))
-
-
-def test_alternatives_and_invalid_bindings():
-    registry = load_registry(HELPERS.parent)
-    clients = [registry["tools"][key] for key in ("psql", "pgadmin")]
-    binding = dict(level=COMPARE, choices=clients)
-    op = dict(id="query", action="Query.", result="Rows.", role="guided", requires=[],
-              practises=[COMPARE], tools=dict(environment=[], bindings=[binding]))
-    validate_operation_tools(op, registry)
-    assert not operation_tools(op)
-    plan = dict(key="query", id="PLAN-01", week=1, activities=[dict(id="inspect", operations=[op])],
-                checks=[], lecture={"mentioned-tools": [], "demonstrated-tools": []})
-    page = render({"query": plan}, {})
-    assert "one of · psql, pgAdmin" in page
-    assert "| 1 | — | — | — | — |" in page
-    for level, choices in [(ACTIVATE, []), ("CMP:inspect-stored-state", clients),
-                           (COMPARE, clients * 2), (COMPARE, ["unknown"])]:
-        op["tools"]["bindings"] = [dict(level=level, choices=choices)]
-        with pytest.raises(ValueError):
-            validate_operation_tools(op, registry)

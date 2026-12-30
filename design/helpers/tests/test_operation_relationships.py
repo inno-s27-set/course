@@ -192,7 +192,7 @@ def test_parent_selects_relationships(tmp_path, registry):
 
 
 @pytest.mark.parametrize("change", [
-    'introduces = {}', 'practises = {}', 'assesses = {}', 'observations = []',
+    'tools = []', 'tools = {}', 'introduces = {}', 'practises = {}', 'assesses = {}', 'observations = []',
     'observations = [" "]', 'role = "assume"', 'role = "guided"', 'actor = "student"',
     'requires = { concepts = [r.concepts.named-volume] }', 'knowledge = [{ item = r.concepts.published-port, actions = ["apply"] }]',
 ])
@@ -234,7 +234,7 @@ def test_exposure_prediction_and_support(tmp_path, registry):
         }} }}) | c.activity,
         (base & {{ id = "predict", actor = "student", operations-order = ["locate", "mark"], operations = {{
           locate = {{ action = "Locate.", result = "Found.", role = "assume",
-             requires = {{ concepts = [volume] }}, practises = {{}}, tools.environment = [r.tools.docker] }},
+             requires = {{ concepts = [volume] }}, practises = {{}} }},
           mark = {{ action = "Mark.", result = "Marked.", role = "guided",
              requires = {{ concepts = [volume] }}, practises = {{ principles = [reuse] }},
              knowledge = [{{ item = reuse, actions = ["apply"] }}] }},
@@ -249,7 +249,7 @@ def test_exposure_prediction_and_support(tmp_path, registry):
     reuse = registry["principles"]["replacement-reuses-mounted-data"]
     plan = dict(id="PLAN-03", week=3, lecture=dict(activities=steps))
     assert [(e.item, e.role, e.actions) for e in scheduled_events(plan)] == [
-        (volume, "introduce", ()), (registry["tools"]["docker"], "mention", ()),
+        (volume, "introduce", ()),
         (volume, "assume", ()), (volume, "assume", ()), (reuse, "practise", ("apply",))]
     assert [(item, status) for item, _, status, _ in trace({3: plan}, {})] == [(volume, "Covered")] * 2
     index = tmp_path / "index.ncl"
@@ -262,7 +262,7 @@ def test_exposure_prediction_and_support(tmp_path, registry):
     assert terms[reuse]["practises"][0]["actions"] == ["apply"]
     for invalid in (source.replace('actor = "student"', 'actor = "staff"'),
                     source.replace('actor = "staff"', 'actor = "student"'),
-                    source.replace('practises = {},', '').replace('role = "assume"', 'role = "guided"')):
+                    source.replace('practises = {}', '').replace('role = "assume"', 'role = "guided"')):
         path.write_text(invalid)
         with pytest.raises(ValueError):
             export_nickel(path)
@@ -316,5 +316,29 @@ def test_reject_invalid_relationship_groups(tmp_path, target):
         {{ id = "model", action = "Trace.", result = "Diagram.", role = "introduce",
            requires = {{}}, introduces = {target} }}
         | (import "{DESIGN}/contracts.ncl").demonstration''')
+    with pytest.raises(ValueError):
+        export_nickel(path)
+
+
+@pytest.mark.parametrize("field", ["requires", "introduces", "practises", "assesses"])
+@pytest.mark.parametrize("ref,group,value", [
+    ("CMP:inspect-stored-state", "competencies", "r.competencies.inspect-stored-state"),
+    ("IND@CMP:inspect-stored-state//compare-rows", "levels", "r.competencies.inspect-stored-state.indicators.compare-rows"),
+])
+def test_only_exact_performances(tmp_path, registry, field, ref, group, value):
+    learning = field != "assesses"
+    fields = {"requires": [], field: [ref]}
+    if field == "requires":
+        fields["practises"] = []
+    with pytest.raises(ValueError):
+        validate(operation(learning, fields), learning, registry)
+    contract = "learning-operation" if learning else "assessment-operation"
+    role = 'role = "guided",' if learning else ""
+    other = "practises = {}" if field == "requires" else "requires = {}"
+    path = tmp_path / "operation.ncl"
+    path.write_text(f'''let r = import "{DESIGN}/registry.ncl" in
+        {{ id = "compare", action = "Compare.", result = "Rows differ.", {role}
+           {other}, {field} = {{ {group} = [{value}] }} }}
+        | (import "{DESIGN}/contracts.ncl").{contract}''')
     with pytest.raises(ValueError):
         export_nickel(path)

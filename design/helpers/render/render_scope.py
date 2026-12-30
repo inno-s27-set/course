@@ -14,7 +14,7 @@ from plans import assessed_levels, check_requirements, scheduled_checks, check_f
 from plans import export_nickel, catalogue_levels, checkpoint_lines, check_levels, check_targets, competency_page, target_parts
 from plans import catalogue_title as read_title
 from plans import (wiki_catalog, wiki_readings, wiki_path, ACTIVITY_ROLES, CURRICULUM, HELPERS, heading_anchor, item_folder, operation_ref_for_step, ROUTINE, PLANS,
-                   activity_operations, operation_learning, operation_tools, tool_claims, unresolved_tools, generated_notice, load_plans, scheduled, validate, validate_schedule)
+                   activity_operations, operation_learning, operation_tools, generated_notice, load_plans, scheduled, validate, validate_schedule)
 
 HEADER = generated_notice("render_scope.py",
                           "design/plans/plan/PLAN-*/plan.ncl")
@@ -345,18 +345,14 @@ def operation_table(plan):
     lines = [
         "## Operations and tools", "",
         "Each row shows one expected path. Students may take another path. Results describe what to look for.",
-        "Tools come from exact levels where the operation omits the legacy inventory.", "",
+        "Tools come from all exact levels referenced by the operation.", "",
         "| Activity | Operations and tools |",
         "| --- | --- |",
     ]
     for step in scheduled(plan):
         links = []
         for op in activity_operations(step):
-            refs = operation_tools(op) if "tools" in op else dict.fromkeys(
-                tool for claim in tool_claims(op) for tool in claim.choices)
-            tools = ", ".join(catalogue_link(ref, "wiki") for ref in refs)
-            if not tools:
-                tools = "Tools unknown" if unresolved_tools(op) else "No tools" if "tools" in op else "No tool claim"
+            tools = ", ".join(catalogue_link(ref, "wiki") for ref in operation_tools(op)) or "No tool claim"
             label = ACTIVITY_ROLES[op["role"]][0]
             ref = operation_ref_for_step(plan, step, op)
             links.append(f"{ref} · {op['action']} {op['result']} ({label} · {tools})")

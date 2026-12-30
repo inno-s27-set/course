@@ -4,7 +4,7 @@ from dataclasses import dataclass, replace
 
 from plans import (
     check_requirements,
-    CURRICULUM, operation_tools, tool_claims, scheduled_checks, activity_local, activity_ref, exercise_ends, exercise_ref,
+    CURRICULUM, tool_claims, scheduled_checks, activity_local, activity_ref, exercise_ends, exercise_ref,
     export_nickel, load_plans, load_registry, knowledge_actions, operation_targets, operation_learning, operation_ref_for_step,
     operation_slug, qualify_activity, wiki_readings,
 )
@@ -67,30 +67,19 @@ def annotate(event, record, activity_support=""):
     return event
 
 
-def tool_event(op, item, role, at, guidance, support=""):
-    tools = op.get("tools", {})
-    detail = next((d for d in tools.get("evidence", []) if d["item"] == item), {})
-    source = detail.get("source", at["anchor"])
-    if "locator" in detail:
-        source += " · " + detail["locator"]
-    return Event(item, role, at, source, guidance=guidance,
-                 scope=detail.get("scope", ""), scope_id=detail.get("scope_id", ""),
-                 performance=detail.get("performance", "unknown"),
-                 support=detail.get("support", op.get("support", support)),
-                 changed_case=op.get("changed-case"))
-
-
-def tool_events(op, at, guidance, support="", staff=False):
+def tool_events(op, at, guidance, support="", staff=False, sampling=None):
     roles = {"requires": "assume", "introduces": "demonstrate" if staff else "introduce",
              "practises": "practise", "assesses": "check"}
-    claims = [c for c in tool_claims(op) if len(c.choices) == 1]
-    bound = {c.choices[0] for c in claims}
-    for tool in operation_tools(op) + op.get("tools", {}).get("optional", []):
-        if tool not in bound:
-            yield tool_event(op, tool, "mention", at, guidance, support)
-    for claim in claims:
-        point = dict(at, level=claim.level, relationship=claim.relationship)
-        yield tool_event(op, claim.choices[0], roles[claim.relationship], point, guidance, support)
+    for claim in tool_claims(op):
+        if claim.tool is None:
+            continue
+        point = dict(at, level=claim.level, relationship=claim.relationship,
+                     actor="staff" if staff else "student")
+        details = dict(guidance=guidance, support=op.get("support", support))
+        if sampling and claim.relationship == "assesses":
+            details.update(sampling)
+        yield Event(claim.tool, roles[claim.relationship], point, at["anchor"],
+                    changed_case=op.get("changed-case"), **details)
 
 
 def scheduled_events(plan):
@@ -143,7 +132,7 @@ def scheduled_events(plan):
             for item in operation_targets(op):
                 details = check.get("sampling", {"guidance": guidance})
                 yield annotate(Event(item, "check", at, check["id"], **details), op)
-            yield from tool_events(op, at, guidance)
+            yield from tool_events(op, at, guidance, sampling=check.get("sampling"))
 
 
 def local_evidence(plan):
@@ -198,25 +187,15 @@ def weekly_events(plan):
             owner = tuple(at.get(k) for k in ("location", "exercise", "activity", "operation", "timing"))
         return event.evidence, event.item, event.role, owner
 
-    def practice_key(event):
-        return (event.item, event.at["location"], event.at.get("timing"), event.evidence,
-                event.source, event.scope_id, event.scope, event.guidance, event.performance)
-
     scheduled = defaultdict(list)
-    procedures = set()
     for index, event in enumerate(events):
         scheduled[link(event)].append(index)
-        if event.role == "practise" and "operation" in event.at and event.item.startswith("TOOL@"):
-            procedures.add(practice_key(event))
     for event, refines in local_evidence(plan):
         at = event.at
         position(plan, at)
         if isinstance(event.item, str) and event.item not in known:
             raise ValueError(f"Unknown evidence item {event.item} at {at}")
         if not refines:
-            # During migration a weekly claim may still cite the same procedure.
-            if event.role == "practise" and isinstance(event.item, str) and practice_key(event) in procedures:
-                continue
             events.append(event)
             continue
 

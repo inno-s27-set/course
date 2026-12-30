@@ -75,7 +75,7 @@ def test_printed_evidence_and_repeated_targets():
 
     for field in ("requires", "assesses"):
         for invalid in (question["competency"], next(k for k, tools in registry["level_tools"].items() if tools)):
-            with pytest.raises(ValueError, match="Unsupported quiz reference"):
+            with pytest.raises(ValueError, match="Unsupported quiz reference|Unknown or conflicting operation references"):
                 prepare_check(dict(question, operations=[dict(first, **{field: [invalid]})]), registry)
 
 

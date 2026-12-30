@@ -82,16 +82,9 @@ class ToolTests(unittest.TestCase):
         uses, _ = coverage(plan, profiles, self.tools)
         self.assertEqual([u.operation for u in uses if u.category == "Individual practical"], ["first", "second"])
         profiles[check["id"]] = ["Proposed", "Practice"]
-        with self.assertRaisesRegex(ValueError, "Unexpected assessed tools"):
-            coverage(plan, profiles, self.tools)
-
-    def test_unresolved_broad_prerequisite(self):
-        inspect = next(a for a in self.pilot["activities"] if a["id"] == "ACT@LAB-07//EX-02//inspect")
-        capture = next(op for op in inspect["operations"] if op["id"].endswith("//capture-switch"))
-        capture["requires"] = ["CMP:trace-behavior"]
-        uses, unknown = self.collect()
-        self.assertIn("Assumed", unknown)
-        self.assertEqual([u.source for u in uses if u.tool is None and u.category != "Evidence"], ["ACT@LAB-07//EX-02//inspect"])
+        uses, _ = coverage(plan, profiles, self.tools)
+        self.assertFalse(any(u.category == "Individual practical" for u in uses))
+        self.assertEqual([u.operation for u in uses if u.category == "Evidence"], ["first", "second"])
 
     def test_independent_categories(self):
         self.pilot["lecture"] = {"mentioned-tools": ["TOOL@TOPIC:database//psql"], "demonstrated-tools": []}
@@ -102,24 +95,23 @@ class ToolTests(unittest.TestCase):
         self.assertFalse(any(u.category == "Demonstrated" for u in uses))
         self.assertFalse(any(u.category == "Quiz" for u in uses))
         self.quiz["operations"][0]["assesses"] = ["CMP:trace-behavior"]
-        self.assertIn("Quiz", self.collect()[1])
+        with self.assertRaises(ValueError):
+            self.collect()
 
     def week(self, number, roles=(), kind=None):
         key = f"week{number}"
         plan = {"week": number, "key": key, "id": f"PLAN-{number:02}",
                 "lecture": {"mentioned-tools": [], "demonstrated-tools": []},
                 "activities": [], "checks": []}
-        level = "LVL@CMP:inspect-stored-state//compare-rows/basic"
-        client = "TOOL@TOPIC:database//pgadmin"
-        selection = dict(environment=[client], bindings=[dict(level=level, choices=[client])])
+        level = "LVL@CMP:inspect-stored-state//query-pgadmin/basic"
         for i, role in enumerate(roles):
             staff = role == "introduce"
             targets = dict(introduces=[level]) if staff else dict(practises=[] if role == "assume" else [level])
             op = dict(id="query", action="Query.", result="One row.", role=role,
-                      requires=[level] if role == "assume" else [], tools=selection, **targets)
+                      requires=[level] if role == "assume" else [], **targets)
             plan["activities"].append(dict(id=f"step{i}", exercise=f"EX@LAB-{number:02}//EX-{i+1:02}",
                                            actor="staff" if staff else "student", operations=[op]))
-        operations = [dict(id="verify", requires=[], assesses=[level], tools=selection)]
+        operations = [dict(id="verify", requires=[], assesses=[level])]
         if kind == "Quiz":
             plan["quiz-questions"] = [{"id": f"CHECK@QUIZ-{number:02}//verify", "guidance": "independent",
                                        "operations": operations}]
@@ -140,23 +132,21 @@ class ToolTests(unittest.TestCase):
                          [("Practised", "TOOL@TOPIC:database//pgadmin"),
                           ("Individual practical", "TOOL@TOPIC:database//pgadmin")])
 
-    def test_environment_separates_missing_empty_and_optional_check_tools(self):
-        plan = self.week(1, ["introduce", "guided"], "Sample")
-        del plan["activities"][0]["operations"][0]["tools"]
-        plan["activities"][1]["operations"][0]["tools"] = dict(environment=[])
-        plan["checks"][0]["operations"][0]["tools"] = dict(
-            environment=[], optional=["TOOL@TOPIC:database//psql"])
-        result = render({"week1": plan}, self.data)
-        self.assertIn("| 1 | ? | — | — | psql |", result)
-        self.assertNotIn("psql (Individual practical)", result)
+    def test_tool_free_and_missing_checks(self):
+        plan = self.week(1, ["guided"], "Sample")
+        check, = plan["checks"]
+        check["operations"][0]["assesses"] = ["LVL@CMP:inspect-stored-state//compare-rows/basic"]
+        uses, unknown = coverage(plan, self.data["checks"]["week1"], self.tools)
+        self.assertFalse(unknown)
+        self.assertIn("tool-free", uses[-1].detail)
+        check["operations"] = []
+        self.assertIn("Individual practical", coverage(plan, self.data["checks"]["week1"], self.tools)[1])
 
     def test_same_client_at_another_level_does_not_prepare_a_check(self):
         plan = self.week(1, ["guided"], "Sample")
         op = plan["checks"][0]["operations"][0]
         higher = op["assesses"][0].replace("/basic", "/intermediate")
         op["assesses"] = [higher]
-        op["tools"] = deepcopy(op["tools"])
-        op["tools"]["bindings"][0]["level"] = higher
         self.assertIn("pgAdmin (Individual practical). No prior practice",
                       render({"week1": plan}, self.data))
 

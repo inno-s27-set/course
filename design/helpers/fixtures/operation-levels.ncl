@@ -6,7 +6,7 @@ let rows = r.competencies.inspect-stored-state.indicators.compare-rows.levels in
   actor = "student",
   minutes = 15,
   task = "Explain what changed when Ana switched her vote.",
-  support = "Supply the query for poll 17 and the two candidate rows.",
+  support = "Supply the query results for both polls and highlight the candidate rows for poll 17.",
   operations-order = ["identify-vote", "follow-query", "check-other-poll"],
   operations = {
     identify-vote = {
@@ -17,10 +17,9 @@ let rows = r.competencies.inspect-stored-state.indicators.compare-rows.levels in
       introduces = { levels = [r.competencies.inspect-stored-state.indicators.select-record.levels.basic], concepts = [r.concepts.composite-key] },
     },
     follow-query = {
-      action = "Run the supplied query before and after the switch and explain the change.",
+      action = "Compare the supplied rows before and after the switch and explain the change.",
       result = "Ana’s choice changes from A to B for the same key.",
       role = "guided",
-      tools.environment = [r.tools.psql],
       requires = {},
       practises = {
         principles = [
@@ -33,10 +32,9 @@ let rows = r.competencies.inspect-stored-state.indicators.compare-rows.levels in
       knowledge = [{ item = r.principles.latest-accepted-update, actions = ["apply"] }],
     },
     check-other-poll = {
-      action = "Adapt the filter for poll 18 without hints and justify why its rows rule out a second update.",
+      action = "Choose the comparison keys for poll 18 without hints and justify why its rows rule out a second update.",
       result = "The comparison isolates poll 18 and shows no change.",
       role = "independent",
-      tools.environment = [r.tools.psql],
       practises = {},
       requires = { levels = [rows.intermediate], concepts = [r.concepts.composite-key] },
     },

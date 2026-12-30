@@ -58,7 +58,7 @@ class ProgressionTests(unittest.TestCase):
         self.assertNotIn("check-other-poll · Requires", text)
 
     def test_missing_levels_remain_unresolved(self):
-        self.solution["assesses"] = [self.owner]
+        self.solution["assesses"] = ["CONCEPT@TOPIC:database//composite-key"]
         self.assertIn("filter-demo · Assessment levels unknown", self.report())
         self.assertIn("unresolved", check_levels(self.check))
 

@@ -8,8 +8,8 @@ import json
 import re
 
 from format_views import format_page
-from plans import unresolved_tools, check_tools, check_targets, scheduled_checks, target_parts
-from plans import HELPERS, activity_operations, catalogue_title, export_nickel, generated_notice, load_plans, operation_ref_for_step, scheduled
+from plans import check_tools, check_targets, scheduled_checks, target_parts
+from plans import HELPERS, catalogue_title, export_nickel, generated_notice, load_plans
 from render.progression import level_events
 from render.render_briefs import specification_gaps
 from render.render_competencies import load_competencies
@@ -85,14 +85,8 @@ def design_gaps(plan, profiles, root=DESIGN):
         for ref, exercise in plan["exercises"].items():
             if not exercise.get("activities"):
                 activities.append(f"{ref} activities unknown")
-    lecture_steps = plan.get("lecture", {}).get("activities", [])
-    for position, step in enumerate(scheduled(plan)):
-        missing = []
-        if position < len(lecture_steps):
-            missing.extend(field for field in ("supplied", "decisions", "results") if field not in step)
-        for op in activity_operations(step):
-            if unresolved_tools(op):
-                missing.append(f"tools for {operation_ref_for_step(plan, step, op)}")
+    for step in plan.get("lecture", {}).get("activities", []):
+        missing = [field for field in ("supplied", "decisions", "results") if field not in step]
         if missing:
             activities.append(f"{step['id']} lacks {', '.join(missing)}")
     for check in scheduled_checks(plan):

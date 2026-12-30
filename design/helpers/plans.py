@@ -465,8 +465,9 @@ def prepare_check(check, registry):
     scope, _, name = check["id"].removeprefix("CHECK@").rpartition("//")
     prefix = re.escape(scope)
     quiz = check["id"].startswith("CHECK@QUIZ-")
-    allowed = {"key", "id", "action", "result", "requires", "knowledge", "assesses",
-               "review-gap" if quiz else "tools"}
+    allowed = {"key", "id", "action", "result", "requires", "knowledge", "assesses"}
+    if quiz:
+        allowed.add("review-gap")
     seen = set()
     for op in ops:
         key = op.get("key") if isinstance(op, dict) else None
@@ -478,14 +479,13 @@ def prepare_check(check, registry):
                 or not isinstance(op.get("knowledge", []), list)):
             raise ValueError(f"Invalid solution operation at {check['id']}")
         seen.add(key)
-        validate_operation_tools(op, registry)
         validate_targets(op, registry)
         if quiz:
             if "review-gap" in op and (op.get("assesses") != [] or not isinstance(op["review-gap"], str)
                                        or not op["review-gap"].strip()):
                 raise ValueError(f"Invalid quiz review gap at {op['id']}")
             for ref in op["requires"] + op["assesses"]:
-                if ref.startswith("CMP:") or (check.get("no-software") and registry["level_tools"].get(ref)):
+                if check.get("no-software") and registry["level_tools"].get(ref):
                     raise ValueError(f"Unsupported quiz reference at {op['id']}")
 
 
@@ -503,7 +503,8 @@ def validate_targets(op, registry):
     for ref in requires + targets:
         if folder := item_folder(ref):
             catalogue_title(ref, folder)
-    if (set(refs) - (registry["items"] | levels) or len(refs) != len(set(refs))):
+    if (any(ref.startswith("CMP:") for ref in refs)
+            or set(refs) - (registry["items"] | levels) or len(refs) != len(set(refs))):
         raise ValueError(f"Unknown or conflicting operation references at {op['id']}")
     if ("requires" not in op
             or "introduces" in op and not introductions
@@ -652,7 +653,7 @@ def validate(plans, registry=None, design=HELPERS.parent):
                                             or entry["exercise"] not in plan["exercises"]):
                     raise ValueError(f"Unscheduled exercise at {entry['id']}")
         if {"operation-tools", "operation_tools"} & plan.keys():
-            raise ValueError("Declare tools inside each operation")
+            raise ValueError("Operation tools come from exact levels")
 
 
 @cache
@@ -749,8 +750,7 @@ def validate_tool_list(record, field):
 class ToolClaim(NamedTuple):
     relationship: str
     level: str
-    kind: str
-    choices: tuple[str, ...]
+    tool: str | None
 
 
 @cache
@@ -759,101 +759,31 @@ def level_tools():
 
 
 def tool_claims(op, registry=None):
-    """Emit each required tool separately. Read legacy bindings for levels with empty lists."""
+    """Keep a reviewed tool-free performance visible alongside concrete tools."""
+    if "tools" in op:
+        raise ValueError("Operation tools come from exact levels")
     declared = level_tools() if registry is None else registry["level_tools"]
-    bindings = {b["level"]: tuple(b["choices"]) for b in op.get("tools", {}).get("bindings", [])}
     for relationship in ("requires", "introduces", "practises", "assesses"):
         for level in op.get(relationship, []):
-            if not level.startswith("LVL@"):
+            if level.startswith(("CONCEPT@", "PRIN@")):
                 continue
-            if declared.get(level):
-                for tool in declared[level]:
-                    yield ToolClaim(relationship, level, "level", (tool,))
-            elif level in bindings:
-                choices = bindings[level]
-                kind = "one of" if len(choices) > 1 else "example" if choices else "supplied or saved"
-                yield ToolClaim(relationship, level, kind, choices)
-            elif level in declared and "tools" not in op:
-                yield ToolClaim(relationship, level, "tool-free", ())
-
-
-def unresolved_tools(op):
-    """Legacy broad targets need review. Exact levels and knowledge stand alone."""
-    return "tools" not in op and any(
-        ref.startswith("CMP:") for field in ("requires", "introduces", "practises", "assesses")
-        for ref in op.get(field, [])
-    )
+            if level not in declared:
+                raise ValueError(f"Invalid operation level: {level}")
+            for tool in declared[level] or (None,):
+                yield ToolClaim(relationship, level, tool)
 
 
 def operation_tools(op):
-    """Definite environment needs, independent of the evidence a learner supplies."""
-    return op.get("tools", {}).get("environment", [])
-
-
-def validate_operation_tools(op, registry):
-    if "tools" not in op:
-        return
-    tools = op["tools"]
-    if (not isinstance(tools, dict) or "environment" not in tools
-            or tools.keys() - {"environment", "optional", "bindings", "evidence"}):
-        raise ValueError(f"Invalid tool selection at {op['id']}")
-    registry = registry if registry is not None else load_registry(HELPERS.parent)
-    known = set(registry["tools"].values())
-    for field in ("environment", "optional"):
-        validate_tool_list(tools, field)
-    refs = operation_tools(op) + tools.get("optional", [])
-    if not distinct(refs) or set(refs) - known:
-        raise ValueError(f"Unknown or overlapping tools at {op['id']}")
-    bindings = tools.get("bindings", [])
-    available = {ref for rel in ("requires", "introduces", "practises", "assesses")
-                 for ref in op.get(rel, []) if isinstance(ref, str)} & registry["levels"]
-    if not isinstance(bindings, list):
-        raise ValueError(f"Invalid bindings at {op['id']}")
-    for binding in bindings:
-        if (not isinstance(binding, dict) or binding.keys() != {"level", "choices"}
-                or not isinstance(binding["level"], str) or binding["level"] not in available
-                or not distinct(binding["choices"]) or set(binding["choices"]) - known
-                or len(binding["choices"]) > 1 and set(binding["choices"]) & set(operation_tools(op))):
-            raise ValueError(f"Invalid tool binding at {op['id']}")
-        # Existing operations may still name one of the tools the level requires.
-        required = registry["level_tools"][binding["level"]]
-        if required and (len(binding["choices"]) != 1 or binding["choices"][0] not in required):
-            raise ValueError(f"Invalid tool binding at {op['id']}")
-        available.remove(binding["level"])
-    details = tools.get("evidence", [])
-    fields = {"item", "scope", "scope_id", "performance", "support", "source", "locator"}
-    seen = set()
-    if not isinstance(details, list):
-        raise ValueError(f"Invalid tool details at {op['id']}")
-    for detail in details:
-        if (not isinstance(detail, dict) or detail.keys() - fields
-                or any(not isinstance(v, str) or not v.strip() for v in detail.values())
-                or detail.get("item") not in refs or detail["item"] in seen
-                or "scope_id" in detail and not SLUG.fullmatch(detail["scope_id"])
-                or detail.get("performance", "unknown") not in
-                ("recognize", "explain", "procedure", "apply", "changed-case", "unknown")):
-            raise ValueError(f"Invalid tool details at {op['id']}")
-        seen.add(detail["item"])
-
-
-def assessed_tool_operations(check):
-    """Group evidence in solution order, keeping partial declarations visible."""
-    ops = check.get("operations", [])
-    complete = bool(ops)
-    evidence = {}
-    for op in ops:
-        if unresolved_tools(op):
-            complete = False
-        for claim in tool_claims(op):
-            if claim.relationship == "assesses" and len(claim.choices) == 1:
-                evidence.setdefault(claim.choices[0], []).append(op)
-    return evidence, complete
+    """List distinct tools in first-use order across all relationships."""
+    return list(dict.fromkeys(c.tool for c in tool_claims(op) if c.tool))
 
 
 def check_tools(check):
-    """Return distinct assessed tools and whether the declaration is complete."""
-    evidence, complete = assessed_tool_operations(check)
-    return list(evidence), complete
+    """Count each assessed interface once, even across multiple solution steps."""
+    ops = check.get("operations", [])
+    tools = dict.fromkeys(c.tool for op in ops for c in tool_claims(op)
+                          if c.relationship == "assesses" and c.tool)
+    return list(tools), bool(ops)
 
 
 def operation_learning(op):
@@ -892,7 +822,7 @@ def validate_operation(op, actor, location, registry=None):
     learning = ("requires", "introduces", "practises")
     ident = op.get("id") if isinstance(op, dict) else None
     slug = ident.split("//")[-1] if isinstance(ident, str) else ""
-    allowed = {"id", "key", "action", "result", "role", "tools", "knowledge", "changed-case", *learning}
+    allowed = {"id", "key", "action", "result", "role", "knowledge", "changed-case", *learning}
     if isinstance(ident, str) and ident.startswith("OP@LAB-"):
         allowed.update({"student-section", "guidance", "troubleshooting"})
     else:
@@ -913,7 +843,6 @@ def validate_operation(op, actor, location, registry=None):
     if (not isinstance(role, str) or role not in ACTIVITY_ROLES
             or actor == "staff" and role != "introduce"):
         raise ValueError(f"Invalid operation role at {location}")
-    validate_operation_tools(op, registry)
     validate_targets(op, registry if registry is not None else load_registry(HELPERS.parent))
 
 

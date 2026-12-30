@@ -44,7 +44,6 @@ class TopicTests(PlanTestCase):
         for step in plans["count"]["activities"]:
             for op in step["operations"]:
                 op.update(requires=[], practises=[])
-                op.get("tools", {}).pop("bindings", None)
                 op.pop("introduces", None)
                 op.pop("knowledge", None)
         pages = views(plans, self.root)
@@ -63,12 +62,11 @@ class TopicTests(PlanTestCase):
         checks["CHECK@LAB-03//EX-02//recovery-demo"]["guidance"] = "unknown"
         for op in checks["CHECK@LAB-03//EX-04//mount-demo"]["operations"]:
             op.pop("knowledge", None)
-            op["assesses"] = ["CMP:recover-service"]
-            op.get("tools", {}).pop("bindings", None)
+            op["assesses"] = ["CONCEPT@TOPIC:containers/storage//named-volume"]
         page = views(plans, self.root)[self.records / "PLAN-03/README.md"]
         self.assertIn("| CHECK@LAB-03//EX-02//recovery-demo | Demonstration (unknown) |", page)
         row = next(line for line in page.splitlines() if line.startswith("| CHECK@LAB-03//EX-04//mount-demo | Demonstration"))
-        self.assertIn("CMP:recover-service", row)
+        self.assertIn("CONCEPT@TOPIC:containers/storage//named-volume", row)
         self.assertNotIn("LVL@", row)
 
     def test_topic_evidence_and_gaps(self):

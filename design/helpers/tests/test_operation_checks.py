@@ -32,14 +32,14 @@ def test_ordered_solution_and_software_ownership():
     assert probe["software-need"] and paper["no-software"]
     assert probe["operations"][0]["id"] == "OP@QUIZ-04//CHECK:probe//read"
     activity, = data["activity"]["operations"]
-    for field in ("knowledge", "requires", "tools"):
+    for field in ("knowledge", "requires"):
         assert activity[field] == step[field]
     assert step["knowledge"][0]["item"] == "CONCEPT@TOPIC:networking//published-port"
     assert step["knowledge"][1]["item"].startswith("PRIN@")
     assert step["assesses"] == activity["practises"]
     assert step["assesses"][-1:] == ["LVL@CMP:trace-behavior//match-events/basic"]
     assert step["requires"] == ["CONCEPT@TOPIC:networking//loopback-address"]
-    assert step["tools"]["environment"] == ["TOOL@TOPIC:networking//curl"]
+    assert "tools" not in step and "tools" not in activity
 
 
 @pytest.mark.parametrize("kind", ["Demonstration", "WrittenResponse", "OralExplanation",
@@ -67,7 +67,6 @@ def test_formats(tmp_path, kind):
     (LEARNING_SOURCE, f'(std.record.update "knowledge" {{}} {LEARNING_SOURCE})'),
     ('practises = step.assesses', 'id = "OP@PLAN-04//CHECK:probe//match", practises = step.assesses'),
     ('r.concepts.published-port', '{ id = "CONCEPT@TOPIC:networking//missing" }'),
-    ('r.tools.curl', '{ id = "TOOL@TOPIC:networking//missing" }'),
     ('r.concepts.loopback-address', '{ id = "CMP:missing" }'),
     ('r.competencies.trace-behavior.indicators.match-events.levels.basic',
      '{ id = "LVL@CMP:trace-behavior//missing/basic" }'),
@@ -94,9 +93,6 @@ def test_formats(tmp_path, kind):
     ('["recognize", "explain"]', '[]'),
     ('["recognize", "explain"]', '["recall", "recall"]'),
     ('["recognize", "explain"]', '["guess"]'),
-    ('[r.tools.curl]', '[r.tools.curl, r.tools.curl & { note = "alias" }]'),
-    ('[r.tools.curl]', '["TOOL@TOPIC:networking//missing"]'),
-    ('[r.tools.curl]', '[r.concepts.published-port]'),
     ('[r.concepts.loopback-address]', '[r.tools.curl]'),
     ('[r.concepts.loopback-address]', '[r.concepts.published-port]'),
     ('indicators.match-events.levels.basic', 'indicators.match-events'),
@@ -162,30 +158,7 @@ def test_quiz_rejects_obsolete_fields(tmp_path, field):
         export_variant(tmp_path, "probe = sample & {", "probe = sample & { " + field + ",")
 
 
-def test_classified_operation_tools(tmp_path):
-    data = export_variant(tmp_path, "tools.environment = [r.tools.curl]", """tools = {
-      environment = [r.tools.docker, r.tools.curl],
-      bindings = [{ level = r.competencies.trace-behavior.indicators.match-events.levels.basic, choices = [r.tools.curl] }],
-      evidence = [{ item = r.tools.curl, performance = "procedure", scope = "Retry the request.",
-                   source = "guide", locator = "retry", support = "Given URL" }],
-    }""")
-    tools = data["activity"]["operations"][0]["tools"]
-    assert "tools" not in data["quiz"]["checks"][0]["operations"][1]
-    assert tools == data["exercise"]["checkpoint"]["checks"][0]["operations"][1]["tools"]
-    assert tools["environment"][1:] == [tools["evidence"][0]["item"]] == ["TOOL@TOPIC:networking//curl"]
-    assert tools["environment"][0].endswith("//docker")
-
-
-@pytest.mark.parametrize("fields", [
-    'environment = [{ id = "TOOL@TOPIC:networking//missing" }]',
-    'environment = [r.tools.curl, r.tools.curl & { note = "alias" }]',
-    'environment = [r.tools.curl], optional = [r.tools.curl]',
-    'environment = [], evidence = [{ item = r.tools.curl }]',
-    'environment = [r.tools.curl], evidence = [{ item = r.tools.curl }, { item = r.tools.curl }]',
-    'environment = [r.tools.curl.id]',
-    'environment = [], other = []',
-    '',
-])
-def test_invalid_classified_tools(tmp_path, fields):
+@pytest.mark.parametrize("value", ["[]", "{}", "{ environment = [] }"])
+def test_solution_rejects_tools(tmp_path, value):
     with pytest.raises(ValueError):
-        export_variant(tmp_path, "tools.environment = [r.tools.curl]", "tools = { " + fields + " }")
+        export_variant(tmp_path, "send = {", "send = { tools = " + value + ",")

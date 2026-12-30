@@ -252,11 +252,8 @@ def progression(plans, records, knowledge):
                   "Review entry assumptions, timing and changes in help before drawing conclusions.", ""])
     lines.extend(list(preparation_gaps(course, detailed)) or ["No unmatched requirements or checks at a specified performance."])
     lines.extend(["", "## Unresolved mappings", "",
-                  "A competency reference alone leaves the level unknown. Checks explicitly marked as assessing no individual level are excluded.", ""])
+                  "Checks with only knowledge targets or a review gap provide no exact indicator level.", ""])
     unknown = []
-    for e in course.events:
-        if e.item.startswith("CMP:") and "operation" in e.at:
-            unknown.append(f"- Week {e.week} · {e.at['operation']} · {ROLES[e.role]} {e.item}")
     for plan in weeks:
         for check in scheduled_checks(plan):
             if check_targets(check)[1] is None:
