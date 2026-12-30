@@ -219,9 +219,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="Write a standalone snapshot for inspection")
     parser.add_argument("--check", action="store_true", help="Check generated types and optionally an existing snapshot")
+    parser.add_argument("--student", action="store_true", help="Export the separate student snapshot")
     args = parser.parse_args()
-    outputs = {TYPES: typescript()}
-    payload = build(CourseEvidence.load())
+    course = CourseEvidence.load()
+    if args.student:
+        from explorer import student
+        outputs = {student.TYPES: student.types()}
+        payload = student.build(course)
+    else:
+        outputs = {TYPES: typescript()}
+        payload = build(course)
     if args.output:
         outputs[args.output] = payload
     for path, text in outputs.items():

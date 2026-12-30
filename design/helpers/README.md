@@ -1048,6 +1048,17 @@ Repeat the affected review or walkthrough before updating the revision.
 
 ## Export the public curriculum dataset
 
+Use `--student` for the separate [student contract](explorer/student.py) and [student interfaces](explorer/studentDataset.ts).
+Weekly goals, term introductions, tool reuse and skill practice come from the same evidence and helpers as the handbook.
+Treat empty resources and missing opportunities as incomplete information.
+Topic membership is a navigation aid.
+Review new fields for publication before exposing them, including unused browser data.
+
+```sh
+uv run python -B design/helpers/export_explorer.py --student --output /tmp/student.json
+uv run python -B design/helpers/export_explorer.py --student --check --output /tmp/student.json
+```
+
 Run the [exporter](export_explorer.py) from the repository root with the same checkouts as the preparation review.
 Each build validates the serialized JSON against [contract version 3](explorer/contract.py) and generates [TypeScript interfaces](explorer/dataset.ts) from the same fields.
 Commit the interfaces alongside contract changes.

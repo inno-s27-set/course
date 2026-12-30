@@ -26,6 +26,16 @@ def week_link(number):
     return f"[Week {number}](weeks.md#week-{number})"
 
 
+def topic_weeks(events):
+    weeks = defaultdict(lambda: defaultdict(set))
+    for event in events:
+        if event.role in ("introduce", "demonstrate"):
+            weeks[event.item][event.week].add("Introduction")
+        elif event.role == "practise" and event.at.get("actor") != "staff":
+            weeks[event.item][event.week].add("Practice")
+    return weeks
+
+
 def topics(catalogue, events):
     yield "# Where did we cover this topic?"
     yield ("Find a term such as *named volume* and open its definition. Choose a week for the "
@@ -33,12 +43,7 @@ def topics(catalogue, events):
            "teaching or assessment. Incomplete plans can leave practice unrecorded.")
     yield "Try the [missing vote](../practice.md#where-did-the-vote-go) to test your understanding of storage."
     entries = {e["id"]: e for e in catalogue["entries"]}
-    weeks = defaultdict(lambda: defaultdict(set))
-    for event in events:
-        if event.role in ("introduce", "demonstrate"):
-            weeks[event.item][event.week].add("Introduction")
-        elif event.role == "practise" and event.at.get("actor") != "staff":
-            weeks[event.item][event.week].add("Practice")
+    weeks = topic_weeks(events)
     for topic in catalogue["topics"]:
         yield "## " + wiki_link(topic["title"], topic["page"])
         lines = []
@@ -80,6 +85,13 @@ def tool_actions(plans):
                     else:
                         label = "Prior skill assumed"
                     actions[ref].append((week, label, " ".join(op["action"].split())))
+    for uses in actions.values():
+        first = None
+        for index, (week, label, action) in enumerate(uses):
+            if label == "Student use":
+                first = first or week
+                if week > first:
+                    uses[index] = week, "Reuse", action
     return actions
 
 
@@ -112,14 +124,10 @@ def tools(catalogue, plans):
             procedure = PROCEDURES[title]
             yield wiki_link(procedure, entry["page"], "#" + heading_anchor(procedure))
         lines = []
-        first = None
-        for week, label, action in actions[entry["id"]]:
-            if label == "Student use":
-                first = first or week
-                if week > first:
-                    label = "Reuse"
+        uses = actions[entry["id"]]
+        for week, label, action in uses:
             lines.append(f"- **{label}** · {week_link(week)} — {action}")
-        if first is None:
+        if not any(label == "Student use" for _, label, _ in uses):
             lines.append("- No student practice recorded.")
         yield "\n".join(lines)
 
