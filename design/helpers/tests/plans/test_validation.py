@@ -8,7 +8,24 @@ from competency_model import load_competencies, model
 from render.render_scope import views
 from plans import check_sources, load_plans
 
-from .support import PlanTestCase, unchanged_plans
+from .support import PlanTestCase, fresh_checkout, unchanged_plans
+
+
+class CheckoutTests(unittest.TestCase):
+    def test_nested_and_sequential_checkouts_isolate_edits(self):
+        source = Path("plan/PLAN-01/plan.ncl")
+        with fresh_checkout() as outer:
+            original = (outer / source).read_text()
+            (outer / source).write_text("edited")
+            with fresh_checkout() as nested:
+                self.assertNotEqual(nested, outer)
+                self.assertEqual((nested / source).read_text(), original)
+                (nested / source).unlink()
+            self.assertFalse(nested.exists())
+            self.assertEqual((outer / source).read_text(), "edited")
+        with fresh_checkout() as clean:
+            self.assertEqual(clean, outer)
+            self.assertEqual((clean / source).read_text(), original)
 
 
 class PublicSessionTests(unittest.TestCase):
@@ -31,6 +48,8 @@ class PublicSessionTests(unittest.TestCase):
 
 
 class PlanValidationTests(PlanTestCase):
+    share_draft_path = True
+
     def test_unchanged_plans_isolate_nested_mutations_and_source_edits(self):
         plans = unchanged_plans()
         question = plans["count"]["lecture"].pop("question")

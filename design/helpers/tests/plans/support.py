@@ -1,9 +1,12 @@
 """Share validated plans while isolating test data and source edits."""
+import atexit
+from contextlib import contextmanager
 from copy import deepcopy
 from functools import cache
+from os import getpid
 from pathlib import Path
 from shutil import copytree, rmtree
-from tempfile import TemporaryDirectory
+from tempfile import TemporaryDirectory, mkdtemp
 import unittest
 
 from plans import PLANS, load_plans
@@ -36,26 +39,48 @@ def write_draft(folder):
 
 
 @cache
+def _workspace(pid):
+    # A forked worker must reserve its own path even if the parent warmed the cache.
+    directory = Path(mkdtemp())
+
+    @atexit.register
+    def cleanup():
+        if getpid() == pid:
+            rmtree(directory)
+
+    return directory
+
+
+@contextmanager
+def fresh_checkout(name="weeks"):
+    # Reserve the path atomically. Rebuild files so only fingerprinted exports survive.
+    directory = _workspace(getpid()) / name
+    try:
+        directory.mkdir()
+    except FileExistsError:
+        # A nested draft load must never read or remove the caller's edited files.
+        with TemporaryDirectory() as private:
+            yield _checkout(private)
+    else:
+        try:
+            yield _checkout(directory)
+        finally:
+            rmtree(directory)
+
+
+@cache
 def _draft_baseline(draft_id):
-    # Never seed the shared fixture from a test's editable checkout.
-    with TemporaryDirectory() as directory:
-        root = _checkout(directory)
+    with fresh_checkout() as root:
         write_draft(root / "plan" / draft_id)
         return load_plans(root)
 
 
 class PlanTestCase(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        super().setUpClass()
-        # Keep paths stable so export_nickel can recheck source fingerprints
-        # and reuse unchanged weeks. Each method still gets fresh files.
-        cls.checkout = Path(cls.enterClassContext(TemporaryDirectory())) / "course"
+    share_draft_path = False
 
     def setUp(self):
-        self.checkout.mkdir()
-        self.addCleanup(rmtree, self.checkout)
-        self.root = _checkout(self.checkout)
+        checkout = fresh_checkout() if self.share_draft_path else fresh_checkout(type(self).__name__)
+        self.root = self.enterContext(checkout)
         self.records = self.root / "plan"
         self.next_week = len([folder for folder in self.records.iterdir()
                               if folder.is_dir() and folder.name.startswith("PLAN-")]) + 1

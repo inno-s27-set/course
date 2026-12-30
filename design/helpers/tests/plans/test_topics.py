@@ -10,6 +10,8 @@ from .support import PlanTestCase, unchanged_plans, write_draft
 
 
 class TopicTests(PlanTestCase):
+    share_draft_path = True
+
     def test_teaching_links(self):
         plans = unchanged_plans()
         pages = views(plans, self.root)

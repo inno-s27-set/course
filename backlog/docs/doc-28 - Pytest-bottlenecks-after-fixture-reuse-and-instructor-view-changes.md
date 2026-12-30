@@ -2,7 +2,7 @@
 id: doc-28
 title: Pytest bottlenecks after fixture reuse and instructor view changes
 created_date: '2026-12-30T19:20:05Z'
-updated_date: '2026-12-30T19:50:41Z'
+updated_date: '2026-12-30T20:07:49Z'
 labels:
   - performance
   - testing
@@ -202,3 +202,16 @@ These estimates sum evaluator time after the first call in each group. They are 
 From the root use `.venv/bin/python` with `design/helpers` first on `sys.path`. Set `a = "design/helpers/tests/test_operation_checks.py"` and `b = "design/helpers/tests/test_operation_relationships.py"`. Repeat the sequence `pytest.main(["-q", a])`, `pytest.main(["-q", b])`, `pytest.main(["-q", a, b])` three times, starting a new process per invocation.
 
 Time each invocation and wrap `plans.nickel_run` with `time.perf_counter`, recording duration in `finally` even on exceptions. Outside the evaluator timer record the test, success or failure and the calling `export_nickel` frame’s `resolved`, `resolved_contract` and `fingerprint`. For analysis only, replace the entry filename and directory with one placeholder in the fingerprint path column. Group by contract and sorted fingerprint rows retaining every file digest, dependency path and ordered import target. All calls had fingerprints. Keep real paths for cache lookup.
+
+## TASK-322 weekly checkout reuse
+
+On 2026-12-30, the six TASK-319 cases passed in three fresh processes per version on the same machine. Use the TASK-319 selection and profiler with the ordinary export cache. Time `pytest.main` and count calls to `plans.nickel_run`. The weekly column counts calls using the `design/plans/plan.ncl` contract. Counts were constant across runs.
+
+| Fixture | Weekly calls | All Nickel calls | Wall times (s) | Median (s) |
+| --- | ---: | ---: | --- | ---: |
+| Separate paths at `dc91725` | 58 | 122 | 41.859, 42.889, 51.495 | 42.889 |
+| Shared draft path | 36 | 100 | 40.917, 38.034, 40.359 | 40.359 |
+
+The 22 avoided evaluations are the 11 unchanged weeks and original draft in topics, plus weeks 2–11 in the prerequisite test. Only the edited PLAN-12 and PLAN-01 evaluated in those two tests. The named volume appeared in the teaching map and validation rejected the forward prerequisite. The checkpoint test still evaluated the original Lab 7 schedule and all 11 weeks with local labs, including the edited PLAN-07 dependency. The lecture comparison retained all 30 independent exports.
+
+Median wall time fell by 2.530 s. Timings varied more than the saving. The first two shared-path runs used implicit cleanup of the worker's temporary directory. The last used explicit cleanup at process exit, outside the timer. Every run rebuilt and removed the editable tree per use. An occupied path gives a nested load its own directory, so other test orders can see fewer cache hits.
