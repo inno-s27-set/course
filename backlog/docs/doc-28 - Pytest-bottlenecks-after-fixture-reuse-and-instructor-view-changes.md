@@ -2,7 +2,7 @@
 id: doc-28
 title: Pytest bottlenecks after fixture reuse and instructor view changes
 created_date: '2026-12-30T19:20:05Z'
-updated_date: '2026-12-30T19:27:57Z'
+updated_date: '2026-12-30T19:31:33Z'
 labels:
   - performance
   - testing
@@ -74,3 +74,16 @@ for run in 1 2 3; do env -u REUSE .venv/bin/python /tmp/profile_drift316.py; don
 ```
 
 Both brief writes run the formatter independently. Only the second write shares results with the checks. Tools shares its one write with both checks. The tests still render every batch and compare against disk, including after making a file stale. Reuse assumes stable formatter behavior during each test. Changes to ordered paths, raw text or mode miss the cache. A separate real formatter probe confirmed three calls for four requests covering the original text, a repeat, edited text and a switch to `prettier`.
+
+## TASK-317 registry checkouts
+
+On 2026-12-30, three fresh processes per version ran the same 14 tests and nine subtests on one machine. Every run passed and the call counts were constant within each version.
+
+| Fixture | Design registry | Wiki registry | Competency records | All Nickel calls | Module wall times (s) | Median (s) |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| Fresh paths at `3e63ffe` | 8 | 3 | 139 | 198 | 14.414, 16.535, 16.236 | 16.236 |
+| Stable path with TASK-317 | 2 | 1 | 84 | 135 | 10.287, 11.619, 12.713 | 11.619 |
+
+Use `.venv/bin/python` from the root and the evaluator wrapper described in doc-27. Count each `nickel.run` including errors, grouping entries by the last two components of the resolved path in `export_nickel`. Sum the entries under `cmp/` for competency records. Time `pytest.main(["-q", "design/helpers/tests/test_registry.py", "-k", "not registry_edits_are_isolated"])` with `time.perf_counter`.
+
+The class recreates a writable copy of its template at the same path for each test. Existing export fingerprints recheck the source and its imports. The two remaining design registry evaluations cover the original and the edited wiki title. The new regression warmed the original export, replaced the registry with a local import, observed both values of a same-size import edit and verified a clean checkout. Including this regression, one module run passed 15 tests and nine subtests in 12.161 s with 137 calls.

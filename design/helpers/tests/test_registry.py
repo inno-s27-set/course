@@ -1,6 +1,6 @@
 """Verify the shared catalog and imports in a course checkout."""
 from pathlib import Path
-from shutil import copy, copytree
+from shutil import copy, copytree, rmtree
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -15,7 +15,10 @@ def export(path):
 class RegistryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls._template = Path(cls.enterClassContext(TemporaryDirectory()))
+        root = Path(cls.enterClassContext(TemporaryDirectory()))
+        cls._template = root / "template"
+        # Reuse the export cache's path while replacing every writable file.
+        cls.course = root / "course"
         design = cls._template / "design"
         copytree(HELPERS.parent / "competencies", design / "competencies")
         copy(HELPERS.parent / "catalog-contracts.ncl", design)
@@ -25,11 +28,24 @@ class RegistryTests(unittest.TestCase):
         generate(design, check=False)
 
     def setUp(self):
-        self.course = Path(self.enterContext(TemporaryDirectory()))
-        copytree(self._template, self.course, dirs_exist_ok=True)
+        copytree(self._template, self.course)
+        self.addCleanup(rmtree, self.course)
         self.design = self.course / "design"
         self.concept = self.course / "wiki/database.ncl"
         self.output = self.design / "registry.ncl"
+
+    def test_registry_edits_are_isolated(self):
+        original = export(self.output)
+        self.output.write_text('{ marker = import "marker.ncl" }')
+        marker = self.design / "marker.ncl"
+        for value in (1, 2):
+            marker.write_text(str(value))
+            self.assertEqual(export(self.output), {"marker": value})
+
+        self.doCleanups()
+        self.setUp()
+        self.assertFalse(marker.exists())
+        self.assertEqual(export(self.output), original)
 
     def test_catalogue_does_not_import_weekly_plans(self):
         self.assertNotIn("outcomes", export(self.output))
