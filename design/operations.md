@@ -25,7 +25,7 @@ A check always selects the assessment column, including a check whose own kind i
 | `observations`                                       | Optional, nonempty list of descriptions | Forbidden                                 | Forbidden                     |
 | `role`                                               | Required, `introduce`                   | Required                                  | Forbidden                     |
 | `support`, `changed-case`                            | Optional                                | Optional                                  | Forbidden                     |
-| Top-level `knowledge`                                | Legacy only                             | Legacy only                               | Legacy only                   |
+| Top-level `knowledge`                                | Forbidden                               | Forbidden                                 | Forbidden                     |
 | `kind`, `actor`, `guidance`, `competencies`, `tools` | Forbidden                               | Forbidden                                 | Forbidden                     |
 
 A forbidden field is invalid even when empty.
@@ -95,17 +95,7 @@ Omitting both fields or supplying `introduces = {}` is invalid.
   If nothing is judged, move the work to a student activity.
   Each solution step needs a nonempty `assesses` except for a [private quiz review gap](#quiz-sampling-and-catalogue-review).
 
-### During migration
-
-The compatibility reader still accepts `concepts` and `principles` lists with a separate operation-level `knowledge` annotation.
-The old form allows each item in only one relationship per operation.
-An unannotated prerequisite, practice or assessment keeps its action unresolved.
-An introduction always records exposure, even if an old annotation names an action.
-
-Migrate one whole operation at a time.
-Remove its separate annotation and both old list names when adding relationship-specific knowledge.
-Nickel resolves references to IDs and retains the new knowledge groups.
-Legacy, empty and level-only relationships continue to export flat ID lists.
+Nickel resolves references to IDs and preserves each relationship record, including empty and level-only records.
 The [weekly intent fields](helpers/README.md#weekly-intent) use the same action groups and exact levels.
 
 ### Worked example — Recalling and applying a rule

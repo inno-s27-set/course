@@ -724,7 +724,7 @@ Requiring Basic and practising Intermediate on one indicator is valid.
 Only exact levels count towards level coverage.
 
 The [worked example](../operations.md#worked-example--recalling-and-applying-a-rule) shows one operation that requires recall and practises application of the same rule.
-When [migrating an operation](../operations.md#during-migration), replace all its old `concepts` and `principles` groups and remove the separate `knowledge` annotation together.
+Keep each knowledge action inside its [learning relationship](../operations.md#references-and-coverage).
 Weekly intent and operations both use `levels` for exact competency levels.
 Use `contracts.demonstration`, `contracts.learning-operation` or `contracts.assessment-operation` to check a new record strictly in isolation.
 

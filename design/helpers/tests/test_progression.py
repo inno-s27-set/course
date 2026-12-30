@@ -32,7 +32,7 @@ class ProgressionTests(unittest.TestCase):
         self.assertIn(action + " IDs match. Votes differ.", operation_table(self.plan)[-1])
 
     def test_only_student_practice_generates_weekly_outcomes(self):
-        self.solution["assesses"] = [self.intermediate]
+        self.solution["assesses"] = dict(levels=[self.intermediate])
         page = "\n".join(weekly_outcomes(self.plan))
         self.assertIn(self.rows["action"], page)
         self.assertIn("| Basic | Guided |", page)
@@ -58,12 +58,12 @@ class ProgressionTests(unittest.TestCase):
         self.assertNotIn(f"check-other-poll · Requires {self.intermediate}", text)
 
     def test_missing_levels_remain_unresolved(self):
-        self.solution["assesses"] = ["CONCEPT@TOPIC:database//composite-key"]
+        self.solution["assesses"] = dict(knowledge=dict(apply=["CONCEPT@TOPIC:database//composite-key"]))
         self.assertIn("filter-demo · Assessment levels unknown", self.report())
         self.assertIn("unresolved", check_levels(self.check))
 
     def test_unsupported_check_and_pending_expectations(self):
-        self.solution["assesses"] = [self.intermediate]
+        self.solution["assesses"] = dict(levels=[self.intermediate])
         self.rows["expectations"].update(minimum="pending", target="pending")
         text = self.report()
         self.assertIn("filter-demo//trace · Checks " + self.intermediate, text)
@@ -71,10 +71,10 @@ class ProgressionTests(unittest.TestCase):
         self.assertNotIn("No independent basic check mapped", text)
 
     def test_higher_check_does_not_replace_minimum(self):
-        self.solution["assesses"] = [self.intermediate]
+        self.solution["assesses"] = dict(levels=[self.intermediate])
         self.check["guidance"] = "independent"
         self.rows["expectations"]["target"] = "basic"
-        self.step["operations"][1]["practises"] = [self.intermediate]
+        self.step["operations"][1]["practises"] = dict(levels=[self.intermediate])
         text = self.report()
         for phrase in ("Check beyond minimum · intermediate", "No independent basic check mapped",
                        "Additional practice · intermediate", "No basic practice mapped"):
@@ -113,9 +113,9 @@ class KnowledgeProgressionTests(unittest.TestCase):
         self.assertNotIn("recall", weekly)
         self.assertNotIn("Print the rule", weekly)
         self.assertIn("Additional practice · apply", self.report())
-        self.op["practises"] = [self.reuse, *self.op["practises"]["levels"]]
+        del self.op["practises"]["knowledge"]["explain"]
         self.assertIn("| Knowledge |", "\n".join(weekly_outcomes(self.plan)))
-        self.op["practises"].remove(self.reuse)
+        del self.op["practises"]["knowledge"]
         self.assertNotIn("| Knowledge |", "\n".join(weekly_outcomes(self.plan)))
         self.assertIn("No explain practice mapped", self.report())
 
@@ -151,7 +151,7 @@ class KnowledgeProgressionTests(unittest.TestCase):
         later = dict(id="PLAN-04", week=4, checks=[check])
         plans = {3: self.plan, 4: later}
         self.assertIn("Review reduced support", self.report(plans))
-        self.op["practises"] = [self.reuse, *self.op["practises"]["levels"]]
+        del self.op["practises"]["knowledge"]
         self.step["teaching"] = {self.reuse: "guided"}
         self.assertIn("Earlier action unresolved", self.report(plans))
 

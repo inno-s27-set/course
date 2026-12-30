@@ -80,7 +80,8 @@ Each plan with a scheduled lab or defense needs a matching target in `competenci
 Schedule prerequisites first.
 Define course-wide proficiency expectations in the competency records.
 Declare learning prerequisites in `requires` on every [operation](helpers/README.md#activity-operations), using `{}` for none.
-Use `introduces` for demonstrations, `practises` or `introduces` for student learning and `assesses` for checks.
+Use `introduces.knowledge` for a staff demonstration or student discovery.
+Group knowledge by `recognize`, `recall`, `explain` or `apply` under `requires` for prerequisites, `practises` for student attempts and `assesses` for judged responses.
 Use exact levels only for a supported performance and `practises = {}` for supporting actions.
 Derive checkpoint targets from the solution operations.
 Declare weekly assumptions and intended outcomes in the [plan](helpers/README.md#weekly-intent).

@@ -22,7 +22,7 @@ class PrerequisiteTests(unittest.TestCase):
         return next(row for row in trace(self.plans, self.labs) if row[1].role == "entry")
 
     def test_assumption_stack_and_unscheduled_proposal_give_no_credit(self):
-        self.labs[7]["EX@LAB-07//EX-99"] = {"activities": [{"operations": [{"practises": [ITEM], "role": "guided"}]}]}
+        self.labs[7]["EX@LAB-07//EX-99"] = {"activities": [{"operations": [{"practises": dict(knowledge=dict(apply=[ITEM])), "role": "guided"}]}]}
         self.plan["lecture"] = {"focus": "Composite keys", "mentioned-tools": ["TOOL@TOPIC:backend//fastapi"]}
         item, use, status, events = self.entry()
         self.assertEqual((item, use.source, use.order, status), (ITEM, "EX@LAB-07//EX-03", 3, "Missing"))
@@ -38,7 +38,7 @@ class PrerequisiteTests(unittest.TestCase):
     def test_draft_before_implemented_exercise(self):
         self.labs[7]["EX@LAB-07//EX-01"] = {
             "draft": True,
-            "activities": [{"id": "demo", "operations": [{"id": "show", "introduces": [ITEM]}]}],
+            "activities": [{"id": "demo", "operations": [{"id": "show", "introduces": dict(knowledge=[ITEM])}]}],
         }
         _, use, status, events = self.entry()
         self.assertEqual((use.order, status), (2, "Missing"))
@@ -46,7 +46,7 @@ class PrerequisiteTests(unittest.TestCase):
 
     def test_sibling_exercise_cannot_supply_required_learning(self):
         op = self.labs[7]["ACT@LAB-07//EX-01//trace"]["operations"][0]
-        op.update(practises=[ITEM], role="independent")
+        op.update(practises=dict(knowledge=dict(apply=[ITEM])), role="independent")
         self.assertEqual(self.entry()[2], "Missing")
         self.lab["exercises"] = dict(reversed(self.lab["exercises"].items()))
         _, use, status, events = self.entry()
@@ -57,9 +57,9 @@ class PrerequisiteTests(unittest.TestCase):
 
     def test_checks_sample_only_explicit_items_and_never_teach(self):
         self.plan["checks"] = [
-            {"id": "query", "kind": "Demonstration", "operations": [{"requires": [], "assesses": ["LVL@CMP:inspect-stored-state//compare-rows/basic"]}]},
+            {"id": "query", "kind": "Demonstration", "operations": [{"requires": {}, "assesses": dict(levels=["LVL@CMP:inspect-stored-state//compare-rows/basic"])}]},
             {"id": "key", "kind": "OralExplanation", "guidance": "guided",
-             "operations": [{"requires": [], "assesses": [ITEM], "knowledge": [{"item": ITEM, "actions": ["explain"]}]}],
+             "operations": [{"requires": {}, "assesses": {"knowledge": {"explain": [ITEM]}}}],
              "checkpoint": "EX@LAB-07//EX-03"},
         ]
         _, _, status, events = self.entry()
@@ -72,8 +72,8 @@ class PrerequisiteTests(unittest.TestCase):
 
     def test_entry_learning_is_derived_in_order(self):
         level = "LVL@CMP:inspect-stored-state//compare-rows/basic"
-        first = {"operations": [{"requires": [], "introduces": [ITEM]}, {"requires": [ITEM], "role": "guided", "practises": [level]}]}
-        second = {"operations": [{"practises": [], "requires": [level, "PRIN@TOPIC:database//latest-accepted-update"]}]}
+        first = {"operations": [{"requires": {}, "introduces": dict(knowledge=[ITEM])}, {"requires": dict(knowledge=dict(apply=[ITEM])), "role": "guided", "practises": dict(levels=[level])}]}
+        second = {"operations": [{"practises": {}, "requires": dict(levels=[level], knowledge=dict(apply=["PRIN@TOPIC:database//latest-accepted-update"]))}]}
         self.assertEqual(entry_requirements([first]), [])
         self.assertEqual(entry_requirements([second]), [level, "PRIN@TOPIC:database//latest-accepted-update"])
         self.assertEqual(entry_requirements([first, second]), ["PRIN@TOPIC:database//latest-accepted-update"])
@@ -83,7 +83,7 @@ class PrerequisiteTests(unittest.TestCase):
     def test_local_order_and_learning_roles(self):
         step = self.labs[7]["ACT@LAB-07//EX-03//inspect"]
         op = step["operations"][0]
-        step["operations"] = [dict(op, introduces=["LVL@CMP:inspect-stored-state//compare-rows/intermediate"]), dict(op, requires=["LVL@CMP:inspect-stored-state//compare-rows/intermediate"])]
+        step["operations"] = [dict(op, introduces=dict(levels=["LVL@CMP:inspect-stored-state//compare-rows/intermediate"])), dict(op, requires=dict(levels=["LVL@CMP:inspect-stored-state//compare-rows/intermediate"]))]
         def requirement():
             return next(row for row in trace(self.plans, self.labs) if row[0] == "LVL@CMP:inspect-stored-state//compare-rows/intermediate")
         self.assertEqual(requirement()[2], "Covered")
@@ -95,7 +95,7 @@ class PrerequisiteTests(unittest.TestCase):
 
     def test_first_activity_cannot_supply_its_own_entry_requirement(self):
         step = self.labs[7]["ACT@LAB-07//EX-03//predict"]
-        step["operations"].append(dict(id="use-key", requires=[], practises=[ITEM], role="practise"))
+        step["operations"].append(dict(id="use-key", requires={}, practises=dict(knowledge=dict(apply=[ITEM])), role="practise"))
         self.assertEqual(self.entry()[2], "Late")
         self.assertIn("guidance unknown", render(self.plans, self.labs))
 

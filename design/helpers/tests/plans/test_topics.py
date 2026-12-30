@@ -43,9 +43,8 @@ class TopicTests(PlanTestCase):
         plans["count"]["lecture"].pop("activities")
         for step in plans["count"]["activities"]:
             for op in step["operations"]:
-                op.update(requires=[], practises=[])
+                op.update(requires={}, practises={})
                 op.pop("introduces", None)
-                op.pop("knowledge", None)
         pages = views(plans, self.root)
         self.assertIn("## Teaching links", pages[self.records / "PLAN-01/README.md"])
         self.assertIn("## Teaching links", pages[self.records / "PLAN-02/README.md"])
@@ -61,8 +60,7 @@ class TopicTests(PlanTestCase):
         checks = {check["id"]: check for check in plan["checks"]}
         checks["CHECK@LAB-03//EX-02//recovery-demo"]["guidance"] = "unknown"
         for op in checks["CHECK@LAB-03//EX-04//mount-demo"]["operations"]:
-            op.pop("knowledge", None)
-            op["assesses"] = ["CONCEPT@TOPIC:containers/storage//named-volume"]
+            op["assesses"] = dict(knowledge=dict(apply=["CONCEPT@TOPIC:containers/storage//named-volume"]))
         page = views(plans, self.root)[self.records / "PLAN-03/README.md"]
         self.assertIn("| CHECK@LAB-03//EX-02//recovery-demo | Demonstration (unknown) |", page)
         row = next(line for line in page.splitlines() if line.startswith("| CHECK@LAB-03//EX-04//mount-demo | Demonstration"))
@@ -197,9 +195,9 @@ class TopicTests(PlanTestCase):
             ("lecture-step", "teaching", {"CONCEPT@TOPIC:containers/storage//named-volume": "graded"}, "teaching role"),
             ("lecture-step", "teaching", {"OP@LAB-07//EX-01//ACT:start//missing": "guided"}, "teaching item"),
             ("checks", "guidance", "graded", "Invalid solution"),
-            ("solution", "assesses", ["CMP:missing"], "Invalid CMP reference: CMP:missing"),
+            ("solution", "assesses", dict(levels=["CMP:missing"]), "Invalid levels"),
             ("solution", "knowledge", [{"item": "CONCEPT@TOPIC:containers/storage//named-volume",
-                                        "actions": ["apply"]}] * 2, "Duplicate knowledge"),
+                                        "actions": ["apply"]}] * 2, "Invalid solution operation"),
             ("activities", "minutes", 16, "activity minutes"),
         ]:
             with self.subTest(group=group, value=value):

@@ -94,7 +94,7 @@ class ToolTests(unittest.TestCase):
         self.assertIn(Use("Mentioned", "TOOL@TOPIC:database//psql", "lecture"), uses)
         self.assertFalse(any(u.category == "Demonstrated" for u in uses))
         self.assertFalse(any(u.category == "Quiz" for u in uses))
-        self.quiz["operations"][0]["assesses"] = ["CMP:trace-behavior"]
+        self.quiz["operations"][0]["assesses"] = dict(levels=["CMP:trace-behavior"])
         with self.assertRaises(ValueError):
             self.collect()
 
@@ -106,12 +106,12 @@ class ToolTests(unittest.TestCase):
         level = "LVL@CMP:inspect-stored-state//query-pgadmin/basic"
         for i, role in enumerate(roles):
             staff = role == "introduce"
-            targets = dict(introduces=[level]) if staff else dict(practises=[] if role == "assume" else [level])
+            targets = dict(introduces=dict(levels=[level])) if staff else dict(practises={} if role == "assume" else dict(levels=[level]))
             op = dict(id="query", action="Query.", result="One row.", role=role,
-                      requires=[level] if role == "assume" else [], **targets)
+                      requires=dict(levels=[level]) if role == "assume" else {}, **targets)
             plan["activities"].append(dict(id=f"step{i}", exercise=f"EX@LAB-{number:02}//EX-{i+1:02}",
                                            actor="staff" if staff else "student", operations=[op]))
-        operations = [dict(id="verify", requires=[], assesses=[level])]
+        operations = [dict(id="verify", requires={}, assesses=dict(levels=[level]))]
         if kind == "Quiz":
             plan["quiz-questions"] = [{"id": f"CHECK@QUIZ-{number:02}//verify", "guidance": "independent",
                                        "operations": operations}]
@@ -135,7 +135,7 @@ class ToolTests(unittest.TestCase):
     def test_tool_free_and_missing_checks(self):
         plan = self.week(1, ["guided"], "Sample")
         check, = plan["checks"]
-        check["operations"][0]["assesses"] = ["LVL@CMP:inspect-stored-state//compare-rows/basic"]
+        check["operations"][0]["assesses"] = dict(levels=["LVL@CMP:inspect-stored-state//compare-rows/basic"])
         uses, unknown = coverage(plan, self.data["checks"]["week1"], self.tools)
         self.assertFalse(unknown)
         self.assertIn("tool-free", uses[-1].detail)
@@ -145,8 +145,8 @@ class ToolTests(unittest.TestCase):
     def test_same_client_at_another_level_does_not_prepare_a_check(self):
         plan = self.week(1, ["guided"], "Sample")
         op = plan["checks"][0]["operations"][0]
-        higher = op["assesses"][0].replace("/basic", "/intermediate")
-        op["assesses"] = [higher]
+        higher = op["assesses"]["levels"][0].replace("/basic", "/intermediate")
+        op["assesses"] = dict(levels=[higher])
         self.assertIn("pgAdmin (Individual practical). No prior practice",
                       render({"week1": plan}, self.data))
 
@@ -175,7 +175,7 @@ class ToolTests(unittest.TestCase):
     def test_practice_must_precede_assumption_within_activity(self):
         plan = self.week(1, ["guided"])
         ops = plan["activities"][0]["operations"]
-        ops.append(dict(ops[0], role="assume", requires=ops[0]["practises"], practises=[]))
+        ops.append(dict(ops[0], role="assume", requires=ops[0]["practises"], practises={}))
         self.assertNotIn("No prior practice", render({"week1": plan}, self.data))
         ops.reverse()
         self.assertIn("pgAdmin (Assumed). No prior practice", render({"week1": plan}, self.data))

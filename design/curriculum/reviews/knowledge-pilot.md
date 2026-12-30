@@ -78,7 +78,34 @@ The `claim` prompt asks why a total alone can miss a wrong split, but its guidan
 **Leave open** a separate target for preserving the total.
 Ask whether students must justify the invariant or only use it while checking individual counts.
 
-## Review of the three unclassified links at `fb1299e`
+## Evidence comparison with `fb1299e`
+
+We compared the eleven resolved plans and nine quiz sets at the course revisions below.
+Each revision used its own pinned materials.
+
+| Course | Lectures | Labs | Assessment |
+| --- | --- | --- | --- |
+| `fb1299e` | `b844a22` | `ccddd50` | `8151d81` |
+| `5257780` | `75a3e31` | `6353c89` | `af15d95` |
+
+Match each operation within its scheduled source and compare each relationship by registry ID and action or exact level.
+Count a check once regardless of the number of solution steps.
+Across 173 operations, all 178 exact level references matched, as did their tool definitions.
+The 45 activities with operations still account for 940 minutes.
+All 18 checkpoint questions and 45 quiz questions occur once.
+Order, guidance, changed cases and sampling conditions matched.
+Weekly assumptions and expected outcomes matched after grouping by action.
+Grading is unchanged.
+
+Count introduction as exposure in both revisions.
+The old format attached annotations to 18 introduced items, but neither evidence collector credited those annotations as student performances.
+Knowledge links fell from 117 to 115 and named actions rose from 98 to 99.
+The three teaching changes below account for both differences.
+One private Week 8 quiz operation also changed from Explain to Recognize because selecting a match supplies no student-authored reason.
+The prompt and scoring stayed the same.
+The same 12 private review gaps remain without assessment credit for a mapped target.
+
+### Review of the three unclassified links
 
 - **Lab 4, Exercise 2, `explain-destinations`** — Keep guided Explain for loopback.
   After inspecting the binding, students identify whose loopback the SSH shell uses in `locate-loopback`.

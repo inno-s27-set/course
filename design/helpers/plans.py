@@ -58,8 +58,6 @@ def knowledge_objectives(operation):
     for item, actions in relationship_targets(operation, "assesses").items():
         if actions:
             yield f"{item} ({', '.join(actions)})"
-        elif not item.startswith("LVL@"):
-            yield item
 
 
 def checkpoint_lines(exercise):
@@ -406,51 +404,28 @@ def load_registry(design):
     return registry
 
 
-def legacy_actions(record):
-    """Read the separate annotations used by the pinned teaching and quiz sources."""
-    knowledge = record.get("knowledge", [])
-    if not isinstance(knowledge, list):
-        raise ValueError(f"Invalid knowledge objectives at {record['id']}")
-    annotations = {}
-    for row in knowledge:
-        if (not isinstance(row, dict) or row.keys() != {"item", "actions"}
-                or not isinstance(row["item"], str)):
-            raise ValueError(f"Invalid knowledge objectives at {record['id']}")
-        item, actions = row["item"], row["actions"]
-        if (not item.startswith(("CONCEPT@", "PRIN@")) or not actions
-                or not distinct(actions) or set(actions).difference(KNOWLEDGE_ACTIONS)):
-            raise ValueError(f"Invalid knowledge annotation for {item} at {record['id']}")
-        if item in annotations:
-            raise ValueError(f"Duplicate knowledge objective at {record['id']}")
-        annotations[item] = tuple(actions)
-    return annotations
-
-
 def relationship_targets(op, field):
     """Return each item once with only the actions claimed in this relationship."""
-    group = op.get(field, [])
-    if isinstance(group, list):
-        if not distinct(group):
-            raise ValueError(f"Invalid operation references at {op['id']}")
-        annotations = legacy_actions(op) if group and field != "introduces" else {}
-        return {ref: annotations.get(ref, ()) for ref in group}
+    return target_items(op.get(field, {}), field, op.get("id", field))
 
+
+def target_items(group, field, location):
     if not isinstance(group, dict) or group.keys() - {"knowledge", "levels"}:
-        raise ValueError(f"Invalid {field} at {op['id']}")
+        raise ValueError(f"Invalid {field} at {location}")
     levels = group.get("levels", [])
     if not distinct(levels) or any(not ref.startswith("LVL@") for ref in levels):
-        raise ValueError(f"Invalid levels in {field} at {op['id']}")
+        raise ValueError(f"Invalid levels in {field} at {location}")
     if field == "introduces":
         groups = [(None, group.get("knowledge", []))]
     else:
         knowledge = group.get("knowledge", {})
         if not isinstance(knowledge, dict) or set(knowledge).difference(KNOWLEDGE_ACTIONS):
-            raise ValueError(f"Invalid knowledge actions in {field} at {op['id']}")
+            raise ValueError(f"Invalid knowledge actions in {field} at {location}")
         groups = [(name, knowledge[name]) for name in KNOWLEDGE_ACTIONS if name in knowledge]
     targets = {}
     for action, refs in groups:
         if not distinct(refs) or any(not ref.startswith(("CONCEPT@", "PRIN@")) for ref in refs):
-            raise ValueError(f"Invalid knowledge in {field} at {op['id']}")
+            raise ValueError(f"Invalid knowledge in {field} at {location}")
         for ref in refs:
             targets[ref] = targets.get(ref, ()) + (action,) if action is not None else ()
     return targets | dict.fromkeys(levels, ())
@@ -489,7 +464,7 @@ def prepare_check(check, registry):
     scope, _, name = check["id"].removeprefix("CHECK@").rpartition("//")
     prefix = re.escape(scope)
     quiz = check["id"].startswith("CHECK@QUIZ-")
-    allowed = {"key", "id", "action", "result", "requires", "knowledge", "assesses"}
+    allowed = {"key", "id", "action", "result", "requires", "assesses"}
     if quiz:
         allowed.add("review-gap")
     seen = set()
@@ -519,15 +494,9 @@ def validate_targets(op, registry):
             or "support" in op and (not isinstance(support, str) or not support.strip())):
         raise ValueError(f"Invalid knowledge context at {op['id']}")
     targets = {field: relationship_targets(op, field) for field in RELATIONSHIPS}
-    grouped = any(isinstance(op.get(f), dict) and "knowledge" in op[f] for f in RELATIONSHIPS)
-    if grouped and ("knowledge" in op or any(
-            not ref.startswith("LVL@") for f in RELATIONSHIPS if isinstance(op.get(f), list) for ref in op[f])):
-        raise ValueError(f"Mixed knowledge declarations at {op['id']}")
     refs = {ref for group in targets.values() for ref in group}
-    # Legacy annotations describe an item across the whole operation. Only
-    # grouped declarations can distinguish different actions on the same item.
     pairs = [(ref, action) for group in targets.values() for ref, actions in group.items()
-             for action in (actions if grouped and actions else (None,))]
+             for action in (actions or (None,))]
     for ref in refs:
         if folder := item_folder(ref):
             catalogue_title(ref, folder)
@@ -536,8 +505,7 @@ def validate_targets(op, registry):
         raise ValueError(f"Unknown or conflicting operation references at {op['id']}")
     if ("requires" not in op
             or "introduces" in op and not targets["introduces"]
-            or not (targets["introduces"] or "practises" in op or targets["assesses"] or "review-gap" in op)
-            or legacy_actions(op).keys() - refs):
+            or not (targets["introduces"] or "practises" in op or targets["assesses"] or "review-gap" in op)):
         raise ValueError(f"Missing or mixed operation references at {op['id']}")
 
 
@@ -617,11 +585,28 @@ def resolve_exercises(plan, design, registry):
         plan["activities"] = expanded
 
 
+def validate_weekly_targets(plan, registry):
+    for section, field in (("inputs", "assumed"), ("outcomes", "expected")):
+        if section not in plan:
+            continue
+        record = plan[section]
+        if not isinstance(record, dict) or record.keys() != {field} or not isinstance(record[field], dict):
+            raise ValueError(f"Invalid {section} at {plan['id']}")
+        metadata = {"scope", "tools"}
+        if field == "assumed":
+            metadata.add("background")
+        group = {k: v for k, v in record[field].items() if k not in metadata}
+        refs = target_items(group, field, plan["id"])
+        if refs.keys() - registry["items"] - registry["levels"]:
+            raise ValueError(f"Unknown {field} target at {plan['id']}")
+
+
 def validate(plans, registry=None, design=HELPERS.parent):
     if registry is None:
         registry = load_registry(HELPERS.parent)
     seen = set()
     for key, plan in plans.items():
+        validate_weekly_targets(plan, registry)
         lecture = plan.get("lecture", {})
         for group, field in ((lecture, "activities"), (plan, "activities"),
                              (plan, "checks")):
@@ -848,7 +833,7 @@ def validate_operation(op, actor, location, registry=None):
     learning = ("requires", "introduces", "practises")
     ident = op.get("id") if isinstance(op, dict) else None
     slug = ident.split("//")[-1] if isinstance(ident, str) else ""
-    allowed = {"id", "key", "action", "result", "role", "knowledge", "changed-case", *learning}
+    allowed = {"id", "key", "action", "result", "role", "changed-case", *learning}
     if isinstance(ident, str) and ident.startswith("OP@LAB-"):
         allowed.update({"student-section", "guidance", "troubleshooting"})
     else:

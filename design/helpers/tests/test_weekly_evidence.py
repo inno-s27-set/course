@@ -13,10 +13,10 @@ class WeeklyEvidenceTests(unittest.TestCase):
         self.plan = dict(id="PLAN-01", week=1)
 
     def test_scheduled_operations_and_checks_survive_supplemental_evidence(self):
-        op = dict(id="run", role="guided", requires=[], practises=["LVL@CMP:run-known-revision//start-and-check/basic"])
+        op = dict(id="run", role="guided", requires={}, practises=dict(levels=["LVL@CMP:run-known-revision//start-and-check/basic"]))
         self.plan["lecture"] = dict(activities=[dict(id="start", operations=[op])])
         self.plan["checks"] = [dict(id="demo", operations=[
-            dict(id="verify", requires=[], assesses=["LVL@CMP:run-known-revision//start-and-check/basic"])])]
+            dict(id="verify", requires={}, assesses=dict(levels=["LVL@CMP:run-known-revision//start-and-check/basic"]))])]
         for field in ("practice-evidence", "exam-evidence"):
             self.plan[field] = [dict(item=ITEM, role="practise", evidence="planned")]
         events = weekly_events(self.plan)

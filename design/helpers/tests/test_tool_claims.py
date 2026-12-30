@@ -6,7 +6,7 @@ ACTIVATE = "LVL@CMP:run-known-revision//activate-shell/basic"
 
 def test_same_interface_preserves_both_demands():
     higher = ACTIVATE.replace("/basic", "/intermediate")
-    op = dict(requires=[ACTIVATE], practises=[higher])
+    op = dict(requires=dict(levels=[ACTIVATE]), practises=dict(levels=[higher]))
     claims = list(tool_claims(op))
     assert operation_tools(op) == ["TOOL@TOPIC:shell//terminal-and-shell", "TOOL@TOPIC:devshell//nix"]
     assert claims == [

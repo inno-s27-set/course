@@ -97,15 +97,6 @@ let Direct = fun reference =>
   std.contract.Sequence [std.contract.from_predicate std.is_record, Registered reference]
 in
 let Term = Direct (Reference "^(CONCEPT|PRIN)@TOPIC:%{TopicPath}//%{Segment}$") in
-let Objectives =
-  std.contract.Sequence [
-    Array { item | Term, actions | Actions },
-    std.contract.from_predicate (fun entries =>
-      let items = std.array.map (fun entry => entry.item) entries in
-      items == std.array.dedup items
-    ),
-  ]
-in
 let ToolList = std.contract.Sequence [ Array (Direct ToolId), Unique] in
 let KnowledgeGroups = fun Items =>
   std.contract.Sequence [
@@ -121,46 +112,25 @@ let LearningTargets = {
   levels | optional | Array (Direct LevelRef) | Unique,
 }
 in
-# Preserve the grouped actions on export. Legacy relationships and level-only
-# lists still export the flat IDs used by the pinned schedules.
-let OperationItems = fun Knowledge =>
-  std.contract.Sequence [
-    {
-      knowledge | optional | Knowledge,
-      concepts | optional | Array (Direct (Reference "^CONCEPT@TOPIC:%{TopicPath}//%{Segment}$")),
-      principles | optional | Array (Direct (Reference "^PRIN@TOPIC:%{TopicPath}//%{Segment}$")),
-      levels | optional | Array (Direct LevelRef),
-    },
-    std.contract.from_predicate (fun groups =>
-      let has = fun key => std.record.has_field key groups in
-      !(has "knowledge" && (has "concepts" || has "principles"))
-    ),
-    std.contract.custom (fun _ groups =>
-      let get = fun field => std.record.get_or field [] groups in
-      if std.record.has_field "knowledge" groups then
-        'Ok groups
-      else
-        'Ok (get "concepts" @ get "principles" @ get "levels")
-    ),
-  ]
+let OperationItems = fun Knowledge => {
+  knowledge | optional | Knowledge,
+  levels | optional | Array (Direct LevelRef),
+}
 in
 let Performances = OperationItems (KnowledgeGroups (Array Term)) in
-# An empty action denotes exposure, an exact level or a legacy reference.
+# An empty action denotes exposure or an exact level.
 let Pairs = fun group =>
   let pairs = fun name => std.array.map (fun ref => { item = ref, action = name }) in
-  if std.is_array group then
-    pairs "" group
-  else
-    let knowledge = std.record.get_or "knowledge" {} group in
-    let terms =
-      if std.is_array knowledge then
-        pairs "" knowledge
-      else
-        std.array.flat_map
-          (fun action => pairs action (std.record.get_or action [] knowledge))
-          ActionNames
-    in
-    terms @ pairs "" (std.record.get_or "levels" [] group)
+  let knowledge = std.record.get_or "knowledge" {} group in
+  let terms =
+    if std.is_array knowledge then
+      pairs "" knowledge
+    else
+      std.array.flat_map
+        (fun action => pairs action (std.record.get_or action [] knowledge))
+        ActionNames
+  in
+  terms @ pairs "" (std.record.get_or "levels" [] group)
 in
 let SolutionStep = {
   key | optional | LocalId,
@@ -173,26 +143,14 @@ in
 # Compare IDs after Direct has resolved registry records, including aliases.
 let Relationships =
   std.contract.from_predicate (fun op =>
-    let get = fun field => std.record.get_or field [] op in
+    let get = fun field => std.record.get_or field {} op in
     let has = fun field => std.record.has_field field op in
     let groups = std.array.map get ["requires", "introduces", "practises", "assesses"] in
     let pairs = std.array.flat_map Pairs groups in
-    let refs = std.array.map (fun pair => pair.item) pairs in
-    let annotations = std.array.map (fun entry => entry.item) (get "knowledge") in
-    let compatible =
-      if std.array.any std.is_record groups then
-        !(has "knowledge")
-        && std.array.all
-          (fun group => std.is_record group || std.array.all (std.string.is_match "^LVL@") group)
-          groups
-      else
-        std.array.all (fun item => std.array.elem item refs) annotations
-    in
     has "requires"
     && (!(has "introduces") || Pairs op.introduces != [])
     && (if has "role" then has "introduces" || has "practises" else Pairs (get "assesses") != [] || has "review-gap")
     && pairs == std.array.dedup pairs
-    && compatible
   )
 in
 let ActorMatches = fun staff op =>
@@ -209,8 +167,7 @@ let ActivityActor =
       (std.record.values step.operations)
   )
 in
-let Targets = SolutionStep & { knowledge | optional | Objectives } in
-let AssessmentStep = Targets & { assesses | optional | Performances } in
+let AssessmentStep = SolutionStep & { assesses | optional | Performances } in
 let ActivityStep = {
   id | ActivityOperationId,
   action | doc "What the learner or demonstrator does." | Text,
@@ -229,7 +186,7 @@ let LectureStep =
   }
 in
 let ActivityOperation =
-  std.contract.Sequence [Targets & LectureStep, Relationships]
+  std.contract.Sequence [SolutionStep & LectureStep, Relationships]
 in
 let AssessmentOperation =
   std.contract.Sequence [AssessmentStep, Relationships]
@@ -268,7 +225,7 @@ let LabActivity = {
   operations-order | Order operations,
   operations
     | Operations operation-scope
-    | { _ : (Targets & ActivityStep & LabStep) }
+    | { _ : (SolutionStep & ActivityStep & LabStep) }
     | { _ : Relationships },
 }
 in
@@ -329,7 +286,7 @@ in
 # A paper question may have no defensible catalogue target. Require a private reason.
 let QuizStep =
   std.contract.Sequence [
-    Targets & { assesses | Performances, review-gap | optional | Text },
+    SolutionStep & { assesses | Performances, review-gap | optional | Text },
     std.contract.from_predicate (fun op =>
       (std.record.has_field "review-gap" op) == (Pairs op.assesses == [])
     ),
@@ -384,7 +341,7 @@ let LectureActivityFields = {
   operations-order | Order operations,
   operations
     | Operations operation-scope
-    | { _ : (Targets & LectureStep) }
+    | { _ : (SolutionStep & LectureStep) }
     | { _ : Relationships },
 }
 in

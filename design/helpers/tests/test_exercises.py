@@ -100,7 +100,7 @@ class ExerciseTests(unittest.TestCase):
             'inputs.assumed.tools = ["TOOL@TOPIC:database//psql"]',
             'inputs.assumed.background = [{ item = { unresolved = " " }, scope = "Run", source = "Guide" }]',
             'outcomes.expected.knowledge = [{ item = r.concepts.authorization, actions = ["apply"] }]',
-            'outcomes.expected.competencies = []',
+            'outcomes.expected.competencies = []', 'inputs.assumed.knowledge = []',
             'inputs.assumed.knowledge.know = [r.concepts.authorization]',
             'inputs.assumed.knowledge.apply = [r.concepts.authorization, r.concepts.authorization]',
             'outcomes.expected.knowledge.recall = [r.tools.psql]',
@@ -111,6 +111,14 @@ class ExerciseTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 self.source.write_text('let r = import "../../../registry.ncl" in ' + PLAN + "& {" + field + "}")
                 self.plan()
+
+    def test_obsolete_weekly_groups_in_loaded_plans(self):
+        plan = self.plan()
+        for section, field in (("inputs", "assumed"), ("outcomes", "expected")):
+            for obsolete in ("knowledge", "competencies", "concepts", "principles"):
+                changed = dict(plan, **{section: {field: {obsolete: []}}})
+                with self.subTest(section=section, obsolete=obsolete), self.assertRaises(ValueError):
+                    validate({"PLAN-01": changed})
 
     def test_direct_check_items_are_validated(self):
         self.exercise.write_text(EX.replace('prompt =', 'items = ["CMP:missing"], prompt ='))

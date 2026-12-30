@@ -43,7 +43,7 @@ class OperationLevelTests(unittest.TestCase):
         self.assertIn("assume (independent) | Unknown", report)
 
     def test_matching_level_preserves_guidance_without_proving_readiness(self):
-        self.step["operations"][2]["requires"] = [BASIC]
+        self.step["operations"][2]["requires"] = dict(levels=[BASIC])
         course = analyze(self.plans)
         need = next(d for d in course.demands if d.path[-1].role == "assume")
         self.assertEqual([(e.item, e.guidance) for e in need.earlier], [(BASIC, "guided")])
@@ -62,7 +62,7 @@ class OperationLevelTests(unittest.TestCase):
         op["requires"] = {}
         for field in ("requires", "introduces", "practises"):
             with self.assertRaisesRegex(ValueError, "Invalid level reference|operation references"):
-                validate_operation(dict(op, **{field: ["LVL@CMP:inspect-stored-state//missing/basic"]}),
+                validate_operation(dict(op, **{field: dict(levels=["LVL@CMP:inspect-stored-state//missing/basic"])}),
                                    "student", "follow-query")
         with self.assertRaisesRegex(ValueError, "conflicting"):
-            validate_operation(dict(op, requires=[BASIC], practises=dict(op["practises"], levels=[BASIC])), "student", "follow-query")
+            validate_operation(dict(op, requires=dict(levels=[BASIC]), practises=dict(op["practises"], levels=[BASIC])), "student", "follow-query")

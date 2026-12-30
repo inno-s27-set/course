@@ -79,7 +79,8 @@ The export pairs each decision with the uses collected from the weekly plans.
 Read `by-id` with the canonical ID to find the item's `requires`, `introduces`, `practises` and `checks` arrays.
 An empty array means no use was mapped for that role.
 In `introduces`, an empty `actions` array means exposure.
-For other knowledge uses it means the action is unresolved.
+Every operation that requires, practises or assesses knowledge names at least one action for each item.
+Broad teaching links can still leave the action unresolved.
 Keep every solution step in `checks` and use `check-sources` to count each question once for the item.
 The `order` array lists authored decisions first, then items without a decision in order of first scheduled occurrence.
 Those items have no `expectation` field.

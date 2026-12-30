@@ -109,7 +109,7 @@ def test_role_and_tool_boundaries(example):
     op["requires"]["levels"] = op.pop("introduces")["levels"]
     op["requires"]["knowledge"]["apply"] = knowledge["apply"]
     op["requires"]["knowledge"]["recognize"].extend(knowledge["recognize"])
-    op["practises"] = []
+    op["practises"] = {}
     assert [e.role for e in scheduled_events(plan) if e.item == level
             and e.at["location"] == "lecture"] == ["assume"]
     assert set(entry_requirements([step])) == set(relationship_targets(op, "requires"))
@@ -185,9 +185,9 @@ def test_tool_roles(example, actor, role, expected, guidance):
     step = example["activity"]
     step.update(actor=actor, support="Activity instructions")
     op, = step["operations"]
-    op.update(role=role, practises=[PROBE])
+    op.update(role=role, practises=dict(levels=[PROBE]))
     if role == "assume":
-        op["requires"]["levels"] = [op["practises"].pop()]
+        op["requires"]["levels"] = [op["practises"]["levels"].pop()]
     if actor == "staff":
         op["introduces"] = op.pop("practises")
     assert operation_tools(op) == [CURL]
@@ -239,7 +239,7 @@ def test_private_sampling_stays_with_the_assessed_performance(example):
     check = example["quiz"]["checks"][0]
     check["kind"] = "Quiz"
     op = check["operations"][0]
-    op["assesses"] = [PROBE]
+    op["assesses"] = dict(levels=[PROBE])
     check["sampling"].update(scope="Private scope", support="Private help")
     plan = {"id": "PLAN-04", "quiz-questions": [check]}
     event, = [e for e in scheduled_events(plan) if e.item == CURL]

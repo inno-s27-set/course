@@ -32,7 +32,7 @@ class CoverageTests(unittest.TestCase):
     def setUp(self):
         self.plan = dict(id=PLAN, week=1, exercises={EX: {}}, activities=[
             dict(id="ACT@LAB-01//EX-01//run", exercise=EX, operations=[
-                dict(id=f"op-{name}", role="guided", requires=[], practises=[])
+                dict(id=f"op-{name}", role="guided", requires={}, practises={})
                 for name in ("one", "two", "three", "four")])])
         self.first = point(activity="run", operation="op-one")
         self.second = point(activity="run", operation="op-two")
@@ -69,7 +69,7 @@ class CoverageTests(unittest.TestCase):
 
     def test_checkpoints_follow_their_exercise(self):
         level = "LVL@CMP:run-known-revision//start-and-check/basic"
-        self.plan["checks"] = [dict(id="test", checkpoint=EX, operations=[dict(id="verify", requires=[], assesses=[level])])]
+        self.plan["checks"] = [dict(id="test", checkpoint=EX, operations=[dict(id="verify", requires={}, assesses=dict(levels=[level]))])]
         practical, = self.run_events(event("introduce", point(activity="run", operation="op-four"), level))
         self.assertEqual(practical.introduction, "earlier")
         whole, = self.run_events(event("introduce", point(activity="run"), level))
@@ -232,7 +232,7 @@ class CoverageTests(unittest.TestCase):
 
     def test_one_operation_creates_one_demand(self):
         operation = self.plan["activities"][0]["operations"][0]
-        operation.update(practises=["LVL@CMP:run-known-revision//start-and-check/basic"])
+        operation.update(practises=dict(levels=["LVL@CMP:run-known-revision//start-and-check/basic"]))
         self.plan.update(title="Revisions", key="revisions")
         with patch("course_coverage.load_plans", return_value={PLAN: self.plan}):
             course = load_course()

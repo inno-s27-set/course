@@ -275,7 +275,7 @@ class LabTests(unittest.TestCase):
         self.assertFalse({"environment", "stack", "software-requirements"} & lab.keys())
         self.assertFalse({"requires", "capabilities"} & exercise.keys())
         query, record = index["ACT@LAB-07//EX-03//inspect"]["operations"]
-        self.assertEqual(query["practises"], ["LVL@CMP:inspect-stored-state//query-psql/basic"])
+        self.assertEqual(query["practises"]["levels"], ["LVL@CMP:inspect-stored-state//query-psql/basic"])
         self.assertNotIn("tools", query)
         self.assertNotIn("tools", record)
         self.assertEqual(index["ACT@LAB-07//EX-01//orient"]["minutes"], 5)
@@ -506,9 +506,9 @@ class LabTests(unittest.TestCase):
             (self.exercise, 'guidance = "guided"', 'guidance = "guided", assesses = ["absent"]', "contract"),
             (self.exercise, "r.competencies.inspect-stored-state.indicators.query-psql.levels.basic", '"LVL@CMP:inspect-stored-state//unknown/basic"', "LVL@CMP:inspect-stored-state//unknown/basic"),
             (self.exercise, "r.competencies.inspect-stored-state.indicators.query-psql.levels.basic", "r.concepts.composite-key", "contract"),
-            (self.exercise, 'requires = {}', 'requires = { concepts = ["OP@LAB-07//EX-03//ACT:inspect//missing"] }', "contract"),
+            (self.exercise, 'requires = {}', 'requires = { knowledge.apply = ["OP@LAB-07//EX-03//ACT:inspect//missing"] }', "contract"),
             (self.exercise, 'requires = {}', 'requires = { competencies = ["CMP:missing"] }', "CMP:missing"),
-            (self.exercise, 'practises = {}', 'practises = { concepts = [r.concepts.composite-key, r.concepts.composite-key] }', "contract"),
+            (self.exercise, 'practises = {}', 'practises = { knowledge.apply = [r.concepts.composite-key, r.concepts.composite-key] }', "contract"),
             (self.exercise, "minutes = 15", "minutes = -1", "contract"),
         ]:
             with self.subTest(old=old, new=new):

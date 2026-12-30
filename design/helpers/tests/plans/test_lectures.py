@@ -147,8 +147,8 @@ class LectureTests(PlanTestCase):
                 "task": "Show the stored choices.",
                 "support": "Project the query.",
                 "teaching": {"CONCEPT@TOPIC:database//composite-key": "introduce"},
-                "operations": [dict(id="query-stored-choices", action="Query.", result="Rows.", role="introduce", requires=[],
-                                    introduces=["LVL@CMP:inspect-stored-state//query-pgadmin/basic"])],
+                "operations": [dict(id="query-stored-choices", action="Query.", result="Rows.", role="introduce", requires={},
+                                    introduces=dict(levels=["LVL@CMP:inspect-stored-state//query-pgadmin/basic"]))],
                 "supplied": ["Poll ID"],
             },
             {
@@ -160,8 +160,8 @@ class LectureTests(PlanTestCase):
                 "support": "Leave the rows visible.",
                 "requires": ["model"],
                 "teaching": {"CONCEPT@TOPIC:containers/storage//container-writable-layer": "guided", "PRIN@TOPIC:containers/storage//restart-preserves-writable-layer": "independent"},
-                "operations": [dict(id="predict-next-count", action="Predict.", result="One vote per voter.", role="guided", requires=[],
-                                    practises=[])],
+                "operations": [dict(id="predict-next-count", action="Predict.", result="One vote per voter.", role="guided", requires={},
+                                    practises={})],
                 "decisions": ["Which rows count?"],
                 "supplied": [],
                 "results": ["One vote per voter."],
@@ -234,9 +234,8 @@ class LectureTests(PlanTestCase):
             (staff, {"no_operation": "Reasoning"}, "operation mapping"),
             (staff, {"operations": [dict(staff["operations"][0], role="guided")]}, "operation role"),
             (staff, {"operations": [dict(staff["operations"][0], result="")]}, "Invalid operation"),
-            (staff, {"operations": [dict(staff["operations"][0], requires=["CMP:missing"])]}, "CMP reference"),
-            (staff, {"operations": [dict(staff["operations"][0], requires=["PRIN@TOPIC:containers/storage//restart-preserves-writable-layer"],
-                                         introduces=["PRIN@TOPIC:containers/storage//restart-preserves-writable-layer"])]}, "conflicting"),
+            (staff, {"operations": [dict(staff["operations"][0], requires=dict(levels=["CMP:missing"]))]}, "Invalid levels"),
+            (staff, {"operations": [dict(staff["operations"][0], requires=staff["operations"][0]["introduces"])]}, "conflicting"),
         ]:
             with self.subTest(changes=changes), patch.dict(step, changes):
                 with self.assertRaisesRegex(ValueError, error):

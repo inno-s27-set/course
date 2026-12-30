@@ -253,7 +253,7 @@ class KnowledgeDemandTests(unittest.TestCase):
         op = self.activity["operations"][1]
         for item in (self.registry["tools"]["docker"], self.checks[1]["operations"][0]["assesses"]["levels"][-1],
                      self.registry["concepts"]["bind-mount"]):
-            with self.subTest(item=item), self.assertRaisesRegex(ValueError, "knowledge"):
+            with self.subTest(item=item), self.assertRaisesRegex(ValueError, "Invalid operation"):
                 validate_operation(dict(op, knowledge={item: ["apply"]}), "student", "predict")
         with self.assertRaisesRegex(ValueError, "knowledge"):
             prepare_check(dict(self.checks[0], knowledge={VOLUME: ["apply"]}), self.registry)
@@ -268,8 +268,5 @@ class KnowledgeDemandTests(unittest.TestCase):
                        requires = {{}}, practises = {{ principles = [r.principles.replacement-reuses-mounted-data] }},
                        knowledge = [{{ item = r.principles.replacement-reuses-mounted-data,
                                        actions = {json.dumps(actions)} }}] }} | c.operation''')
-                if actions == ["apply"]:
+                with self.subTest(actions=actions), self.assertRaises(ValueError):
                     export_nickel(source)
-                else:
-                    with self.subTest(actions=actions), self.assertRaises(ValueError):
-                        export_nickel(source)

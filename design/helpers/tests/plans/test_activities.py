@@ -244,7 +244,7 @@ class ActivityTests(PlanTestCase):
     def test_container_inspection_precedes_staging(self):
         plans = load_plans(self.root)
         repair = plans["persistence"]["activities"][-1]["operations"]
-        self.assertEqual(repair[0]["practises"], [])
+        self.assertEqual(repair[0]["practises"], {})
         self.assertIn("Recreate", repair[1]["action"])
         self.assertEqual(repair[1]["role"], "guided")
         self.assertIn("LVL@CMP:recover-service//inspect-mount/basic", repair[1]["practises"]["levels"])

@@ -38,7 +38,7 @@ class ReviewTests(unittest.TestCase):
 
     def test_mixed_levels_share_one_competency_mapping(self):
         op = next(op for op in self.pilot["activities"][1]["operations"] if op["key"] == "adapt-lookup")
-        op["practises"].append("LVL@CMP:inspect-stored-state//interpret-row/basic")
+        op["practises"]["levels"].append("LVL@CMP:inspect-stored-state//interpret-row/basic")
         db = self.build()
         rows = db.execute("""SELECT detail FROM progression WHERE cmp='CMP:inspect-stored-state'
                             AND stage='Practises' AND detail LIKE '%adapt-lookup%'""").fetchall()
@@ -163,7 +163,7 @@ class ReviewTests(unittest.TestCase):
     def test_quiz_targets_come_only_from_operations(self):
         quiz = self.pilot["quiz-questions"][0]
         level = "LVL@CMP:trace-behavior//match-events/basic"
-        quiz["operations"] = [dict(quiz["operations"][0], assesses=[level])]
+        quiz["operations"] = [dict(quiz["operations"][0], assesses=dict(levels=[level]))]
         quiz["operations"].append(dict(quiz["operations"][0], key="repeat", id="OP@QUIZ-07//CHECK:q1//repeat"))
         db = self.build()
         rows = db.execute("SELECT cmp FROM mapping WHERE item=?", (quiz["id"],))
@@ -213,9 +213,9 @@ class ReviewTests(unittest.TestCase):
         guide = render_pilot(self.pilot).split("## Assessment coverage")[1]
         multi, = checkpoints["EX-01"]["checks"]
         guided, = checkpoints["EX-02"]["checks"]
-        self.assertEqual(len(multi["operations"][0]["assesses"]), 2)
+        self.assertEqual(len(multi["operations"][0]["assesses"]["levels"]), 2)
         row = next(line for line in guide.splitlines() if "· CHECK@LAB-07//EX-01//baseline-check" in line)
-        for ref in multi["operations"][0]["assesses"]:
+        for ref in multi["operations"][0]["assesses"]["levels"]:
             self.assertIn(ref, row)
         row = next(line for line in guide.splitlines() if "· CHECK@LAB-07//EX-02//filter-demo" in line)
         card = html(db, self.pilot).split('<article id="CHECK@LAB-07//EX-02//filter-demo"')[1].split("</article>")[0]
@@ -226,7 +226,7 @@ class ReviewTests(unittest.TestCase):
             self.assertNotIn("match-events/basic", text)
         events = [(e.item, e.role, e.guidance) for e in scheduled_events(self.pilot)
                   if e.source == "CHECK@LAB-07//EX-02//filter-demo" and e.item.startswith("LVL@")]
-        self.assertEqual(events, [(guided["operations"][0]["assesses"][0], "check", "guided")])
+        self.assertEqual(events, [(guided["operations"][0]["assesses"]["levels"][0], "check", "guided")])
         details = dict(db.execute("SELECT cmp,detail FROM progression WHERE source='CHECK@LAB-07//EX-02//filter-demo'"))
         self.assertIn("Can assess compare-rows/basic", details["CMP:inspect-stored-state"])
         self.assertIn("unresolved", details["CMP:trace-behavior"])
@@ -238,8 +238,8 @@ class ReviewTests(unittest.TestCase):
         check = self.pilot["checks"][0]
         level = "LVL@CMP:inspect-stored-state//compare-rows/basic"
         for refs in ([level, level], [], [level.replace("compare-rows", "missing")]):
-            check["operations"][0]["assesses"] = refs
-            with self.assertRaisesRegex(ValueError, "operation references"):
+            check["operations"][0]["assesses"] = dict(levels=refs)
+            with self.assertRaisesRegex(ValueError, "operation references|Invalid levels"):
                 self.build()
 
     def test_unknown_support_and_invalid_review(self):

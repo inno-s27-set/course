@@ -1,4 +1,3 @@
-# Follow the weekly schedule, including unannotated uses with unknown actions.
 let get = std.record.get_or in
 let contracts = import "../contracts.ncl" in
 let ordered = contracts.ordered in
@@ -10,21 +9,10 @@ let each = std.array.flat_map in
 let emit = fun context kind record group =>
   let pairs = contracts.operation-pairs group in
   let refs = std.array.dedup (std.array.map (fun pair => pair.item) pairs) in
-  let legacy =
-    std.array.fold_left
-      (fun acc row => acc & { "%{row.item}" = row.actions })
-      {}
-      (many "knowledge" record)
-  in
   let actions-for = fun ref =>
-    if kind == "introduces" then
-      []
-    else if std.is_array group then
-      get ref [] legacy
-    else
-      std.array.map
-        (fun pair => pair.action)
-        (std.array.filter (fun pair => pair.item == ref && pair.action != "") pairs)
+    std.array.map
+      (fun pair => pair.action)
+      (std.array.filter (fun pair => pair.item == ref && pair.action != "") pairs)
   in
   std.array.map
     (fun ref =>
@@ -56,11 +44,11 @@ let activity = fun week step =>
     (fun ref =>
       let role = teaching."%{ref}" in
       if role == "assume" then
-        emit context "requires" {} [ref]
+        emit context "requires" {} { knowledge = [ref] }
       else if role == "introduce" then
-        emit context "introduces" {} [ref]
+        emit context "introduces" {} { knowledge = [ref] }
       else
-        emit (context & guidance-for role) "practises" {} [ref]
+        emit (context & guidance-for role) "practises" {} { knowledge = [ref] }
     )
     (std.record.fields teaching)
   @ each
@@ -68,9 +56,9 @@ let activity = fun week step =>
       let point = context & { operation = op.id, support = get "support" (get "support" "" step) op } in
       let guided = point & guidance-for op.role in
       let exposure = if get "actor" "student" step == "staff" then point & { actor = "staff" } else point in
-      emit guided "requires" op (get "requires" [] op)
-      @ emit exposure "introduces" op (get "introduces" [] op)
-      @ emit guided "practises" op (get "practises" [] op)
+      emit guided "requires" op (get "requires" {} op)
+      @ emit exposure "introduces" op (get "introduces" {} op)
+      @ emit guided "practises" op (get "practises" {} op)
     )
     (many "operations" step)
 in
@@ -89,7 +77,7 @@ let scheduled = fun entry =>
       )
       (many "operations" check)
   in
-  emit { plan = week, source = "%{week}/lecture" } "introduces" {} (many "introduce" lecture)
+  emit { plan = week, source = "%{week}/lecture" } "introduces" {} { knowledge = many "introduce" lecture }
   @ each (activity week) (many "activities" lecture @ each (many "activities") exercises)
   @ each (assess "quiz-start") (many "quiz-questions" entry.spec)
   @ each (fun ex => each (assess "checkpoint") (many "checks" (get "checkpoint" {} ex))) exercises

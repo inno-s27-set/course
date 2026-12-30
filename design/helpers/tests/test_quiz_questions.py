@@ -81,11 +81,11 @@ def test_printed_evidence_and_repeated_targets():
     for private in (question["prompt"], question["expected"], root.scope, root.support, last["action"], last["result"]):
         assert private and private not in public
 
-    level_only = dict(first, requires=[basic], assesses=[higher])
+    level_only = dict(first, requires=dict(levels=[basic]), assesses=dict(levels=[higher]))
     for field in ("requires", "assesses"):
         for invalid in (question["competency"], next(k for k, tools in registry["level_tools"].items() if tools)):
-            with pytest.raises(ValueError, match="Unsupported quiz reference|Unknown or conflicting operation references"):
-                prepare_check(dict(question, operations=[dict(level_only, **{field: [invalid]})]), registry)
+            with pytest.raises(ValueError, match="Unsupported quiz reference|Invalid levels"):
+                prepare_check(dict(question, operations=[dict(level_only, **{field: dict(levels=[invalid])})]), registry)
 
 
 @pytest.mark.parametrize("fields", [
