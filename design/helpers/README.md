@@ -1049,6 +1049,13 @@ Use the numbered links to compare decisions, performance and support.
 The [renderer](render/render_preparation.py) runs the [exercise trace](#trace-exercise-prerequisites) and the demand analysis on the same plans.
 An exercise can have earlier teaching while preparation for a particular decision remains unknown.
 Take unresolved assessment paths to [the existing review](../curriculum/reviews/README.md).
+
+Use the [assessment review](../views/assessment.md) to compare the exact targets of one check with earlier practice, eligibility and the limits of individual evidence.
+The [renderer](render/render_assessment.py) groups operations by check and target using the same demand paths as the preparation review.
+Keep checkpoint classifications in [competencies.ncl](../curriculum/competencies.ncl) and update the policy summary when the [assessment rules](../assessment/assessment.md) or [individual exam](../assessment/exam.md) change.
+Only publish quiz identifiers, eligibility metadata, guidance, mapped targets and review status.
+Keep prompts, solutions, sampling details and instructor notes private.
+
 Use the [item catalogue](../coverage.md) to trace introductions and practice before each direct or indirect demand.
 The [renderer](render/render_coverage.py) uses the [course analysis](course_coverage.py), [weekly plans](../plans/README.md) and [evidence sources](../curriculum/reviews/README.md) governed by the [coverage contracts](../curriculum/coverage-types.ncl).
 Maintain [wiki terms](../../wiki/README.md) and [competencies](../competencies/README.md) through the [shared registry](#shared-nickel-registry).
@@ -1089,21 +1096,23 @@ Run `git submodule update --init --checkout -- assessment` from the repository r
 With the [instructor checkout](../labs/lifecycle.md#instructor-checkout), run these commands from the repository root.
 
 ```sh
-uv run pytest design/helpers/tests/test_course_coverage.py design/helpers/tests/test_weekly_evidence.py design/helpers/tests/test_preparation.py design/helpers/tests/test_prerequisites.py
+uv run pytest design/helpers/tests/test_course_coverage.py design/helpers/tests/test_weekly_evidence.py design/helpers/tests/test_preparation.py design/helpers/tests/test_assessment_view.py design/helpers/tests/test_prerequisites.py
 uv run python -B design/helpers/render/render_preparation.py --check
+uv run python -B design/helpers/render/render_assessment.py --check
 uv run python -B design/helpers/render/render_coverage.py --check
 uv run python -B design/helpers/render/render_revision.py --check
 ```
 
 Each check compares the formatted result with the saved page without writing it.
-A missing or stale preparation view or [student revision table](../revision.md) fails its check.
+A missing or stale assessment view, preparation view or [student revision table](../revision.md) fails its check.
 Invalid references such as a nonexistent lab operation fail analysis.
 Curriculum findings remain advisory.
 
-After changing the evidence, regenerate all three pages, review the diff and repeat the checks.
+After changing the evidence, regenerate all four pages, review the diff and repeat the checks.
 
 ```sh
 uv run python -B design/helpers/render/render_preparation.py
+uv run python -B design/helpers/render/render_assessment.py
 uv run python -B design/helpers/render/render_coverage.py
 uv run python -B design/helpers/render/render_revision.py
 ```

@@ -14,7 +14,8 @@ Review [proposed SET proficiency expectations](curriculum/expectations.md), the 
 See the [knowledge pilot](curriculum/reviews/knowledge-pilot.md) for worked comparisons in Weeks 3, 4 and 7.
 Compare [knowledge and indicator progression](views/progression.md) with course expectations and review gaps in practice and checks.
 Trace [topic coverage by week](curriculum/topic-coverage.md) from individual items to activities and checks.
-Review [preparation before use](coverage.md) against [weekly plans](plans/README.md) and [weekly evidence](curriculum/reviews/README.md).
+Check [what each assessment can establish about individual work](views/assessment.md).
+Review [preparation before use](views/preparation.md) against [weekly plans](plans/README.md) and [weekly evidence](curriculum/reviews/README.md).
 See the [weekly evidence comparison](curriculum/reviews/inventory.md#results-after-migration) for the changes to both reports.
 Revisit [weekly material and actions](revision.md) during quiz preparation.
 See the [Week 7 pilot decisions](curriculum/week-7.md) for the scheduled exercises and remaining gaps.

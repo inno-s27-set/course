@@ -68,6 +68,8 @@ Regenerate and commit every changed output alongside its inputs.
 | `render_scope.py`                                                                    | `curriculum/knowledge.ncl` and course concepts and principles in the wiki                                                                                               | `curriculum/knowledge.md`                                                                                                             |
 | `render_scope.py`                                                                    | `plans/plan/PLAN-NN/plan.ncl`, `curriculum/scope-intro.template.md`, wiki article membership and readings and linked catalogue titles, local problems and lab schedules | `views/schedule.md`, `views/progression.md`, `curriculum/scope.md`, `curriculum/topic-coverage.md`, `curriculum/progression.md`, `plans/README.md`, `plans/plan/PLAN-NN/{README,activities,evidence}.md` |
 | `render_prerequisites.py`                                                            | Weekly teaching and check links, lab schedules and exercise requirements                                                                                                | `curriculum/prerequisites.md`                                                                                                         |
+| `render_preparation.py`                                                              | Weekly plans, prerequisites, teaching evidence and quiz specifications                                                                                                  | `views/preparation.md`                                                                                                                |
+| `render_assessment.py`                                                               | Weekly plans, quiz specifications, knowledge expectations, competency records and check classifications                                                                 | `views/assessment.md`                                                                                                                 |
 | [`render_coverage.py`](helpers/README.md#review-preparation-before-use)              | Weekly plans, imported teaching evidence, quiz specifications and catalogue records                                                                                     | `coverage.md`                                                                                                                         |
 | [`render_revision.py`](helpers/README.md#review-preparation-before-use)              | Weekly plans, imported teaching evidence, quiz specifications and catalogue records                                                                                     | `revision.md`                                                                                                                         |
 | `render_readiness.py`                                                                | Plans, optional weekly `review.ncl`, check classifications and software brief inputs                                                                                    | `plans/review.md`, `views/readiness.md`                                                                                               |
@@ -115,6 +117,8 @@ uv run python -B design/helpers/render/render_decision_records.py
 uv run python -B design/helpers/render/render_registry.py
 uv run python -B design/helpers/render/render_scope.py
 uv run python -B design/helpers/render/render_prerequisites.py
+uv run python -B design/helpers/render/render_preparation.py
+uv run python -B design/helpers/render/render_assessment.py
 uv run python -B design/helpers/render/render_coverage.py
 uv run python -B design/helpers/render/render_revision.py
 uv run python -B design/helpers/render/render_competencies.py
@@ -130,6 +134,8 @@ uv run python -B design/helpers/render/render_decision_records.py --check
 uv run python -B design/helpers/render/render_registry.py --check
 uv run python -B design/helpers/render/render_scope.py --check
 uv run python -B design/helpers/render/render_prerequisites.py --check
+uv run python -B design/helpers/render/render_preparation.py --check
+uv run python -B design/helpers/render/render_assessment.py --check
 uv run python -B design/helpers/render/render_coverage.py --check
 uv run python -B design/helpers/render/render_revision.py --check
 uv run python -B design/helpers/render/render_competencies.py --check
