@@ -1,8 +1,26 @@
 # Shared contract for a CMP record. Adoption and exam coverage are independent.
-let contracts = import "../contracts.ncl" in
+let contracts = import "../catalog-contracts.ncl" in
 let Cell = std.contract.Sequence [contracts.text, std.string.Matches "^[^|\\r\\n]+$"] in
+# These records generate registry-ids.ncl, so validate against the wiki directly.
+let tools = (import "../../wiki/registry.ncl").tools in
+let CourseTool =
+  std.contract.Sequence [
+    std.contract.from_predicate (fun tool => std.is_record tool && tool.kind == "tool"),
+    contracts.tool-id,
+    std.contract.from_predicate (fun id =>
+      std.array.any (fun topic =>
+        std.array.any (fun tool =>
+          tool.id == id && std.record.get_or "course-term" false tool
+        ) (std.record.values topic)
+      ) (std.record.values tools)
+    ),
+  ]
+in
 let CompetencyLevel = {
   id | optional | String,
+  tools
+    | doc "All wiki tools used together for this performance. Use [] for none."
+    | std.contract.Sequence [Array CourseTool, contracts.unique],
   performance | doc "Conditions, guidance and the action the student performs." | contracts.text,
   evidence | doc "Work an observer can inspect at this level." | contracts.text,
 }
@@ -22,23 +40,7 @@ let Expectations =
     ),
   ]
 in
-# These records generate registry-ids.ncl, so validate against the wiki directly.
-let tools = (import "../../wiki/registry.ncl").tools in
-let CourseTool =
-  std.contract.Sequence [
-    contracts.tool-id,
-    std.contract.from_predicate (fun id =>
-      std.array.any (fun topic =>
-        std.array.any (fun tool =>
-          tool.id == id && std.record.get_or "course-term" false tool
-        ) (std.record.values topic)
-      ) (std.record.values tools)
-    ),
-  ]
-in
 let Indicator = {
-  intrinsic | optional | CourseTool,
-  examples | optional | Array CourseTool | std.array.NonEmpty | std.contract.from_predicate (fun xs => xs == std.array.dedup xs),
   id | optional | String,
   action | doc "Short phrase naming the action at all three levels." | contracts.title,
   expectations | Expectations,
@@ -92,9 +94,6 @@ let Competency = {
     | std.contract.from_predicate (fun items =>
       let actions = std.array.map (fun indicator => indicator.action) (std.record.values items) in
       actions != [] && actions == std.array.dedup actions
-      && std.array.all (fun indicator =>
-        !(std.record.has_field "intrinsic" indicator && std.record.has_field "examples" indicator)
-      ) (std.record.values items)
     ),
 }
 in

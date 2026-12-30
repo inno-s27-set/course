@@ -253,7 +253,15 @@ class CoverageTests(unittest.TestCase):
 
     def test_course_dependencies_and_background_privacy(self):
         course = load_course()
-        self.assertEqual(Counter(e.evidence for e in course.events), {"planned": 565})
+        self.assertEqual(Counter(e.evidence for e in course.events), {"planned": 569})
+        mounts = [e for e in course.events
+                  if e.at.get("level") == "LVL@CMP:recover-service//inspect-mount/basic"]
+        operations = {e.at["operation"] for e in mounts}
+        self.assertEqual(len(operations), 4)
+        self.assertCountEqual(
+            [(e.at["operation"], e.role, e.item) for e in mounts],
+            [(op, "practise", f"TOOL@TOPIC:containers/storage//{tool}")
+             for op in operations for tool in ("docker-compose", "docker")])
         for plan in course.plans.values():
             allowed = {q["id"] for q in plan.get("quiz-questions", [])}
             allowed.update(q["id"] for ex in plan.get("exercises", {}).values()

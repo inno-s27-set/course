@@ -27,14 +27,17 @@ These proposals do not change grading rules.
   Use the supplied diagram to explain how two address and port pairs reach one service.
   **Evidence.**
   Two locations, addresses and ports linked by the mapping.
+  **Tools.** None
 - **Intermediate.**
   For a changed port mapping, select the endpoint at each location and justify both choices.
   **Evidence.**
   A pair of location-specific targets traced to the same service.
+  **Tools.** None
 - **Advanced.**
   When names resolve differently across locations, reconcile the mappings and explain which destination remains uncertain.
   **Evidence.**
   Resolution observations, mapped ports and any unverified route.
+  **Tools.** None
 
 ### Compare the same operation from two locations (`compare-probes`)
 
@@ -44,14 +47,17 @@ These proposals do not change grading rules.
   Using the example probes, predict and explain the two responses for one operation.
   **Evidence.**
   Paired predictions and actual responses with the operation held fixed.
+  **Tools.** None
 - **Intermediate.**
   For a changed path, adapt the probes and justify the expected and observed differences.
   **Evidence.**
   Two comparable requests, their predicted outcomes and the response comparison.
+  **Tools.** None
 - **Advanced.**
   When a proxy can answer directly, predict and compare responses to the same operation from both locations and explain how to identify the responder.
   **Evidence.**
   Paired requests, predicted and actual responses, and evidence for or against a shared destination with any remaining ambiguity.
+  **Tools.** None
 
 ### Bound the failure and select a next probe (`bound-failure`)
 
@@ -61,11 +67,14 @@ These proposals do not change grading rules.
   Given a marked successful hop and a failed request, explain which segment a supplied follow-up tests.
   **Evidence.**
   Last success, first failure and the follow-up location.
+  **Tools.** None
 - **Intermediate.**
   For a new failure, locate the last success and justify a probe that separates two remaining explanations.
   **Evidence.**
   A bounded segment and distinct predicted outcomes for the next probe.
+  **Tools.** None
 - **Advanced.**
   When failures are intermittent, align probes by attempt, bound the possible failure locations and justify a probe to distinguish them.
   **Evidence.**
   Attempt-specific bounds, a discriminating follow-up and a limit on excluding other segments.
+  **Tools.** None

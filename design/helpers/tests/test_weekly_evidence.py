@@ -132,6 +132,7 @@ class ScheduledToolTests(unittest.TestCase):
         )
         self.assertEqual(practice, {
             (3, "docker-compose", "guided"): 13,
+            (3, "docker", "guided"): 4,
             (4, "openobserve", "guided"): 2,
             (7, "psql", "independent"): 2,
             (7, "psql", "guided"): 2,

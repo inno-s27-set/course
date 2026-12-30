@@ -8,24 +8,28 @@ Grading is unchanged.
 
 ## Adopted indicators
 
+This review preserves the earlier operation mappings and practice proposals.
+The [competency records](../competencies/README.md) now declare tools for each performance.
+The [live report](tools.md) also reads legacy operation bindings during migration.
+
 ### run-known-revision/activate-shell
 
 Activate the locked project shell in the intended session.
-Nix (`nix`) is intrinsic to this locked-shell procedure.
+The student runs `nix develop` and verifies command lookup in the shell.
 A passing smoke test can come from a host installation after activation failed.
 See [level evidence](../competencies/cmp/run-known-revision.md) for the three performances.
 
 ### run-known-revision/verify-runtime
 
 Verify which interpreter executes the case.
-`python-interpreter` is the course example.
+All levels verify Python. Basic also requires resolving the command in the shell.
 Even in the correct shell, a launcher can select a different runtime.
 See [level evidence](../competencies/cmp/run-known-revision.md) for the three performances.
 
 ### run-known-revision/capture-process
 
 Capture a command’s output, diagnostics and exit status separately.
-`terminal-and-shell` is intrinsic to shell redirection and immediate status capture.
+Use shell redirection and capture the exit status immediately.
 A student who interprets supplied results correctly can save the status of the display command instead.
 See [level evidence](../competencies/cmp/run-known-revision.md) for the three performances.
 
@@ -33,7 +37,7 @@ See [level evidence](../competencies/cmp/run-known-revision.md) for the three pe
 
 Apply or reverse a patch within the intended scope while preserving other work.
 Merge `reverse-patch` and the forward application gap.
-Git (`git`) is intrinsic to the index and working tree distinction.
+Use Git to check and change the index and working tree.
 Reviewing a diff or staging a hunk cannot establish that the requested transition occurred.
 
 For each direction, record the starting staged and unstaged diffs, intended paths and hunks, target layers and direction-specific applicability check.
@@ -48,7 +52,8 @@ See [level evidence](../competencies/cmp/prepare-change.md) for the three perfor
 ### recover-service/change-container
 
 Restart or recreate the selected container and verify its lifecycle.
-`docker-compose` is interchangeable with a client that can target the same service and expose instance evidence.
+Use Docker Compose to target the service and compare IDs and start times.
+Comparing supplied IDs alone leaves the command unobserved.
 A correctly scoped restart can leave stale configuration in place.
 Keep `isolate-restart` for deciding which service to disturb.
 See [level evidence](../competencies/cmp/recover-service.md) for the three performances.
@@ -56,15 +61,16 @@ See [level evidence](../competencies/cmp/recover-service.md) for the three perfo
 ### recover-service/inspect-mount
 
 Identify the live storage backing a service’s write path.
-`docker-compose` is a local example.
-Runtime inspection can supply the same evidence.
+Resolve the service in Docker Compose and read the live mount with Docker.
+When a wrapper performs these steps, check which readings the student actually obtains and understands.
 Correct readback can conceal an unintended volume, and the declared configuration can differ from the running mount.
 See [level evidence](../competencies/cmp/recover-service.md) for the three performances.
 
 ### inspect-stored-state/join-records
 
 Join records on the intended keys and verify the number of matches per source record.
-Adopt the join gap. `pgadmin` and `psql` are interchangeable query clients.
+Judge the predicate and per-key matches from the supplied rows.
+This reasoning alone establishes no proficiency in pgAdmin or psql.
 A correct filter and plausible comparison can survive a dropped row and a duplicate that cancel in the total.
 See [level evidence](../competencies/cmp/inspect-stored-state.md) for the three performances.
 

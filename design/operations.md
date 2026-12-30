@@ -85,8 +85,9 @@ Omitting both fields or supplying `introduces = {}` is invalid.
   Omit `tools` when undecided and write `tools.environment = []` for a reviewed empty inventory.
   List definite needs in `environment` and optional probes in `optional`.
   Only exact levels in the four learning relationships can carry an interface claim.
-  An intrinsic interface follows the indicator automatically.
-  Use `bindings` for a local example, acceptable alternatives or supplied evidence.
+  Each referenced level contributes every tool it declares.
+  During migration, legacy `bindings` can still describe local clients or supplied evidence for levels with empty lists.
+  A binding cannot override a level’s declared tools.
   An inventory entry, a broad competency or an evidence annotation alone confers no credit.
 - **Incidental solution steps.**
   Keep setup, navigation and cleanup in the parent instructions or the action of the judged step.

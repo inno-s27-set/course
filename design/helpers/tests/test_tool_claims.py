@@ -12,8 +12,25 @@ COMPARE = "LVL@CMP:inspect-stored-state//compare-rows/intermediate"
 def test_same_interface_preserves_both_demands():
     higher = ACTIVATE.replace("/basic", "/intermediate")
     claims = list(tool_claims(dict(requires=[ACTIVATE], practises=[higher])))
-    assert [(c.relationship, c.level) for c in claims] == [("requires", ACTIVATE), ("practises", higher)]
-    assert all(c.kind == "intrinsic" and c.choices[0].endswith("//nix") for c in claims)
+    assert claims == [
+        (relationship, level, "level", (tool,))
+        for relationship, level in (("requires", ACTIVATE), ("practises", higher))
+        for tool in ("TOOL@TOPIC:shell//terminal-and-shell", "TOOL@TOPIC:devshell//nix")
+    ]
+
+
+def test_legacy_binding_cannot_override_level_tools():
+    registry = load_registry(HELPERS.parent)
+    nix = registry["tools"]["nix"]
+    shell = registry["tools"]["terminal-and-shell"]
+    binding = dict(level=ACTIVATE, choices=[nix])
+    op = dict(id="activate", practises=[ACTIVATE], tools=dict(environment=[], bindings=[binding]))
+    validate_operation_tools(op, registry)
+    assert [c.choices for c in tool_claims(op, registry)] == [(shell,), (nix,)]
+    for choices in ([], [registry["tools"]["psql"]], [shell, nix]):
+        binding["choices"] = choices
+        with pytest.raises(ValueError, match="Invalid tool binding"):
+            validate_operation_tools(op, registry)
 
 
 def test_live_procedures_and_partial_performances():

@@ -27,14 +27,17 @@ These proposals do not change grading rules.
   Given a marked assertion, explain which input it exercises and which values it compares.
   **Evidence.**
   The input and both operands of the comparison.
+  **Tools.** None
 - **Intermediate.**
   For a changed test, trace the input to the assertion and justify which output differences affect it.
   **Evidence.**
   A mapping from exercised inputs to compared values and ignored fields.
+  **Tools.** None
 - **Advanced.**
   When a helper transforms the output, follow the transformation and explain which distinctions disappear.
   **Evidence.**
   Raw outputs, transformed operands and a difference invisible to the check.
+  **Tools.** None
 
 ### Show how a violation can pass (`find-escape`)
 
@@ -44,14 +47,17 @@ These proposals do not change grading rules.
   Given a wrong distribution with the right total, explain why the supplied check passes.
   **Evidence.**
   A violated clause and the equal totals compared by the assertion.
+  **Tools.** None
 - **Intermediate.**
   For a changed rule, construct a violating result and justify the prediction that the check accepts it.
   **Evidence.**
   A counterexample, the violated requirement and the passing comparison.
+  **Tools.** None
 - **Advanced.**
   When several assertions interact, adjust the counterexample to satisfy all of them and state the limits of the demonstration.
   **Evidence.**
   A violating output traced through every assertion and the class of errors it exposes.
+  **Tools.** None
 
 ### Revise and verify a check (`strengthen-check`)
 
@@ -61,11 +67,14 @@ These proposals do not change grading rules.
   Using a supplied exact comparison, adapt the example and explain its results on correct and incorrect outputs.
   **Evidence.**
   The edited assertion, a rejection, an acceptance and one untested case.
+  **Tools.** None
 - **Intermediate.**
   When [both repairs pass an example](../README.md#when-both-repairs-pass-the-example), choose a distinguishing input and expected values, revise the check, run it on both repairs and explain the results.
   **Evidence.**
   A justified edit, predicted values, runs accepting the compliant result and rejecting the violation, and a remaining gap.
+  **Tools.** None
 - **Advanced.**
   When several outputs are valid, adapt the check to admit alternatives without losing sensitivity to the fault and explain its limits.
   **Evidence.**
   The revised assertion, results for distinct permitted outputs and a rejected violation, plus an untested boundary.
+  **Tools.** None

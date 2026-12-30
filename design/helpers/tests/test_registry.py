@@ -19,8 +19,7 @@ class RegistryTests(unittest.TestCase):
         self.course = Path(directory.name)
         self.design = self.course / "design"
         copytree(HELPERS.parent / "competencies", self.design / "competencies")
-        copy(HELPERS.parent / "contracts.ncl", self.design)
-        copy(HELPERS.parent / "registry-ids.ncl", self.design)
+        copy(HELPERS.parent / "catalog-contracts.ncl", self.design)
         (self.design / "curriculum").mkdir()
         copy(HELPERS.parent / "curriculum/expectations.md", self.design / "curriculum")
         copytree(HELPERS.parents[1] / "wiki", self.course / "wiki")
@@ -110,6 +109,14 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(registry["topics"], wiki["topics"])
         for key, example in wiki["examples"].items():
             self.assertEqual(registry["examples"][key], {**example, "id": f"EXAMPLE:{key}"})
+
+    def test_non_course_tool_rejected(self):
+        source = self.course / "wiki/devshell.ncl"
+        text = source.read_text()
+        start = text.index("nix = {")
+        source.write_text(text[:start] + text[start:].replace("course-term = true,", "", 1))
+        with self.assertRaisesRegex(ValueError, "run-known-revision.ncl"):
+            export(self.design / "competencies/cmp/run-known-revision.ncl")
 
     def test_operation_index_tracks_registry(self):
         index = self.design / "registry-ids.ncl"

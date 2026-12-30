@@ -11,6 +11,7 @@ from render.render_pain_point_records import HELPERS, generate
 @pytest.fixture
 def source(tmp_path):
     copy(HELPERS.parent / "contracts.ncl", tmp_path)
+    copy(HELPERS.parent / "catalog-contracts.ncl", tmp_path)
     copy(HELPERS.parent / "registry-ids.ncl", tmp_path)
     folder = copytree(HELPERS.parent / "pain-points", tmp_path / "pain-points")
     return folder / "pp/setup-delays.ncl"

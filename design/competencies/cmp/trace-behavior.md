@@ -27,14 +27,17 @@ These proposals do not change grading rules.
   Use a marked request path to explain which state should change and where to observe it.
   **Evidence.**
   A predicted value and its observation point.
+  **Tools.** None
 - **Intermediate.**
   For a changed input, choose a boundary and justify the expected state on the receiving side.
   **Evidence.**
   An input, selected boundary and predicted downstream change tied to the operation.
+  **Tools.** None
 - **Advanced.**
   When updates are asynchronous, adapt the prediction to distinguish immediate and eventual state and explain timing limits.
   **Evidence.**
   Predictions at two observation times and any uncertain delivery bound.
+  **Tools.** None
 
 ### Match observations across a boundary (`match-events`)
 
@@ -44,14 +47,17 @@ These proposals do not change grading rules.
   Use highlighted identifiers to explain which request and write belong together.
   **Evidence.**
   Paired observations and the shared identifier.
+  **Tools.** None
 - **Intermediate.**
   For a new input, choose observations on each side and justify the match.
   **Evidence.**
   Two records linked by input identity and relevant values.
+  **Tools.** None
 - **Advanced.**
   When retries share an identifier, refine the match and explain which attempts remain ambiguous.
   **Evidence.**
   Attempt-level observations, additional matching fields and unresolved pairings.
+  **Tools.** None
 
 ### Identify agreement or divergence in a trace (`compare-trace`)
 
@@ -61,11 +67,14 @@ These proposals do not change grading rules.
   Compare a supplied prediction with a marked observation and explain the difference.
   **Evidence.**
   Expected and actual values at the marked boundary.
+  **Tools.** None
 - **Intermediate.**
   For another execution, select comparable points and justify where behavior first departs from the prediction or continues to agree.
   **Evidence.**
   An ordered comparison with the last agreement and any first mismatch.
+  **Tools.** None
 - **Advanced.**
   When intermediate events are missing, bound the divergence and explain what the trace cannot locate.
   **Evidence.**
   Confirmed agreements, observed mismatch and the unobserved interval.
+  **Tools.** None

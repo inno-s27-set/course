@@ -28,14 +28,17 @@ These proposals do not change grading rules.
   Use highlighted log headers to explain which run belongs to the supplied revision and event.
   **Evidence.**
   Matching revision and trigger fields.
+  **Tools.** None
 - **Intermediate.**
   From new logs, select the relevant run and explain why a similar run is irrelevant.
   **Evidence.**
   Run identifier, revision, event and reason for excluding the alternative.
+  **Tools.** None
 - **Advanced.**
   When reruns share a revision and event, distinguish attempts and explain which results can be combined.
   **Evidence.**
   Attempt history, result provenance and any missing association.
+  **Tools.** None
 
 ### Locate the step that stopped a job (`locate-stop`)
 
@@ -45,14 +48,17 @@ These proposals do not change grading rules.
   Follow a marked workflow path and explain the diagnostic at the failed step.
   **Evidence.**
   Job, step and quoted diagnostic.
+  **Tools.** None
 - **Intermediate.**
   For a changed workflow, follow dependencies and justify which failure blocked a downstream job.
   **Evidence.**
   A dependency path and the failed step’s log message.
+  **Tools.** None
 - **Advanced.**
   When parallel jobs fail, trace each blocking path and explain where the logs cannot establish a common cause.
   **Evidence.**
   Distinct stopping points, diagnostics and unresolved causal links.
+  **Tools.** None
 
 ### Determine check outcomes and the next action (`interpret-results`)
 
@@ -62,11 +68,14 @@ These proposals do not change grading rules.
   Use supplied status labels to explain why a skipped check has no result and what to do next.
   **Evidence.**
   Passed, failed and skipped checks with a log-supported next step.
+  **Tools.** None
 - **Intermediate.**
   For another run, classify each check and justify the next action from the available results.
   **Evidence.**
   A status list, unobserved results and the log entry motivating the action.
+  **Tools.** None
 - **Advanced.**
   When a partial rerun succeeds, reconcile attempts and explain which checks still need execution.
   **Evidence.**
   Per-attempt outcomes, remaining gaps and a justified rerun scope.
+  **Tools.** None

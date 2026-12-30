@@ -47,16 +47,14 @@ Each judgment applies to one action."""
 
 def render_indicator(key, indicator):
     lines = [f"### {indicator['action']} (`{key}`)"]
-    if "intrinsic" in indicator:
-        lines.append(f"**Intrinsic interface** {indicator['intrinsic']}\n")
-    if "examples" in indicator:
-        lines.append("**Example interfaces** " + ", ".join(indicator["examples"]) + "\n")
     entry, minimum, target = expectations(indicator)
     lines.append(f"**Entry** {entry} · **Minimum** {minimum} · **Target** {target}\n")
     for name in ("basic", "intermediate", "advanced"):
         level = indicator["levels"][name]
         lines.append(f"- **{name.capitalize()}.**\n{indent(level['performance'], '  ')}")
         lines.append(f"  **Evidence.**\n{indent(level['evidence'], '  ')}")
+        tools = ", ".join(f"`{ref}`" for ref in level["tools"]) or "None"
+        lines.append(f"  **Tools.** {tools}")
     return lines[0] + "\n\n" + "\n".join(lines[1:])
 
 

@@ -148,6 +148,20 @@ In each level, write `performance` to state the conditions, any supplied help an
 Use `evidence` to name the work an instructor can inspect at that level.
 Keep actual prompts and hints in the exercise or assessment guidance.
 
+Declare `tools` separately on Basic, Intermediate and Advanced.
+Include every interface the student must operate or whose specific output they must understand.
+All entries apply together.
+Use `tools = []` when the work requires no tool knowledge, including reasoning over supplied values.
+Describe distinct client procedures in separate indicators.
+Bind `topics` directly from the wiki so the course registry can be rebuilt from these records.
+The [catalogue contracts](../catalog-contracts.ncl) have no dependency on the generated course index.
+Exports contain canonical IDs and reject duplicates after resolving references.
+
+> **Example — Activating a shell.**
+> Start [the source](../competencies/cmp/run-known-revision.ncl) with `let topics = (import "../../../wiki/registry.ncl").topics in`.
+> The student runs `nix develop` and checks command lookup in the current session.
+> Declare `tools = [topics.shell.tools.terminal-and-shell, topics.devshell.tools.nix]` on that level.
+
 > **Example — Diagnosis.**
 > At Basic, the prompt supplies a stored vote lookup.
 > Inspect the student's predictions for each cause and the reasons for them.
@@ -725,32 +739,18 @@ Keep the lists disjoint.
 An absent `tools` means unknown.
 An empty environment is a reviewed selection.
 
-A catalogue indicator can name one registered `intrinsic` tool ID or list registered `examples`.
-Only the intrinsic interface follows every exact level automatically.
-Catalogue examples never select a local client.
-For a portable performance, add one entry to `tools.bindings` with the same `level` record used in `requires`, `introduces`, `practises` or `assesses`.
-The relationship comes from that reference.
+Each exact level contributes all its [declared tools](#edit-a-competency) under the relationship that references it.
 A broad competency has no implicit interface.
 Guidance and the student’s actual result still limit what a planned opportunity demonstrates.
 
+While operations migrate, reports still read legacy `tools.bindings` on levels with empty tool lists.
+These can record a local client, alternatives or supplied evidence.
+For levels with tools, a legacy binding may repeat one declared tool and cannot override the list.
+
 > **Example — Comparing rows.**
-> With either query client available, the student can perform the comparison using one of them.
-> Neither client belongs in the required installation list.
->
-> ```nickel
-> practises.levels = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.basic],
-> tools = {
->   environment = [],
->   bindings = [{
->     level = r.competencies.inspect-stored-state.indicators.compare-rows.levels.basic,
->     choices = [r.tools.psql, r.tools.pgadmin],
->   }],
-> },
-> ```
->
-> Use `choices = [r.tools.psql]` for a local example and add psql to the environment if the exercise needs it.
-> Use `choices = []` when supplied or saved rows suffice.
-> Omitting the binding makes no client claim.
+> Existing Week 7 operations bind a query client to `compare-rows` or use `choices = []` for saved rows.
+> The comparison itself requires only the keys and values.
+> Keep separate evidence for executing the query in each client.
 
 Use optional `tools.evidence` entries to specify an inventory item’s local `scope`, `scope_id`, `performance`, `support`, `source` or passage `locator`.
 Give each tool at most one entry.

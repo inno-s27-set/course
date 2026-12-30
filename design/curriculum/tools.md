@@ -1,6 +1,6 @@
 <!--
 This file is generated. Do not edit it directly.
-Edit design/plans/plan/PLAN-*/plan.ncl, design/curriculum/competencies.ncl, wiki/wiki.ncl or their imports instead.
+Edit design/plans/plan/PLAN-*/plan.ncl, design/curriculum/competencies.ncl, design/competencies/cmp/*.ncl, wiki/wiki.ncl or their imports instead.
 Regenerate with render_tools.py.
 -->
 
@@ -11,6 +11,8 @@ A question mark marks incomplete records.
 First recorded lists the earliest evidence available, even when earlier weeks are unknown.
 New interfaces counts distinct first exposures only when earlier coverage is complete.
 Reuse requires a positive record in an earlier week.
+Each level contributes every tool it declares.
+Legacy client bindings still appear for levels with empty lists.
 Individual practical checks sample students.
 They do not establish use by everyone.
 
@@ -20,7 +22,7 @@ They do not establish use by everyone.
 | ------------------------------------ | -------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- | ------------------------------------------------ | ------- | ---- | -------------------- |
 | [1](../plans/plan/PLAN-01/plan.ncl)  | 6              | Docker, Git, GitHub, Nix, Python interpreter, Terminal and shell | —                                                                                         | Docker, Git, GitHub, Nix, Python interpreter, Terminal and shell                                                         | Git, Nix, Python interpreter, Terminal and shell                                  | Git, Nix, Python interpreter, Terminal and shell | —       | —    | —                    |
 | [2](../plans/plan/PLAN-02/plan.ncl)  | 3              | Browser, GitHub Actions, SSH                                     | Git, GitHub, Python interpreter, Terminal and shell                                       | Browser, Git, GitHub, GitHub Actions, Python interpreter, SSH, Terminal and shell                                        | Browser, Git, GitHub, GitHub Actions, Python interpreter, SSH, Terminal and shell | Browser, GitHub, GitHub Actions                  | —       | —    | —                    |
-| [3](../plans/plan/PLAN-03/plan.ncl)  | 3              | Course script (./lab), Docker Compose, curl                      | Git                                                                                       | Course script (./lab), Docker Compose, Git, curl                                                                         | —                                                                                 | Docker Compose                                   | —       | —    | Docker Compose       |
+| [3](../plans/plan/PLAN-03/plan.ncl)  | 3              | Course script (./lab), Docker Compose, curl                      | Docker, Git                                                                               | Course script (./lab), Docker Compose, Git, curl                                                                         | —                                                                                 | Docker, Docker Compose                           | —       | —    | Docker Compose       |
 | [4](../plans/plan/PLAN-04/plan.ncl)  | 1 + ?          | OpenObserve, ?                                                   | Docker Compose, Git, SSH, curl, ?                                                         | Docker Compose, Git, OpenObserve, SSH, curl, ?                                                                           | ?                                                                                 | OpenObserve                                      | —       | —    | —                    |
 | [5](../plans/plan/PLAN-05/plan.ncl)  | ?              | Browser DevTools, Python debugger, ?                             | Browser, OpenObserve, ?                                                                   | Browser, Browser DevTools, OpenObserve                                                                                   | Python debugger                                                                   | ?                                                | ?       | —    | ?                    |
 | [6](../plans/plan/PLAN-06/plan.ncl)  | ?              | FastAPI, ?                                                       | Python debugger, ?                                                                        | FastAPI                                                                                                                  | Python debugger                                                                   | ?                                                | ?       | —    | ?                    |
@@ -85,7 +87,7 @@ Further uses may be missing.
 | [Swagger UI](../../wiki/backend.md#swagger-ui)                    | ?                              | ?                                                                                    | 0              |
 | [Browser](../../wiki/browser.md#browser)                          | [W2](#tool-browser)            | [W5](#tool-browser), [W7](#tool-browser), [W9](#tool-browser)                        | 4              |
 | [Browser DevTools](../../wiki/browser.md#browser-devtools)        | [W5](#tool-browser-devtools)   | [W7](#tool-browser-devtools)                                                         | 2              |
-| [Docker](../../wiki/containers/storage.md#docker)                 | [W1](#tool-docker)             | ?                                                                                    | 1              |
+| [Docker](../../wiki/containers/storage.md#docker)                 | [W1](#tool-docker)             | [W3](#tool-docker)                                                                   | 2              |
 | [Docker Compose](../../wiki/containers/storage.md#docker-compose) | [W3](#tool-docker-compose)     | [W4](#tool-docker-compose), [W7](#tool-docker-compose), [W10](#tool-docker-compose)  | 4              |
 | [pgAdmin](../../wiki/database.md#pgadmin)                         | [W7](#tool-pgadmin)            | ?                                                                                    | 1              |
 | [PostgreSQL](../../wiki/database.md#postgresql)                   | ?                              | ?                                                                                    | 0              |
@@ -169,6 +171,12 @@ Further uses may be missing.
 ### Docker
 
 - [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided
+- [W3 · ACT@LAB-03//EX-03//compare](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-03//ACT:compare//compare-mount · Compare the live mount destinations with the data directory and match the new container to its image and startup log. · guided · practises LVL@CMP:recover-service//inspect-mount/basic · level
+- [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql · Recreate only PostgreSQL, inspect the live mount and look up Ada in poll 31 after readiness. · guided · practises LVL@CMP:recover-service//inspect-mount/basic · level
+- [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace · Save B for Ada in poll 32 locally.
+  Replace PostgreSQL with records, then spare, then records again.
+  Check the mount and vote after each replacement. · guided · practises LVL@CMP:recover-service//inspect-mount/basic · level
+- [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging · Save B for Ada in staging poll 32 and repeat the records, spare and records replacements there. · guided · practises LVL@CMP:recover-service//inspect-mount/basic · level
 
 <a id="tool-docker-compose"></a>
 
@@ -180,20 +188,20 @@ Further uses may be missing.
 - [W3 · ACT@LAB-03//EX-02//recover](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-02//ACT:recover//retry-and-verify · Retry the save, look up the original vote and compare database identity and uptime. · guided · practises LVL@CMP:recover-service//verify-recovery/basic · example
 - [W3 · CHECK@LAB-03//EX-02//recovery-demo](../plans/plan/PLAN-03/README.md#assessment-coverage) — Individual practical · OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services · Proposed, guided · assesses LVL@CMP:recover-service//verify-recovery/basic · example
 - [W3 · ACT@LAB-03//EX-03//compare](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-03//ACT:compare//restart-postgresql · Restart only PostgreSQL.
-  After readiness, compare IDs and uptimes and look up Ada in poll 31. · guided · practises LVL@CMP:recover-service//change-container/basic · example
+  After readiness, compare IDs and uptimes and look up Ada in poll 31. · guided · practises LVL@CMP:recover-service//change-container/basic · level
 - [W3 · ACT@LAB-03//EX-03//compare](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-03//ACT:compare//replace-postgresql · Replace only PostgreSQL.
-  After readiness, compare IDs and uptimes and repeat the lookup. · guided · practises LVL@CMP:recover-service//change-container/basic · example
-- [W3 · ACT@LAB-03//EX-03//compare](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-03//ACT:compare//compare-mount · Compare the live mount destinations with the data directory and match the new container to its image and startup log. · guided · practises LVL@CMP:recover-service//inspect-mount/basic · example
-- [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql · Recreate only PostgreSQL, inspect the live mount and look up Ada in poll 31 after readiness. · guided · practises LVL@CMP:recover-service//change-container/basic · example
-- [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql · Recreate only PostgreSQL, inspect the live mount and look up Ada in poll 31 after readiness. · guided · practises LVL@CMP:recover-service//inspect-mount/basic · example
+  After readiness, compare IDs and uptimes and repeat the lookup. · guided · practises LVL@CMP:recover-service//change-container/basic · level
+- [W3 · ACT@LAB-03//EX-03//compare](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-03//ACT:compare//compare-mount · Compare the live mount destinations with the data directory and match the new container to its image and startup log. · guided · practises LVL@CMP:recover-service//inspect-mount/basic · level
+- [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql · Recreate only PostgreSQL, inspect the live mount and look up Ada in poll 31 after readiness. · guided · practises LVL@CMP:recover-service//change-container/basic · level
+- [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql · Recreate only PostgreSQL, inspect the live mount and look up Ada in poll 31 after readiness. · guided · practises LVL@CMP:recover-service//inspect-mount/basic · level
 - [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace · Save B for Ada in poll 32 locally.
   Replace PostgreSQL with records, then spare, then records again.
-  Check the mount and vote after each replacement. · guided · practises LVL@CMP:recover-service//change-container/basic · example
+  Check the mount and vote after each replacement. · guided · practises LVL@CMP:recover-service//change-container/basic · level
 - [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace · Save B for Ada in poll 32 locally.
   Replace PostgreSQL with records, then spare, then records again.
-  Check the mount and vote after each replacement. · guided · practises LVL@CMP:recover-service//inspect-mount/basic · example
-- [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging · Save B for Ada in staging poll 32 and repeat the records, spare and records replacements there. · guided · practises LVL@CMP:recover-service//change-container/basic · example
-- [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging · Save B for Ada in staging poll 32 and repeat the records, spare and records replacements there. · guided · practises LVL@CMP:recover-service//inspect-mount/basic · example
+  Check the mount and vote after each replacement. · guided · practises LVL@CMP:recover-service//inspect-mount/basic · level
+- [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging · Save B for Ada in staging poll 32 and repeat the records, spare and records replacements there. · guided · practises LVL@CMP:recover-service//change-container/basic · level
+- [W3 · ACT@LAB-03//EX-04//repair](../plans/plan/PLAN-03/README.md#operations-and-tools) — Practised · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging · Save B for Ada in staging poll 32 and repeat the records, spare and records replacements there. · guided · practises LVL@CMP:recover-service//inspect-mount/basic · level
 - [W3 · CHECK@LAB-03//EX-04//mount-demo](../plans/plan/PLAN-03/README.md#assessment-coverage) — Mentioned · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount · Proposed, guided
 - [W4 · ACT@LAB-04//EX-02//probe](../plans/plan/PLAN-04/README.md#operations-and-tools) — Mentioned · OP@LAB-04//EX-02//ACT:probe//inspect-publication-route · Inspect the running container’s publication and the Caddy route.
 - [W4 · ACT@LAB-04//EX-03//retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Mentioned · OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare · Redeploy and compare the serving revision and routes.
@@ -231,7 +239,7 @@ Further uses may be missing.
 - [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L94) — Mentioned · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
 - [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L116) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
 - [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
-- [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided · practises LVL@CMP:run-known-revision//activate-shell/basic · intrinsic
+- [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided · practises LVL@CMP:run-known-revision//activate-shell/basic · level
 
 <a id="tool-pnpm"></a>
 
@@ -358,7 +366,7 @@ Further uses may be missing.
 - [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L20) — Demonstrated
 - [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L94) — Mentioned · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
 - [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L116) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
-- [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided · practises LVL@CMP:run-known-revision//verify-runtime/basic · example
+- [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided · practises LVL@CMP:run-known-revision//verify-runtime/basic · level
 - [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided
 - [W1 · ACT@LAB-01//EX-02//trace](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-02//ACT:trace//trace · Predict both writes to Ana’s key and compare the first and switch runs. · guided
 - [W1 · ACT@LAB-01//EX-03//capture](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-03//ACT:capture//capture · Capture a working switch and a missing script with separate streams and status. · guided
@@ -396,10 +404,10 @@ Further uses may be missing.
 - [W1 · shell-versus-host](../../lectures/lecture-01/session.ncl#L94) — Mentioned · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host · Compare command lookup before and after activation and capture a missing script.
 - [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L116) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//verify-source · Compare the checkout path and SHA with the release, then show the staged tally change and excluded logs.
 - [W1 · fresh-checkout](../../lectures/lecture-01/session.ncl#L116) — Mentioned · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout · Demonstrate the clean switch and contrast the changed result with the missing file.
-- [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided
-- [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided
+- [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided · practises LVL@CMP:run-known-revision//verify-runtime/basic · level
+- [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record recovery and Docker availability separately. · guided · practises LVL@CMP:run-known-revision//activate-shell/basic · level
 - [W1 · ACT@LAB-01//EX-02//trace](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-02//ACT:trace//trace · Predict both writes to Ana’s key and compare the first and switch runs. · guided
-- [W1 · ACT@LAB-01//EX-03//capture](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-03//ACT:capture//capture · Capture a working switch and a missing script with separate streams and status. · guided · practises LVL@CMP:run-known-revision//capture-process/basic · intrinsic
+- [W1 · ACT@LAB-01//EX-03//capture](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-03//ACT:capture//capture · Capture a working switch and a missing script with separate streams and status. · guided · practises LVL@CMP:run-known-revision//capture-process/basic · level
 - [W1 · ACT@LAB-01//EX-03//compare](../plans/plan/PLAN-01/README.md#operations-and-tools) — Mentioned · OP@LAB-01//EX-03//ACT:compare//compare · Review the staged change, compare both cases and reverse the patch. · guided
 - [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L38) — Demonstrated
 - [W2 · opening-incident](../../lectures/lecture-02/session.ncl#L32) — Mentioned · OP@PLAN-02//ACT:opening-incident//opening-incident · Mark the parent, fault and branch tip on the incident timeline.

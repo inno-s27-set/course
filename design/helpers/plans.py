@@ -388,19 +388,16 @@ def export_nickel(path, contract=None):
 def load_registry(design):
     path = design / "registry.ncl"
     registry = export_nickel(path if path.is_file() else HELPERS.parent / "registry.ncl")
-    registry["levels"] = set()
-    registry["intrinsic"] = {}
+    registry["level_tools"] = {}
     tools = {term["id"] for term in registry["tools"].values()}
     for competency in registry["competencies"].values():
         for indicator in competency["indicators"].values():
-            levels = [level["id"] for level in indicator["levels"].values()]
-            registry["levels"].update(levels)
-            examples = indicator.get("examples", [])
-            if set(examples) - tools or "intrinsic" in indicator and (
-                    examples or indicator["intrinsic"] not in tools):
-                raise ValueError(f"Invalid indicator interfaces at {indicator['id']}")
-            if "intrinsic" in indicator:
-                registry["intrinsic"].update(dict.fromkeys(levels, indicator["intrinsic"]))
+            for level in indicator["levels"].values():
+                refs = level["tools"]
+                if not distinct(refs) or set(refs) - tools:
+                    raise ValueError(f"Invalid tools at {level['id']}")
+                registry["level_tools"][level["id"]] = tuple(refs)
+    registry["levels"] = set(registry["level_tools"])
     for group in ("concepts", "principles", "tools", "competencies", "examples"):
         registry[group] = {key: term["id"] for key, term in registry[group].items()}
     registry["items"] = {ref for group in ("concepts", "principles", "competencies")
@@ -747,20 +744,21 @@ class ToolClaim(NamedTuple):
 
 
 @cache
-def intrinsic_tools():
-    return load_registry(HELPERS.parent)["intrinsic"]
+def level_tools():
+    return load_registry(HELPERS.parent)["level_tools"]
 
 
 def tool_claims(op, registry=None):
-    """Yield one claim per bound performance, including evidence without a client."""
-    intrinsic = intrinsic_tools() if registry is None else registry["intrinsic"]
+    """Emit each required tool separately. Read legacy bindings for levels with empty lists."""
+    declared = level_tools() if registry is None else registry["level_tools"]
     bindings = {b["level"]: tuple(b["choices"]) for b in op.get("tools", {}).get("bindings", [])}
     for relationship in ("requires", "introduces", "practises", "assesses"):
         for level in op.get(relationship, []):
             if not level.startswith("LVL@"):
                 continue
-            if level in intrinsic:
-                yield ToolClaim(relationship, level, "intrinsic", (intrinsic[level],))
+            if declared.get(level):
+                for tool in declared[level]:
+                    yield ToolClaim(relationship, level, "level", (tool,))
             elif level in bindings:
                 choices = bindings[level]
                 kind = "one of" if len(choices) > 1 else "example" if choices else "supplied or saved"
@@ -789,7 +787,6 @@ def validate_operation_tools(op, registry):
     bindings = tools.get("bindings", [])
     available = {ref for rel in ("requires", "introduces", "practises", "assesses")
                  for ref in op.get(rel, []) if isinstance(ref, str)} & registry["levels"]
-    available.difference_update(registry["intrinsic"])
     if not isinstance(bindings, list):
         raise ValueError(f"Invalid bindings at {op['id']}")
     for binding in bindings:
@@ -797,6 +794,10 @@ def validate_operation_tools(op, registry):
                 or not isinstance(binding["level"], str) or binding["level"] not in available
                 or not distinct(binding["choices"]) or set(binding["choices"]) - known
                 or len(binding["choices"]) > 1 and set(binding["choices"]) & set(operation_tools(op))):
+            raise ValueError(f"Invalid tool binding at {op['id']}")
+        # Existing operations may still name one of the tools the level requires.
+        required = registry["level_tools"][binding["level"]]
+        if required and (len(binding["choices"]) != 1 or binding["choices"][0] not in required):
             raise ValueError(f"Invalid tool binding at {op['id']}")
         available.remove(binding["level"])
     details = tools.get("evidence", [])

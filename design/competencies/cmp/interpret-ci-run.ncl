@@ -14,14 +14,17 @@
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
         basic = {
+          tools = [],
           performance = "Use highlighted log headers to explain which run belongs to the supplied revision and event.",
           evidence = "Matching revision and trigger fields.",
         },
         intermediate = {
+          tools = [],
           performance = "From new logs, select the relevant run and explain why a similar run is irrelevant.",
           evidence = "Run identifier, revision, event and reason for excluding the alternative.",
         },
         advanced = {
+          tools = [],
           performance = "When reruns share a revision and event, distinguish attempts and explain which results can be combined.",
           evidence = "Attempt history, result provenance and any missing association.",
         },
@@ -32,14 +35,17 @@
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
         basic = {
+          tools = [],
           performance = "Follow a marked workflow path and explain the diagnostic at the failed step.",
           evidence = "Job, step and quoted diagnostic.",
         },
         intermediate = {
+          tools = [],
           performance = "For a changed workflow, follow dependencies and justify which failure blocked a downstream job.",
           evidence = "A dependency path and the failed step’s log message.",
         },
         advanced = {
+          tools = [],
           performance = "When parallel jobs fail, trace each blocking path and explain where the logs cannot establish a common cause.",
           evidence = "Distinct stopping points, diagnostics and unresolved causal links.",
         },
@@ -50,14 +56,17 @@
       expectations = { entry = "pending", minimum = "pending", target = "pending" },
       levels = {
         basic = {
+          tools = [],
           performance = "Use supplied status labels to explain why a skipped check has no result and what to do next.",
           evidence = "Passed, failed and skipped checks with a log-supported next step.",
         },
         intermediate = {
+          tools = [],
           performance = "For another run, classify each check and justify the next action from the available results.",
           evidence = "A status list, unobserved results and the log entry motivating the action.",
         },
         advanced = {
+          tools = [],
           performance = "When a partial rerun succeeds, reconcile attempts and explain which checks still need execution.",
           evidence = "Per-attempt outcomes, remaining gaps and a justified rerun scope.",
         },

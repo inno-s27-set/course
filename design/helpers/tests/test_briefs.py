@@ -40,7 +40,8 @@ class BriefTests(unittest.TestCase):
         data = load_competencies()
         uses, unknown = coverage(plan, data["checks"]["persistence"], inventory())
         self.assertFalse(unknown)
-        self.assertEqual({u.tool for u in uses if u.category == "Practised"}, {"TOOL@TOPIC:containers/storage//docker-compose"})
+        self.assertEqual({u.tool for u in uses if u.category == "Practised"},
+                         {"TOOL@TOPIC:containers/storage//docker-compose", "TOOL@TOPIC:containers/storage//docker"})
         self.assertTrue(any(u.tool == "TOOL@TOPIC:networking//curl" and u.category == "Mentioned" for u in uses))
         self.assertFalse(any(u.tool in ("TOOL@TOPIC:database//psql", "TOOL@TOPIC:database//pgadmin") for u in uses))
         counts, _ = coverage(self.plan, data["pilot"], inventory())
@@ -88,6 +89,7 @@ class BriefTests(unittest.TestCase):
             copytree(HELPERS.parent / "plans", root / "plans")
             (root / "registry.ncl").symlink_to(HELPERS.parent / "registry.ncl")
             (root / "contracts.ncl").symlink_to(HELPERS.parent / "contracts.ncl")
+            (root / "catalog-contracts.ncl").symlink_to(HELPERS.parent / "catalog-contracts.ncl")
             (root / "registry-ids.ncl").symlink_to(HELPERS.parent / "registry-ids.ncl")
             (root.parent / "lectures").symlink_to(HELPERS.parents[1] / "lectures")
             (root.parent / "wiki").symlink_to(HELPERS.parents[1] / "wiki")

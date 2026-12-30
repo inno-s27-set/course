@@ -27,14 +27,17 @@ These proposals do not change grading rules.
   Use a marked loop to explain which update sets the final count.
   **Evidence.**
   A source line and the iteration that makes it decisive.
+  **Tools.** None
 - **Intermediate.**
   For a changed input, select the controlling branch or update and explain why it runs.
   **Evidence.**
   A branch condition, its value and the operation reached.
+  **Tools.** None
 - **Advanced.**
   When several updates overwrite each other, trace which one survives and explain when another would prevail.
   **Evidence.**
   Ordered writes, the surviving value and a condition that changes the decisive write.
+  **Tools.** None
 
 ### Predict values around an operation (`predict-values`)
 
@@ -44,14 +47,17 @@ These proposals do not change grading rules.
   Complete a supplied trace row and explain the change.
   **Evidence.**
   The value immediately before and after the marked operation and the arithmetic or rule used.
+  **Tools.** None
 - **Intermediate.**
   For a different input, choose the relevant iteration and justify the before and after values.
   **Evidence.**
   An identified iteration and a pair of predicted values derived from the source.
+  **Tools.** None
 - **Advanced.**
   When two names refer to the same collection, adapt the trace and explain which predictions depend on sharing.
   **Evidence.**
   Predicted values through both names before and after mutation and the effect of separate copies.
+  **Tools.** None
 
 ### Explain prediction differences using execution (`check-execution`)
 
@@ -61,11 +67,14 @@ These proposals do not change grading rules.
   Run the supplied example and explain how the marked line accounts for the observed value.
   **Evidence.**
   Predicted and actual values linked to a source expression.
+  **Tools.** None
 - **Intermediate.**
   For a changed case, choose where to inspect execution and explain agreement or the first mismatch.
   **Evidence.**
   A matched observation, prediction and source-based explanation.
+  **Tools.** None
 - **Advanced.**
   When the final result hides an earlier mismatch, compare intermediate steps and explain where the trace ceases to establish agreement.
   **Evidence.**
   The earliest divergent step, its source operation and the limits of the final output.
+  **Tools.** None

@@ -1,22 +1,18 @@
-let Text = std.string.Matches "\\S" in
-let Title = std.contract.Sequence [Text, std.string.Matches "^[^\\r\\n]+$"] in
-let Choice = fun choices => std.contract.from_predicate (fun x => std.array.elem x choices) in
-let Unique = std.contract.from_predicate (fun xs => xs == std.array.dedup xs) in
-let Strings = std.contract.Sequence [ Array Text, Unique] in
-let Segment = "[a-z][a-z0-9]*(-[a-z0-9]+)*" in
-let TopicPath = "%{Segment}(/%{Segment})*" in
-let ItemPattern = "^(((CONCEPT|PRIN)@TOPIC:%{TopicPath}//%{Segment})|CMP:%{Segment})$" in
-# Registry terms carry metadata. Keep references as IDs in exported plans and labs.
-let Reference = fun pattern =>
-  std.contract.custom (fun label value =>
-    let id = if std.is_record value then value.id else value in
-    std.contract.check (std.string.Matches pattern) label id
-  )
-in
-let ItemId = Reference ItemPattern in
-let CompetencyId = std.string.Matches "^CMP:%{Segment}$" in
-let ToolId = Reference "^TOOL@TOPIC:%{TopicPath}//%{Segment}$" in
-let LocalId = std.string.Matches "^%{Segment}$" in
+let catalog = import "catalog-contracts.ncl" in
+let Text = catalog.text in
+let Title = catalog.title in
+let Choice = catalog.choice in
+let Unique = catalog.unique in
+let Strings = catalog.strings in
+let LocalId = catalog.key in
+let CompetencyId = catalog.competency-id in
+let ToolId = catalog.tool-id in
+let ItemId = catalog.item-id in
+let Order = catalog.order in
+let Segment = catalog.segment in
+let TopicPath = catalog.topic-path in
+let ItemPattern = catalog.item-pattern in
+let Reference = catalog.reference in
 let Scope = "(PLAN-[0-9]{2}|LAB-[0-9]{2}//EX-[0-9]{2})//" in
 let ActivityOperationId = std.string.Matches "^(%{Segment}|OP@%{Scope}ACT:%{Segment}//%{Segment})$" in
 let OperationId = std.string.Matches "^(%{Segment}|OP@%{Scope}ACT:%{Segment}//%{Segment}|OP@(LAB-[0-9]{2}//EX-[0-9]{2}|QUIZ-[0-9]{2})//CHECK:%{Segment}//%{Segment})$" in
@@ -39,14 +35,6 @@ let Sections =
 in
 let LevelPattern = "^LVL@CMP:%{Segment}//%{Segment}/(basic|intermediate|advanced)$" in
 let LevelRef = Reference LevelPattern in
-# Compare the sorted order with the unique record fields. This also rejects duplicates.
-let Order = fun entries =>
-  std.contract.Sequence [
-    Array LocalId,
-    std.array.NonEmpty,
-    std.contract.from_predicate (fun xs => std.array.sort std.string.compare xs == std.record.fields entries),
-  ]
-in
 let Ordered = fun order entries =>
   std.array.map (fun name => entries."%{name}") (order | Order entries)
 in
@@ -415,8 +403,8 @@ in
   unique = Unique,
   strings = Strings,
   key = LocalId,
-  key-fields = std.record.FieldsMatch "^%{Segment}$",
-  status = Choice ["current", "proposed", "retired"],
+  key-fields = catalog.key-fields,
+  status = catalog.status,
   lab-id = std.string.Matches "^LAB-[0-9]{2}$",
   lab-exercise-id = std.string.Matches "^EX-[0-9]{2}$",
   # An exercise `id` is its local EX-NN key or the full EX@ identity.

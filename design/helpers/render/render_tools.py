@@ -251,6 +251,7 @@ def render(plans, data, root=None):
     notice = generated_notice("render_tools.py",
                               "design/plans/plan/PLAN-*/plan.ncl",
                               "design/curriculum/competencies.ncl",
+                              "design/competencies/cmp/*.ncl",
                               "wiki/wiki.ncl")
     lines = [
         notice, "", "# Planned tool exposure", "",
@@ -258,6 +259,7 @@ def render(plans, data, root=None):
         "First recorded lists the earliest evidence available, even when earlier weeks are unknown.",
         "New interfaces counts distinct first exposures only when earlier coverage is complete.",
         "Reuse requires a positive record in an earlier week.",
+        "Each level contributes every tool it declares. Legacy client bindings still appear for levels with empty lists.",
         "Individual practical checks sample students. They do not establish use by everyone.", "",
         "## Weekly summary", "",
         "| " + " | ".join(columns) + " |", "|" + " --- |" * len(columns), *weekly, "",

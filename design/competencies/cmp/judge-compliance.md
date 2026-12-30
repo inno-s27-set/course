@@ -27,14 +27,17 @@ These proposals do not change grading rules.
   Use a marked threshold to explain what to measure and predict an acceptable reading before the run.
   **Evidence.**
   A metric, unit and acceptable range recorded in advance.
+  **Tools.** None
 - **Intermediate.**
   For a changed scenario, select the observation for each supplied criterion and justify its expected value before execution.
   **Evidence.**
   A measurement plan linking conditions and metrics to predicted limits.
+  **Tools.** None
 - **Advanced.**
   When timing boundaries are ambiguous, compare interpretations and explain which predictions depend on clarification.
   **Evidence.**
   Alternative start and stop points, predicted ranges and the unresolved definition.
+  **Tools.** None
 
 ### Judge each criterion from a run (`judge-observations`)
 
@@ -44,14 +47,17 @@ These proposals do not change grading rules.
   Complete a supplied results table and explain the verdict against each threshold.
   **Evidence.**
   Conditions, expected and actual values and a verdict per row.
+  **Tools.** None
 - **Intermediate.**
   For a different run, select relevant observations and justify each verdict, including any unresolved criterion.
   **Evidence.**
   A per-criterion comparison tied to the starting state with missing measurements flagged.
+  **Tools.** None
 - **Advanced.**
   When repeated observations conflict, apply the supplied aggregation rule and explain which judgments it cannot settle.
   **Evidence.**
   Individual readings, aggregation and qualified verdicts with remaining gaps.
+  **Tools.** None
 
 ### Decide whether to leave the system unchanged (`bound-decision`)
 
@@ -61,11 +67,14 @@ These proposals do not change grading rules.
   Given a passing run, explain why it supports keeping the system under those conditions.
   **Evidence.**
   A recommendation tied to the tested fixture and criteria.
+  **Tools.** None
 - **Intermediate.**
   For a changed case, justify keeping, changing or deferring a decision using the criterion verdicts.
   **Evidence.**
   A recommendation, decisive observations and the range of conditions examined.
+  **Tools.** None
 - **Advanced.**
   When results vary by workload, separate supported decisions and explain where further evidence is needed.
   **Evidence.**
   Workload-specific recommendations and an explicit untested range.
+  **Tools.** None

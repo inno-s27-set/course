@@ -17,8 +17,7 @@ class CompetencyTests(unittest.TestCase):
         (root / "wiki").symlink_to(HELPERS.parents[1] / "wiki")
         self.design = root / "design"
         self.design.mkdir()
-        copy(HELPERS.parent / "contracts.ncl", self.design)
-        copy(HELPERS.parent / "registry-ids.ncl", self.design)
+        copy(HELPERS.parent / "catalog-contracts.ncl", self.design)
         (self.design / "curriculum").mkdir()
         copy(HELPERS.parent / "curriculum/expectations.md", self.design / "curriculum")
         folder = copytree(HELPERS.parent / "competencies", self.design / "competencies")
@@ -170,11 +169,38 @@ class CompetencyTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "diagnose-discrepancy.ncl"):
                     export_nickel(source)
 
+    def test_level_tools(self):
+        source = self.source.with_name("run-known-revision.ncl")
+        record = export_nickel(source)["indicators"]
+        runtime = record["verify-runtime"]["levels"]
+        python = "TOOL@TOPIC:python//python-interpreter"
+        shell = "TOOL@TOPIC:shell//terminal-and-shell"
+        self.assertEqual(runtime["basic"]["tools"], [shell, python])
+        self.assertEqual(runtime["intermediate"]["tools"], [python])
+        self.assertEqual(record["judge-readiness"]["levels"]["basic"]["tools"], [])
+        page = source.with_suffix(".md").read_text()
+        self.assertIn(f"**Tools.** `{shell}`, `{python}`", page)
+        self.assertIn("**Tools.** None", page)
+
+    def test_invalid_level_tools(self):
+        original = 'let topics = (import "../../../wiki/registry.ncl").topics in\n' + self.source.read_text()
+        for field in ("", 'tools = ["TOOL@TOPIC:database//psql"],',
+                      "tools = [topics.database.tools.psql.id],",
+                      "tools = [topics.shell.concepts.standard-streams],",
+                      "tools = [topics.database.tools.psql, topics.database.tools.psql & { extra = true }],",
+                      "tools = { required = [topics.database.tools.psql] },",
+                      "tools = [[topics.database.tools.psql, topics.database.tools.pgadmin]],",
+                      'tools = [{ kind = "tool", id = "TOOL@TOPIC:database//unknown" }],'):
+            with self.subTest(field=field):
+                self.source.write_text(original.replace("tools = [],", field, 1))
+                with self.assertRaises(ValueError):
+                    export_nickel(self.source)
+
     def test_indicator_contract(self):
         original = self.source.read_text()
         before, after = original.index("  description"), original.index("} | (import")
         rationale = original[original.index("  rationale"):original.index("  indicators-order")]
-        levels = {name: f'performance = "Act at {name}", evidence = "Result"'
+        levels = {name: f'tools = [], performance = "Act at {name}", evidence = "Result"'
                   for name in ("basic", "intermediate", "advanced")}
 
         def indicator(levels):
@@ -210,8 +236,9 @@ class CompetencyTests(unittest.TestCase):
             overview.replace('action = "Choose a check", ', ""),
             overview.replace("Choose a check", " "),
             overview.replace("Act at advanced", "Act at basic"),
-            overview.replace(item, item + ', intrinsic = "TOOL@TOPIC:database//unknown"'),
-            overview.replace(item, item + ', examples = ["TOOL@TOPIC:database//unknown"]'),
+            overview.replace(item, item + ', tools = []'),
+            overview.replace(item, item + ', intrinsic = "TOOL@TOPIC:database//psql"'),
+            overview.replace(item, item + ', examples = ["TOOL@TOPIC:database//pgadmin"]'),
             overview.replace(item, item + ', intrinsic = "TOOL@TOPIC:database//psql", '
                              'examples = ["TOOL@TOPIC:database//pgadmin"]'),
             overview.replace(item, item + ', support = "Hint"'),
@@ -222,7 +249,7 @@ class CompetencyTests(unittest.TestCase):
             invalid.append(overview.replace(item, indicator(missing)))
             for fields in ('performance = "Act"', 'evidence = "Result"',
                            'performance = " ", evidence = "Result"', 'performance = "Act", evidence = " "'):
-                invalid.append(overview.replace(item, indicator({**levels, name: fields})))
+                invalid.append(overview.replace(item, indicator({**levels, name: "tools = [], " + fields})))
         for candidate in invalid:
             with self.subTest(overview=candidate):
                 self.source.write_text(source(candidate))

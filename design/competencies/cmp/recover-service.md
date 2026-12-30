@@ -28,14 +28,17 @@ These proposals do not change grading rules.
   Use the supplied probes to explain what must be preserved before intervention.
   **Evidence.**
   The symptom, service status, database uptime and a saved vote’s identity and value.
+  **Tools.** None
 - **Intermediate.**
   For a different failure, choose a distinctive vote and justify the baseline observations needed to detect disruption.
   **Evidence.**
   Pre-recovery request result, service status, uptime and a uniquely identified vote with its value.
+  **Tools.** None
 - **Advanced.**
   When status probes disagree, align observations in time and explain which continuity claims the baseline can support.
   **Evidence.**
   Timed symptoms, status readings, database uptime, a vote reference and any baseline gaps.
+  **Tools.** None
 
 ### Limit recovery to the affected service (`isolate-restart`)
 
@@ -45,14 +48,17 @@ These proposals do not change grading rules.
   Use a marked service map to explain and perform the supplied single-service restart.
   **Evidence.**
   The chosen service, restart operation and unaffected dependency.
+  **Tools.** None
 - **Intermediate.**
   For a changed symptom, use status evidence to select and restart only the affected service and justify the scope.
   **Evidence.**
   Probe results, the targeted operation and a reason to leave the database running.
+  **Tools.** None
 - **Advanced.**
   When multiple services appear unhealthy, separate dependent symptoms and explain when to defer a restart.
   **Evidence.**
   A bounded intervention or deferral supported by dependency evidence and unresolved risks.
+  **Tools.** None
 
 ### Verify recovery and state continuity (`verify-recovery`)
 
@@ -62,49 +68,54 @@ These proposals do not change grading rules.
   Follow the replay checklist and explain how each observation compares with the baseline.
   **Evidence.**
   Request result, database uptime comparison and the same vote by identity and value.
+  **Tools.** None
 - **Intermediate.**
   After a different restart, choose and justify checks for restored behavior, uninterrupted database service and retained data.
   **Evidence.**
   A successful or failed replay, elapsed time versus uptime and a matched vote lookup.
+  **Tools.** None
 - **Advanced.**
   When the request succeeds despite a reset uptime, reconcile the checks and explain what survived and what cannot be claimed.
   **Evidence.**
   Separate verdicts for availability, database continuity and vote preservation with evidence for each.
+  **Tools.** None
 
 ### Restart or recreate the selected container and verify its lifecycle (`change-container`)
 
-**Example interfaces** TOOL@TOPIC:containers/storage//docker-compose
-
 **Entry** Pending · **Minimum** Pending · **Target** Pending
 
 - **Basic.**
-  Follow the specified operation and explain whether it replaced the instance.
+  Run the supplied Docker Compose operation for one service and explain whether it restarted or replaced the container.
   **Evidence.**
-  Show both services’ IDs and start times before and after.
+  Show the command and compare both services’ IDs and start times before and after. Distinguish a new start time on the same ID from a new ID.
+  **Tools.** `TOOL@TOPIC:containers/storage//docker-compose`
 - **Intermediate.**
-  Choose an operation for a changed configuration.
+  Choose and run a Docker Compose restart or recreation for a changed setting.
   **Evidence.**
   Justify it with the effective setting, identity transition and unaffected service’s start time.
+  **Tools.** `TOOL@TOPIC:containers/storage//docker-compose`
 - **Advanced.**
-  Investigate unexpected dependency restarts.
+  Adapt the Docker Compose command to limit unexpected dependency restarts and verify its effect.
   **Evidence.**
-  Reconstruct affected instances from timestamps, events and IDs and identify gaps in continuity evidence.
+  Show the revised command. Reconstruct affected instances from timestamps, events and IDs and identify gaps in continuity evidence.
+  **Tools.** `TOOL@TOPIC:containers/storage//docker-compose`
 
 ### Identify the live storage backing a service’s write path (`inspect-mount`)
 
-**Example interfaces** TOOL@TOPIC:containers/storage//docker-compose
-
 **Entry** Pending · **Minimum** Pending · **Target** Pending
 
 - **Basic.**
-  Inspect the supplied instance and explain whether its mount covers the write path.
+  Run the supplied inspection, match the service in docker compose ps to the live docker inspect readings and explain whether its mount covers the write path.
   **Evidence.**
-  Show instance ID, source, destination and write directory.
+  Show the service-to-ID lookup and the live mount source and destination alongside the write directory.
+  **Tools.** `TOOL@TOPIC:containers/storage//docker-compose`, `TOOL@TOPIC:containers/storage//docker`
 - **Intermediate.**
-  Choose among mounts after a source change.
+  After a source change, resolve the current container in Docker Compose and use docker inspect to identify which mount receives writes.
   **Evidence.**
   Justify the active store with resolved paths, the live source and a keyed readback.
+  **Tools.** `TOOL@TOPIC:containers/storage//docker-compose`, `TOOL@TOPIC:containers/storage//docker`
 - **Advanced.**
-  Reconcile conflicting declarations and live mounts across replacements.
+  Reconcile the effective Docker Compose configuration with docker inspect readings across replacements.
   **Evidence.**
   Align source history with instance IDs and readbacks and explain which missing data may still exist elsewhere.
+  **Tools.** `TOOL@TOPIC:containers/storage//docker-compose`, `TOOL@TOPIC:containers/storage//docker`
