@@ -1,6 +1,6 @@
 """Exercise CMP contracts, page generation and catalogue drift detection."""
 from pathlib import Path
-from shutil import copy, copytree
+from shutil import copy, copytree, rmtree
 from tempfile import TemporaryDirectory
 from textwrap import indent
 import unittest
@@ -10,13 +10,16 @@ from render.render_competency_records import HELPERS, generate
 
 
 class CompetencyTests(unittest.TestCase):
-    def setUp(self):
-        directory = TemporaryDirectory()
-        self.addCleanup(directory.cleanup)
-        root = Path(directory.name)
+    @classmethod
+    def setUpClass(cls):
+        root = Path(cls.enterClassContext(TemporaryDirectory()))
         (root / "wiki").symlink_to(HELPERS.parents[1] / "wiki")
-        self.design = root / "design"
+        cls.design = root / "design"
+
+    def setUp(self):
+        # Keep the export path stable, but replace the writable tree for each test.
         self.design.mkdir()
+        self.addCleanup(rmtree, self.design)
         copy(HELPERS.parent / "catalog-contracts.ncl", self.design)
         (self.design / "curriculum").mkdir()
         copy(HELPERS.parent / "curriculum/expectations.md", self.design / "curriculum")
@@ -24,6 +27,17 @@ class CompetencyTests(unittest.TestCase):
         self.guide = folder / "README.md"
         self.source = folder / "cmp/reproduce-discrepancy.ncl"
         self.page = self.source.with_suffix(".md")
+
+    def test_checkout_isolation(self):
+        original = export_nickel(self.source)
+        self.source.write_text(self.source.read_text().replace("Reproduce a discrepancy", "Replay a case"))
+        self.assertEqual(export_nickel(self.source)["title"], "Replay a case")
+        self.page.unlink()
+
+        self.doCleanups()
+        self.setUp()
+        self.assertEqual(export_nickel(self.source), original)
+        self.assertIn("Reproduce a discrepancy", self.page.read_text())
 
     def test_regenerate_and_check(self):
         generate(self.design, check=True)
@@ -38,9 +52,11 @@ class CompetencyTests(unittest.TestCase):
         generate(self.design)
         self.assertIn("CMP:reproduce-discrepancy · Replay a case", self.page.read_text())
         self.assertIn("Replay a case", self.guide.read_text())
-        self.guide.write_text(self.guide.read_text().replace("Replay a case", "Stale title"))
+        stale = self.guide.read_text().replace("Replay a case", "Stale title")
+        self.guide.write_text(stale)
         with self.assertRaisesRegex(ValueError, "Stale .*README.md"):
             generate(self.design, check=True)
+        self.assertEqual(self.guide.read_text(), stale)
 
     def test_invalid_fields(self):
         original = self.source.read_text()
@@ -111,6 +127,7 @@ class CompetencyTests(unittest.TestCase):
         overview.write_text(old)
         with self.assertRaisesRegex(ValueError, "Stale .*expectations.md"):
             generate(self.design, check=True)
+        self.assertEqual(overview.read_text(), old)
 
     def test_expectation_contract(self):
         source = self.source.with_name("diagnose-discrepancy.ncl")

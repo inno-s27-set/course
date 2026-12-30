@@ -2,7 +2,7 @@
 id: doc-28
 title: Pytest bottlenecks after fixture reuse and instructor view changes
 created_date: '2026-12-30T19:20:05Z'
-updated_date: '2026-12-30T19:31:33Z'
+updated_date: '2026-12-30T19:34:47Z'
 labels:
   - performance
   - testing
@@ -87,3 +87,16 @@ On 2026-12-30, three fresh processes per version ran the same 14 tests and nine 
 Use `.venv/bin/python` from the root and the evaluator wrapper described in doc-27. Count each `nickel.run` including errors, grouping entries by the last two components of the resolved path in `export_nickel`. Sum the entries under `cmp/` for competency records. Time `pytest.main(["-q", "design/helpers/tests/test_registry.py", "-k", "not registry_edits_are_isolated"])` with `time.perf_counter`.
 
 The class recreates a writable copy of its template at the same path for each test. Existing export fingerprints recheck the source and its imports. The two remaining design registry evaluations cover the original and the edited wiki title. The new regression warmed the original export, replaced the registry with a local import, observed both values of a same-size import edit and verified a clean checkout. Including this regression, one module run passed 15 tests and nine subtests in 12.161 s with 137 calls.
+
+## TASK-318 competency record checkouts
+
+Three fresh processes per version ran the same 17 tests and 63 subtests on 2026-12-30. All passed. Each version had identical counts across runs.
+
+| Fixture | Unchanged records | Edited or renamed records | All Nickel calls | Module wall times (s) | Median (s) |
+| --- | ---: | ---: | ---: | --- | ---: |
+| Fresh paths at `9061f7f` | 217 | 76 | 293 | 12.628, 14.597, 14.986 | 14.597 |
+| Stable path with TASK-318 | 22 | 76 | 98 | 4.356, 4.483, 5.797 | 4.483 |
+
+From the root, use `.venv/bin/python` and the doc-27 wrapper around `nickel.run`. Before timing, read `design/competencies/cmp/*.ncl` into a mapping from filename to bytes. Count each call before evaluation, including failures. Classify the resolved entry from `export_nickel` as unchanged when its filename and bytes match that mapping. Time `pytest.main(["-q", "design/helpers/tests/test_competency_records.py", "-k", "not checkout_isolation"])` with `time.perf_counter`.
+
+Each method recreates the writable design tree at the same class-local path. The existing cache checks sources and imports. All 18 tests including the new isolation regression passed individually and together with 63 subtests. Editing a source and deleting its page left both intact in the next checkout. Check mode detected drift and preserved stale pages, the index and the expectations table.
