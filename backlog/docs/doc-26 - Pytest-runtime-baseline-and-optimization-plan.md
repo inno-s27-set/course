@@ -2,6 +2,7 @@
 id: doc-26
 title: Pytest runtime baseline and optimization plan
 created_date: '2026-12-30T14:06:32Z'
+updated_date: '2026-12-30T15:40:50Z'
 labels:
   - performance
   - testing
@@ -58,3 +59,62 @@ Sum JUnit testcase times by module and use elapsed wall time for the overall com
 Repeat comparable runs on the same machine and report the median, run count, revision, memory observations and test outcomes.
 Check affected tests alone and together to catch shared state.
 Keep coverage and validation behavior intact.
+
+## Nickel reuse across checkouts (TASK-307)
+
+**Keep the current path boundary.** The remaining cost justifies more work on weekly plan fixtures.
+For tests that edit sources, consider reusing only weeks whose inputs the fixture can guarantee are unchanged.
+Preserve fresh evaluation for affected weeks and return independent copies.
+A general cache shared across checkouts would need to distinguish which import resolves to which target, including contract paths and lab qualification.
+
+### Serial profile
+
+One instrumented serial root run at `2d51faf` took 244.69 s on 2026-12-30.
+All 550 tests and 734 subtests passed.
+Of 1,548 evaluator calls from `export_nickel` (167.63 s), 1,103 succeeded (136.15 s) and 445 raised errors (31.48 s).
+The successful calls formed 408 groups with no output discrepancies.
+Across 104 groups, **694 cross-checkout repeats cost 88.55 s**, an optimistic ceiling of 36.2% of this run for the proposed grouping.
+One further repeat used the same path and was excluded.
+This is a single profile. No speedup was measured.
+
+| Repeated entry | Calls | Evaluator seconds |
+| --- | ---: | ---: |
+| `plan.ncl` | 120 | 47.66 |
+| `registry.ncl` | 26 | 9.29 |
+| `exercise.ncl` | 64 | 6.75 |
+| `lab.ncl` | 28 | 4.21 |
+| Other | 456 | 20.65 |
+
+To reproduce the estimate, wrap `nickel.run` before invoking `pytest.main(["-q"])` under `uv run --frozen python`.
+For calls from `plans.export_nickel`, time only the evaluator with `perf_counter`.
+On success, record the lab ID, ordered source paths (entry, optional contract and schedule), the existing fingerprint and a SHA-256 digest of the raw JSON.
+Strip the repository root or temporary directory prefix (through the individual test directory for pytest fixtures).
+Group by lab ID, ordered paths and sorted pairs of normalized dependency path and content digest, ignoring timestamps.
+Compare each later result with the first from its group and sum evaluation time only for identical output at a different entry path.
+This retrospective estimate excludes errors and retains the first evaluation.
+It assumes free lookup and validation. JSON decoding, copying and other pytest work are outside the timed calls.
+
+Peak process RSS was 7.17 GiB.
+Repeated outputs accounted for 14.11 MiB of 17.97 MiB of raw JSON.
+These sizes exclude Python object overhead and cannot explain how much RSS would be recovered.
+The 408 distinct keys alone occupied 1.54 MiB serialized with Python’s default JSON formatting and hexadecimal hashes.
+Adding a second unbounded index would retain extra keys and potentially keep decoded values alive.
+Replacing the existing index could reduce duplicate values, but source metadata would still grow with distinct paths.
+
+### Correctness probes
+
+In temporary trees, compare the current cache and a simulated shared key with a fresh `export_nickel` call using `source_fingerprint` patched to return `None`.
+Only successful exports populate the simulated cache.
+
+| Probe | Observed result |
+| --- | --- |
+| Copy a main file importing `sub/mid.ncl`, which imports `leaf.ncl` | All returned 1. Changing the copied middle file returned 2. Restoring it and editing the leaf returned 333. |
+| Retarget the leaf symlink | All changed from 4 to 5. |
+| Apply `Number`, then replace it with `String` at the same contract path | All accepted the number and then rejected it, including in a copied tree. |
+| Export `[import "left.ncl", import "right.ncl"]` with links to files containing 8 and 9, then reverse the links in a second checkout | Fresh and current results were `[9, 8]`. The shared key returned `[8, 9]` because the set of resolved files and hashes stayed identical. |
+| Reverse both links in the original checkout | The current cache also returned stale `[8, 9]` there. |
+| Rewrite the leaf from 1 to 7 and restore its nanosecond mtime | Both caches returned 1. Fresh evaluation returned 7. The source cache trusts size and mtime. |
+
+The last two cases are existing invalidation gaps.
+A future implementation should test these against fresh evaluation and preserve the spelling of contract imports that Nickel uses for identity.
+A static import scan alone cannot prove equivalence.
