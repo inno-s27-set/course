@@ -3,7 +3,7 @@
 Each [weekly plan](../../plans/README.md) declares [assumptions and expected outcomes](../../helpers/README.md#weekly-intent).
 Reference [background claims](../../assumptions/coverage.ncl) by key in `inputs.assumed.background`.
 The [instructor report](../../views/preparation.md) shows each claim with its scope and source.
-The [student revision guide](../../revision.md) uses public teaching opportunities only.
+The [student revision guide](../../../students/revision.md) uses public teaching opportunities only.
 Keep observations with the evidence that identifies who performed which action and with what support.
 
 The [prerequisite graph](../prerequisites.ncl) collects shared requirements from wiki terms and SET requirements from [competency expectations](../competencies.ncl).

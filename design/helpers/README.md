@@ -1214,7 +1214,7 @@ uv run python -B design/helpers/render/render_revision.py --check
 ```
 
 Each check compares the formatted result with the saved page without writing it.
-A missing or stale assessment view, preparation view or [student revision table](../revision.md) fails its check.
+A missing or stale assessment view, preparation view or [student revision table](../../students/revision.md) fails its check.
 Invalid references such as a nonexistent lab operation fail analysis.
 Curriculum findings remain advisory.
 

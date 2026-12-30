@@ -123,7 +123,7 @@ The migration still needs the following information.
 ## Reproduce the baseline
 
 Use the pinned commit above in a separate instructor checkout with its pinned labs and lectures.
-The committed [coverage](https://github.com/inno-s27-set/course/blob/c02bcdba065400927b3560a2c6009ebcd8e53efd/design/coverage.md) and [revision](../../revision.md) pages at that revision preserve the exact rows, prompt text, source links and ordering.
+The committed [coverage](https://github.com/inno-s27-set/course/blob/c02bcdba065400927b3560a2c6009ebcd8e53efd/design/coverage.md) and [revision](https://github.com/inno-s27-set/course/blob/c02bcdba065400927b3560a2c6009ebcd8e53efd/design/revision.md) pages at that revision preserve the exact rows, prompt text, source links and ordering.
 From the repository root, run the following with the [design environment](../../helpers/README.md).
 Keep the exported files local because they include instructor evidence.
 

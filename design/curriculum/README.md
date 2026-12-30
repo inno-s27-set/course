@@ -6,7 +6,7 @@ The instructor gradually withdraws diagnostic hints while keeping routine setup 
 
 Follow the [instructor findings](../views/README.md) to review gaps across weeks.
 Use the [editing guide](../helpers/README.md#edit-a-teaching-plan) and [validation questions](../checks.md) when revising a plan.
-Students can use [quiz revision](../revision.md) to revisit weekly material.
+Students can use [quiz revision](../../students/revision.md) to revisit weekly material.
 
 ## Where to make a decision
 

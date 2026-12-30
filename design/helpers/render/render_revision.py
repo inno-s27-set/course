@@ -11,7 +11,7 @@ from format_views import format_page
 from plans import CURRICULUM, generated_notice, operation_slug, qualify_activity
 from render.render_scope import catalogue_link
 
-OUTPUT = CURRICULUM.parent / "revision.md"
+OUTPUT = CURRICULUM.parents[1] / "students/revision.md"
 ROLES = {
     "introduce": "Recall the meaning and purpose",
     "demonstrate": "Trace the demonstrated steps",
@@ -25,7 +25,8 @@ def cell(value):
 
 def material(item):
     folder = "competencies/cmp" if item.startswith("CMP:") else "wiki"
-    return catalogue_link(item, folder, "").replace(f"[{item} · ", "[", 1)
+    prefix = "../design/" if item.startswith(("CMP:", "LVL@")) else ""
+    return catalogue_link(item, folder, prefix).replace(f"[{item} · ", "[", 1)
 
 
 def teaching_rows(plan, events):
@@ -65,8 +66,8 @@ def render(course):
              "Within the 30 minutes for quiz preparation, include earlier weeks when listed.",
              "Try explaining how a change in the input would affect your observations.",
              "These are revision prompts. No particular topic or question is guaranteed.",
-             "See the [quiz guide](assessment/assessment.md#quiz-weights) and "
-             "[worked practice question](assessment/assessment.md#practice-example-for-session-8).", ""]
+             "See the [quiz guide](quizzes.md) and "
+             "[worked practice question](quizzes.md#practice-example-for-session-8).", ""]
     for plan in plans:
         week = plan["week"]
         lines.extend([f"## Week {week}", ""])

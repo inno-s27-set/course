@@ -147,4 +147,4 @@ Restoring just that citation in memory reproduced every evidence fingerprint at 
 Only the rendered report fingerprint then differed because it now covers the schedule and current progression view.
 The [schedule](../../views/schedule.md#linked-teaching-minutes) preserves 940 linked minutes.
 The [policy](../../assessment/assessment.md) changed only the destinations of its Week 7 links.
-The [student revision page](../../revision.md) was unchanged.
+The [student revision page](../../../students/revision.md) was unchanged.

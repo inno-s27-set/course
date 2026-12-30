@@ -2,7 +2,7 @@
 
 Start with [instructor findings](views/README.md) to decide what needs attention across weeks.
 Use [curriculum intent](curriculum/README.md) to set targets and [weekly plans](plans/README.md) to teach them.
-Consult [assessment policy](assessment/assessment.md) for passing rules and [student revision](revision.md) for quiz preparation.
+Consult [assessment policy](assessment/assessment.md) for passing rules and [student revision](../students/revision.md) for quiz preparation.
 
 [Lecture Polls](course-decisions/cdr/evaluate-lecture-polls.md#teaching-project) is the proposed teaching application for SET.
 See [what still needs checking](checks.md) before scheduling student sessions.
@@ -22,7 +22,7 @@ Trace [topic coverage by week](views/explorer.html) from individual items to act
 Check [what each assessment can establish about individual work](views/assessment.md).
 Review [preparation before use](views/preparation.md) against [weekly plans](plans/README.md) and [weekly evidence](curriculum/reviews/README.md).
 See the [weekly evidence comparison](curriculum/reviews/inventory.md#results-after-migration) for the changes to both reports.
-Revisit [weekly material and actions](revision.md) during quiz preparation.
+Revisit [weekly material and actions](../students/revision.md) during quiz preparation.
 See the [Week 7 pilot decisions](curriculum/week-7.md) for the scheduled exercises and remaining gaps.
 Check [exercise prerequisites](views/preparation.md) against earlier teaching and sampled checks.
 Use the [shared Nickel registry](helpers/README.md#shared-nickel-registry) to reference catalog records from lectures and labs.

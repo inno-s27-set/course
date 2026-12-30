@@ -17,7 +17,7 @@ def rows(name):
 def test_all_entry_points_reach_the_same_guides():
     destinations = {
         VIEWS / "README.md", DESIGN / "plans/README.md", DESIGN / "curriculum/README.md",
-        DESIGN / "assessment/assessment.md", DESIGN / "revision.md",
+        DESIGN / "assessment/assessment.md", DESIGN.parent / "students/revision.md",
         DESIGN / "helpers/README.md", DESIGN / "checks.md",
     }
     for page in [DESIGN.parent / "README.md", DESIGN / "README.md",

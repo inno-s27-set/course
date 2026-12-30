@@ -14,7 +14,7 @@ Open a week for its overview, activities and evidence.
 Use the brief for setup and verification.
 Check [weekly readiness](../views/readiness.md) and the [validation questions](../checks.md) before teaching.
 Use the [instructor findings](../views/README.md) to compare delivery with [curriculum intent](../curriculum/README.md).
-Consult [assessment policy](../assessment/assessment.md) for passing rules and [student revision](../revision.md) for quiz preparation.
+Consult [assessment policy](../assessment/assessment.md) for passing rules and [student revision](../../students/revision.md) for quiz preparation.
 
 Edit lectures in their sessions and lab activities and checks in the [lab specifications](../labs/README.md#lab-owned-nickel-specifications).
 See the [teaching plan editing guide](../helpers/README.md#edit-a-teaching-plan).

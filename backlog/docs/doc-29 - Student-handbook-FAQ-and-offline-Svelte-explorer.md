@@ -2,7 +2,7 @@
 id: doc-29
 title: Student handbook, FAQ and offline Svelte explorer
 created_date: '2026-12-30T21:50:06Z'
-updated_date: '2026-12-30T21:53:19Z'
+updated_date: '2026-12-30T22:15:25Z'
 labels:
   - students
   - student-views
@@ -44,7 +44,7 @@ Paths in the following tables are relative to `students/`. Keep one authoritativ
 | `setup.md` | What to try before Week 1, how to verify readiness and what to bring if blocked | Extract the [preparation checklist](../../design/plans/plan/PLAN-01/setup.md) and student parts of [environment responsibilities](../../design/delivery/lab-lifecycle.md). Use Week 1 wording even if the Lab 0 label changes. Keep staff timings and provisioning in design. |
 | `labs.md` and `independent-work.md` | How to work in a pair, use my own fork, request help, handle absence and demonstrate my own work | Separate the student routines from [collaboration](../../design/delivery/collaboration.md) and [permitted assistance](../../design/delivery/independent-work.md). Keep instructor walkthroughs, evidence mappings and timed trials in design. |
 | `submissions.md` and `assessment.md` | What counts as submitted, how reviews and reports count, when to attend, what counts toward a pass and what happens after a missed component | Extract confirmed rules from [assessment](../../design/assessment/assessment.md). Link to official dates and grades in Moodle. Keep proposed interfaces, verification logic, staffing and appeals decisions under review with their owners. |
-| `quizzes.md` and `revision.md` | What a quiz looks like and what to revisit before the next session | Adapt the [public practice question](../../design/assessment/assessment.md#practice-example-for-session-8). Move the generated [weekly revision](../../design/revision.md) by changing its renderer and consumers. Preserve scope, earlier weeks and the preparation budget. |
+| `quizzes.md` and `revision.md` | What a quiz looks like and what to revisit before the next session | Adapt the [public practice question](../../students/quizzes.md#practice-example-for-session-8). Move the generated [weekly revision](../../students/revision.md) by changing its renderer and consumers. Preserve scope, earlier weeks and the preparation budget. |
 | `exam.md` | What to submit and what I must explain in person | Move the student portions of the [investigation and defense](../../design/assessment/exam.md) and approved public criteria from the [grading guide](../../design/assessment/grading.md). Leave capacity sheets, proposed minimums and marker calibration with staff. |
 | `practice.md` | Can I repeat this independently when the input changes? | Adapt selected [practice ideas](../../design/curriculum/competency-practice.md) and public defense examples into self-checks. Link [worked investigations](../../wiki/examples/README.md). Give the learner a chance to predict before revealing an explanation. |
 

@@ -63,3 +63,26 @@ def test_professional_mappings_and_entry_claims():
                   for b in data["background"]) == sorted(
         (p["id"], b["item"] if isinstance(b["item"], str) else b["item"]["unresolved"], b["scope"], b["source"]) for p in course.plans.values()
         for b in p.get("inputs", {}).get("assumed", {}).get("background", []))
+
+
+def test_student_revision_routes():
+    students = HELPERS.parents[1] / "students"
+    assert render_revision.OUTPUT == students / "revision.md"
+    revision = render_revision.OUTPUT.read_text()
+    intro, *weeks = revision.split("## Week ")
+    assert len(weeks) == 11
+    assert "30 minutes" in intro and "no homework" in intro
+    assert "No particular topic or question is guaranteed" in intro
+    for week, section in enumerate(weeks, 1):
+        assert section.startswith(f"{week}\n")
+        if week > 9:
+            assert "There is no further regular quiz" in section
+            continue
+        assert f"Quiz {week} in session {week + 1}" in section
+        assert re.findall(r"\]\(#week-(\d+)\)", section) == [str(i) for i in range(1, week)]
+    assert "week 1 only" in weeks[0]
+    assert "four questions from week 3" in weeks[2] and "one from any earlier week" in weeks[2]
+    for page in ("faq.md", "quizzes.md"):
+        assert "](revision.md#week-3)" in (students / page).read_text()
+    assert "](../design/competencies/cmp/" in revision
+    assert "](../wiki/" in revision

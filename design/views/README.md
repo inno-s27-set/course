@@ -32,16 +32,24 @@
 
 ## Choose a review
 
-- **What happens each week?** Follow the [schedule](schedule.md) or [open a teaching plan](../plans/README.md).
-- **What still needs building or rehearsing?** Check [weekly readiness](readiness.md).
-- **What came before a demand?** Trace [preparation](preparation.md).
-- **Does practice match each intended action or level?** Compare [progression](progression.md) with [curriculum intent](../curriculum/README.md).
-- **Whose work can a check establish?** Review [assessment evidence](assessment.md). The [grading rules](../assessment/assessment.md) govern a pass.
-- **Will students and staff have enough time?** Review [workload](workload.md) and [defense capacity](workload.md#defense-capacity).
-- **Where does a tool first appear and return?** Inspect [tool use](tools.md).
+- **What happens each week?**
+  Follow the [schedule](schedule.md) or [open a teaching plan](../plans/README.md).
+- **What still needs building or rehearsing?**
+  Check [weekly readiness](readiness.md).
+- **What came before a demand?**
+  Trace [preparation](preparation.md).
+- **Does practice match each intended action or level?**
+  Compare [progression](progression.md) with [curriculum intent](../curriculum/README.md).
+- **Whose work can a check establish?**
+  Review [assessment evidence](assessment.md).
+  The [grading rules](../assessment/assessment.md) govern a pass.
+- **Will students and staff have enough time?**
+  Review [workload](workload.md) and [defense capacity](workload.md#defense-capacity).
+- **Where does a tool first appear and return?**
+  Inspect [tool use](tools.md).
 
 Use the [editing guide](../helpers/README.md#edit-a-teaching-plan) to update a plan.
-Direct students to [revision](../revision.md) for quiz preparation.
+Direct students to [revision](../../students/revision.md) for quiz preparation.
 
 ## Search across weeks offline
 

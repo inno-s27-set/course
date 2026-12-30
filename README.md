@@ -16,7 +16,7 @@ Start with the [weekly teaching plans](design/plans/README.md) to prepare a lect
 
 Use the [instructor reviews](design/views/README.md) to investigate gaps across weeks.
 Compare [curriculum intent](design/curriculum/README.md) with [assessment policy](design/assessment/assessment.md).
-Share [quiz revision](design/revision.md) with students.
+Share [quiz revision](students/revision.md) with students.
 
 For background, see the [syllabus](syllabus.md), [course design](design/README.md) and [target competencies](design/competencies/README.md).
 

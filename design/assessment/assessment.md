@@ -238,25 +238,7 @@ Keep the preparation set within the planned 30 minutes, including review of earl
 
 ### Practice example for session 8
 
-Review [counting current votes](../delivery/reference.md#counting-current-votes).
-In poll 17, Ana chooses A, Ben chooses B, then Ana switches to B.
-Ana also votes A in poll 18.
-Both polls close.
-Which test would detect a tally that keeps Ana’s first choice for poll 17?
-
-1. Check that the total for poll 17 is two.
-2. Check that the results request succeeds.
-3. Check that poll 17 shows A=0 and B=2.
-4. Check that poll 18 shows A=1 and B=0.
-
-<details>
-<summary>Check your reasoning</summary>
-
-Option 3 checks the distribution.
-Keeping Ana’s first choice gives 1/1 and still passes the total check.
-A successful request and an unchanged control poll can both accompany this error.
-
-</details>
+Use the [public question and explanation](../../students/quizzes.md#practice-example-for-session-8) alongside the [weekly revision tables](../../students/revision.md).
 
 ## Submission schedule
 

@@ -48,7 +48,7 @@ Check Moodle for a revised deadline and follow the [outage instructions](submiss
 
 ### I missed a week. How do I catch up?
 
-Find the [slides and published lab](README.md#find-my-week), then choose that week in [weekly revision](../design/revision.md#weekly-revision) and try explaining what would change with a different input.
+Find the [slides and published lab](README.md#find-my-week), then choose that week in [weekly revision](revision.md#weekly-revision) and try explaining what would change with a different input.
 
 ### I missed a practical check. What happens next?
 
@@ -62,7 +62,7 @@ Check how the [quiz calculation](assessment.md#quizzes-and-missed-quizzes) handl
 
 ### What should I revise for the quiz in session 4?
 
-Start with [Week 3 revision](../design/revision.md#week-3) and follow its earlier-week links.
+Start with [Week 3 revision](revision.md#week-3) and follow its earlier-week links for the [cumulative question](quizzes.md#what-to-revise).
 
 ### My checks passed. Am I ready for the defense?
 
