@@ -1312,5 +1312,16 @@ The [template](review.template.html) contains the offline controls and course-wi
 
 ## TA workload
 
+Open the [weekly workload review](../views/workload.md) for student budgets, TA scenarios and defense capacity.
+The [renderer](render/render_workload.py) counts each session once and compares the tasks inside it with the available minutes.
+If the [time constraint](../constraints/con/course-workload.md), [independent allowance](../curriculum/scope.md#student-and-staff-time) or [defense pilot](../assessment/competency-evidence.md#what-the-exam-can-establish) changes, update the numeric assumptions in the renderer and rerun `uv run pytest design/helpers/tests/test_workload_view.py`.
+
+Regenerate the review after changing schedules or scenario inputs, then check for drift.
+
+```sh
+uv run python -B design/helpers/render/render_workload.py
+uv run python -B design/helpers/render/render_workload.py --check
+```
+
 Run `uv run python design/helpers/simulate_workload.py --all` to compare teaching plans.
 See the [study guide](../studies/ta-workload/README.md) for scenario inputs and skipped plans.
