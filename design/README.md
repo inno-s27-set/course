@@ -18,8 +18,8 @@ Revisit [weekly material and actions](revision.md) during quiz preparation.
 See the [Week 7 pilot decisions](curriculum/week-7.md) for the scheduled exercises and remaining gaps.
 Check [exercise prerequisites](curriculum/prerequisites.md) against earlier teaching and sampled checks.
 Use the [shared Nickel registry](helpers/README.md#shared-nickel-registry) to reference catalog records from lectures and labs.
-Review [planned tool exposure](curriculum/tools.md) across all weeks.
-See the [indicator catalogue review](curriculum/tool-indicators.md) for tool decisions, the migration comparison and unresolved procedures.
+Use the [competency catalogue](competencies/README.md) to see which tools each level requires.
+Trace those levels to demonstrations, practice and checks in the [tool report](curriculum/tools.md).
 See how [data loss after redeployment](../wiki/examples/data-loss-after-redeployment.md) connects [concepts](../wiki/README.md#concepts) and [principles](../wiki/README.md#principles).
 Browse the [topics](../wiki/README.md#topics) and [tools](../wiki/README.md#tools) used in practice.
 Compare the [storage exercise requirements](plans/plan/PLAN-03/brief.md#exlab-03ex-03) with the [full pilot assessment](delivery/full-pilot.md).
