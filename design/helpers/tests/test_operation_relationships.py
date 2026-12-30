@@ -268,20 +268,21 @@ def test_exposure_prediction_and_support(tmp_path, registry):
             export_nickel(path)
 
 
-def test_broad_quiz_solution(tmp_path, registry):
+def test_exact_quiz_solution(tmp_path, registry):
     path = tmp_path / "quiz.ncl"
     fixture = (HELPERS / "fixtures/operation-checks.ncl").read_text().replace("../../", f"{DESIGN}/")
-    path.write_text(fixture.replace('send = { requires = {}, assesses = { concepts = [r.concepts.published-port] }, action', '''send = {
-        requires = { concepts = [r.concepts.named-volume] }, assesses = { competencies = [r.competencies.trace-behavior] },
-        knowledge = [{ item = r.concepts.named-volume, actions = ["recall"] }], action''')
-        .replace('["send", "match"]', '["send"]').replace('    "match" = step,', ''))
+    path.write_text(fixture)
     quiz = export_nickel(path)["quiz"]["checks"][0]
+    op = quiz["operations"][0]
+    volume = registry["concepts"]["named-volume"]
+    op.update(requires=[volume], assesses=[BASIC], knowledge=[dict(item=volume, actions=["recall"])])
+    quiz["operations"] = [op]
     prepare_check(quiz, registry)
-    assert check_targets(quiz) == ([quiz["competency"]], None)
+    assert check_targets(quiz) == ([], [BASIC])
     plan = dict(id="PLAN-04", week=4, **{"quiz-questions": [quiz]})
     demand, sample = scheduled_events(plan)
     assert demand.actions == ("recall",) and demand.role == "assume"
-    assert sample.item == quiz["competency"] and sample.performance == "apply"
+    assert sample.item == BASIC and sample.performance == "apply"
     assert sample.actions == () and sample.role == "check"
     assert next(trace({4: plan}, {}))[0] == demand.item
 
@@ -290,7 +291,7 @@ def test_broad_quiz_solution(tmp_path, registry):
     quiz["operations"][0]["assesses"] = [rule]
     prepare_check(quiz, registry)
     demand, sample = scheduled_events(plan)
-    assert sample.item == rule and sample.actions == () and sample.performance == "unknown"
+    assert sample.item == rule and sample.actions == () and sample.performance == "apply"
     (tmp_path / "weeks.json").write_text(json.dumps([dict(id=plan["id"], spec=plan)]))
     index = tmp_path / "index.ncl"
     index.write_text(f'(import "{DESIGN}/curriculum/knowledge-index.ncl") [] (import "weeks.json")')

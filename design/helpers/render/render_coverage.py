@@ -79,8 +79,10 @@ def first(events):
 def describe(event):
     at = event.at
     plan = at["plan"]
-    fields = [point(at), event.role, at.get("level"), event.performance, event.guidance,
-              event.scope, event.support, event.source, event.reason]
+    fields = [point(at), event.role, at.get("level"), event.performance, event.guidance]
+    if at["location"] != "quiz":
+        fields.extend([event.scope, event.support])
+    fields.extend([event.source, event.reason])
     for use in event.occurrences:
         fields.append(" · ".join(filter(None, [use.at["operation"], ", ".join(use.actions)])))
     if event.actions and not event.occurrences:

@@ -62,15 +62,10 @@ Undecided — knowledge, competencies, tools.
 
 - Background · CMP:trace-behavior — Prior handler investigation expected.
   No diagnostic of independent boundary selection. ([design/plans/plan/PLAN-10/plan.ncl · requires, check](../../../../design/plans/plan/PLAN-10/plan.ncl)).
-  Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned<br>Check · [W5 quiz · OP@QUIZ-05//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution.<br>Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned<br>Check · [W6 quiz · OP@QUIZ-06//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Trace the session through the request · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution.<br>Check · [W6 quiz · OP@QUIZ-06//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution.<br>Introduction · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned<br>Check · [W7 quiz · OP@QUIZ-07//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Trace handler to service · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution.<br>Introduction · [W9 lecture · PLAN-09/lecture](../../../../lectures/lecture-09/session.ncl) · planned
+  Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned<br>Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned<br>Introduction · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned<br>Introduction · [W9 lecture · PLAN-09/lecture](../../../../lectures/lecture-09/session.ncl) · planned
 - Background · CMP:evaluate-repairs — Earlier counting and quality practice precede the workshop.
   Supplied examples do not establish independent case design. ([design/plans/plan/PLAN-10/plan.ncl · requires, outcomes.expected.scope](../../../../design/plans/plan/PLAN-10/plan.ncl)).
-  Earlier weeks — Check · [W9 quiz · OP@QUIZ-09//CHECK:q4//select](../../../../assessment/quizzes/quiz/QUIZ-09.ncl) · quiz-start · planned · independent · apply · Select the repair supported by the tests · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution.
+  Earlier weeks — None mapped
 
 ### Expected and scheduled outcomes
 
@@ -83,26 +78,21 @@ Introductions include demonstrations.
 Incidental tool use earns no practice credit.
 
 - **[Expected](plan.ncl)** · `LVL@CMP:evaluate-repairs//verify-selection/intermediate` · No mapped introduction or practice or check
-- **Unknown mapping** · `CMP:trace-behavior` · level unknown
-  - Check · [W10 quiz · OP@QUIZ-10//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · quiz-start · planned · independent · apply · Trace related events across services · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.
-- **Unknown mapping** · `CMP:reconcile-metric` · level unknown
-  - Check · [W10 quiz · OP@QUIZ-10//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · quiz-start · planned · independent · apply · Count distinct failed requests · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.
-  - Check · [W10 quiz · OP@QUIZ-10//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · quiz-start · planned · independent · explain · Explain dashboard and log disagreement · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.
-- **Unknown mapping** · `CMP:judge-compliance` · level unknown
-  - Check · [W10 quiz · OP@QUIZ-10//CHECK:q4//select](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · quiz-start · planned · independent · apply · Judge the reliability claim from a load trial · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.
-  - Introduction · [W10 lecture · PLAN-10/lecture](../../../../lectures/lecture-10/session.ncl) · planned
-- **Unknown mapping** · `CMP:interpret-ci-run` · level unknown
-  - Check · [W10 quiz · OP@QUIZ-10//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · quiz-start · planned · independent · apply · Identify the journeys executed by CI · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.
+- **Additional** · `LVL@CMP:trace-behavior//match-events/basic`
+  - Check · [W10 quiz · OP@QUIZ-10//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · quiz-start · planned · independent · apply
+- **Additional** · `LVL@CMP:reconcile-metric//group-records/basic`
+  - Check · [W10 quiz · OP@QUIZ-10//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · quiz-start · planned · independent · apply
+- **Additional** · `LVL@CMP:judge-compliance//judge-observations/basic`
+  - Check · [W10 quiz · OP@QUIZ-10//CHECK:q4//select](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · quiz-start · planned · independent · apply
+- **Undecided** · `CONCEPT@TOPIC:integration//ci-outcome` · apply
+  - Check · [W10 quiz · OP@QUIZ-10//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · quiz-start · planned · independent · apply
 - **Unknown mapping** · `CMP:reproduce-discrepancy` · level unknown
   - Introduction · [W10 lecture · PLAN-10/lecture](../../../../lectures/lecture-10/session.ncl) · planned
 - **Unknown mapping** · `CMP:diagnose-discrepancy` · level unknown
   - Introduction · [W10 lecture · PLAN-10/lecture](../../../../lectures/lecture-10/session.ncl) · planned
 - **Unknown mapping** · `CMP:evaluate-repairs` · level unknown
+  - Introduction · [W10 lecture · PLAN-10/lecture](../../../../lectures/lecture-10/session.ncl) · planned
+- **Unknown mapping** · `CMP:judge-compliance` · level unknown
   - Introduction · [W10 lecture · PLAN-10/lecture](../../../../lectures/lecture-10/session.ncl) · planned
 - **Unknown mapping** · `CMP:evaluate-check` · level unknown
   - Introduction · [W10 lecture · PLAN-10/lecture](../../../../lectures/lecture-10/session.ncl) · planned
@@ -118,6 +108,7 @@ Incidental tool use earns no practice credit.
   - Incidental use · [W10 lecture · PLAN-10/lecture](../../../../lectures/lecture-10/session.ncl) · planned
 - **Incidental only** · `TOOL@TOPIC:observability//openobserve`
   - Incidental use · [W10 lecture · PLAN-10/lecture](../../../../lectures/lecture-10/session.ncl) · planned
+- **Unknown indicator level** · [W10 quiz · CHECK@QUIZ-10//q3](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · planned · independent
 
 ### Preparation before use
 
@@ -127,56 +118,21 @@ Checks never supply preparation.
 Unsupported means no suitable preparation or assumption is mapped.
 Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
 
-- **Unknown mapping** · `CMP:trace-behavior` · level unknown — Check · [W10 quiz · OP@QUIZ-10//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · quiz-start · planned · independent · apply · Trace related events across services · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution.
-  - Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned<br>Check · [W5 quiz · OP@QUIZ-05//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.<br>Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned<br>Check · [W6 quiz · OP@QUIZ-06//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Trace the session through the request · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.<br>Check · [W6 quiz · OP@QUIZ-06//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.<br>Introduction · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned<br>Check · [W7 quiz · OP@QUIZ-07//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Trace handler to service · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.<br>Introduction · [W9 lecture · PLAN-09/lecture](../../../../lectures/lecture-09/session.ncl) · planned
-- **Unknown mapping** · `CMP:reconcile-metric` · level unknown — Check · [W10 quiz · OP@QUIZ-10//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · quiz-start · planned · independent · apply · Count distinct failed requests · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution.
-  - Earlier weeks — Introduction · [W7 lecture · ACT@PLAN-07//group](../../../../lectures/lecture-07/session.ncl) · planned · Keep the contributing IDs visible beside the aggregate.
-    Ask which records would settle a dispute about an earlier vote.<br>Check · [W8 quiz · OP@QUIZ-08//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-08.ncl) · quiz-start · planned · independent · apply · Compute per-choice counts after a switch · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.<br>Introduction · [W9 lecture · PLAN-09/lecture](../../../../lectures/lecture-09/session.ncl) · planned
-- **Unknown mapping** · `Identify the counting unit and group its records by ID` — Check · [W10 quiz · OP@QUIZ-10//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · quiz-start · planned · independent · apply · Count distinct failed requests · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution.
-  - [Prerequisite](../../../curriculum/prerequisites.ncl) · Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · [design/competencies/cmp/reconcile-metric.md#L12-L18](../../../../design/competencies/cmp/reconcile-metric.md#L12-L18)
-- **Unknown mapping** · `Identify the counting unit and group its records by ID` — Check · [W10 quiz · OP@QUIZ-10//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · quiz-start · planned · independent · explain · Explain dashboard and log disagreement · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution.
-  - [Prerequisite](../../../curriculum/prerequisites.ncl) · Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · [design/competencies/cmp/reconcile-metric.md#L12-L18](../../../../design/competencies/cmp/reconcile-metric.md#L12-L18)
-- **Unknown mapping** · `CMP:reconcile-metric` · level unknown — Check · [W10 quiz · OP@QUIZ-10//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · quiz-start · planned · independent · explain · Explain dashboard and log disagreement · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution.
-  - Earlier weeks — Introduction · [W7 lecture · ACT@PLAN-07//group](../../../../lectures/lecture-07/session.ncl) · planned · Keep the contributing IDs visible beside the aggregate.
-    Ask which records would settle a dispute about an earlier vote.<br>Check · [W8 quiz · OP@QUIZ-08//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-08.ncl) · quiz-start · planned · independent · apply · Compute per-choice counts after a switch · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.<br>Introduction · [W9 lecture · PLAN-09/lecture](../../../../lectures/lecture-09/session.ncl) · planned
-- **Unknown mapping** · `CMP:judge-compliance` · level unknown — Check · [W10 quiz · OP@QUIZ-10//CHECK:q4//select](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · quiz-start · planned · independent · apply · Judge the reliability claim from a load trial · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution.
-  - Earlier weeks — Check · [W9 quiz · OP@QUIZ-09//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-09.ncl) · quiz-start · planned · independent · apply · Judge release acceptance against supplied criteria · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.
-- **Unknown mapping** · `CMP:interpret-ci-run` · level unknown — Check · [W10 quiz · OP@QUIZ-10//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · quiz-start · planned · independent · apply · Identify the journeys executed by CI · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution.
-  - Earlier weeks — Check · [W3 quiz · OP@QUIZ-03//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · recognize · Identify the tested revision · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.<br>Introduction · [W8 lecture · PLAN-08/lecture](../../../../lectures/lecture-08/session.ncl) · planned<br>Check · [W9 quiz · OP@QUIZ-09//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-09.ncl) · quiz-start · planned · independent · apply · Determine which journeys ran · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.
-- **Unknown earlier action** · `CONCEPT@TOPIC:integration//ci-outcome` · recognize — Check · [W10 quiz · OP@QUIZ-10//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · quiz-start · planned · independent · apply · Identify the journeys executed by CI · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution.
-  - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:integration//ci-outcome · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · [design/competencies/cmp/interpret-ci-run.md#L12-L18](../../../../design/competencies/cmp/interpret-ci-run.md#L12-L18)
-  - Action unknown — Introduction · [W2 lecture · OP@PLAN-02//ACT:prepare-change//prepare-change](../../../../lectures/lecture-02/session.ncl) · planned · Mark event, ref, checkout and executed command.
+- **Unknown decision scope** · `LVL@CMP:trace-behavior//match-events/basic` — Check · [W10 quiz · OP@QUIZ-10//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · quiz-start · planned · independent · apply
+  - Earlier weeks — Check · [W6 quiz · OP@QUIZ-06//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply<br>Practice · [W7 lab · OP@LAB-07//EX-02//ACT:join//match-request-id](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Check · [W7 lab checkpoint · OP@LAB-07//EX-02//CHECK:filter-demo//match-switch](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+- **Unknown decision scope** · `LVL@CMP:reconcile-metric//group-records/basic` — Check · [W10 quiz · OP@QUIZ-10//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · quiz-start · planned · independent · apply
+- **Unknown decision scope** · `LVL@CMP:judge-compliance//judge-observations/basic` — Check · [W10 quiz · OP@QUIZ-10//CHECK:q4//select](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · quiz-start · planned · independent · apply
+  - Earlier weeks — Practice · [W7 lab · OP@LAB-07//EX-04//ACT:judge//verdict-and-rerun](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided<br>Check · [W9 quiz · OP@QUIZ-09//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-09.ncl) · quiz-start · planned · independent · apply
+- **Unknown decision scope** · `CONCEPT@TOPIC:integration//ci-outcome` · apply — Check · [W10 quiz · OP@QUIZ-10//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · quiz-start · planned · independent · apply
+  - Earlier weeks — Practice · [W2 lab · OP@LAB-02//EX-03//ACT:review//review](../../../../labs/lab-02/lab/exercises/exercise-03/exercise.ncl) · planned · guided<br>Check · [W2 lab checkpoint · OP@LAB-02//EX-03//CHECK:review//show](../../../../labs/lab-02/lab/exercises/exercise-03/exercise.ncl) · planned · guided<br>Check · [W9 quiz · OP@QUIZ-09//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-09.ncl) · quiz-start · planned · independent · apply
 - **Unknown mapping** · `CMP:trace-behavior` · level unknown — Introduction · [W10 lecture · PLAN-10/lecture](../../../../lectures/lecture-10/session.ncl) · planned
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · [design/competencies/cmp/diagnose-discrepancy.md#L12-L18](../../../../design/competencies/cmp/diagnose-discrepancy.md#L12-L18)
-  - Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned<br>Check · [W5 quiz · OP@QUIZ-05//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.<br>Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned<br>Check · [W6 quiz · OP@QUIZ-06//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Trace the session through the request · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.<br>Check · [W6 quiz · OP@QUIZ-06//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.<br>Introduction · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned<br>Check · [W7 quiz · OP@QUIZ-07//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-07.ncl) · quiz-start · planned · independent · apply · Trace handler to service · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.<br>Introduction · [W9 lecture · PLAN-09/lecture](../../../../lectures/lecture-09/session.ncl) · planned
-  - Earlier this week — Check · [W10 quiz · OP@QUIZ-10//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-10.ncl) · quiz-start · planned · independent · apply · Trace related events across services · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.
+  - Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned<br>Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned<br>Introduction · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned<br>Introduction · [W9 lecture · PLAN-09/lecture](../../../../lectures/lecture-09/session.ncl) · planned
 - **Prior weeks** · `CONCEPT@TOPIC:testing//test-oracle` · apply — Introduction · [W10 lecture · PLAN-10/lecture](../../../../lectures/lecture-10/session.ncl) · planned
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:testing//test-oracle · apply · To identify a violation that escapes a check, determine which observed values decide whether it passes. · [design/competencies/cmp/evaluate-check.md#L12-L20](../../../../design/competencies/cmp/evaluate-check.md#L12-L20)
   - Earlier weeks — Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//predict-groups](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
     Keep the post-assessment individual: no neighbour discussion before answers are committed.<br>Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//judge-unseen-case](../../../../lectures/lecture-07/session.ncl) · planned · independent · changed case · Ask pairs to name the next values to inspect if the total agrees.
-    Keep the post-assessment individual: no neighbour discussion before answers are committed.<br>Practice · [W7 lab · OP@LAB-07//EX-04//ACT:choose//choose-pair-predict](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided<br>Check · [W7 lab checkpoint · OP@LAB-07//EX-04//CHECK:repeat-demo//predict-counts](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided
+    Keep the post-assessment individual: no neighbour discussion before answers are committed.<br>Practice · [W7 lab · OP@LAB-07//EX-04//ACT:choose//choose-pair-predict](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided<br>Check · [W7 lab checkpoint · OP@LAB-07//EX-04//CHECK:repeat-demo//predict-counts](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided<br>Check · [W9 quiz · OP@QUIZ-09//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-09.ncl) · quiz-start · planned · independent · apply
 - **Unknown earlier action** · `CONCEPT@TOPIC:database//current-state-and-event-history` · explain — Introduction · [W10 lecture · PLAN-10/lecture](../../../../lectures/lecture-10/session.ncl) · planned
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · [wiki/database.md#latest-accepted-update](../../../../wiki/database.md#latest-accepted-update)
   - Action unknown — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//history](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.<br>Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.

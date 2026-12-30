@@ -89,14 +89,14 @@ def test_role_and_tool_boundaries(example):
     op, = step["operations"]
     check = example["quiz"]["checks"][0]
     plan = dict(id="PLAN-04", week=4, lecture=dict(activities=[step]), **{"quiz-questions": [check]})
-    check["operations"][1]["tools"] = bound(op["practises"][-1], *operation_tools(op))
     check["kind"] = "Quiz"
     op["role"] = "introduce"
     op["introduces"] = op.pop("practises")
     level = op["introduces"][-1]
     course = analyze({4: plan})
     assert [e.role for e in course.events if e.item == level] == ["check", "introduce"]
-    tested, = [d for d in course.demands if d.path[0].item in operation_tools(op)]
+    assert not any(e.item in operation_tools(op) and e.at["location"] == "quiz" for e in course.events)
+    tested, = [d for d in course.demands if d.path[0].item == level]
     assert tested.path[0].at["timing"] == "quiz-start"
     assert not tested.earlier
     step["actor"] = "staff"
@@ -118,7 +118,7 @@ def test_invalid_solution_objectives(example):
     registry = load_registry(HELPERS.parent)
     for change in [dict(knowledge=last["knowledge"] * 2), dict(competencies=["LVL@unknown"]),
                    dict(requires=last["assesses"]), dict(id=first["id"]),
-                   dict(knowledge=[dict(item=operation_tools(last)[0], actions=["apply"])])]:
+                   dict(knowledge=[dict(item=registry["tools"]["curl"], actions=["apply"])])]:
         with pytest.raises(ValueError):
             prepare_check(dict(check, operations=[first, dict(last, **change)]), registry)
 
@@ -211,24 +211,21 @@ def test_tool_roles(example, actor, role, expected, guidance):
         "Retry", "guide · step 2", "procedure", "Activity instructions")
 
 
-@pytest.mark.parametrize("quiz", [True, False])
-def test_assessed_tool_occurrences(example, quiz):
+def test_assessed_tool_occurrences(example):
     from course_coverage import check_rollups
 
-    check = (example["quiz"] if quiz else example["exercise"]["checkpoint"])["checks"][0]
+    check = example["exercise"]["checkpoint"]["checks"][0]
     registry = load_registry(HELPERS.parent)
     curl, docker = (registry["tools"][key] for key in ("curl", "docker"))
     check.update(guidance="independent")
-    if quiz:
-        check.update(kind="Quiz")
-    plan = {"id": "PLAN-04", "quiz-questions" if quiz else "checks": [check]}
+    plan = {"id": "PLAN-04", "checks": [check]}
     first, last = check["operations"]
     level = last["assesses"][-1]
     first["assesses"].append(level)
     first["tools"] = bound(level, curl, docker, evidence=[
         dict(item=curl, support="URL", source="prompt", scope="Send")])
     del last["tools"]
-    assert check_tools(check) == ([curl], not quiz)
+    assert check_tools(check) == ([curl], True)
     with pytest.raises(ValueError, match="tested-tools"):
         prepare_check({**check, "tested-tools": []}, registry)
     last["tools"] = bound(level, curl)

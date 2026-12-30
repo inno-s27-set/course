@@ -464,19 +464,29 @@ def prepare_check(check, registry):
         raise ValueError(f"Invalid solution at {check['id']}")
     scope, _, name = check["id"].removeprefix("CHECK@").rpartition("//")
     prefix = re.escape(scope)
+    quiz = check["id"].startswith("CHECK@QUIZ-")
+    allowed = {"key", "id", "action", "result", "requires", "knowledge", "assesses",
+               "review-gap" if quiz else "tools"}
     seen = set()
     for op in ops:
         key = op.get("key") if isinstance(op, dict) else None
         if (not isinstance(key, str) or not SLUG.fullmatch(key) or key in seen
                 or not isinstance(op.get("id"), str)
                 or not re.fullmatch(rf"OP@{prefix}//CHECK:{re.escape(name)}//{key}", op.get("id", ""))
-                or op.keys() - {"key", "id", "action", "result", "requires", "knowledge", "assesses", "tools"}
+                or op.keys() - allowed
                 or any(not isinstance(op.get(k), str) or not op[k].strip() for k in ("action", "result"))
                 or not isinstance(op.get("knowledge", []), list)):
             raise ValueError(f"Invalid solution operation at {check['id']}")
         seen.add(key)
         validate_operation_tools(op, registry)
         validate_targets(op, registry)
+        if quiz:
+            if "review-gap" in op and (op.get("assesses") != [] or not isinstance(op["review-gap"], str)
+                                       or not op["review-gap"].strip()):
+                raise ValueError(f"Invalid quiz review gap at {op['id']}")
+            for ref in op["requires"] + op["assesses"]:
+                if ref.startswith("CMP:") or (check.get("no-software") and registry["level_tools"].get(ref)):
+                    raise ValueError(f"Unsupported quiz reference at {op['id']}")
 
 
 def validate_targets(op, registry):
@@ -497,7 +507,7 @@ def validate_targets(op, registry):
         raise ValueError(f"Unknown or conflicting operation references at {op['id']}")
     if ("requires" not in op
             or "introduces" in op and not introductions
-            or not (introductions or "practises" in op or op.get("assesses"))
+            or not (introductions or "practises" in op or op.get("assesses") or "review-gap" in op)
             or annotations.keys() - set(refs)):
         raise ValueError(f"Missing or mixed operation references at {op['id']}")
 
@@ -832,7 +842,7 @@ def assessed_tool_operations(check):
     complete = bool(ops)
     evidence = {}
     for op in ops:
-        if unresolved_tools(op) or check.get("kind") == "Quiz" and "tools" not in op:
+        if unresolved_tools(op):
             complete = False
         for claim in tool_claims(op):
             if claim.relationship == "assesses" and len(claim.choices) == 1:

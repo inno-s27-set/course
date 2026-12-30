@@ -30,7 +30,7 @@ def test_ordered_solution_and_software_ownership():
     assert event["operations"][1]["id"] == "OP@LAB-04//EX-03//CHECK:event//match"
     probe, paper = data["quiz"]["checks"]
     assert probe["software-need"] and paper["no-software"]
-    assert probe["operations"][0]["id"] == "OP@QUIZ-04//CHECK:probe//send"
+    assert probe["operations"][0]["id"] == "OP@QUIZ-04//CHECK:probe//read"
     activity, = data["activity"]["operations"]
     for field in ("knowledge", "requires", "tools"):
         assert activity[field] == step[field]
@@ -170,7 +170,7 @@ def test_classified_operation_tools(tmp_path):
                    source = "guide", locator = "retry", support = "Given URL" }],
     }""")
     tools = data["activity"]["operations"][0]["tools"]
-    assert tools == data["quiz"]["checks"][0]["operations"][1]["tools"]
+    assert "tools" not in data["quiz"]["checks"][0]["operations"][1]
     assert tools == data["exercise"]["checkpoint"]["checks"][0]["operations"][1]["tools"]
     assert tools["environment"][1:] == [tools["evidence"][0]["item"]] == ["TOOL@TOPIC:networking//curl"]
     assert tools["environment"][0].endswith("//docker")

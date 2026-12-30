@@ -157,9 +157,22 @@ class ReviewTests(unittest.TestCase):
         self.assertIn("Practises · query-psql/intermediate · OP@LAB-07//EX-02//ACT:inspect//adapt-lookup", lookup)
         self.assertIn("local server event", lookup)
         later = lookup.split("Week 8</a>")[1]
-        self.assertIn("CHECK@QUIZ-08//q1", later)
-        self.assertIn("CHECK@QUIZ-09//q5", later)
-        self.assertEqual(later.count("No mapping"), 2)
+        self.assertNotIn("CHECK@QUIZ-", later)
+        self.assertEqual(later.count("No mapping"), 4)
+
+    def test_quiz_targets_come_only_from_operations(self):
+        quiz = self.pilot["quiz-questions"][0]
+        level = "LVL@CMP:trace-behavior//match-events/basic"
+        quiz["operations"] = [dict(quiz["operations"][0], assesses=[level])]
+        quiz["operations"].append(dict(quiz["operations"][0], key="repeat", id="OP@QUIZ-07//CHECK:q1//repeat"))
+        db = self.build()
+        rows = db.execute("SELECT cmp FROM mapping WHERE item=?", (quiz["id"],))
+        self.assertEqual([row[0] for row in rows], ["CMP:trace-behavior"])
+        body, = db.execute("SELECT body FROM item WHERE id=?", (quiz["id"],)).fetchone()
+        self.assertEqual(body.count(level), 1)
+        self.data["check-targets"][quiz["id"]] = [quiz["competency"]]
+        with self.assertRaisesRegex(ValueError, "Derive quiz targets"):
+            self.build()
 
     def test_quiz_review_keeps_solutions_private(self):
         page = html(self.build(), self.pilot)

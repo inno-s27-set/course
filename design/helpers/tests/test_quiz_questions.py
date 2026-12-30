@@ -2,7 +2,7 @@
 import pytest
 
 from course_coverage import scheduled_events
-from plans import HELPERS, export_nickel, load_plans
+from plans import HELPERS, check_targets, check_tools, export_nickel, load_plans, load_registry, prepare_check
 from render.render_quizzes import QUIZZES
 
 
@@ -14,16 +14,21 @@ def test_quiz_schedule_and_sampling():
         questions = plan.get("quiz-questions", [])
         assert len(questions) == (5 if 2 <= plan["week"] <= 10 else 0)
         events = [e for e in scheduled_events(plan) if e.at["location"] == "quiz"]
-        assert [e.at["check"] for e in events] == [q["id"] for q in questions]
-        for question, event in zip(questions, events):
+        assert all(e.at["timing"] == "quiz-start" and not e.item.startswith(("CMP:", "TOOL@")) for e in events)
+        for question in questions:
             assert question["kind"] == "Quiz"
             assert question["id"].startswith(f"CHECK@{plan['quiz']}//")
             assert question["id"] not in seen
             seen.add(question["id"])
-            assert event.at["timing"] == "quiz-start"
-            assert event.item == question["competency"]
-            assert event.guidance == question["guidance"]
-            assert all(getattr(event, k) == v for k, v in question["sampling"].items())
+            assert check_tools(question) == ([], True)
+            assert all("tools" not in op and bool(op["assesses"]) != bool(op.get("review-gap"))
+                       for op in question["operations"])
+            samples = [e for e in events if e.role == "check" and e.at["check"] == question["id"]]
+            items, levels = check_targets(question)
+            assert {e.item for e in samples} == set(items + (levels or []))
+            for event in samples:
+                assert event.guidance == question["guidance"]
+                assert all(getattr(event, k) == v for k, v in question["sampling"].items())
     assert len(seen) == 45
 
 
@@ -40,3 +45,52 @@ def test_question_order_and_scope(tmp_path):
         path.write_text(source.replace('"q1", "q2"', replacement))
         with pytest.raises(ValueError):
             export_nickel(path, contract)
+
+
+def test_printed_evidence_and_repeated_targets():
+    from course_coverage import analyze
+    from render.progression import occurrences
+    from render.render_coverage import describe
+    from render.weekly_intent import material
+
+    question = export_nickel(HELPERS / "fixtures/operation-checks.ncl")["quiz"]["checks"][1]
+    first, last = question["operations"]
+    basic = last["assesses"][-1]
+    higher = basic.removesuffix("basic") + "intermediate"
+    first.update(requires=[basic], assesses=[higher])
+    last["assesses"].append(higher)
+    registry = load_registry(HELPERS.parent)
+    prepare_check(question, registry)
+    assert check_targets(question) == ([k["item"] for k in last["knowledge"]], [higher, basic])
+    assert check_tools(question) == ([], True)
+    plan = {"id": "PLAN-04", "week": 4, "quiz-questions": [question]}
+    course = analyze({4: plan})
+    assert not any(e.item.startswith("TOOL@") for e in course.events)
+    assert any(e.role == "assume" and e.item == basic for e in course.events)
+    root, = [d.path[0] for d in course.demands if d.path[0].item == higher]
+    assert [e.at["operation"] for e in root.occurrences] == [first["id"], last["id"]]
+    public = describe(root) + material(root, {plan["id"]: plan}) + "\n".join(occurrences(course, set()))
+    for private in (question["prompt"], question["expected"], root.scope, root.support, last["action"], last["result"]):
+        assert private and private not in public
+
+    for field in ("requires", "assesses"):
+        for invalid in (question["competency"], next(k for k, tools in registry["level_tools"].items() if tools)):
+            with pytest.raises(ValueError, match="Unsupported quiz reference"):
+                prepare_check(dict(question, operations=[dict(first, **{field: [invalid]})]), registry)
+
+
+@pytest.mark.parametrize("fields", [
+    "requires = {}, tools.environment = [], assesses = { concepts = [r.concepts.published-port] }",
+    "requires = {}, assesses = { competencies = [r.competencies.trace-behavior] }",
+    "requires = { competencies = [r.competencies.trace-behavior] }, assesses = { concepts = [r.concepts.published-port] }",
+    "requires = {}, assesses = {}",
+    'requires = {}, review-gap = "Unclear.", assesses = { concepts = [r.concepts.published-port] }',
+])
+def test_invalid_quiz_targets(tmp_path, fields):
+    path = tmp_path / "quiz.ncl"
+    fixture = (HELPERS / "fixtures/operation-checks.ncl").read_text().replace("../../", f"{HELPERS.parent}/")
+    original = 'requires = {},\n          assesses = { concepts = [r.concepts.published-port] }'
+    assert original in fixture
+    path.write_text(fixture.replace(original, fields))
+    with pytest.raises(ValueError):
+        export_nickel(path)

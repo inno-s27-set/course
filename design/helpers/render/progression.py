@@ -142,7 +142,9 @@ def occurrences(course, detailed):
             performance = "Exposure" if event.at.get("actor") == "staff" else ", ".join(event.actions) or "unknown"
         elif item.startswith("LVL@"):
             item, performance = item.rsplit("/", 1)
-        help_text = [event.guidance, event.support or support.get(event.source)]
+        help_text = [event.guidance]
+        if event.at["location"] != "quiz":
+            help_text.append(event.support or support.get(event.source))
         if event.changed_case is not None:
             help_text.append("changed case" if event.changed_case else "same case")
         detail = cell(" · ".join(filter(None, help_text)))

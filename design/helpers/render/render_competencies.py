@@ -171,9 +171,13 @@ def populate(db, plans, pilot, data, targets):
         for question in plan.get("quiz-questions", []):
             # Keep the private answer key out of the public review.
             qid = question["id"]
-            assessed[qid] = check_targets(question)[1]
+            knowledge, levels = check_targets(question)
+            assessed[qid] = levels
+            sample = "Samples " + ", ".join(knowledge + (levels or []))
+            if any("review-gap" in op for op in question["operations"]):
+                sample = (sample + " · " if knowledge or levels else "") + "Target needs review"
             add(qid, "Check", "Quiz question", f"Taught in week {question['week']}",
-                check_levels(question), level=question["level"], status="Proposed", evidence="Quiz")
+                sample, level=question["level"], status="Proposed", evidence="Quiz")
             connect(key, "check", [qid])
 
     db.executemany("INSERT INTO link VALUES(?,?,?)", links)
@@ -203,11 +207,15 @@ def populate(db, plans, pilot, data, targets):
     checks = {row[0] for row in db.execute("SELECT id FROM item WHERE kind='Check'")}
     # Explicit mappings can add broader review judgments to operation targets.
     derived = {c["id"] for plan in plans.values() for c in plan.get("checks", [])}
-    quizzes = {q["id"]: q["competency"] for plan in plans.values() for q in plan.get("quiz-questions", [])}
-    if data["check-targets"].keys() | derived | quizzes.keys() != checks:
+    # The source competency controls quiz eligibility only.
+    quizzes = {q["id"] for plan in plans.values() for q in plan.get("quiz-questions", [])}
+    if quizzes.intersection(data["check-targets"]):
+        raise ValueError("Derive quiz targets from solution operations")
+    derived.update(quizzes)
+    if data["check-targets"].keys() | derived != checks:
         raise ValueError("Map every check to CMP records exactly once")
     for key in sorted(checks):
-        refs = [quizzes[key]] if key in quizzes else data["check-targets"].get(key, [])
+        refs = data["check-targets"].get(key, [])
         if key in derived and not refs and not assessed[key]:
             continue
         owners = {target_parts(level)[0] for level in assessed.get(key) or []}

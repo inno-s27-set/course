@@ -441,17 +441,21 @@ The plan schedules that quiz once with `quiz = "QUIZ-NN"`.
 Use `checks` and list every local key once in `checks-order`.
 Apply the [quiz contract](../assessment/quiz.ncl) to the whole source to derive the quiz format, guidance and scoped IDs.
 Keep the source week in `week`, the Bloom level in `level` and the broad competency reference in `competency`.
-Describe what the question samples in `sampling`.
-A broad competency and Bloom level leave the exact indicator level unresolved.
-Name the whole competency in `assesses` for broad sampling.
-Use an exact level only when the prompt supports it.
+The source competency checks eligibility against the teaching week.
+Describe the demand, scope and available help in `sampling`.
+For each quiz operation, omit `tools` and use only concepts, principles or exact indicator levels in `requires` and `assesses`.
+Compare the prompt, help and expected response with the level’s evidence.
+Reading supplied output cannot establish that the student collected it or operated the interface.
+When no target fits, write `assesses = {}` with a private `review-gap` explaining the missing evidence.
+Keep mapping reasons, prompts, solution steps and sampling prose private.
+A check counts once per distinct target across steps and supplies no individual attainment judgment.
 Use the full scheduled check ID in competency mappings and coverage reviews.
 Keep the defense schedule in [PLAN-11](../plans/plan/PLAN-11/plan.ncl).
 
 The [operation-based check fixture](fixtures/operation-checks.ncl) shows both an exercise checkpoint and a quiz.
 Use `expected` for the overall acceptance criteria and `operations-order` for one valid solution.
 Attach knowledge actions and competency levels to the step that reveals them.
-Write prerequisites in `requires` and tools used in `tools`.
+Write prerequisites in `requires`.
 Keep `ta-instructions`, `hint` and `limitations` private.
 Quiz questions may specify `software-need` or explain in `no-software` why the printed material suffices.
 
@@ -702,7 +706,7 @@ Activity `requires` names earlier activities in the same exercise or lecture.
   Write `practises = {}` for supporting work with no learning target.
   Its prerequisites and tools still count.
 - A check contains `AssessmentOperation` records, including when a student demonstrates a procedure.
-  Give a nonempty `assesses` record.
+  Give a nonempty `assesses` record unless a private quiz step records a `review-gap`.
   The check supplies guidance.
 
 Group direct registry references under `concepts`, `principles`, `competencies` and `levels` inside each relationship record.

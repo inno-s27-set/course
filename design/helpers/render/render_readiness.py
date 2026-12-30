@@ -56,7 +56,9 @@ def design_gaps(plan, profiles, root=DESIGN):
     for check in scheduled_checks(plan):
         if not check.get("expected"):
             learning.append(f"{check['id']} lacks expected")
-        if check_targets(check)[1] is None:
+        if any("review-gap" in op for op in check["operations"]):
+            learning.append(f"{check['id']} target needs review")
+        elif check["kind"] != "Quiz" and check_targets(check)[1] is None:
             learning.append(f"{check['id']} assessment levels unresolved")
     events = list(level_events(plan))
     if not any(event.role == "practise" for event in events):

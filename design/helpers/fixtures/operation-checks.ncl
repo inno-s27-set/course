@@ -46,14 +46,24 @@ in
       },
     } | (import "../../labs/draft.ncl"),
   quiz =
-    let sample =
-      (std.record.update "kind" 'Quiz question)
-      & {
-        week = 3,
-        competency = r.competencies.trace-behavior.id,
-        level = "Apply",
-        sampling = { guidance = "unknown", scope = "Match events", support = "Provide a trace.", performance = "apply" },
-      }
+    let sample = {
+      week = 3,
+      competency = r.competencies.trace-behavior.id,
+      level = "Apply",
+      sampling = { guidance = "unknown", scope = "Match events", support = "Provide a trace.", performance = "apply" },
+      prompt = "Which recorded request and event belong together?",
+      expected = "The selected pair shares a request identifier and path.",
+      operations-order = ["read", "match"],
+      operations = {
+        read = {
+          action = "Read the endpoint in the supplied request.",
+          result = "The client uses the published port.",
+          requires = {},
+          assesses = { concepts = [r.concepts.published-port] },
+        },
+        "match" = std.record.remove "tools" step,
+      },
+    }
     in
     {
       id = "QUIZ-04",

@@ -39,7 +39,8 @@ class ReadinessTests(unittest.TestCase):
         self.assertEqual(page.count("](#week-"), len(load_plans()))
         self.assertIn("| [1](#week-1) | Complete | Complete | Complete | Complete | Unknown | Unknown | pinned |", page)
         self.assertIn("| [2](#week-2) | Complete | Gaps | Complete | Complete | Unknown | Unknown | pinned |", page)
-        self.assertIn("CHECK@QUIZ-02//q1 assessment levels unresolved", page)
+        self.assertNotIn("CHECK@QUIZ-02//q1 assessment levels unresolved", page)
+        self.assertIn("CHECK@QUIZ-02//q2 target needs review", page)
         self.assertIn("| [3](#week-3) | Complete | Gaps | Complete | Complete | Unknown | Unknown | pinned |", page)
         self.assertNotIn("EX@LAB-03//EX-01 incomplete checkpoint", page)
         self.assertIn("| [7](#week-7) | Complete | Gaps | Complete | Complete |", page)
@@ -59,7 +60,7 @@ class ReadinessTests(unittest.TestCase):
             return [gap for gap in design_gaps(self.plan, self.profiles)[2] if "assessed tools" in gap]
 
         self.assertEqual(gaps(), [])
-        del question["operations"][0]["tools"]
+        question["operations"][0]["assesses"] = ["CMP:recover-service"]
         check["operations"][0]["assesses"] = ["CMP:recover-service"]
         self.assertEqual(gaps(), [f"{question['id']} assessed tools unknown", f"{check['id']} assessed tools unknown"])
         self.profiles[check["id"]] = ["Proposed", "Practice"]

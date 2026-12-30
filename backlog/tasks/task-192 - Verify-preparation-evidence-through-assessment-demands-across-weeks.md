@@ -4,7 +4,7 @@ title: Verify preparation evidence through assessment demands across weeks
 status: To Do
 assignee: []
 created_date: '2026-12-25T10:11:52Z'
-updated_date: '2026-12-30T08:26:59Z'
+updated_date: '2026-12-30T08:45:25Z'
 labels:
   - curriculum
 dependencies: []
@@ -47,4 +47,6 @@ TASK-258 retired the review files at baseline 34dbe27. No entry justifications, 
 TASK-292 handoff. Use design/curriculum/tool-indicators.md#operation-review and tools.md alongside coverage.md. Verify earlier preparation for Lab 1 Basic activation, runtime and process capture and Lab 3 Basic lifecycle and mount practice. Lecture 1 models only parts. Review the missing preparation for patch application, host choice, forwarding, route inspection, checkout update, redeployment and request capture. Lab 7 has an Intermediate comparison across two psql lookups, a pgAdmin example and saved-row judgment. Broad code location supplies no VS Code prerequisite. Check exact procedures, support and timing across weeks.
 
 TASK-295 preparation review (course 3468c46 baseline, labs 7286747 and lectures b844a22). Week 2 assumes shell execution throughout. Projecting approval and logs does not teach Git staging, reverse preflight, GitHub review or Actions navigation before 2.2–3. The 2.4 SSH command does not verify the host. Lab 4 needs prior safe checkout update, deployment and live publication/route inspection. Check preparation for curl, the prepared OpenObserve view and SSH identity separately. A supplied tunnel and refresh do not teach forwarding. See Lab 4 TA guides and design/curriculum/tools.md.
+
+TASK-296 reviewed the 45 opening quiz questions at assessment 8151d81. Compare the 33 mapped demands against earlier teaching under comparable help using design/coverage.md and the private sampling scopes. The 12 unmapped questions need staff review before any completeness claim. See assessment/operations.md under Review quiz evidence and the private review-gap entries.
 <!-- SECTION:NOTES:END -->

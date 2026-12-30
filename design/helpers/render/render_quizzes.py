@@ -19,7 +19,7 @@ def render(plan, plans, targets):
     notice = generated_notice("render_quizzes.py", f"assessment/quizzes/quiz/{quiz}.ncl")
     lines = [notice, "", f"# {quiz} · Week {week}", "",
              "Draft coverage · 15 minutes · One point per question", "",
-             "| Questions | Taught in | Competency | Bloom level | Student action |",
+             "| Questions | Taught in | Source competency | Bloom level | Student action |",
              "| --- | --- | --- | --- | --- |"]
     checks = plan["quiz-questions"]
     for i, check in enumerate(checks, 1):
@@ -35,6 +35,12 @@ def render(plan, plans, targets):
         lines.extend([f"### {check['id']}", ""])
         for step in check["operations"]:
             lines.append(f"- {step['action']} {step['result']}")
+            if step["requires"]:
+                lines.append("  - Requires " + ", ".join(step["requires"]))
+            if step["assesses"]:
+                lines.append("  - Samples " + ", ".join(step["assesses"]))
+            else:
+                lines.append("  - Review gap — " + step["review-gap"])
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 

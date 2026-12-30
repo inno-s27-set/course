@@ -62,7 +62,7 @@ def annotate(event, record, activity_support=""):
     # Preparation performance has its own vocabulary and eligibility rules.
     event.actions = tuple(knowledge_actions(record).get(event.item, []))
     event.changed_case = record.get("changed-case")
-    if "knowledge" in record or event.changed_case is not None or "support" in record:
+    if "support" in record or not event.support and ("knowledge" in record or event.changed_case is not None):
         event.support = record.get("support", activity_support)
     return event
 
@@ -141,7 +141,7 @@ def scheduled_events(plan):
             for item in check_requirements(op):
                 yield annotate(Event(item, "assume", at, check["id"], guidance=guidance), op)
             for item in operation_targets(op):
-                details = check["sampling"] if item == check.get("competency") and "sampling" in check else {"guidance": guidance}
+                details = check.get("sampling", {"guidance": guidance})
                 yield annotate(Event(item, "check", at, check["id"], **details), op)
             yield from tool_events(op, at, guidance)
 

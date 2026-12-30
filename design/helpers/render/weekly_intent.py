@@ -95,7 +95,8 @@ def material(event, plans):
     if not support and "activity" in at and event.evidence == "planned" and event.role != "mention":
         step = next((s for s in scheduled(plan) if qualify_activity(plan, s) == at["anchor"]), {})
         support = step.get("support")
-    context.extend([event.scope_id, event.scope, support])
+    if location != "quiz":
+        context.extend([event.scope_id, event.scope, support])
     return (f"[W{event.week} {location} · {cell(source)}](../../../../{path}) · "
             + " · ".join(cell(s) for s in context if s))
 
@@ -200,7 +201,8 @@ def outcome_rows(plan, plans, expected, by_target):
             lines.append(f"  - {ROLES[event.role]} · {material(event, plans)}")
 
     for check in scheduled_checks(plan):
-        if not any(assessed_levels(op) for op in check["operations"]) and "sampling" not in check:
+        if (any("review-gap" in op for op in check["operations"])
+                or "sampling" not in check and not any(assessed_levels(op) for op in check["operations"])):
             location = "quiz" if check.get("kind") == "Quiz" else "assessment"
             at = dict(plan=plan["id"], location=location, check=check["id"], anchor=check["id"])
             event = Event("", "check", at, check["id"], guidance=check.get("guidance", "unknown"))

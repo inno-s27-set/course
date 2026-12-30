@@ -88,7 +88,7 @@ def coverage(plan, profiles, tools):
         operations = check.get("operations", [])
         for op in operations:
             validate_operation_tools(op, registry)
-        if not operations or category == "Quiz" and any("tools" not in op for op in operations):
+        if not operations or any(unresolved_tools(op) for op in operations):
             uses.append(Use(category, None, check["id"]))
             unknown.add(category)
         # Private solutions expose completeness only, even with a positive selection.

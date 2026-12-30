@@ -95,13 +95,13 @@ class ToolTests(unittest.TestCase):
 
     def test_independent_categories(self):
         self.pilot["lecture"] = {"mentioned-tools": ["TOOL@TOPIC:database//psql"], "demonstrated-tools": []}
-        self.quiz["operations"][0]["tools"]["environment"] = ["TOOL@TOPIC:backend//python-debugger"]
+        self.assertNotIn("tools", self.quiz["operations"][0])
         uses, unknown = self.collect()
         self.assertFalse(unknown)
         self.assertIn(Use("Mentioned", "TOOL@TOPIC:database//psql", "lecture"), uses)
         self.assertFalse(any(u.category == "Demonstrated" for u in uses))
         self.assertFalse(any(u.category == "Quiz" for u in uses))
-        del self.quiz["operations"][0]["tools"]
+        self.quiz["operations"][0]["assesses"] = ["CMP:trace-behavior"]
         self.assertIn("Quiz", self.collect()[1])
 
     def week(self, number, roles=(), kind=None):
@@ -207,7 +207,7 @@ class ToolTests(unittest.TestCase):
         result = render({"week1": first, "week2": second}, self.data)
         self.assertNotIn("pgAdmin (Quiz)", result)
         self.assertIn("PLAN-02/plan.ncl) | 0 | — | — | — | — | — | — | — | — |", result)
-        del first["quiz-questions"][0]["operations"][0]["tools"]
+        first["quiz-questions"][0]["operations"] = []
         result = render({"week1": first}, self.data)
         self.assertIn("Tested tools unknown (Quiz)", result)
         self.assertIn("PLAN-01/plan.ncl) | 1 + ? |", result)
@@ -236,7 +236,7 @@ class ToolTests(unittest.TestCase):
                 pilot = deepcopy(self.pilot)
                 pilot["activities"][0]["operations"][0]["tools"] = tools
                 coverage(pilot, self.profiles, self.tools)
-        self.quiz["operations"][0]["tools"]["environment"] = ["TOOL@TOPIC:database//unknown"]
+        self.quiz["operations"][0]["tools"] = dict(environment=["TOOL@TOPIC:database//unknown"])
         with self.assertRaises(ValueError):
             self.collect()
 

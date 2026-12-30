@@ -186,7 +186,7 @@ let Relationships =
     std.array.all (fun b => std.array.elem b.level refs) bindings
     && has "requires"
     && (!(has "introduces") || op.introduces != [])
-    && (if has "role" then has "introduces" || has "practises" else get "assesses" != [])
+    && (if has "role" then has "introduces" || has "practises" else get "assesses" != [] || has "review-gap")
     && refs == std.array.dedup refs
     && std.array.all (fun item => std.array.elem item refs) annotations
   )
@@ -320,7 +320,19 @@ let SlideCoverage = {
   tradeoff | optional,
 }
 in
-let Check = {
+# A paper question may have no defensible catalogue target. Require a private reason.
+let QuizStep =
+  std.contract.Sequence [
+    SolutionStep & { knowledge | optional | Objectives, assesses | OperationItems, review-gap | optional | Text },
+    std.contract.from_predicate (fun op =>
+      (std.record.has_field "review-gap" op) == (op.assesses == [])
+      && std.array.all
+           (fun ref => !(std.string.is_match "^CMP:" ref))
+           (std.record.get_or "requires" [] op @ op.assesses)
+    ),
+  ]
+in
+let Check = fun step => {
   kind | [| 'Demonstration, 'OralExplanation, 'WrittenResponse, 'ArtifactInspection, 'Quiz |],
   prompt | doc "Question or instruction presented to the student." | Text,
   expected | doc "What a successful response must show." | Text,
@@ -330,7 +342,7 @@ let Check = {
   limitations | optional | Text,
   operation-scope | not_exported | default = null,
   operations-order | Order operations,
-  operations | Operations operation-scope | { _ : AssessmentStep } | { _ : Relationships },
+  operations | Operations operation-scope | { _ : step } | { _ : Relationships },
 }
 in
 let Checks = fun kind scope =>
@@ -452,7 +464,7 @@ in
     ..
   },
   quiz-checks = Checks 'Quiz,
-  quiz-question = Check & Software,
+  quiz-question = Check QuizStep & Software,
   check-ref = std.string.Matches "^(%{Segment}|CHECK@(LAB-[0-9]{2}//EX-[0-9]{2}|QUIZ-[0-9]{2})//%{Segment})$",
   checkpoint = {
     scope
@@ -465,6 +477,6 @@ in
     checks
       | doc "Questions keyed by local ID for one end-of-exercise checkpoint."
       | Checks 'Checkpoint scope
-      | { _ : (Check & { key | LocalId, id | String, follow-ups | optional | Array Text | std.array.NonEmpty }) },
+      | { _ : (Check AssessmentStep & { key | LocalId, id | String, follow-ups | optional | Array Text | std.array.NonEmpty }) },
   },
 }

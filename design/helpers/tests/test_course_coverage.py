@@ -261,7 +261,8 @@ class CoverageTests(unittest.TestCase):
             [(e.at["operation"], e.role, e.item) for e in mounts],
             [(op, "practise", "TOOL@TOPIC:containers/storage//docker") for op in operations])
         for plan in course.plans.values():
-            allowed = {q["id"] for q in plan.get("quiz-questions", [])}
+            allowed = {q["id"] for q in plan.get("quiz-questions", [])
+                       if any(op["assesses"] for op in q["operations"])}
             allowed.update(q["id"] for ex in plan.get("exercises", {}).values()
                            for q in ex.get("checkpoint", {}).get("checks", []))
             actual = {e.at["check"] for e in course.events

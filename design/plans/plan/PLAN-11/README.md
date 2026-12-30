@@ -39,11 +39,7 @@ Undecided — knowledge, competencies, tools.
 
 - Background · CMP:run-known-revision — Have the frozen Week 10 revision and fixture ready before the individual slot.
   No incoming diagnostic. ([design/assessment/exam.md#lab-11-timing-sheet](../../../../design/assessment/exam.md#lab-11-timing-sheet)).
-  Earlier weeks — Introduction · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned<br>Check · [W2 quiz · OP@QUIZ-02//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · recognize · Identify the requested revision in a checkout log · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
-  No live execution.<br>Check · [W2 quiz · OP@QUIZ-02//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · apply · Select a checkout command for a supplied revision · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
-  No live execution.<br>Check · [W2 quiz · OP@QUIZ-02//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · apply · Select evidence of a clean run at the requested revision · Printed alternatives and evidence under design/assessment/assessment.md#L166-L178.
-  No live execution.<br>Check · [W3 quiz · OP@QUIZ-03//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · recognize · Identify the requested revision in a checkout log · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution.
+  Earlier weeks — Introduction · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned
 - Background · Keep replay edits separate from the frozen submission — Use original inputs and both repairs while preserving submitted work. ([design/plans/plan/PLAN-11/plan.ncl · software-requirements](../../../../design/plans/plan/PLAN-11/plan.ncl)).
   Earlier weeks — None mapped
 

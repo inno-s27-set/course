@@ -172,25 +172,18 @@ The original supporting step alone elicits neither explanation nor judgment.
 Reviewed all 45 `select` solutions in QUIZ-02 through QUIZ-10 against their prompts, expected responses and [competency descriptions](competencies/README.md).
 Each quiz has five printed selections.
 The sampling metadata specifies 3 recognition, 40 application and 2 explanation demands.
-Keep all 45 as broad samples with no exact-level claim.
+Of the 45 questions, 15 sample tool-free indicator levels, 18 assess concepts or principles and 12 need review.
 Even selecting a sound explanation leaves the student’s ability to produce one open.
 
-For each [quiz question](assessment/quiz.ncl), retain `competency`, cognitive `level` and `sampling` (performance, scope, guidance and support).
-Check that the response actually samples that competency, then explicitly name its whole registry record in `assesses`.
-Keep the prompt’s limits visible.
-A topic, Bloom label or selected command cannot establish execution.
-Where the response directly tests a principle, name it and annotate only the action the response reveals.
+For each [quiz question](assessment/quiz.ncl), retain the source competency and week for eligibility, the Bloom level and the sampling metadata.
+Derive assessed targets only from the solution operations.
+Compare the prompt, available help and expected response with the evidence for each level.
+A supplied observation can support interpretation without establishing how the student would collect it.
+Where the response directly tests a concept or principle, annotate only the action the response reveals.
 Do not infer a knowledge action from the sampling label alone.
 
-Two narrower performances merit review if instructors want separate proficiency claims.
-
-- Predicting persistence under replacement differs from establishing a baseline, intervening and verifying [service recovery](competencies/cmp/recover-service.md).
-  The storage principles already cover the prediction.
-  Review an indicator only if independent storage reasoning becomes an intended engineering performance.
-- Selecting a caller frame to inspect an argument differs from [following calls in source](competencies/cmp/locate-code.md).
-  If live debugger navigation is intended, review a performance requiring students to select the frame and show the argument in a running program.
-
-Neither selection establishes the wider performance.
-The Lab 7 smoke-check shortfall concerns the instructions for an existing level.
-Use the [competency catalogue workflow](helpers/README.md#edit-a-competency) when an intended performance and its observable evidence genuinely lack a match.
-The review found no need to add a level solely to annotate these quizzes.
+If no target fits, record the missing evidence in a private `review-gap` beside `assesses = {}`.
+The question still counts once for scoring.
+Keep the reasoning for each mapping in the instructor checkout.
+Use [the preparation review](coverage.md) to identify demands that need an earlier opportunity under comparable guidance.
+Review individual evidence separately before drawing conclusions about proficiency.

@@ -77,23 +77,19 @@ Incidental tool use earns no practice credit.
 
 - **[Expected](plan.ncl)** · `TOOL@TOPIC:backend//python-debugger` · No mapped practice or check
   - Demonstration · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned
-- **Unknown mapping** · `CMP:verify-access-rule` · level unknown
-  - Check · [W6 quiz · OP@QUIZ-06//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Apply ownership to a request · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.
-  - Check · [W6 quiz · OP@QUIZ-06//CHECK:q4//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Select a case exposing excessive access · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.
-- **Unknown mapping** · `CMP:trace-behavior` · level unknown
-  - Check · [W6 quiz · OP@QUIZ-06//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Trace the session through the request · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.
-  - Check · [W6 quiz · OP@QUIZ-06//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.
-  - Introduction · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned
-- **Unknown mapping** · `CMP:diagnose-discrepancy` · level unknown
-  - Check · [W6 quiz · OP@QUIZ-06//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Distinguish missing authentication from denied ownership · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.
+- **Undecided** · `CONCEPT@TOPIC:access//authorization` · apply
+  - Check · [W6 quiz · OP@QUIZ-06//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply
+  - Check · [W6 quiz · OP@QUIZ-06//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply
+  - Check · [W6 quiz · OP@QUIZ-06//CHECK:q4//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply
+- **Undecided** · `LVL@CMP:trace-behavior//match-events/basic`
+  - Check · [W6 quiz · OP@QUIZ-06//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply
+- **Undecided** · `CONCEPT@TOPIC:networking//published-port` · apply
+  - Check · [W6 quiz · OP@QUIZ-06//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply
 - **Unknown mapping** · `CMP:locate-code` · level unknown
   - Introduction · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned
 - **Unknown mapping** · `CMP:explain-transformation` · level unknown
+  - Introduction · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned
+- **Unknown mapping** · `CMP:trace-behavior` · level unknown
   - Introduction · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned
 - **Incidental only** · `TOOL@TOPIC:backend//fastapi`
   - Incidental use · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned
@@ -106,37 +102,12 @@ Checks never supply preparation.
 Unsupported means no suitable preparation or assumption is mapped.
 Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
 
-- **Unknown mapping** · `CMP:verify-access-rule` · level unknown — Check · [W6 quiz · OP@QUIZ-06//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Apply ownership to a request · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution.
-  - Earlier weeks — Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned
-- **Unknown earlier action** · `CONCEPT@TOPIC:access//authorization` · apply — Check · [W6 quiz · OP@QUIZ-06//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Apply ownership to a request · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution.
-  - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:access//authorization · apply · Choosing permitted and restricted controls requires applying the action and resource rule to each actor. · [design/competencies/cmp/verify-access-rule.md#L12-L18](../../../../design/competencies/cmp/verify-access-rule.md#L12-L18)
-  - Action unknown — Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned
-- **Unknown earlier action** · `CONCEPT@TOPIC:access//authorization` · apply — Check · [W6 quiz · OP@QUIZ-06//CHECK:q4//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Select a case exposing excessive access · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution.
-  - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:access//authorization · apply · Choosing permitted and restricted controls requires applying the action and resource rule to each actor. · [design/competencies/cmp/verify-access-rule.md#L12-L18](../../../../design/competencies/cmp/verify-access-rule.md#L12-L18)
-  - Action unknown — Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned
-- **Unknown mapping** · `CMP:trace-behavior` · level unknown — Check · [W6 quiz · OP@QUIZ-06//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Trace the session through the request · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution.
-  - Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned<br>Check · [W5 quiz · OP@QUIZ-05//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.<br>Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned
-- **Unknown mapping** · `CMP:diagnose-discrepancy` · level unknown — Check · [W6 quiz · OP@QUIZ-06//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Distinguish missing authentication from denied ownership · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution.
-  - Earlier weeks — Check · [W4 quiz · OP@QUIZ-04//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply · Infer the responsible mount · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.
-- **Unknown mapping** · `CMP:trace-behavior` · level unknown — Check · [W6 quiz · OP@QUIZ-06//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Distinguish missing authentication from denied ownership · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution.
-  - [Prerequisite](../../../curriculum/prerequisites.ncl) · CMP:trace-behavior · apply · The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations. · [design/competencies/cmp/diagnose-discrepancy.md#L12-L18](../../../../design/competencies/cmp/diagnose-discrepancy.md#L12-L18)
-  - Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned<br>Check · [W5 quiz · OP@QUIZ-05//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.<br>Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned
-- **Unknown mapping** · `CMP:verify-access-rule` · level unknown — Check · [W6 quiz · OP@QUIZ-06//CHECK:q4//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Select a case exposing excessive access · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution.
-  - Earlier weeks — Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned
-- **Unknown mapping** · `CMP:trace-behavior` · level unknown — Check · [W6 quiz · OP@QUIZ-06//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
-  No tool execution.
-  - Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned<br>Check · [W5 quiz · OP@QUIZ-05//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply · Trace a browser request to the service · Printed choices under design/assessment/assessment.md#L166-L178.
-    No tool execution.<br>Introduction · [W5 lecture · PLAN-05/lecture](../../../../lectures/lecture-05/session.ncl) · planned
+- **Unknown decision scope** · `CONCEPT@TOPIC:access//authorization` · apply — Check · [W6 quiz · OP@QUIZ-06//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply
+- **Unknown decision scope** · `LVL@CMP:trace-behavior//match-events/basic` — Check · [W6 quiz · OP@QUIZ-06//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply
+- **Unknown decision scope** · `CONCEPT@TOPIC:access//authorization` · apply — Check · [W6 quiz · OP@QUIZ-06//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply
+- **Unknown decision scope** · `CONCEPT@TOPIC:access//authorization` · apply — Check · [W6 quiz · OP@QUIZ-06//CHECK:q4//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply
+- **Unknown decision scope** · `CONCEPT@TOPIC:networking//published-port` · apply — Check · [W6 quiz · OP@QUIZ-06//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-06.ncl) · quiz-start · planned · independent · apply
+  - Earlier weeks — Check · [W5 quiz · OP@QUIZ-05//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-05.ncl) · quiz-start · planned · independent · apply
 - **Unknown mapping** · `Follow calls from an entry point to the responsible operation` — Introduction · [W6 lecture · PLAN-06/lecture](../../../../lectures/lecture-06/session.ncl) · planned
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · [design/competencies/cmp/locate-code.md#L12-L18](../../../../design/competencies/cmp/locate-code.md#L12-L18)
 
