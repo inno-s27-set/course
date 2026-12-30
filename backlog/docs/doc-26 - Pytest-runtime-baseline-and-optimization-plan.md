@@ -2,7 +2,7 @@
 id: doc-26
 title: Pytest runtime baseline and optimization plan
 created_date: '2026-12-30T14:06:32Z'
-updated_date: '2026-12-30T15:40:50Z'
+updated_date: '2026-12-30T16:01:12Z'
 labels:
   - performance
   - testing
@@ -118,3 +118,48 @@ Only successful exports populate the simulated cache.
 The last two cases are existing invalidation gaps.
 A future implementation should test these against fresh evaluation and preserve the spelling of contract imports that Nickel uses for identity.
 A static import scan alone cannot prove equivalence.
+
+## Temporary weekly plan fixtures (TASK-310)
+
+Five tests loaded the same 11 published weeks and one partial draft.
+The first, `test_draft_without_exercises_or_software_requirements`, still loads all 12 through the real loader in a dedicated clean checkout.
+Each caller gets a deep copy.
+The other four tests now skip 12 evaluations each, saving 48 calls that took 21.93 s in the baseline.
+
+- `test_partial_draft` and `test_session_budgets` in `test_validation.py`
+- `test_week_numbers_across_reviews` and `test_weekly_question_and_local_problems` in `test_views.py`
+
+### Serial comparison
+
+One instrumented root run per version on the same machine on 2026-12-30, starting at `d01cf96` and then applying the fixture changes.
+
+| Metric | Before | After |
+| --- | ---: | ---: |
+| All `plan.ncl` calls | 213 | 165 |
+| Evaluator time | 78.52 s | 51.32 s |
+| Temporary path calls | 202 | 154 |
+| Temporary path evaluator time | 74.61 s | 44.75 s |
+| Repeated successful calls across paths | 120 | 72 |
+| Repeated evaluator time | 57.13 s | 29.28 s |
+| Expected evaluator errors | 43 | 43 |
+| Serial wall time | 324.78 s | 256.08 s |
+| Peak process RSS | 7.25 GiB | 6.56 GiB |
+| Passed tests | 553 | 554 |
+| Passed subtests | 734 | 734 |
+
+The extra test checks isolation of nested draft and exercise data.
+The 68.70 s wall-time difference includes avoided Python loading and validation work and run-to-run variation.
+Even the 11 repository evaluations varied from 3.91 s to 6.57 s with unchanged outputs.
+Use the 48 eliminated calls as the reproducible result. A single pair cannot establish a typical time or memory saving.
+
+For both runs, wrap `nickel.run` before importing the helpers under `uv run --frozen python`.
+Time `pytest.main(["-q"])` and individual evaluator calls with `perf_counter`.
+Read Linux `getrusage(RUSAGE_SELF).ru_maxrss` in KiB after pytest returns.
+For `export_nickel` calls with resolved basename `plan.ncl`, record the pytest node, resolved path, elapsed time and SHA-256 of the returned JSON or an error marker.
+Count successful repeats when the parent directory name and output digest match the first occurrence at a different path.
+This output comparison is simpler than TASK-307’s dependency grouping and cannot establish safe cache reuse.
+Comparing calls by test, parent directory and digest or error marker showed only the 48 removals.
+
+The remaining 72 repeats include 12 in shared topic teaching, 11 each in draft setup, wiki readings and brief drift, 10 each in checkpoint reordering and forward prerequisites, and seven single repeats.
+The topic test loads its editable draft before and after adding a teaching reference.
+Tests changing sources, imports or contracts keep their local loaders and production cache boundaries.

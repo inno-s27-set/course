@@ -63,7 +63,7 @@ class PlanViewTests(PlanTestCase):
             self.assertNotIn(original, pages[path])
 
     def test_weekly_question_and_local_problems(self):
-        plans = self.draft()
+        plans = self.unchanged_draft()
         pages = views(plans, self.root)
         self.assertIn("Which vote counts?", pages[self.records / self.draft_id / "README.md"])
         draft = pages[self.root.parent / "views/schedule.md"].splitlines()[-1]
@@ -166,7 +166,7 @@ class PlanViewTests(PlanTestCase):
             self.assertIn(part, defense)
 
     def test_week_numbers_across_reviews(self):
-        plans = self.draft()
+        plans = self.unchanged_draft()
         number = 7
         pages = views(plans, self.root)
         self.assertIn(f"| {number} | [PLAN-07](plan/PLAN-07/README.md)", pages[self.root / "README.md"])

@@ -236,7 +236,7 @@ class ActivityTests(PlanTestCase):
                 del entry[field]
 
     def test_draft_without_exercises_or_software_requirements(self):
-        plans = self.draft()
+        plans = self.unchanged_draft()
         self.assertEqual(plans[self.draft_id]["exercises"], {})
         page = views(plans, self.root)[self.records / self.draft_id / "README.md"]
         self.assertIn("[Instructor brief]", page)

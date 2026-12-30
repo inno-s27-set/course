@@ -19,30 +19,41 @@ def unchanged_plans():
     return deepcopy(_baseline())
 
 
+def _checkout(directory):
+    root = Path(directory) / "design/plans"
+    copytree(PLANS, root)
+    for name in ("assessment", "assumptions", "curriculum", "delivery", "registry.ncl",
+                 "competencies", "labs", "contracts.ncl", "catalog-contracts.ncl", "registry-ids.ncl"):
+        (root.parent / name).symlink_to(PLANS.parent / name)
+    for name in ("lectures", "wiki", "labs"):
+        (root.parents[1] / name).symlink_to(PLANS.parents[1] / name)
+    return root
+
+
+def write_draft(folder):
+    folder.mkdir()
+    (folder / "plan.ncl").write_text('{ lecture.question = "Which vote counts?" }\n')
+
+
+@cache
+def _draft_baseline(draft_id):
+    # Never seed the shared fixture from a test's editable checkout.
+    with TemporaryDirectory() as directory:
+        root = _checkout(directory)
+        write_draft(root / "plan" / draft_id)
+        return load_plans(root)
+
+
 class PlanTestCase(unittest.TestCase):
     def setUp(self):
         directory = TemporaryDirectory()
         self.addCleanup(directory.cleanup)
-        self.root = Path(directory.name) / "design/plans"
-        copytree(PLANS, self.root)
-        for folder in ("assessment", "assumptions", "curriculum", "delivery"):
-            (self.root.parent / folder).symlink_to(PLANS.parent / folder)
-        (self.root.parent / "registry.ncl").symlink_to(PLANS.parent / "registry.ncl")
-        (self.root.parent / "competencies").symlink_to(PLANS.parent / "competencies")
-        (self.root.parent / "labs").symlink_to(PLANS.parent / "labs")
-        (self.root.parent / "contracts.ncl").symlink_to(PLANS.parent / "contracts.ncl")
-        (self.root.parent / "catalog-contracts.ncl").symlink_to(PLANS.parent / "catalog-contracts.ncl")
-        (self.root.parent / "registry-ids.ncl").symlink_to(PLANS.parent / "registry-ids.ncl")
-        (self.root.parents[1] / "lectures").symlink_to(PLANS.parents[1] / "lectures")
-        (self.root.parents[1] / "wiki").symlink_to(PLANS.parents[1] / "wiki")
-        (self.root.parents[1] / "labs").symlink_to(PLANS.parents[1] / "labs")
+        self.root = _checkout(directory.name)
         self.records = self.root / "plan"
         self.next_week = len([folder for folder in self.records.iterdir()
                               if folder.is_dir() and folder.name.startswith("PLAN-")]) + 1
         self.draft_id = f"PLAN-{self.next_week:02}"
 
-    def draft(self):
-        folder = self.records / self.draft_id
-        folder.mkdir()
-        (folder / "plan.ncl").write_text('{ lecture.question = "Which vote counts?" }\n')
-        return load_plans(self.root)
+    def unchanged_draft(self):
+        """Return independent plans with the standard draft, ignoring local edits."""
+        return deepcopy(_draft_baseline(self.draft_id))

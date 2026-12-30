@@ -5,7 +5,7 @@ from render.render_competencies import load_competencies, model
 from render.render_scope import topic_coverage, topic_memberships, views
 from plans import CURRICULUM, check_targets, load_plans, validate
 
-from .support import PlanTestCase, unchanged_plans
+from .support import PlanTestCase, unchanged_plans, write_draft
 
 
 class TopicTests(PlanTestCase):
@@ -132,8 +132,9 @@ class TopicTests(PlanTestCase):
         self.assertEqual(page.count("[Week 4](../plans/plan/PLAN-04/README.md) · 100 min"), 1)
 
     def test_shared_topics_and_repeated_teaching(self):
-        self.draft()
         folder = self.records / self.draft_id
+        write_draft(folder)
+        self.assertNotIn("introduce", load_plans(self.root)[self.draft_id]["lecture"])
         with (folder / "plan.ncl").open("a") as source:
             source.write('& { lecture = { introduce = ["CONCEPT@TOPIC:containers/storage//named-volume"] } }\n')
         members = {"TOPIC:containers/storage": ["CONCEPT@TOPIC:containers/storage//named-volume", "CONCEPT@TOPIC:containers/storage//container-writable-layer"], "TOPIC:networking": ["CONCEPT@TOPIC:containers/storage//named-volume", "CONCEPT@TOPIC:networking//published-port"]}

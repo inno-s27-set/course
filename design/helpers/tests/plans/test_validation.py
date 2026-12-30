@@ -61,8 +61,16 @@ class PlanValidationTests(PlanTestCase):
         with self.assertRaisesRegex(ValueError, "PLAN-02 expects QUIZ-02"):
             load_plans(self.root)
 
+    def test_draft_fixture_isolates_nested_mutations(self):
+        plans = self.unchanged_draft()
+        question = plans[self.draft_id]["lecture"].pop("question")
+        plans["count"]["exercises"].clear()
+        fresh = self.unchanged_draft()
+        self.assertEqual(fresh[self.draft_id]["lecture"]["question"], question)
+        self.assertTrue(fresh["count"]["exercises"])
+
     def test_partial_draft(self):
-        plans = self.draft()
+        plans = self.unchanged_draft()
         pages = views(plans, self.root)
         self.assertIn("Which vote counts?", pages[self.records / self.draft_id / "README.md"])
         self.assertIn("README.md) | draft | — | —", pages[self.root / "README.md"])
@@ -96,7 +104,7 @@ class PlanValidationTests(PlanTestCase):
             load_plans(self.root)
 
     def test_session_budgets(self):
-        loaded = self.draft()
+        loaded = self.unchanged_draft()
         for kind in ("lecture", "lab"):
             plans = deepcopy(loaded)
             session = plans[self.draft_id][kind] = {"minutes": 20, "tasks": [[20, "Predict"]]}
