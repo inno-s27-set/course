@@ -1,6 +1,6 @@
 """Check weekly pages and week numbers across reviews."""
 from render.render_competencies import html, load_competencies, model
-from render.render_scope import views
+from render.render_scope import schedule, views
 from render.render_tools import render as render_tools
 from plans import CURRICULUM, heading_anchor, load_plans, scheduled
 
@@ -8,10 +8,68 @@ from .support import PlanTestCase
 
 
 class PlanViewTests(PlanTestCase):
+    def test_schedule_matches_all_weeks(self):
+        plans = load_plans(self.root)
+        pages = views(plans, self.root)
+        page = pages[self.root.parent / "views/schedule.md"]
+        self.assertIn("[Lab 0 checklist]", page)
+        rows = [line for line in page.splitlines() if line.startswith("| [Week ")]
+        self.assertEqual(len(rows), 11)
+        for number, (plan, row) in enumerate(zip(plans.values(), rows, strict=True), 1):
+            folder = f"../plans/plan/{plan['id']}"
+            week, problem, lecture, lab, outcome, checks, prior = row[2:-2].split(" | ")
+            self.assertTrue(week.startswith(f"[Week {number}]({folder}/README.md) · {plan['status']}"))
+            self.assertIn(f"({folder}/brief.md)", week)
+            self.assertNotEqual(problem, "Undecided")
+            self.assertIn(plan["outcomes"]["expected"]["scope"].splitlines()[0], outcome)
+            self.assertIn(f"({folder}/evidence.md)", outcome)
+            self.assertIn(f"({folder}/README.md#key-checks)", checks)
+            dependencies = [plans[key] for key in plan["requires"]]
+            self.assertEqual(prior, ", ".join(
+                f"[Week {p['week']}](../plans/plan/{p['id']}/README.md)" for p in dependencies
+            ) or "None")
+            activities = pages[self.records / plan["id"] / "activities.md"]
+            for kind, cell in (("lecture", lecture), ("lab", lab)):
+                if kind not in plan:
+                    self.assertEqual(cell, "—")
+                    continue
+                label = "Defense" if number == 11 else kind.title()
+                minutes = plan[kind]["minutes"]
+                heading = f"{label} activities · {minutes} minutes"
+                self.assertIn(f"### {heading}", activities)
+                self.assertIn(f"[{label} · {minutes} min]({folder}/activities.md#{heading_anchor(heading)})", cell)
+            for exercise in plan["exercises"].values():
+                self.assertIn(exercise["title"], lab)
+            if "quiz" in plan:
+                self.assertIn(plan["quiz"], checks)
+            if number == 11:
+                self.assertIn("Individual defense", checks)
+            elif plan.get("checks"):
+                self.assertIn(f"{len(plan['checks'])} lab check", checks)
+            else:
+                self.assertIn("No lab checks mapped yet", checks)
+
+    def test_changed_lecture_reaches_schedule_and_week(self):
+        plans = load_plans(self.root)
+        lecture = plans["setup"]["lecture"]
+        before = schedule(plans)
+        original = lecture["question"]
+        self.assertIn(original, before)
+        lecture["question"] = "Did the second vote replace the first?"
+        pages = views(plans, self.root)
+        for path in (self.root.parent / "views/schedule.md", self.records / "PLAN-01/README.md",
+                     self.records / "PLAN-01/activities.md"):
+            self.assertIn(lecture["question"], pages[path])
+            self.assertNotIn(original, pages[path])
+
     def test_weekly_question_and_local_problems(self):
         plans = self.draft()
         pages = views(plans, self.root)
         self.assertIn("Which vote counts?", pages[self.records / self.draft_id / "README.md"])
+        draft = pages[self.root.parent / "views/schedule.md"].splitlines()[-1]
+        for detail in (self.draft_id, "draft", "Which vote counts?", "Undecided", "Scope undecided.",
+                       "No lab checks mapped yet"):
+            self.assertIn(detail, draft)
         for week in ("03", "04", "07"):
             page = pages[self.records / f"PLAN-{week}/README.md"]
             plan = next(p for p in plans.values() if p["week"] == int(week))

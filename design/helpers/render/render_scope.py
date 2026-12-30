@@ -121,6 +121,65 @@ def render(plans):
     return notice + "\n\n" + intro + "\n" + "\n".join(sections)
 
 
+def schedule_row(plan, plans):
+    folder = f"../plans/plan/{plan['id']}"
+    lecture = plan.get("lecture", {})
+    lab = plan.get("lab", {})
+    defense = plan["key"] == "defense"
+    problem = lecture.get("question")
+    if not problem:
+        owners = [plan, lecture, *lecture.get("activities", []), lab, *plan["exercises"].values()]
+        problem = next((owner["problem"]["observed"] for owner in owners if "problem" in owner),
+                       lab.get("focus") if defense else None)
+
+    def session_link(label, session):
+        anchor = heading_anchor(session_heading(label, session))
+        budget = f" · {session['minutes']} min" if "minutes" in session else " · time undecided"
+        return f"[{label}{budget}]({folder}/activities.md#{anchor})"
+
+    lecture_cell = "—" if defense else "Undecided"
+    if "lecture" in plan:
+        focus, stop, _ = lecture.get("focus", "").partition(". ")
+        if stop:
+            focus += "."
+        lecture_cell = session_link("Lecture", lecture) + (f" · {focus}" if focus else "")
+    lab_cell = "Undecided"
+    if "lab" in plan:
+        lab_cell = session_link("Defense" if defense else "Lab", lab)
+        if plan["exercises"]:
+            lab_cell += " · " + " · ".join(ex["title"] for ex in plan["exercises"].values())
+    scope = plan.get("outcomes", {}).get("expected", {}).get("scope") or "Scope undecided."
+    checks = []
+    if "quiz" in plan:
+        checks.append(plan["quiz"])
+    count = len(plan.get("checks", []))
+    if count:
+        checks.append(f"{count} lab check" + ("s" if count != 1 else ""))
+    else:
+        checks.append("Individual defense" if defense else "No lab checks mapped yet")
+    prior = ", ".join(f"[Week {plans[key]['week']}](../plans/plan/{plans[key]['id']}/README.md)"
+                      for key in plan["requires"])
+    return table_row(
+        f"[Week {plan['week']}]({folder}/README.md) · {plan['status']} · [Brief]({folder}/brief.md)",
+        problem or "Undecided", lecture_cell, lab_cell,
+        f"{scope.splitlines()[0]} [Evidence]({folder}/evidence.md)",
+        f"[{' · '.join(checks)}]({folder}/README.md#key-checks)", prior or "None",
+    )
+
+
+def schedule(plans):
+    return "\n".join([
+        HEADER, "", "# Proposed course schedule", "",
+        "Before Week 1, use the [Lab 0 checklist](../curriculum/weeks.md#lab-0-and-the-first-meeting).",
+        "This preparation counts toward Week 1 independent work and has no separate session.", "",
+        "Open a week for the full outcomes and checks. Session links lead to the activities.",
+        "Prerequisites list the earlier weeks required directly by each plan.", "",
+        "| Week and status | Motivating problem | Lecture | Lab or defense | First intended outcome | Checks | Prerequisites |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
+        *(schedule_row(plan, plans) for plan in plans.values()), "",
+    ])
+
+
 def views(plans, root=PLANS):
     evidence = CourseEvidence(plans)
     output = {CURRICULUM / "scope.md": render(plans)}
@@ -132,6 +191,7 @@ def views(plans, root=PLANS):
     index = [HEADER, "", "# Teaching plans", "",
              "These drafts follow a vote from Python rules through HTTP and SQL to an individual investigation.",
              "See [Lecture Polls](../course-decisions/cdr/evaluate-lecture-polls.md) for the proposed teaching application.", "",
+             "Follow the [course schedule](../views/schedule.md) for session topics, outcomes and prerequisites.",
              "Review [planning completeness and rehearsal evidence](review.md) by week.",
              "Open a week for its overview, activities and evidence. Use the brief for setup and verification.",
              "Review [indicator progression](../curriculum/progression.md) across weeks. Edit lectures in their sessions and lab activities and checks in the [lab specifications](../labs/README.md#lab-owned-nickel-specifications).",
@@ -154,6 +214,7 @@ def views(plans, root=PLANS):
         folder = root / "plan" / ident
         for name, lines in weekly_pages(plan, prior, course).items():
             output[folder / name] = "\n".join(lines).rstrip() + "\n"
+    output[root.parent / "views/schedule.md"] = schedule(plans)
     output[root / "README.md"] = "\n".join(index) + "\n"
     output[CURRICULUM / "knowledge.md"] = knowledge_page(evidence.knowledge)
     output[CURRICULUM / "progression.md"] = progression(
@@ -493,4 +554,5 @@ if __name__ == "__main__":
             if not view.exists() or view.read_text() != result:
                 parser.error(f"Stale {view}. Regenerate with uv run python design/helpers/render/render_scope.py")
         else:
+            view.parent.mkdir(parents=True, exist_ok=True)
             view.write_text(result)

@@ -9,6 +9,7 @@ Regenerate with render_scope.py.
 These drafts follow a vote from Python rules through HTTP and SQL to an individual investigation.
 See [Lecture Polls](../course-decisions/cdr/evaluate-lecture-polls.md) for the proposed teaching application.
 
+Follow the [course schedule](../views/schedule.md) for session topics, outcomes and prerequisites.
 Review [planning completeness and rehearsal evidence](review.md) by week.
 Open a week for its overview, activities and evidence.
 Use the brief for setup and verification.
