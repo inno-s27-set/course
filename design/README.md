@@ -1,8 +1,12 @@
 # SET course design
 
+Start with [instructor findings](views/README.md) to decide what needs attention across weeks.
+Use [curriculum intent](curriculum/README.md) to set targets and [weekly plans](plans/README.md) to teach them.
+Consult [assessment policy](assessment/assessment.md) for passing rules and [student revision](revision.md) for quiz preparation.
+
 [Lecture Polls](course-decisions/cdr/evaluate-lecture-polls.md#teaching-project) is the proposed teaching application for SET.
 See [what still needs checking](checks.md) before scheduling student sessions.
-Start with the [curriculum guide](curriculum/README.md), [target competencies](competencies/README.md) and [individual exam](assessment/exam.md).
+Compare the [target competencies](competencies/README.md) with the [individual exam](assessment/exam.md).
 [Define and find engineering problems](helpers/README.md#define-a-problem) in the teaching materials that use them.
 Follow the [proposed course schedule](views/schedule.md) to see how sessions build on earlier weeks.
 Compare [student workload and staff capacity](views/workload.md) with the timetable, independent allowance and defense slots.

@@ -4,6 +4,10 @@ Start with the [teaching principles and scope](overview.md).
 Students follow a vote through one system, learn to locate a discrepancy and defend a supplied repair on a changed case.
 The instructor gradually withdraws diagnostic hints while keeping routine setup explicit.
 
+Follow the [instructor findings](../views/README.md) to review gaps across weeks.
+Use the [editing guide](../helpers/README.md#edit-a-teaching-plan) and [validation questions](../checks.md) when revising a plan.
+Students can use [quiz revision](../revision.md) to revisit weekly material.
+
 ## Where to make a decision
 
 - **What should a student do independently?**
@@ -16,7 +20,7 @@ The instructor gradually withdraws diagnostic hints while keeping routine setup 
 - **Where can students try it?**
   Use [practice examples](competency-practice.md) to design exercises.
   The [weekly plans](../plans/README.md) and their imported sessions determine what is scheduled.
-  [Progression](progression.md) compares those opportunities with the targets.
+  [Progression](../views/progression.md) compares those opportunities with the targets.
 - **What counts toward a pass?**
   Consult the [assessment rules](../assessment/assessment.md) and [individual exam](../assessment/exam.md).
   A target alone sets no grade, and a scheduled check alone establishes no student's proficiency.

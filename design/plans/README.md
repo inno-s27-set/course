@@ -10,12 +10,14 @@ These drafts follow a vote from Python rules through HTTP and SQL to an individu
 See [Lecture Polls](../course-decisions/cdr/evaluate-lecture-polls.md) for the proposed teaching application.
 
 Follow the [course schedule](../views/schedule.md) for session topics, outcomes and prerequisites.
-Review [planning completeness and rehearsal evidence](review.md) by week.
 Open a week for its overview, activities and evidence.
 Use the brief for setup and verification.
-Review [indicator progression](../curriculum/progression.md) across weeks.
+Check [weekly readiness](../views/readiness.md) and the [validation questions](../checks.md) before teaching.
+Use the [instructor findings](../views/README.md) to compare delivery with [curriculum intent](../curriculum/README.md).
+Consult [assessment policy](../assessment/assessment.md) for passing rules and [student revision](../revision.md) for quiz preparation.
+
 Edit lectures in their sessions and lab activities and checks in the [lab specifications](../labs/README.md#lab-owned-nickel-specifications).
-See [editing instructions](../helpers/README.md) and the [scope review](../curriculum/scope.md).
+See the [teaching plan editing guide](../helpers/README.md#edit-a-teaching-plan).
 
 | Week | Record                            | Status |                               Lecture (min) | Lab or defense (min) | Implementation                 | Source                        |
 | ---: | --------------------------------- | ------ | ------------------------------------------: | -------------------: | ------------------------------ | ----------------------------- |

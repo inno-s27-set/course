@@ -15,7 +15,11 @@ Start with the [weekly teaching plans](design/plans/README.md) to prepare a lect
 
 1. Open the week’s **PLAN** link for the learning objectives and sequence of activities.
 2. Follow **Brief** in the same row for exercises, setup and assessment requirements.
-3. Check the [weekly rehearsal evidence](design/plans/review.md).
+3. Check [weekly readiness](design/views/readiness.md) and the [validation questions](design/checks.md).
+
+Use the [instructor reviews](design/views/README.md) to investigate gaps across weeks.
+Compare [curriculum intent](design/curriculum/README.md) with [assessment policy](design/assessment/assessment.md).
+Share [quiz revision](design/revision.md) with students.
 
 For background, see the [syllabus](syllabus.md), [course design](design/README.md) and [target competencies](design/competencies/README.md).
 
