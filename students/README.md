@@ -9,6 +9,8 @@ Follow the [Week 1 setup checklist](setup.md) before class and [verify your loca
 
 ## Find my week
 
+Choose a week in the [semester roadmap](schedule.md) or [catch up on a missed week](views/weeks.md).
+[Find a student guide by question](views/README.md).
 Open the SET course in Moodle for announcements, lecture slides and official dates.
 Use the published lab repository shared by your instructor.
 Fork it and follow its README for commands, checkpoints and the report template.

@@ -9,6 +9,7 @@ from format_views import format_pages
 from render.progression_view import progression_view
 from render.progression import knowledge_page, weekly_outcomes
 from render.weekly_intent import weekly_review
+from render.student_weeks import motivating_problem, student_pages
 from plans import assessed_levels, check_format, knowledge_objectives, numbered_text
 from plans import catalogue_levels, checkpoint_lines, check_levels, competency_page, target_parts
 from plans import catalogue_title as read_title
@@ -90,11 +91,7 @@ def schedule_row(plan, plans):
     lecture = plan.get("lecture", {})
     lab = plan.get("lab", {})
     defense = plan["key"] == "defense"
-    problem = lecture.get("question")
-    if not problem:
-        owners = [plan, lecture, *lecture.get("activities", []), lab, *plan["exercises"].values()]
-        problem = next((owner["problem"]["observed"] for owner in owners if "problem" in owner),
-                       lab.get("focus") if defense else None)
+    problem = motivating_problem(plan)
 
     def session_link(label, session):
         anchor = heading_anchor(session_heading(label, session))
@@ -197,6 +194,7 @@ def views(plans, root=PLANS):
     output[root.parent / "views/progression.md"] = progression_view(evidence)
     output[root / "README.md"] = "\n".join(index) + "\n"
     output[CURRICULUM / "knowledge.md"] = knowledge_page(evidence.knowledge)
+    output.update(student_pages(plans, root.parents[1] / "students", HEADER))
     return output
 
 

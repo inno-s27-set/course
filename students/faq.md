@@ -48,7 +48,7 @@ Check Moodle for a revised deadline and follow the [outage instructions](submiss
 
 ### I missed a week. How do I catch up?
 
-Find the [slides and published lab](README.md#find-my-week), then choose that week in [weekly revision](revision.md#weekly-revision) and try explaining what would change with a different input.
+Choose the missed week in the [roadmap](schedule.md) and try its self-check after revisiting the earlier goals.
 
 ### I missed a practical check. What happens next?
 
