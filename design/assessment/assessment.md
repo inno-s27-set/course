@@ -1,5 +1,8 @@
 # Assessment and passing criteria
 
+Direct students to [lab and practical-check requirements](../../students/assessment.md#labs-and-practical-checks), [missed checks](../../students/assessment.md#absences-and-missed-checks) and [quiz scoring](../../students/assessment.md#quizzes-and-missed-quizzes).
+Use the handbook for [missing results](../../students/assessment.md#missing-or-pending-results) and the [status of overall grading and reassessment](../../students/assessment.md#overall-result-and-reassessment).
+
 <h2>Table of contents</h2>
 
 - [Grading baseline for the individual exam](#grading-baseline-for-the-individual-exam)

@@ -44,7 +44,7 @@ You can give and receive approval with different classmates.
 ## Request a practical check
 
 Check your scheduled lab on the SET site.
-You need [one individual demonstration in each period](../design/assessment/assessment.md#frequency), weeks 2–5 and weeks 6–9.
+You need [one individual demonstration in each period](assessment.md#labs-and-practical-checks), weeks 2–5 and weeks 6–9.
 You can request a check earlier within its period.
 Keep your scheduled lab if the TA cannot fit you in early.
 
@@ -59,7 +59,7 @@ Keep your scheduled lab if the TA cannot fit you in early.
 
 Use **Cancel request** before a break.
 If you cancel or miss the TA’s visit, request again when you return and rejoin at the back of your queue section.
-A [missed check](../design/assessment/assessment.md#missed-practical-checks) stays pending until you demonstrate it.
+A [missed check](assessment.md#absences-and-missed-checks) stays pending until you demonstrate it.
 If the site is down, ask the TA for an [offline check](../design/assessment/assessment.md#offline-practical-checks).
 It counts without a repeat.
 

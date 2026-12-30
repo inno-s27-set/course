@@ -52,11 +52,11 @@ Find the [slides and published lab](README.md#find-my-week), then choose that we
 
 ### I missed a practical check. What happens next?
 
-Check [how to catch up on a pending demonstration](../design/assessment/assessment.md#missed-practical-checks) and the [attendance rules](labs.md#attendance-and-early-departure) before leaving early.
+Check [how to catch up on a pending demonstration](assessment.md#absences-and-missed-checks) and the [attendance rules](labs.md#attendance-and-early-departure) before leaving early.
 
 ### How does a missed quiz affect my grade?
 
-Check how the [quiz calculation](../design/assessment/assessment.md#quiz-weights) handles absences and the lowest score.
+Check how the [quiz calculation](assessment.md#quizzes-and-missed-quizzes) handles absences and the lowest score.
 
 ## Assessment
 
@@ -68,6 +68,10 @@ Start with [Week 3 revision](../design/revision.md#week-3) and follow its earlie
 
 Try the [individual defense exercise](../design/assessment/exam.md#individual-defense) by predicting how two repairs behave when an input changes, then test your prediction.
 
+### Is a high lab score enough to pass SET?
+
+Check [both lab requirements](assessment.md#labs-and-practical-checks), the [quiz minimum](assessment.md#quizzes-and-missed-quizzes) and [what remains provisional for the overall result and reassessment](assessment.md#overall-result-and-reassessment).
+
 ### Where can I find my grades and deadlines?
 
-Open SET in Moodle for official grades and deadlines and see [where to find individual results](../design/assessment/assessment.md#assessment-systems).
+Open SET in Moodle for official grades and deadlines and see [how to follow up on missing or pending results](assessment.md#missing-or-pending-results).

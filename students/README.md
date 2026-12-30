@@ -29,6 +29,5 @@ Check Moodle for official deadlines and read the [separate exam submission instr
 ## Prepare for assessment
 
 Use [weekly revision](../design/revision.md) to choose what to practise and try the [sample quiz question](../design/assessment/assessment.md#practice-example-for-session-8).
-Check the status column in the [passing criteria](../design/assessment/assessment.md#passing-criteria) to see which rules are agreed.
-Provisional thresholds and pilot proposals may change.
-Find your official grades in Moodle.
+Check [what counts toward a pass](assessment.md) and [which rules are still provisional](assessment.md#overall-result-and-reassessment).
+Find your official grades in Moodle and [follow up on missing results](assessment.md#missing-or-pending-results).
