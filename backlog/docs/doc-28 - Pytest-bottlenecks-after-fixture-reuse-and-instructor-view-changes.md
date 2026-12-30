@@ -2,7 +2,7 @@
 id: doc-28
 title: Pytest bottlenecks after fixture reuse and instructor view changes
 created_date: '2026-12-30T19:20:05Z'
-updated_date: '2026-12-30T19:47:24Z'
+updated_date: '2026-12-30T19:50:41Z'
 labels:
   - performance
   - testing
@@ -177,3 +177,28 @@ To reproduce, run this selection three times in fresh processes from the root.
 ```
 
 For the split, use a temporary pytest plugin at collection time. Wrap `LabTests.subTest`, the test module’s `generate` and `plans.nickel_run` with `time.perf_counter`. Within each subtest, measure setup until entry to `generate(check=True)`, then cleanup and reporting from its return until subtest exit. Check that the lab has no siblings. Subtract the sum of nested Nickel durations from generation to get the remaining time, which includes fingerprinting, validation, rendering and file checks. Save the calling `export_nickel` frame’s resolved entry and fingerprint outside the Nickel timer. Compare entry digests and intersect the sets of dependency paths and digests. Use `pytest_runtest_logreport` for the outer phase durations.
+
+## TASK-321 operation checks and relationships
+
+At `607bc3e`, each selection passed three times in fresh processes. Counts were constant. Durations are independent medians in seconds. Remaining time is wall time minus Nickel within each run and includes collection, Python validation, fingerprinting, copies and instrumentation.
+
+| Selection | Tests | Nickel calls | Distinct inputs | Expected Nickel failures | Nickel (s) | Remaining (s) | Wall (s) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Checks | 82 | 97 | 85 | 73 | 9.888 | 0.843 | 10.731 |
+| Relationships | 103 | 118 | 117 | 97 | 8.127 | 1.375 | 9.502 |
+| Both | 185 | 215 | 201 | 170 | 17.006 | 2.100 | 19.106 |
+
+All 170 failing inputs were distinct and took a combined median of 12.883 s. The checks include 47 invalid contract variants, 14 forbidden owner fields, nine obsolete quiz fields and three tool declarations. Relationships varies the contract and operation fields, including 30 invalid performance cases across learning and assessment. Keep each rejection independent. Batching failures could stop at the first error, and a shared Python result would skip the Nickel contract.
+
+Only three groups of successful exports repeated across temporary paths.
+
+- The plan and lab owners each passed seven times before adding a different forbidden field. The twelve extra valid evaluations cost about 0.907 s per combined run. If pursuing that saving, try a private path per owner with a fresh valid write before each mutation. Verify all 14 edits still fail after warming the valid export and that cases work alone and in shuffled order. Avoid a shared writable path across workers.
+- The Demonstration format, parent relationship and exact quiz cases exported the same operation fixture with absolute imports. The two later exports cost about 0.334 s combined. Keep their private files and independent results. The parent test rewrites its source four times and the quiz test mutates nested data. The original fixture with relative imports is a different input.
+
+These estimates sum evaluator time after the first call in each group. They are upper bounds for eliminating those calls, without accounting for replacement work. No fixture or cache changed.
+
+### Reproduce the measurement
+
+From the root use `.venv/bin/python` with `design/helpers` first on `sys.path`. Set `a = "design/helpers/tests/test_operation_checks.py"` and `b = "design/helpers/tests/test_operation_relationships.py"`. Repeat the sequence `pytest.main(["-q", a])`, `pytest.main(["-q", b])`, `pytest.main(["-q", a, b])` three times, starting a new process per invocation.
+
+Time each invocation and wrap `plans.nickel_run` with `time.perf_counter`, recording duration in `finally` even on exceptions. Outside the evaluator timer record the test, success or failure and the calling `export_nickel` frame’s `resolved`, `resolved_contract` and `fingerprint`. For analysis only, replace the entry filename and directory with one placeholder in the fingerprint path column. Group by contract and sorted fingerprint rows retaining every file digest, dependency path and ordered import target. All calls had fingerprints. Keep real paths for cache lookup.
