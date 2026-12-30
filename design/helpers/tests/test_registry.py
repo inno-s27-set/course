@@ -13,19 +13,23 @@ def export(path):
 
 
 class RegistryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls._template = Path(cls.enterClassContext(TemporaryDirectory()))
+        design = cls._template / "design"
+        copytree(HELPERS.parent / "competencies", design / "competencies")
+        copy(HELPERS.parent / "catalog-contracts.ncl", design)
+        (design / "curriculum").mkdir()
+        copy(HELPERS.parent / "curriculum/expectations.md", design / "curriculum")
+        copytree(HELPERS.parents[1] / "wiki", cls._template / "wiki")
+        generate(design, check=False)
+
     def setUp(self):
-        directory = TemporaryDirectory()
-        self.addCleanup(directory.cleanup)
-        self.course = Path(directory.name)
+        self.course = Path(self.enterContext(TemporaryDirectory()))
+        copytree(self._template, self.course, dirs_exist_ok=True)
         self.design = self.course / "design"
-        copytree(HELPERS.parent / "competencies", self.design / "competencies")
-        copy(HELPERS.parent / "catalog-contracts.ncl", self.design)
-        (self.design / "curriculum").mkdir()
-        copy(HELPERS.parent / "curriculum/expectations.md", self.design / "curriculum")
-        copytree(HELPERS.parents[1] / "wiki", self.course / "wiki")
         self.concept = self.course / "wiki/database.ncl"
         self.output = self.design / "registry.ncl"
-        generate(self.design, check=False)
 
     def test_catalogue_does_not_import_weekly_plans(self):
         self.assertNotIn("outcomes", export(self.output))
