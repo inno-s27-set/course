@@ -2,7 +2,7 @@
 id: doc-27
 title: Remaining pytest bottlenecks after fixture reuse
 created_date: '2026-12-30T16:25:33Z'
-updated_date: '2026-12-30T17:22:07Z'
+updated_date: '2026-12-30T17:25:43Z'
 labels:
   - performance
   - testing
@@ -104,3 +104,100 @@ On 2026-12-30, I compared `9a5e823` with the same checkout after changing `Exerc
 From the root, use `.venv/bin/python` with the evaluator timer above and time `pytest.main(["-q", "design/helpers/tests/test_exercises.py"])`. For the middle row append `["-k", "not registry_edits_are_local_to_one_checkout"]`. Count all resolved entries named `registry.ncl`, including the repository registry loaded by the standalone module. The 18 temporary wrappers now share one path. The existing cache checks source bytes and imports, so the fixture can recreate the writable files for each test without changing production behavior. Five other evaluations also disappeared.
 
 The new test passed alone. It warmed the wrapper, added a local import and observed both values of a same-size edit to that import. After modifying the exercise and schedule and rebuilding the checkout at the same path, the marker file was gone, the registry matched its original value and both sources matched the fixture text. The serial suite (`.venv/bin/python -m pytest -q --durations=12`) passed 555 tests and 734 subtests in 202.93 s.
+
+## TASK-315 brief and tool drift profiles
+
+At `1201681` on 2026-12-30, formatter subprocesses were the largest cost in both tests on all three runs. Four brief batches took a median 4.78 s and three tool pages took 5.09 s. Briefs also paid for the first `nix build` lookup (median 1.64 s). Tools reused the resolved formatter. Other test orders can shift that lookup.
+
+Each cell gives seconds for runs 1, 2 and 3 in order. The timer covers the pytest call phase, excluding class setup, which loads the repository plans. Each interval belongs only to the innermost measured function. Loading includes plan validation, competency loading and the registry reads inside tool rendering. Nickel, Git, Nix and the formatter executable have their own rows. Formatting in Python includes temporary files and cleanup. Other time includes the test fixture, comparisons and output I/O. Totals use unrounded values.
+
+| Stage | Briefs | Tools |
+| --- | --- | --- |
+| Load in Python | 0.482 / 0.690 / 0.643 | 0.738 / 0.787 / 0.769 |
+| Nickel in process | 3.585 / 4.545 / 4.614 | 0 / 0 / 0 |
+| Render in Python | 0.001 / 0.001 / 0.001 | 0.034 / 0.036 / 0.034 |
+| Format in Python | 0.004 / 0.005 / 0.005 | 0.002 / 0.002 / 0.002 |
+| Git subprocesses | 0 / 0 / 0 | 0.171 / 0.172 / 0.177 |
+| Nix subprocess | 1.575 / 1.686 / 1.640 | 0 / 0 / 0 |
+| Formatter subprocesses | 3.815 / 5.139 / 4.777 | 5.081 / 5.433 / 5.090 |
+| Other | 0.011 / 0.013 / 0.014 | 0.003 / 0.003 / 0.004 |
+| Total | 9.474 / 12.080 / 11.694 | 6.028 / 6.434 / 6.076 |
+
+Each baseline run made 11 Nickel calls for briefs, 111 Git calls for tools and 33 registry reads during tool rendering. Both drift tests passed in all three processes (20.77, 23.97 and 24.36 s including setup and teardown).
+
+### Measured recommendation
+
+Reuse formatter output within each drift test only when the ordered paths and raw text match a previous write. Keep the real formatter on both brief writes so the byte comparison still checks two independent generations. Keep all loads, renders and comparisons with disk. Both tests still detected the stale file and verified that check mode left it untouched.
+
+A temporary probe cut formatter launches from four to two for briefs and three to one for tools. Brief call times were 9.418, 9.365 and 9.197 s (median 9.365 versus 11.694 s). Tool times were 2.583, 2.670 and 2.824 s (median 2.670 versus 6.076 s). Both tests passed each time (17.60, 19.15 and 18.43 s including setup and teardown). These are separate runs, so use the launch counts as the more reliable comparison.
+
+This experiment assumes fixed formatter settings and the current positional calls. Reuse would hide changes in formatter behavior between writing and checking identical inputs. Keep the cache local to a single test, include any future mode arguments in the key and retain a real formatter check in integration coverage. This spike leaves the tests and generators unchanged.
+
+### Reproduction
+
+Save the Python block as `/tmp/profile_drift315.py`. From the repository root run each loop with the pinned checkouts and root environment from doc-26. The probe prints call counts and exclusive seconds by stage.
+
+```sh
+for run in 1 2 3; do .venv/bin/python /tmp/profile_drift315.py; done
+for run in 1 2 3; do REUSE=1 .venv/bin/python /tmp/profile_drift315.py; done
+```
+
+```python
+import collections, os, pathlib, subprocess, sys, time
+import pytest
+sys.path[:0] = ["design/helpers", "wiki"]
+import plans
+from render import render_briefs as briefs, render_tools as tools
+
+@pytest.hookimpl(wrapper=True)
+def pytest_runtest_call(item):
+    totals = collections.Counter()
+    calls = collections.Counter()
+    saved = {}
+    stack = ["other"]
+    last = time.perf_counter()
+    def tick():
+        nonlocal last
+        now = time.perf_counter()
+        totals[stack[-1]] += now - last
+        last = now
+    def trace(module, name, label):
+        fn = getattr(module, name)
+        def timed(*a, **kw):
+            key = label or pathlib.Path(a[0][0]).name
+            tick()
+            stack.append(key)
+            calls[key] += 1
+            try:
+                if label == "format" and os.getenv("REUSE"):
+                    key = tuple(a[0].items()) if module is briefs else a
+                    writes = 2 if module is briefs else 1
+                    if calls[label] <= writes or key not in saved:
+                        saved[key] = fn(*a, **kw)
+                    return saved[key]
+                return fn(*a, **kw)
+            finally:
+                tick()
+                stack.pop()
+        patch.setattr(module, name, timed)
+    with pytest.MonkeyPatch.context() as patch:
+        for module in (briefs, tools):
+            trace(module, "load_plans", "plans")
+            trace(module, "render", "render")
+        trace(tools, "load_competencies", "competencies")
+        trace(tools, "load_registry", "render_registry")
+        trace(plans, "nickel_run", "Nickel")
+        trace(subprocess, "run", None)
+        trace(briefs, "format_pages", "format")
+        trace(tools, "format_page", "format")
+        result = yield
+        tick()
+    print(item.name, round(sum(totals.values()), 3),
+          {k: (calls[k], round(v, 4)) for k, v in totals.items()})
+    return result
+
+raise SystemExit(pytest.main(["-qs",
+    "design/helpers/tests/test_briefs.py::BriefTests::test_determinism_and_drift",
+    "design/helpers/tests/test_tools.py::ToolTests::test_drift"],
+    plugins=[sys.modules[__name__]]))
+```
