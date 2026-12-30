@@ -2,7 +2,7 @@
 from copy import deepcopy
 from functools import cache
 from pathlib import Path
-from shutil import copytree
+from shutil import copytree, rmtree
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -45,10 +45,17 @@ def _draft_baseline(draft_id):
 
 
 class PlanTestCase(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        # Keep paths stable so export_nickel can recheck source fingerprints
+        # and reuse unchanged weeks. Each method still gets fresh files.
+        cls.checkout = Path(cls.enterClassContext(TemporaryDirectory())) / "course"
+
     def setUp(self):
-        directory = TemporaryDirectory()
-        self.addCleanup(directory.cleanup)
-        self.root = _checkout(directory.name)
+        self.checkout.mkdir()
+        self.addCleanup(rmtree, self.checkout)
+        self.root = _checkout(self.checkout)
         self.records = self.root / "plan"
         self.next_week = len([folder for folder in self.records.iterdir()
                               if folder.is_dir() and folder.name.startswith("PLAN-")]) + 1

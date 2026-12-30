@@ -2,7 +2,7 @@
 id: doc-27
 title: Remaining pytest bottlenecks after fixture reuse
 created_date: '2026-12-30T16:25:33Z'
-updated_date: '2026-12-30T16:46:11Z'
+updated_date: '2026-12-30T17:15:27Z'
 labels:
   - performance
   - testing
@@ -75,3 +75,18 @@ From the root, use `.venv/bin/python` with the evaluator timer above and time `p
 A two-instance check wrapped the real generator and counted one initial render. After overwriting an exercise and README and unlinking design in the first checkout, all lab files in the second matched the template byte for byte and had distinct file identities from both other trees. The second checkout passed `generate(check=True)` and cleanup removed all three trees.
 
 Separate pytest invocations passed for missing checkpoints, swapped imports, README drift, student release and private instructions without sibling labs. The last test checked all ten private labs. The serial suite (`.venv/bin/python -m pytest -q --durations=12`) passed 554 tests and 734 subtests in 242.53 s. Individual checks overlapped part of that run. Use the paired module measurements for timing comparisons.
+
+## TASK-313 edited plan checkouts
+
+On 2026-12-30, I compared `a2edb1d` with the same checkout after changing `PlanTestCase`. Both runs passed 22 tests and 29 subtests. Each row is one run on the same machine, so the median is the single observation. Other test activity can affect elapsed time. The clearer result is that eleven weekly evaluations disappeared and all 42 other calls remained.
+
+| Checkout path | Weekly calls | Weekly Nickel (s) | All calls | All Nickel (s) | Wall (s) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Per method | 78 | 25.69 | 120 | 31.25 | 38.75 |
+| Per class with fresh files per method | 67 | 22.98 | 109 | 29.55 | 37.53 |
+
+From the root, use `.venv/bin/python` with the evaluator timer above and time `pytest.main(["-q", "design/helpers/tests/plans/test_topics.py", "design/helpers/tests/plans/test_validation.py"])`. Count entries named `PLAN-*/plan.ncl` as weekly calls, including drafts and failures. Reusing a path within one class lets the existing export cache recheck source bytes and import targets. Each method removes its checkout on cleanup. Different classes still use different paths.
+
+A separate check loaded the eleven weeks, left a marker file and ran method cleanup. The next instance had a clean tree at the same path. I changed the scope in PLAN-01, then replaced that edit with a forward prerequisite on `count`, then restored the plan and edited the question in a local copy of its imported lecture. Each load evaluated only PLAN-01. Repeating each load with `plans.EXPORT_CACHE` temporarily replaced by an empty dictionary evaluated all eleven weeks and returned identical data or the same cross-week error (`setup needs earlier plans for ['count']`). A third instance matched the original data with zero weekly evaluations despite a nested mutation of the earlier result. Class cleanup removed the parent directory.
+
+The readings, repeated teaching, forward prerequisite and checkpoint reordering tests passed individually. All three tests in `design/helpers/tests/test_nickel_cache.py` passed. The serial suite (`.venv/bin/python -m pytest -q --durations=12`) passed 554 tests and 734 subtests in 260.63 s. The separate checks overlapped its early stages.
