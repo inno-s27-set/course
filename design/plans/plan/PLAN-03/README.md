@@ -85,7 +85,7 @@ Undecided — competencies.
 Introductions include demonstrations.
 Incidental tool use earns no practice credit.
 
-- **[Expected](plan.ncl)** · `PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data` · apply · No mapped introduction
+- **[Expected](plan.ncl)** · `PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data` · apply
   - Practice · [W3 lecture · OP@PLAN-03//ACT:predict-source//compare-lookups](../../../../lectures/lecture-03/session.ncl) · planned · guided · changed case · Ask what evidence would distinguish a disconnected volume from deletion.
   - Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · changed case
   - Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
@@ -101,21 +101,21 @@ Incidental tool use earns no practice credit.
   - Check · [W3 quiz · OP@QUIZ-03//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply
 - **Undecided** · `LVL@CMP:run-known-revision//identify-checkout/basic`
   - Check · [W3 quiz · OP@QUIZ-03//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · recognize
-- **Unknown mapping** · `CONCEPT@TOPIC:containers/storage//container-writable-layer` · action unknown
+- **Exposure** · `CONCEPT@TOPIC:containers/storage//container-writable-layer`
   - Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
   - Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
     Separate container identity from process uptime.
-- **Unknown mapping** · `CONCEPT@TOPIC:containers/storage//container-mount` · action unknown
+- **Exposure** · `CONCEPT@TOPIC:containers/storage//container-mount`
   - Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
   - Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
     Separate container identity from process uptime.
-- **Unknown mapping** · `CONCEPT@TOPIC:containers/storage//named-volume` · action unknown
+- **Exposure** · `CONCEPT@TOPIC:containers/storage//named-volume`
   - Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
   - Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
     Separate container identity from process uptime.
-- **Unknown mapping** · `PRIN@TOPIC:containers/storage//restart-preserves-writable-layer` · action unknown
+- **Exposure** · `PRIN@TOPIC:containers/storage//restart-preserves-writable-layer`
   - Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
-- **Unknown mapping** · `PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data` · action unknown
+- **Exposure** · `PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data`
   - Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
 - **Undecided** · `LVL@CMP:recover-service//compare-instances/basic`
   - Introduction · [W3 lecture · OP@PLAN-03//ACT:isolate//mark-stalled-service](../../../../lectures/lecture-03/session.ncl) · planned · Use a different project and vote from the lab.
@@ -210,48 +210,31 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
   - Earlier weeks — Practice · [W2 lab · OP@LAB-02//EX-01//ACT:baseline//baseline](../../../../labs/lab-02/lab/exercises/exercise-01/exercise.ncl) · planned · guided<br>Check · [W2 lab checkpoint · OP@LAB-02//EX-01//CHECK:baseline//show](../../../../labs/lab-02/lab/exercises/exercise-01/exercise.ncl) · planned · guided
 - **Unknown decision scope** · `LVL@CMP:run-known-revision//identify-checkout/basic` — Check · [W3 quiz · OP@QUIZ-03//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · recognize
   - Earlier weeks — Introduction · [W1 lecture · OP@PLAN-01//ACT:fresh-checkout//verify-source](../../../../lectures/lecture-01/session.ncl) · planned · Show both streams and reset the change in view.<br>Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//checkout](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · guided<br>Check · [W2 quiz · OP@QUIZ-02//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · recognize<br>Practice · [W2 lab · OP@LAB-02//EX-04//ACT:staging//staging](../../../../labs/lab-02/lab/exercises/exercise-04/exercise.ncl) · planned · guided
-- **Unknown earlier action** · `CONCEPT@TOPIC:containers/storage//container-writable-layer` · explain — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
+- **Unsupported in mappings** · `CONCEPT@TOPIC:containers/storage//container-writable-layer` · explain — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:containers/storage//container-writable-layer · explain · The restart guarantee concerns writes in the retained container layer. · [wiki/containers/storage.md#restart-preserves-writable-layer](../../../../wiki/containers/storage.md#restart-preserves-writable-layer)
-  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned<br>Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
-    Separate container identity from process uptime.
-- **Unknown earlier action** · `CONCEPT@TOPIC:containers/storage//container-writable-layer` · explain — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-storage//mark-surviving-records](../../../../lectures/lecture-03/session.ncl) · planned · guided · Collect individual predictions before pair discussion.
+- **Unsupported in mappings** · `CONCEPT@TOPIC:containers/storage//container-writable-layer` · explain — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-storage//mark-surviving-records](../../../../lectures/lecture-03/session.ncl) · planned · guided · Collect individual predictions before pair discussion.
   Reveal only the container IDs first.
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:containers/storage//container-writable-layer · explain · The restart guarantee concerns writes in the retained container layer. · [wiki/containers/storage.md#restart-preserves-writable-layer](../../../../wiki/containers/storage.md#restart-preserves-writable-layer)
-  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned<br>Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
-    Separate container identity from process uptime.
-- **Unknown earlier action** · `CONCEPT@TOPIC:containers/storage//container-mount` · explain — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
+- **Unsupported in mappings** · `CONCEPT@TOPIC:containers/storage//container-mount` · explain — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:containers/storage//container-mount · explain · A repeated destination alone cannot identify the retained source.
     A named volume and a host directory are alternatives. · [wiki/containers/storage.md#replacement-reuses-mounted-data](../../../../wiki/containers/storage.md#replacement-reuses-mounted-data)
-  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned<br>Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
-    Separate container identity from process uptime.
-- **Unknown earlier action** · `CONCEPT@TOPIC:containers/storage//container-mount` · explain — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-source//compare-lookups](../../../../lectures/lecture-03/session.ncl) · planned · guided · changed case · Ask what evidence would distinguish a disconnected volume from deletion.
+- **Unsupported in mappings** · `CONCEPT@TOPIC:containers/storage//container-mount` · explain — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-source//compare-lookups](../../../../lectures/lecture-03/session.ncl) · planned · guided · changed case · Ask what evidence would distinguish a disconnected volume from deletion.
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:containers/storage//container-mount · explain · A repeated destination alone cannot identify the retained source.
     A named volume and a host directory are alternatives. · [wiki/containers/storage.md#replacement-reuses-mounted-data](../../../../wiki/containers/storage.md#replacement-reuses-mounted-data)
-  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned<br>Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
-    Separate container identity from process uptime.
-- **Unknown earlier action** · `CONCEPT@TOPIC:containers/storage//container-writable-layer` · apply — Requirement · [W3 lecture · OP@PLAN-03//ACT:predict-storage//locate-writes](../../../../lectures/lecture-03/session.ncl) · planned · Collect individual predictions before pair discussion.
+- **Unsupported in mappings** · `CONCEPT@TOPIC:containers/storage//container-writable-layer` · apply — Requirement · [W3 lecture · OP@PLAN-03//ACT:predict-storage//locate-writes](../../../../lectures/lecture-03/session.ncl) · planned · Collect individual predictions before pair discussion.
   Reveal only the container IDs first.
-  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned<br>Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
-    Separate container identity from process uptime.
-- **Unknown earlier action** · `CONCEPT@TOPIC:containers/storage//named-volume` · apply — Requirement · [W3 lecture · OP@PLAN-03//ACT:predict-storage//locate-writes](../../../../lectures/lecture-03/session.ncl) · planned · Collect individual predictions before pair discussion.
+- **Unsupported in mappings** · `CONCEPT@TOPIC:containers/storage//named-volume` · apply — Requirement · [W3 lecture · OP@PLAN-03//ACT:predict-storage//locate-writes](../../../../lectures/lecture-03/session.ncl) · planned · Collect individual predictions before pair discussion.
   Reveal only the container IDs first.
-  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned<br>Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
-    Separate container identity from process uptime.
 - **Earlier in week** · `LVL@CMP:recover-service//map-write/basic` — Requirement · [W3 lecture · OP@PLAN-03//ACT:predict-storage//locate-writes](../../../../lectures/lecture-03/session.ncl) · planned · Collect individual predictions before pair discussion.
   Reveal only the container IDs first.
   - Earlier this week — Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
     Separate container identity from process uptime.
-- **Unknown earlier action** · `PRIN@TOPIC:containers/storage//restart-preserves-writable-layer` · apply — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-storage//mark-surviving-records](../../../../lectures/lecture-03/session.ncl) · planned · guided · Collect individual predictions before pair discussion.
+- **Unsupported in mappings** · `PRIN@TOPIC:containers/storage//restart-preserves-writable-layer` · apply — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-storage//mark-surviving-records](../../../../lectures/lecture-03/session.ncl) · planned · guided · Collect individual predictions before pair discussion.
   Reveal only the container IDs first.
-  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
-- **Unknown earlier action** · `PRIN@TOPIC:containers/storage//restart-preserves-writable-layer` · explain — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-storage//mark-surviving-records](../../../../lectures/lecture-03/session.ncl) · planned · guided · Collect individual predictions before pair discussion.
+- **Unsupported in mappings** · `PRIN@TOPIC:containers/storage//restart-preserves-writable-layer` · explain — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-storage//mark-surviving-records](../../../../lectures/lecture-03/session.ncl) · planned · guided · Collect individual predictions before pair discussion.
   Reveal only the container IDs first.
-  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
-- **Unknown earlier action** · `CONCEPT@TOPIC:containers/storage//named-volume` · recognize — Requirement · [W3 lecture · OP@PLAN-03//ACT:predict-source//identify-volume](../../../../lectures/lecture-03/session.ncl) · planned · Ask what evidence would distinguish a disconnected volume from deletion.
-  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned<br>Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
-    Separate container identity from process uptime.
-- **Unknown earlier action** · `PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data` · apply — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-source//compare-lookups](../../../../lectures/lecture-03/session.ncl) · planned · guided · changed case · Ask what evidence would distinguish a disconnected volume from deletion.
-  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned
+- **Unsupported in mappings** · `CONCEPT@TOPIC:containers/storage//named-volume` · recognize — Requirement · [W3 lecture · OP@PLAN-03//ACT:predict-source//identify-volume](../../../../lectures/lecture-03/session.ncl) · planned · Ask what evidence would distinguish a disconnected volume from deletion.
+- **Unsupported in mappings** · `PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data` · apply — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-source//compare-lookups](../../../../lectures/lecture-03/session.ncl) · planned · guided · changed case · Ask what evidence would distinguish a disconnected volume from deletion.
 - **Unknown order** · `LVL@CMP:recover-service//capture-baseline/basic` — Practice · [W3 lab · OP@LAB-03//EX-01//ACT:baseline//start-inspect-lookup](../../../../labs/lab-03/lab/exercises/exercise-01/exercise.ncl) · planned · guided
   - Order unknown — Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//record-baseline](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
 - **Unknown order** · `LVL@CMP:recover-service//capture-baseline/basic` — Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//record-baseline](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
@@ -294,9 +277,7 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
   - Order unknown — Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//retry-and-verify](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Check · [W3 lab checkpoint · OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · changed case<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
 - **Earlier in week** · `LVL@CMP:recover-service//verify-recovery/basic` — Check · [W3 lab checkpoint · OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
   - Earlier this week — Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//retry-and-verify](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-- **Unknown earlier action** · `CONCEPT@TOPIC:containers/storage//container-writable-layer` · apply — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//predict-outcomes](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned<br>Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
-    Separate container identity from process uptime.
+- **Unsupported in mappings** · `CONCEPT@TOPIC:containers/storage//container-writable-layer` · apply — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//predict-outcomes](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided
 - **Earlier in week** · `PRIN@TOPIC:containers/storage//restart-preserves-writable-layer` · apply — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//predict-outcomes](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided
   - Earlier this week — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-storage//mark-surviving-records](../../../../lectures/lecture-03/session.ncl) · planned · guided · Collect individual predictions before pair discussion.
     Reveal only the container IDs first.
@@ -311,12 +292,8 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
 - **Prior weeks** · `TOOL@TOPIC:containers/storage//docker` — Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · LVL@CMP:recover-service//inspect-mount/basic · guided
   - Earlier weeks — Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//docker-version](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · LVL@CMP:run-known-revision//read-docker-version/basic · guided
   - Order unknown — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · LVL@CMP:recover-service//inspect-mount/basic · guided
-- **Unknown earlier action** · `CONCEPT@TOPIC:containers/storage//container-mount` · apply — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned<br>Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
-    Separate container identity from process uptime.
-- **Unknown earlier action** · `CONCEPT@TOPIC:containers/storage//named-volume` · apply — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned<br>Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
-    Separate container identity from process uptime.
+- **Unsupported in mappings** · `CONCEPT@TOPIC:containers/storage//container-mount` · apply — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+- **Unsupported in mappings** · `CONCEPT@TOPIC:containers/storage//named-volume` · apply — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided
 - **Earlier in week** · `LVL@CMP:recover-service//map-write/basic` — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided
   - Earlier this week — Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
     Separate container identity from process uptime.
@@ -344,9 +321,7 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
   - Order unknown — Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
 - **Unknown order** · `LVL@CMP:diagnose-discrepancy//explain-mechanism/basic` — Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
   - Order unknown — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided<br>Check · [W3 lab checkpoint · OP@LAB-03//EX-03//CHECK:storage//show](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-- **Unknown earlier action** · `CONCEPT@TOPIC:containers/storage//named-volume` · recognize — Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
-  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned<br>Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
-    Separate container identity from process uptime.
+- **Unsupported in mappings** · `CONCEPT@TOPIC:containers/storage//named-volume` · recognize — Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
 - **Earlier in week** · `CONCEPT@TOPIC:containers/storage//named-volume` · recognize — Requirement · [W3 lab · OP@LAB-03//EX-04//ACT:repair//identify-source](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned
   - Earlier this week — Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//recreate-postgresql](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
 - **Unknown case transfer** · `TOOL@TOPIC:containers/storage//docker` — Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · LVL@CMP:recover-service//inspect-mount/basic · guided · changed case
@@ -370,9 +345,7 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
   - Order unknown — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//restart-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//replace-postgresql](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided
 - **Earlier in week** · `PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data` · apply — Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
   - Earlier this week — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-source//compare-lookups](../../../../lectures/lecture-03/session.ncl) · planned · guided · changed case · Ask what evidence would distinguish a disconnected volume from deletion.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · changed case
-- **Unknown earlier action** · `CONCEPT@TOPIC:containers/storage//named-volume` · explain — Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//explain-retained-state](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
-  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned<br>Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
-    Separate container identity from process uptime.
+- **Unsupported in mappings** · `CONCEPT@TOPIC:containers/storage//named-volume` · explain — Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//explain-retained-state](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
 - **Earlier in week** · `PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data` · apply — Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//predict](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
   - Earlier this week — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-source//compare-lookups](../../../../lectures/lecture-03/session.ncl) · planned · guided · changed case · Ask what evidence would distinguish a disconnected volume from deletion.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · changed case<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
 - **Unsupported in mappings** · `PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data` · explain — Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided

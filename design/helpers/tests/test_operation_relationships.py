@@ -12,6 +12,8 @@ DESIGN = HELPERS.parent
 ROWS = "LVL@CMP:inspect-stored-state//compare-rows/"
 BASIC, NEXT = ROWS + "basic", ROWS + "intermediate"
 CHECK = "CHECK@LAB-07//EX-01//compare"
+RULE = "PRIN@TOPIC:database//latest-accepted-update"
+KEY = "CONCEPT@TOPIC:database//composite-key"
 
 
 @pytest.fixture(scope="module")
@@ -39,19 +41,139 @@ def validate(op, learning, registry):
 
 
 def nickel(tmp_path, learning, fields):
-    contract = "learning-operation" if learning else "assessment-operation"
-    role = 'role = "guided",' if learning else ""
     values = {BASIC: "rows.basic", NEXT: "rows.intermediate"}
     groups = ", ".join(
         f"{key} = {{ levels = [{', '.join(values[v] for v in refs)}] }}"
         for key, refs in fields.items()
     )
+    return nickel_operation(tmp_path, "learning-operation" if learning else "assessment-operation", groups)
+
+
+def nickel_operation(tmp_path, contract, groups):
+    role = {"learning-operation": 'role = "guided",', "demonstration": 'role = "introduce",'}.get(contract, "")
     path = tmp_path / "operation.ncl"
     path.write_text(f'''let r = import "{DESIGN}/registry.ncl" in
         let rows = r.competencies.inspect-stored-state.indicators.compare-rows.levels in
+        let basic = rows.basic in
+        let rule = r.principles.latest-accepted-update in
+        let key = r.concepts.composite-key in
         {{ id = "compare", action = "Compare.", result = "Rows differ.", {role} {groups} }}
         | (import "{DESIGN}/contracts.ncl").{contract}''')
     return export_nickel(path)
+
+
+@pytest.mark.parametrize("learning", [True, False])
+@pytest.mark.parametrize("source,fields", [
+    ("requires = {}, target.knowledge.predict = [rule]",
+     dict(requires=[], target=dict(knowledge=dict(predict=[RULE])))),
+    ("requires = {}, target.knowledge = [rule]",
+     dict(requires=[], target=dict(knowledge=[RULE]))),
+    ("requires = {}, target.knowledge.apply = [rule, r.principles.latest-accepted-update]",
+     dict(requires=[], target=dict(knowledge=dict(apply=[RULE, RULE])))),
+    ("requires.knowledge.apply = [rule], target.knowledge.apply = [r.principles.latest-accepted-update]",
+     dict(requires=dict(knowledge=dict(apply=[RULE])), target=dict(knowledge=dict(apply=[RULE])))),
+    ("requires = {}, target.knowledge.apply = [basic]",
+     dict(requires=[], target=dict(knowledge=dict(apply=[BASIC])))),
+    ('requires = {}, target.knowledge.apply = [{ id = "PRIN@TOPIC:database//absent" }]',
+     dict(requires=[], target=dict(knowledge=dict(apply=["PRIN@TOPIC:database//absent"])))),
+    ("requires = {}, target.knowledge.apply = [rule], target.levels = [key]",
+     dict(requires=[], target=dict(knowledge=dict(apply=[RULE]), levels=[KEY]))),
+    ("requires = {}, target.knowledge.apply = [rule], target.levels = [basic, rows.basic]",
+     dict(requires=[], target=dict(knowledge=dict(apply=[RULE]), levels=[BASIC, BASIC]))),
+    ("requires.levels = [basic], target.knowledge.apply = [rule], target.levels = [rows.basic]",
+     dict(requires=[BASIC], target=dict(knowledge=dict(apply=[RULE]), levels=[BASIC]))),
+    ("requires.concepts = [key], target.knowledge.apply = [rule]",
+     dict(requires=[KEY], target=dict(knowledge=dict(apply=[RULE])))),
+    ("requires = {}, target.concepts = [key], target.knowledge.apply = [rule]",
+     dict(requires=[], target=dict(concepts=[KEY], knowledge=dict(apply=[RULE])))),
+    ('requires = {}, target.knowledge.apply = [rule], knowledge = [{ item = rule, actions = ["recall"] }]',
+     dict(requires=[], target=dict(knowledge=dict(apply=[RULE])), knowledge=[dict(item=RULE, actions=["recall"])])),
+])
+def test_invalid_performances(tmp_path, registry, learning, source, fields):
+    target = "practises" if learning else "assesses"
+    contract = "learning-operation" if learning else "assessment-operation"
+    with pytest.raises(ValueError):
+        nickel_operation(tmp_path, contract, source.replace("target", target))
+    projected = {target if key == "target" else key: value for key, value in fields.items()}
+    with pytest.raises(ValueError):
+        validate(operation(learning, projected), learning, registry)
+
+
+@pytest.mark.parametrize("source,fields", [
+    ("requires = {}, introduces.knowledge.apply = [key]",
+     dict(requires=[], introduces=dict(knowledge=dict(apply=[KEY])))),
+    ("requires = {}, introduces.knowledge = [key, r.concepts.composite-key]",
+     dict(requires=[], introduces=dict(knowledge=[KEY, KEY]))),
+    ("requires = {}, introduces.knowledge = []", dict(requires=[], introduces=dict(knowledge=[]))),
+    ("requires = {}, introduces.knowledge = [key], practises = {}",
+     dict(requires=[], introduces=dict(knowledge=[KEY]), practises=[])),
+    ('requires.concepts = [key], introduces.concepts = [key], knowledge = [{ item = key, actions = ["recall"] }]',
+     dict(requires=[KEY], introduces=[KEY], knowledge=[dict(item=KEY, actions=["recall"])])),
+])
+def test_invalid_demonstration_targets(tmp_path, registry, source, fields):
+    with pytest.raises(ValueError):
+        nickel_operation(tmp_path, "demonstration", source)
+    op = dict(operation(True, fields), role="introduce")
+    with pytest.raises(ValueError):
+        validate_operation(op, "staff", "compare", registry)
+
+
+@pytest.mark.parametrize("contract,legacy,grouped", [
+    ("demonstration",
+     'requires.principles = [rule], introduces.concepts = [key], introduces.levels = [basic], '
+     'knowledge = [{ item = rule, actions = ["recall"] }, { item = key, actions = ["explain"] }]',
+     "requires.knowledge.recall = [rule], introduces.knowledge = [key], introduces.levels = [basic]"),
+    ("learning-operation",
+     'requires.concepts = [key], practises.principles = [rule], practises.levels = [basic], '
+     'knowledge = [{ item = key, actions = ["recognize"] }, { item = rule, actions = ["explain", "apply"] }]',
+     "requires.knowledge.recognize = [key], practises.knowledge.explain = [rule], "
+     "practises.knowledge.apply = [rule], practises.levels = [basic]"),
+    ("assessment-operation",
+     'requires.concepts = [key], assesses.principles = [rule], assesses.levels = [basic], '
+     'knowledge = [{ item = key, actions = ["recall"] }, { item = rule, actions = ["apply"] }]',
+     "requires.knowledge.recall = [key], assesses.knowledge.apply = [rule], assesses.levels = [basic]"),
+])
+def test_equivalent_declarations(tmp_path, registry, contract, legacy, grouped):
+    def events(fields):
+        op = nickel_operation(tmp_path, contract, fields)
+        plan = dict(id="PLAN-07", week=7)
+        if contract == "assessment-operation":
+            op.update(operation(False, {}))
+            question = check(op)
+            prepare_check(question, registry)
+            plan["checks"] = [question]
+        else:
+            actor = "staff" if contract == "demonstration" else "student"
+            validate_operation(op, actor, "compare", registry)
+            step = dict(id="rows", actor=actor, support="Diagram.", operations=[op])
+            plan["lecture"] = dict(activities=[step])
+        return list(scheduled_events(plan))
+
+    assert events(legacy) == events(grouped)
+
+
+@pytest.mark.parametrize("assessed,reason", [(False, None), (False, " "), (True, "Unclear evidence.")])
+def test_quiz_gap_requires_an_empty_target_and_reason(tmp_path, registry, assessed, reason):
+    fixture = HELPERS / "fixtures/relationship-actions.ncl"
+    question = export_nickel(fixture)["quiz-questions"][1]
+    op, = question["operations"]
+    if assessed:
+        op["assesses"] = dict(knowledge=dict(apply=[RULE]))
+    if reason is None:
+        del op["review-gap"]
+    else:
+        op["review-gap"] = reason
+    with pytest.raises(ValueError):
+        prepare_check(question, registry)
+
+    source = fixture.read_text().replace("../../", f"{DESIGN}/")
+    if assessed:
+        source = source.replace("assesses = {}", "assesses.knowledge.apply = [rule]")
+    replacement = "" if reason is None else f"review-gap = {json.dumps(reason)},"
+    path = tmp_path / "gap.ncl"
+    path.write_text(source.replace('review-gap = "Private mapping rationale.",', replacement))
+    with pytest.raises(ValueError):
+        export_nickel(path)
 
 
 def test_multiline_activity_prose(tmp_path, registry):

@@ -123,7 +123,7 @@ class KnowledgeProgressionTests(unittest.TestCase):
         self.plan["checks"].pop()
         text = self.report()
         for phrase in ("No explain check mapped", "Check beyond expectation · apply",
-                       "No recognize practice mapped", "Introduces | unknown", "Requires | unknown",
+                       "No recognize practice mapped", "Introduces | Exposure", "Requires | unknown",
                        "Week 3 · OP@LAB-03//EX-01//CHECK:predict-only//predict", "#assessment-coverage", "#operations-and-tools",
                        self.step["support"], "guided · Supply the inspection command and the rule for mounted data. · changed case",
                        "Assessment levels unknown", "Order unresolved"):

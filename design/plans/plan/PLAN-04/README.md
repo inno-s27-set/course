@@ -83,7 +83,7 @@ Defer DNS administration, TLS provisioning and production operations.
 Introductions include demonstrations.
 Incidental tool use earns no practice credit.
 
-- **[Expected](plan.ncl)** · `PRIN@TOPIC:networking//loopback-only-publication` · apply · No mapped introduction
+- **[Expected](plan.ncl)** · `PRIN@TOPIC:networking//loopback-only-publication` · apply
   - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
   - Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//repeat-requests](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
   - Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//diagnose](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
@@ -100,12 +100,11 @@ Incidental tool use earns no practice credit.
   - Check · [W4 quiz · OP@QUIZ-04//CHECK:q4//select](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply
 - **Additional** · `LVL@CMP:prepare-change//review-diff/basic`
   - Check · [W4 quiz · OP@QUIZ-04//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply
-- **Unknown mapping** · `CONCEPT@TOPIC:networking//loopback-address` · action unknown
+- **Exposure** · `CONCEPT@TOPIC:networking//loopback-address`
   - Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
-  - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-- **Unknown mapping** · `CONCEPT@TOPIC:networking//published-port` · action unknown
+- **Exposure** · `CONCEPT@TOPIC:networking//published-port`
   - Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
-- **Unknown mapping** · `PRIN@TOPIC:networking//loopback-only-publication` · action unknown
+- **Exposure** · `PRIN@TOPIC:networking//loopback-only-publication`
   - Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
 - **Additional** · `LVL@CMP:run-known-revision//connect-host/basic`
   - Practice · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//connect-and-compare-checkout](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
@@ -133,6 +132,8 @@ Incidental tool use earns no practice credit.
   - Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//match-event](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
 - **Additional** · `LVL@CMP:localize-reachability-failure//compare-probes/basic`
   - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+- **Unknown mapping** · `CONCEPT@TOPIC:networking//loopback-address` · action unknown
+  - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
 - **Additional** · `CONCEPT@TOPIC:networking//published-port` · explain
   - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
   - Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//explain-results](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
@@ -156,22 +157,18 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
 
 - **Unknown decision scope** · `PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data` · apply — Check · [W4 quiz · OP@QUIZ-04//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply
   - Earlier weeks — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-source//compare-lookups](../../../../lectures/lecture-03/session.ncl) · planned · guided · changed case · Ask what evidence would distinguish a disconnected volume from deletion.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · changed case<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided<br>Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//predict](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
-- **Unknown earlier action** · `CONCEPT@TOPIC:containers/storage//container-mount` · explain — Check · [W4 quiz · OP@QUIZ-04//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply
+- **Unsupported in mappings** · `CONCEPT@TOPIC:containers/storage//container-mount` · explain — Check · [W4 quiz · OP@QUIZ-04//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:containers/storage//container-mount · explain · A repeated destination alone cannot identify the retained source.
     A named volume and a host directory are alternatives. · [wiki/containers/storage.md#replacement-reuses-mounted-data](../../../../wiki/containers/storage.md#replacement-reuses-mounted-data)
-  - Action unknown — Introduction · [W3 lecture · PLAN-03/lecture](../../../../lectures/lecture-03/session.ncl) · planned<br>Introduction · [W3 lecture · OP@PLAN-03//ACT:layers//trace-writes](../../../../lectures/lecture-03/session.ncl) · planned · Leave the layer and volume labels visible.
-    Separate container identity from process uptime.
 - **Unknown decision scope** · `LVL@CMP:recover-service//map-write/intermediate` — Check · [W4 quiz · OP@QUIZ-04//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply
 - **Unknown decision scope** · `CONCEPT@TOPIC:containers/storage//named-volume` · apply — Check · [W4 quiz · OP@QUIZ-04//CHECK:q4//select](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply
   - Earlier weeks — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided
 - **Unknown decision scope** · `LVL@CMP:prepare-change//review-diff/basic` — Check · [W4 quiz · OP@QUIZ-04//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply
   - Earlier weeks — Introduction · [W1 lecture · OP@PLAN-01//ACT:fresh-checkout//verify-source](../../../../lectures/lecture-01/session.ncl) · planned · Show both streams and reset the change in view.<br>Practice · [W1 lab · OP@LAB-01//EX-03//ACT:compare//compare](../../../../labs/lab-01/lab/exercises/exercise-03/exercise.ncl) · planned · guided<br>Check · [W2 quiz · OP@QUIZ-02//CHECK:q4//select](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · apply<br>Practice · [W2 lab · OP@LAB-02//EX-03//ACT:review//review](../../../../labs/lab-02/lab/exercises/exercise-03/exercise.ncl) · planned · guided<br>Check · [W2 lab checkpoint · OP@LAB-02//EX-03//CHECK:review//show](../../../../labs/lab-02/lab/exercises/exercise-03/exercise.ncl) · planned · guided<br>Check · [W3 quiz · OP@QUIZ-03//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply
-- **Unknown earlier action** · `CONCEPT@TOPIC:networking//loopback-address` · explain — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
+- **Unsupported in mappings** · `CONCEPT@TOPIC:networking//loopback-address` · explain — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:networking//loopback-address · explain · Whether the destination is local depends on where the client runs. · [wiki/networking.md#loopback-only-publication](../../../../wiki/networking.md#loopback-only-publication)
-  - Action unknown — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
-- **Unknown earlier action** · `CONCEPT@TOPIC:networking//published-port` · explain — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
+- **Unsupported in mappings** · `CONCEPT@TOPIC:networking//published-port` · explain — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:networking//published-port · explain · The host address of the publication determines which direct requests can use it. · [wiki/networking.md#loopback-only-publication](../../../../wiki/networking.md#loopback-only-publication)
-  - Action unknown — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
 - **Unsupported in mappings** · `TOOL@TOPIC:ssh//ssh` — Practice · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//connect-and-compare-checkout](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · LVL@CMP:run-known-revision//connect-host/basic · guided
 - **Unsupported in mappings** · `LVL@CMP:run-known-revision//connect-host/basic` — Practice · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//connect-and-compare-checkout](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
 - **Prior weeks** · `LVL@CMP:run-known-revision//identify-checkout/basic` — Practice · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//connect-and-compare-checkout](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
@@ -208,22 +205,17 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
 - **Unknown order** · `PRIN@TOPIC:networking//loopback-only-publication` · apply — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//repeat-requests](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
   - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
 - **Unsupported in mappings** · `LVL@CMP:localize-reachability-failure//compare-probes/basic` — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-- **Unknown earlier action** · `CONCEPT@TOPIC:networking//loopback-address` · apply — Requirement · [W4 lab · OP@LAB-04//EX-02//ACT:probe//locate-loopback](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned
-  - Action unknown — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
+- **Unsupported in mappings** · `CONCEPT@TOPIC:networking//loopback-address` · apply — Requirement · [W4 lab · OP@LAB-04//EX-02//ACT:probe//locate-loopback](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned
 - **Unknown mapping** · `CONCEPT@TOPIC:networking//loopback-address` · action unknown — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-  - Earlier this week — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
-- **Unknown earlier action** · `CONCEPT@TOPIC:networking//published-port` · explain — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+- **Unsupported in mappings** · `CONCEPT@TOPIC:networking//published-port` · explain — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
   - Order unknown — Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//explain-results](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-  - Action unknown — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
-- **Unknown earlier action** · `PRIN@TOPIC:networking//loopback-only-publication` · explain — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+- **Unsupported in mappings** · `PRIN@TOPIC:networking//loopback-only-publication` · explain — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
   - Order unknown — Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//explain-results](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-  - Action unknown — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
 - **Earlier in week** · `LVL@CMP:verify-deployment//compare-release/basic` — Requirement · [W4 lab · OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned
   - Earlier weeks — Practice · [W2 lab · OP@LAB-02//EX-01//ACT:baseline//baseline](../../../../labs/lab-02/lab/exercises/exercise-01/exercise.ncl) · planned · guided<br>Check · [W2 lab checkpoint · OP@LAB-02//EX-01//CHECK:baseline//show](../../../../labs/lab-02/lab/exercises/exercise-01/exercise.ncl) · planned · guided<br>Check · [W3 quiz · OP@QUIZ-03//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply
   - Earlier this week — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
   - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided<br>Check · [W4 lab checkpoint · OP@LAB-04//EX-01//CHECK:build-demo//probe-build](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
-- **Unknown earlier action** · `CONCEPT@TOPIC:networking//published-port` · recognize — Requirement · [W4 lab · OP@LAB-04//EX-03//ACT:retest//read-port](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned
-  - Action unknown — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
+- **Unsupported in mappings** · `CONCEPT@TOPIC:networking//published-port` · recognize — Requirement · [W4 lab · OP@LAB-04//EX-03//ACT:retest//read-port](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned
 - **Unsupported in mappings** · `LVL@CMP:localize-reachability-failure//verify-route/basic` — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//repeat-requests](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
 - **Unknown earlier action** · `CONCEPT@TOPIC:networking//loopback-address` · recognize — Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//explain-results](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
   - Action unknown — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided

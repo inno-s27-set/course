@@ -40,7 +40,7 @@ Input revision `1ee7ae882d9776bef4434bb9277271730a76084790d98826a8a8b2561c16f6d8
 
 [Plan](plan/PLAN-02/plan.ncl) · draft · [Brief](plan/PLAN-02/brief.md) · [Exercises](plan/PLAN-02/brief.md#scheduled-lab-exercises) · [Evidence guide](../helpers/README.md#weekly-planning-review)
 
-Input revision `47a920765a34ecf0488b22cc13d89111ffcaf2f44a3d60dea2bf227c71907028`
+Input revision `98b3c5cb6c664eded7604614a68d14beef7cbba3f5c4134d6a6e401253e238fc`
 
 - **Learning design** · [Plan](plan/PLAN-02/plan.ncl)
   - CHECK@QUIZ-02//q2 target needs review

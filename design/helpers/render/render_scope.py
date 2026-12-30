@@ -241,7 +241,7 @@ def teaching_rows(plan):
         for role, refs in grouped.items():
             row(step["id"], refs, "activity-schedule", *ACTIVITY_ROLES[role])
         for number, op in enumerate(activity_operations(step), 1):
-            for ref, role in operation_learning(op):
+            for ref, role, _ in operation_learning(op):
                 label, column, guidance = ACTIVITY_ROLES[role]
                 if role == "assume" and ref.startswith("LVL@") and op["role"] in ("guided", "independent"):
                     guidance = op["role"]
@@ -250,8 +250,6 @@ def teaching_rows(plan):
                     column, guidance, operation_ref_for_step(plan, step, op), number)
     for check in scheduled_checks(plan):
         items, levels = check_targets(check)
-        if not items and not levels:
-            continue
         guidance = check.get("guidance", "unknown")
         if guidance not in ("guided", "independent", "unknown"):
             raise ValueError(f"Invalid guidance for {check['id']}")
@@ -261,8 +259,9 @@ def teaching_rows(plan):
             if required := check_requirements(op):
                 row(check["id"], required, anchor, f"{number}. Assumed prerequisite ({guidance})",
                     "assume", guidance, op["id"], number)
-        row(check["id"], items + (levels or []), anchor,
-            f"{label} ({guidance})", "assessment", guidance)
+        if items or levels:
+            row(check["id"], items + (levels or []), anchor,
+                f"{label} ({guidance})", "assessment", guidance)
     return rows
 
 

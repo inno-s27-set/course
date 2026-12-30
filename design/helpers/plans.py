@@ -22,6 +22,8 @@ CURRICULUM = HELPERS.parent / "curriculum"
 ROUTINE = [(15, "the quiz"), (20, "fork and setup"),
            (25, "peer review"), (20, "recovery and debrief")]
 LEVELS = {"Remember", "Understand", "Apply", "Analyze", "Evaluate", "Create"}
+KNOWLEDGE_ACTIONS = ("recognize", "recall", "explain", "apply")
+RELATIONSHIPS = ("requires", "introduces", "practises", "assesses")
 BOPPPS_PHASES = {"Bridge", "Objective", "Pre-assessment", "Participatory",
                  "Post-assessment", "Summary"}
 ANSI_ESCAPE = re.compile(r"\x1b\[[0-9;]*m")
@@ -53,10 +55,9 @@ def check_format(check):
 
 
 def knowledge_objectives(operation):
-    annotations = knowledge_actions(operation)
-    for item in operation.get("assesses", annotations):
-        if item in annotations:
-            yield f"{item} ({', '.join(annotations[item])})"
+    for item, actions in relationship_targets(operation, "assesses").items():
+        if actions:
+            yield f"{item} ({', '.join(actions)})"
         elif not item.startswith("LVL@"):
             yield item
 
@@ -405,17 +406,54 @@ def load_registry(design):
     return registry
 
 
-def knowledge_actions(record):
+def legacy_actions(record):
+    """Read the separate annotations used by the pinned teaching and quiz sources."""
     knowledge = record.get("knowledge", [])
-    if isinstance(knowledge, list):
-        if any(not isinstance(row, dict) or row.keys() != {"item", "actions"}
-               or not isinstance(row["item"], str) for row in knowledge):
+    if not isinstance(knowledge, list):
+        raise ValueError(f"Invalid knowledge objectives at {record['id']}")
+    annotations = {}
+    for row in knowledge:
+        if (not isinstance(row, dict) or row.keys() != {"item", "actions"}
+                or not isinstance(row["item"], str)):
             raise ValueError(f"Invalid knowledge objectives at {record['id']}")
-        actions = {row["item"]: row["actions"] for row in knowledge}
-        if len(actions) != len(knowledge):
+        item, actions = row["item"], row["actions"]
+        if (not item.startswith(("CONCEPT@", "PRIN@")) or not actions
+                or not distinct(actions) or set(actions).difference(KNOWLEDGE_ACTIONS)):
+            raise ValueError(f"Invalid knowledge annotation for {item} at {record['id']}")
+        if item in annotations:
             raise ValueError(f"Duplicate knowledge objective at {record['id']}")
-        return actions
-    raise ValueError(f"Invalid knowledge objectives at {record['id']}")
+        annotations[item] = tuple(actions)
+    return annotations
+
+
+def relationship_targets(op, field):
+    """Return each item once with only the actions claimed in this relationship."""
+    group = op.get(field, [])
+    if isinstance(group, list):
+        if not distinct(group):
+            raise ValueError(f"Invalid operation references at {op['id']}")
+        annotations = legacy_actions(op) if group and field != "introduces" else {}
+        return {ref: annotations.get(ref, ()) for ref in group}
+
+    if not isinstance(group, dict) or group.keys() - {"knowledge", "levels"}:
+        raise ValueError(f"Invalid {field} at {op['id']}")
+    levels = group.get("levels", [])
+    if not distinct(levels) or any(not ref.startswith("LVL@") for ref in levels):
+        raise ValueError(f"Invalid levels in {field} at {op['id']}")
+    if field == "introduces":
+        groups = [(None, group.get("knowledge", []))]
+    else:
+        knowledge = group.get("knowledge", {})
+        if not isinstance(knowledge, dict) or set(knowledge).difference(KNOWLEDGE_ACTIONS):
+            raise ValueError(f"Invalid knowledge actions in {field} at {op['id']}")
+        groups = [(name, knowledge[name]) for name in KNOWLEDGE_ACTIONS if name in knowledge]
+    targets = {}
+    for action, refs in groups:
+        if not distinct(refs) or any(not ref.startswith(("CONCEPT@", "PRIN@")) for ref in refs):
+            raise ValueError(f"Invalid knowledge in {field} at {op['id']}")
+        for ref in refs:
+            targets[ref] = targets.get(ref, ()) + (action,) if action is not None else ()
+    return targets | dict.fromkeys(levels, ())
 
 
 def assessed_levels(op):
@@ -423,11 +461,11 @@ def assessed_levels(op):
 
 
 def check_requirements(op):
-    return op["requires"]
+    return list(relationship_targets(op, "requires"))
 
 
 def operation_targets(op):
-    return op["assesses"]
+    return list(relationship_targets(op, "assesses"))
 
 
 def check_targets(check):
@@ -435,20 +473,6 @@ def check_targets(check):
     refs = dict.fromkeys(ref for op in check["operations"] for ref in operation_targets(op))
     return ([ref for ref in refs if not ref.startswith("LVL@")],
             [ref for ref in refs if ref.startswith("LVL@")] or None)
-
-
-def validate_knowledge(record, links):
-    """Actions refine direct links without adding a second occurrence."""
-    knowledge = knowledge_actions(record)
-    support = record.get("support", "")
-    if (not isinstance(record.get("changed-case", False), bool)
-            or "support" in record and (not isinstance(support, str) or not support.strip())):
-        raise ValueError(f"Invalid knowledge context at {record['id']}")
-    for item, actions in knowledge.items():
-        if (item not in links or not item.startswith(("CONCEPT@", "PRIN@"))
-                or not actions or not distinct(actions)
-                or set(actions) - {"recognize", "recall", "explain", "apply"}):
-            raise ValueError(f"Invalid knowledge annotation for {item} at {record['id']}")
 
 
 def prepare_check(check, registry):
@@ -476,40 +500,44 @@ def prepare_check(check, registry):
                 or not re.fullmatch(rf"OP@{prefix}//CHECK:{re.escape(name)}//{key}", op.get("id", ""))
                 or op.keys() - allowed
                 or any(not isinstance(op.get(k), str) or not op[k].strip() for k in ("action", "result"))
-                or not isinstance(op.get("knowledge", []), list)):
+                or "assesses" not in op):
             raise ValueError(f"Invalid solution operation at {check['id']}")
         seen.add(key)
         validate_targets(op, registry)
         if quiz:
-            if "review-gap" in op and (op.get("assesses") != [] or not isinstance(op["review-gap"], str)
+            if "review-gap" in op and (operation_targets(op) or not isinstance(op["review-gap"], str)
                                        or not op["review-gap"].strip()):
                 raise ValueError(f"Invalid quiz review gap at {op['id']}")
-            for ref in op["requires"] + op["assesses"]:
+            for ref in check_requirements(op) + operation_targets(op):
                 if check.get("no-software") and registry["level_tools"].get(ref):
                     raise ValueError(f"Unsupported quiz reference at {op['id']}")
 
 
 def validate_targets(op, registry):
-    fields = ("requires", "introduces", "practises", "assesses")
-    if any(not distinct(op.get(field, [])) for field in fields):
-        raise ValueError(f"Invalid operation references at {op['id']}")
-    validate_knowledge(op, registry["items"])
-    requires = op.get("requires", [])
-    introductions = op.get("introduces", [])
-    targets = introductions + op.get("practises", []) + op.get("assesses", [])
-    refs = requires + targets
-    annotations = knowledge_actions(op)
-    levels = registry["levels"]
-    for ref in requires + targets:
+    support = op.get("support", "")
+    if (not isinstance(op.get("changed-case", False), bool)
+            or "support" in op and (not isinstance(support, str) or not support.strip())):
+        raise ValueError(f"Invalid knowledge context at {op['id']}")
+    targets = {field: relationship_targets(op, field) for field in RELATIONSHIPS}
+    grouped = any(isinstance(op.get(f), dict) and "knowledge" in op[f] for f in RELATIONSHIPS)
+    if grouped and ("knowledge" in op or any(
+            not ref.startswith("LVL@") for f in RELATIONSHIPS if isinstance(op.get(f), list) for ref in op[f])):
+        raise ValueError(f"Mixed knowledge declarations at {op['id']}")
+    refs = {ref for group in targets.values() for ref in group}
+    # Legacy annotations describe an item across the whole operation. Only
+    # grouped declarations can distinguish different actions on the same item.
+    pairs = [(ref, action) for group in targets.values() for ref, actions in group.items()
+             for action in (actions if grouped and actions else (None,))]
+    for ref in refs:
         if folder := item_folder(ref):
             catalogue_title(ref, folder)
     if (any(ref.startswith("CMP:") for ref in refs)
-            or set(refs) - (registry["items"] | levels) or len(refs) != len(set(refs))):
+            or refs - (registry["items"] | registry["levels"]) or len(pairs) != len(set(pairs))):
         raise ValueError(f"Unknown or conflicting operation references at {op['id']}")
     if ("requires" not in op
-            or "introduces" in op and not introductions
-            or not (introductions or "practises" in op or op.get("assesses") or "review-gap" in op)
-            or annotations.keys() - set(refs)):
+            or "introduces" in op and not targets["introduces"]
+            or not (targets["introduces"] or "practises" in op or targets["assesses"] or "review-gap" in op)
+            or legacy_actions(op).keys() - refs):
         raise ValueError(f"Missing or mixed operation references at {op['id']}")
 
 
@@ -763,8 +791,8 @@ def tool_claims(op, registry=None):
     if "tools" in op:
         raise ValueError("Operation tools come from exact levels")
     declared = level_tools() if registry is None else registry["level_tools"]
-    for relationship in ("requires", "introduces", "practises", "assesses"):
-        for level in op.get(relationship, []):
+    for relationship in RELATIONSHIPS:
+        for level in relationship_targets(op, relationship):
             if level.startswith(("CONCEPT@", "PRIN@")):
                 continue
             if level not in declared:
@@ -788,12 +816,10 @@ def check_tools(check):
 
 def operation_learning(op):
     """Keep assumed knowledge separate from the guidance for performing the action."""
-    for field, role in (("requires", "assume"), ("introduces", "introduce")):
-        for ref in op.get(field, []):
-            yield ref, role
-
-    for ref in op.get("practises", []):
-        yield ref, op["role"] if op["role"] in ("guided", "independent") else "practise"
+    practice = op["role"] if op.get("role") in ("guided", "independent") else "practise"
+    for field, role in (("requires", "assume"), ("introduces", "introduce"), ("practises", practice)):
+        for ref, actions in relationship_targets(op, field).items():
+            yield ref, role, actions
 
 
 def entry_requirements(activities):
@@ -803,7 +829,7 @@ def entry_requirements(activities):
         teaching = activity.get("teaching", {})
         needed.update(ref for ref, role in teaching.items() if role == "assume" and ref not in prepared)
         for op in activity_operations(activity):
-            for ref, role in operation_learning(op):
+            for ref, role, _ in operation_learning(op):
                 if role != "assume":
                     prepared.add(ref)
                 elif ref not in prepared:

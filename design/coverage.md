@@ -979,7 +979,8 @@ See [assumed background](#assumed-background) for staff expectations.
 - LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//compare-mount · practise · unknown · guided · ACT@LAB-03//EX-03//compare · later teaching W7 practise
 - LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-03//storage · operation OP@LAB-03//EX-03//CHECK:storage//show · check · unknown · guided · CHECK@LAB-03//EX-03//storage · earlier teaching W3 practise · later teaching W7 practise
 - LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-04//mount-demo · operation OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount · check · unknown · guided · CHECK@LAB-03//EX-04//mount-demo · later teaching W7 practise · uncertain teaching W3 practise
-- LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · operation OP@PLAN-07//ACT:forecast-counts//trace-divergence · practise · unknown · guided · ACT@PLAN-07//forecast-counts · earlier teaching W3 practise · later teaching W7 practise
+- LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//forecast-counts · activity forecast-counts · operation OP@PLAN-07//ACT:forecast-counts//trace-divergence · practise · unknown · guided · Ask pairs to name the next values to inspect if the total agrees.
+  Keep the post-assessment individual: no neighbour discussion before answers are committed. · ACT@PLAN-07//forecast-counts · earlier teaching W3 practise · later teaching W7 practise
 - LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-03//explain · exercise EX-03 · activity explain · operation OP@LAB-07//EX-03//ACT:explain//compare-tallies-with-rows · practise · unknown · guided · ACT@LAB-07//EX-03//explain · earlier teaching W3 practise, W7 practise
 - LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · **unknown** · unknown / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-03//replay-demo · operation OP@LAB-07//EX-03//CHECK:replay-demo//compare-tallies · check · unknown · guided · CHECK@LAB-07//EX-03//replay-demo · earlier teaching W3 practise, W7 practise
 
@@ -1069,7 +1070,8 @@ See [assumed background](#assumed-background) for staff expectations.
 
 **Planned · used**
 
-- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//rerun-after-switch · introduce · unknown · unknown · ACT@PLAN-07//lookup · instructor demonstration
+- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//rerun-after-switch · introduce · unknown · unknown · Leave a copy of this lookup available for the lab.
+  Show how to refresh after a committed change. · ACT@PLAN-07//lookup · instructor demonstration
 - LVL@CMP:inspect-stored-state//compare-rows/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//restart-postgresql · practise · unknown · guided · ACT@LAB-03//EX-03//compare · later teaching W3 practise, W7 introduce, W7 practise · uncertain teaching W3 practise
 - LVL@CMP:inspect-stored-state//compare-rows/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//replace-postgresql · practise · unknown · guided · ACT@LAB-03//EX-03//compare · earlier teaching W3 practise · later teaching W7 introduce, W7 practise · uncertain teaching W3 practise
 - LVL@CMP:inspect-stored-state//compare-rows/basic · **unknown** · unknown / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-04//repair · exercise EX-04 · activity repair · operation OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace · practise · unknown · guided · ACT@LAB-03//EX-04//repair · changed case · later teaching W3 practise, W7 introduce, W7 practise · uncertain teaching W3 practise
@@ -1097,9 +1099,12 @@ See [assumed background](#assumed-background) for staff expectations.
 
 - [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//filter-choices · introduce · unknown · unknown · Leave a copy of this lookup available for the lab.
   Show how to refresh after a committed change. · ACT@PLAN-07//lookup · instructor demonstration
-- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//join-accounts · introduce · unknown · unknown · ACT@PLAN-07//lookup · instructor demonstration
-- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//rerun-after-switch · introduce · unknown · unknown · ACT@PLAN-07//lookup · instructor demonstration
-- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//group · activity group · operation OP@PLAN-07//ACT:group//group-before-after · introduce · unknown · unknown · ACT@PLAN-07//group · instructor demonstration
+- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//join-accounts · introduce · unknown · unknown · Leave a copy of this lookup available for the lab.
+  Show how to refresh after a committed change. · ACT@PLAN-07//lookup · instructor demonstration
+- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//lookup · activity lookup · operation OP@PLAN-07//ACT:lookup//rerun-after-switch · introduce · unknown · unknown · Leave a copy of this lookup available for the lab.
+  Show how to refresh after a committed change. · ACT@PLAN-07//lookup · instructor demonstration
+- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//group · activity group · operation OP@PLAN-07//ACT:group//group-before-after · introduce · unknown · unknown · Keep the contributing IDs visible beside the aggregate.
+  Ask which records would settle a dispute about an earlier vote. · ACT@PLAN-07//group · instructor demonstration
 
 **Authored · unused**
 
@@ -1239,7 +1244,7 @@ See [assumed background](#assumed-background) for staff expectations.
 
 **Planned · used**
 
-- [W1](plans/plan/PLAN-01/README.md) · lecture · ACT@PLAN-01//fresh-checkout · activity fresh-checkout · operation OP@PLAN-01//ACT:fresh-checkout//verify-source · introduce · unknown · unknown · ACT@PLAN-01//fresh-checkout · instructor demonstration
+- [W1](plans/plan/PLAN-01/README.md) · lecture · ACT@PLAN-01//fresh-checkout · activity fresh-checkout · operation OP@PLAN-01//ACT:fresh-checkout//verify-source · introduce · unknown · unknown · Show both streams and reset the change in view. · ACT@PLAN-01//fresh-checkout · instructor demonstration
 - LVL@CMP:prepare-change//review-diff/basic · **unknown** · earlier / unknown · [W1](plans/plan/PLAN-01/README.md) · lab · ACT@LAB-01//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-01//EX-03//ACT:compare//compare · practise · unknown · guided · ACT@LAB-01//EX-03//compare · earlier teaching W1 introduce · later teaching W2 practise
 - LVL@CMP:prepare-change//review-diff/basic · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · quiz · CHECK@QUIZ-02//q4 · operation OP@QUIZ-02//CHECK:q4//select · timing quiz-start · check · apply · independent · CHECK@QUIZ-02//q4 · earlier teaching W1 introduce, W1 practise · later teaching W2 practise
 - LVL@CMP:prepare-change//review-diff/basic · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · lab · ACT@LAB-02//EX-03//review · exercise EX-03 · activity review · operation OP@LAB-02//EX-03//ACT:review//review · practise · unknown · guided · ACT@LAB-02//EX-03//review · earlier teaching W1 introduce, W1 practise
@@ -1297,7 +1302,8 @@ See [assumed background](#assumed-background) for staff expectations.
 
 **Planned · used**
 
-- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//group · activity group · operation OP@PLAN-07//ACT:group//group-before-after · introduce · unknown · unknown · ACT@PLAN-07//group · instructor demonstration
+- [W7](plans/plan/PLAN-07/README.md) · lecture · ACT@PLAN-07//group · activity group · operation OP@PLAN-07//ACT:group//group-before-after · introduce · unknown · unknown · Keep the contributing IDs visible beside the aggregate.
+  Ask which records would settle a dispute about an earlier vote. · ACT@PLAN-07//group · instructor demonstration
 - LVL@CMP:reconcile-metric//match-population/basic · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-07//EX-03//ACT:compare//group-filtered-choices · practise · unknown · guided · ACT@LAB-07//EX-03//compare · earlier teaching W7 introduce
 - LVL@CMP:reconcile-metric//match-population/basic · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-03//replay-demo · operation OP@LAB-07//EX-03//CHECK:replay-demo//compare-inputs · check · unknown · guided · CHECK@LAB-07//EX-03//replay-demo · earlier teaching W7 introduce, W7 practise
 
@@ -1344,7 +1350,8 @@ See [assumed background](#assumed-background) for staff expectations.
 
 **Planned · used**
 
-- [W3](plans/plan/PLAN-03/README.md) · lecture · ACT@PLAN-03//isolate · activity isolate · operation OP@PLAN-03//ACT:isolate//mark-stalled-service · introduce · unknown · unknown · ACT@PLAN-03//isolate · instructor demonstration
+- [W3](plans/plan/PLAN-03/README.md) · lecture · ACT@PLAN-03//isolate · activity isolate · operation OP@PLAN-03//ACT:isolate//mark-stalled-service · introduce · unknown · unknown · Use a different project and vote from the lab.
+  Mark each service start time. · ACT@PLAN-03//isolate · instructor demonstration
 - LVL@CMP:recover-service//compare-instances/basic · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-02//recover · exercise EX-02 · activity recover · operation OP@LAB-03//EX-02//ACT:recover//retry-and-verify · practise · unknown · guided · ACT@LAB-03//EX-02//recover · earlier teaching W3 introduce · uncertain teaching W3 practise
 - LVL@CMP:recover-service//compare-instances/basic · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-02//recovery-demo · operation OP@LAB-03//EX-02//CHECK:recovery-demo//compare-services · check · unknown · guided · CHECK@LAB-03//EX-02//recovery-demo · earlier teaching W3 introduce, W3 practise · uncertain teaching W3 practise
 - LVL@CMP:recover-service//compare-instances/basic · **unknown** · earlier / unknown · [W3](plans/plan/PLAN-03/README.md) · lab · ACT@LAB-03//EX-03//compare · exercise EX-03 · activity compare · operation OP@LAB-03//EX-03//ACT:compare//restart-postgresql · practise · unknown · guided · ACT@LAB-03//EX-03//compare · earlier teaching W3 introduce · later teaching W3 practise · uncertain teaching W3 practise
@@ -1499,7 +1506,7 @@ See [assumed background](#assumed-background) for staff expectations.
 
 **Planned · used**
 
-- [W1](plans/plan/PLAN-01/README.md) · lecture · ACT@PLAN-01//fresh-checkout · activity fresh-checkout · operation OP@PLAN-01//ACT:fresh-checkout//verify-source · introduce · unknown · unknown · ACT@PLAN-01//fresh-checkout · instructor demonstration
+- [W1](plans/plan/PLAN-01/README.md) · lecture · ACT@PLAN-01//fresh-checkout · activity fresh-checkout · operation OP@PLAN-01//ACT:fresh-checkout//verify-source · introduce · unknown · unknown · Show both streams and reset the change in view. · ACT@PLAN-01//fresh-checkout · instructor demonstration
 - LVL@CMP:run-known-revision//identify-checkout/basic · **unknown** · earlier / unknown · [W1](plans/plan/PLAN-01/README.md) · lab · ACT@LAB-01//EX-01//checkout · exercise EX-01 · activity checkout · operation OP@LAB-01//EX-01//ACT:checkout//checkout · practise · unknown · guided · ACT@LAB-01//EX-01//checkout · earlier teaching W1 introduce · later teaching W2 practise, W4 practise
 - LVL@CMP:run-known-revision//identify-checkout/basic · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · quiz · CHECK@QUIZ-02//q1 · operation OP@QUIZ-02//CHECK:q1//select · timing quiz-start · check · recognize · independent · CHECK@QUIZ-02//q1 · earlier teaching W1 introduce, W1 practise · later teaching W2 practise, W4 practise
 - LVL@CMP:run-known-revision//identify-checkout/basic · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · lab · ACT@LAB-02//EX-04//staging · exercise EX-04 · activity staging · operation OP@LAB-02//EX-04//ACT:staging//staging · practise · unknown · guided · ACT@LAB-02//EX-04//staging · earlier teaching W1 introduce, W1 practise · later teaching W4 practise
@@ -1577,7 +1584,7 @@ See [assumed background](#assumed-background) for staff expectations.
 
 **Planned · used**
 
-- [W2](plans/plan/PLAN-02/README.md) · lecture · ACT@PLAN-02//trace-link · activity trace-link · operation OP@PLAN-02//ACT:trace-link//trace-link · introduce · unknown · unknown · ACT@PLAN-02//trace-link · instructor demonstration
+- [W2](plans/plan/PLAN-02/README.md) · lecture · ACT@PLAN-02//trace-link · activity trace-link · operation OP@PLAN-02//ACT:trace-link//trace-link · introduce · unknown · unknown · Highlight the mapping and tally independently. · ACT@PLAN-02//trace-link · instructor demonstration
 - LVL@CMP:trace-behavior//compare-trace/basic · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · lab · ACT@LAB-02//EX-02//trace · exercise EX-02 · activity trace · operation OP@LAB-02//EX-02//ACT:trace//trace · practise · unknown · guided · ACT@LAB-02//EX-02//trace · earlier teaching W2 introduce · later teaching W7 practise
 - LVL@CMP:trace-behavior//compare-trace/basic · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · assessment · CHECK@LAB-02//EX-02//trace · operation OP@LAB-02//EX-02//CHECK:trace//show · check · unknown · guided · CHECK@LAB-02//EX-02//trace · earlier teaching W2 introduce, W2 practise · later teaching W7 practise
 - LVL@CMP:trace-behavior//compare-trace/basic · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · quiz · CHECK@QUIZ-07//q4 · operation OP@QUIZ-07//CHECK:q4//select · timing quiz-start · check · apply · independent · CHECK@QUIZ-07//q4 · earlier teaching W2 introduce, W2 practise · later teaching W7 practise
@@ -1603,7 +1610,7 @@ See [assumed background](#assumed-background) for staff expectations.
 
 **Planned · used**
 
-- [W2](plans/plan/PLAN-02/README.md) · lecture · ACT@PLAN-02//trace-link · activity trace-link · operation OP@PLAN-02//ACT:trace-link//trace-link · introduce · unknown · unknown · ACT@PLAN-02//trace-link · instructor demonstration
+- [W2](plans/plan/PLAN-02/README.md) · lecture · ACT@PLAN-02//trace-link · activity trace-link · operation OP@PLAN-02//ACT:trace-link//trace-link · introduce · unknown · unknown · Highlight the mapping and tally independently. · ACT@PLAN-02//trace-link · instructor demonstration
 - [W2](plans/plan/PLAN-02/README.md) · lecture · ACT@PLAN-02//verify-deployment · activity verify-deployment · operation OP@PLAN-02//ACT:verify-deployment//verify-deployment · introduce · unknown · unknown · Display the SHA beside each returned poll. · ACT@PLAN-02//verify-deployment · instructor demonstration
 - LVL@CMP:trace-behavior//follow-links/basic · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · lab · ACT@LAB-02//EX-01//baseline · exercise EX-01 · activity baseline · operation OP@LAB-02//EX-01//ACT:baseline//baseline · practise · unknown · guided · ACT@LAB-02//EX-01//baseline · earlier teaching W2 introduce · uncertain teaching W2 practise
 - LVL@CMP:trace-behavior//follow-links/basic · **unknown** · earlier / unknown · [W2](plans/plan/PLAN-02/README.md) · lab · ACT@LAB-02//EX-02//trace · exercise EX-02 · activity trace · operation OP@LAB-02//EX-02//ACT:trace//trace · practise · unknown · guided · ACT@LAB-02//EX-02//trace · earlier teaching W2 introduce · uncertain teaching W2 practise

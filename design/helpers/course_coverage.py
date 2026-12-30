@@ -3,9 +3,8 @@ from collections import defaultdict
 from dataclasses import dataclass, replace
 
 from plans import (
-    check_requirements,
     CURRICULUM, tool_claims, scheduled_checks, activity_local, activity_ref, exercise_ends, exercise_ref,
-    export_nickel, load_plans, load_registry, knowledge_actions, operation_targets, operation_learning, operation_ref_for_step,
+    export_nickel, load_plans, load_registry, relationship_targets, operation_learning, operation_ref_for_step,
     operation_slug, qualify_activity, wiki_readings,
 )
 
@@ -58,15 +57,6 @@ def load_course():
     return analyze(load_plans(), intrinsic)
 
 
-def annotate(event, record, activity_support=""):
-    # Preparation performance has its own vocabulary and eligibility rules.
-    event.actions = tuple(knowledge_actions(record).get(event.item, []))
-    event.changed_case = record.get("changed-case")
-    if "support" in record or not event.support and ("knowledge" in record or event.changed_case is not None):
-        event.support = record.get("support", activity_support)
-    return event
-
-
 def tool_events(op, at, guidance, support="", staff=False, sampling=None):
     roles = {"requires": "assume", "introduces": "demonstrate" if staff else "introduce",
              "practises": "practise", "assesses": "check"}
@@ -110,14 +100,15 @@ def scheduled_events(plan):
             at = dict(point, operation=op["id"])
             guidance = op["role"] if op["role"] in ("guided", "independent") else "unknown"
             yield from tool_events(op, at, guidance, step.get("support", ""), staff)
-            for item, role in operation_learning(op):
-                event = emit(dict(point, operation=op.get("id", "")), item, role)
-                if role == "assume" and op["role"] in ("guided", "independent"):
-                    event.guidance = op["role"]
-                annotate(event, op, step.get("support", ""))
+            for item, role, actions in operation_learning(op):
+                event = emit(at.copy(), item, role)
+                if role == "assume":
+                    event.guidance = guidance
+                event.actions = actions
+                event.changed_case = op.get("changed-case")
+                event.support = op.get("support", step.get("support", ""))
                 if staff and role == "introduce":
                     event.at["actor"] = "staff"
-                    event.actions = ()
                 yield event
     for check in scheduled_checks(plan):
         point = dict(plan=plan["id"], check=check["id"], anchor=check["id"],
@@ -127,11 +118,12 @@ def scheduled_events(plan):
         guidance = check.get("guidance", "unknown")
         for op in check["operations"]:
             at = dict(point, operation=op["id"])
-            for item in check_requirements(op):
-                yield annotate(Event(item, "assume", at, check["id"], guidance=guidance), op)
-            for item in operation_targets(op):
-                details = check.get("sampling", {"guidance": guidance})
-                yield annotate(Event(item, "check", at, check["id"], **details), op)
+            for item, actions in relationship_targets(op, "requires").items():
+                yield Event(item, "assume", at, check["id"], guidance=guidance, actions=actions)
+            # Sampling describes the prompt. Only assessed actions supply knowledge evidence.
+            details = check.get("sampling", {"guidance": guidance})
+            for item, actions in relationship_targets(op, "assesses").items():
+                yield Event(item, "check", at, check["id"], actions=actions, **details)
             yield from tool_events(op, at, guidance, sampling=check.get("sampling"))
 
 

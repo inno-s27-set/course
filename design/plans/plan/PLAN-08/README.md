@@ -80,16 +80,16 @@ Undecided — competencies, tools.
 Introductions include demonstrations.
 Incidental tool use earns no practice credit.
 
-- **[Expected](plan.ncl)** · `CONCEPT@TOPIC:testing//test-oracle` · apply · No mapped introduction or practice or check
+- **[Expected](plan.ncl)** · `CONCEPT@TOPIC:testing//test-oracle` · apply · No mapped practice or check
 - **Additional** · `PRIN@TOPIC:database//latest-accepted-update` · apply
   - Check · [W8 quiz · OP@QUIZ-08//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-08.ncl) · quiz-start · planned · independent · apply
 - **Additional** · `PRIN@TOPIC:database//moving-preserves-total` · apply
   - Check · [W8 quiz · OP@QUIZ-08//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-08.ncl) · quiz-start · planned · independent · apply
 - **Additional** · `PRIN@TOPIC:database//moving-preserves-total` · explain
   - Check · [W8 quiz · OP@QUIZ-08//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-08.ncl) · quiz-start · planned · independent · explain
-- **Unknown mapping** · `CONCEPT@TOPIC:testing//test-oracle` · action unknown
+- **Exposure** · `CONCEPT@TOPIC:testing//test-oracle`
   - Introduction · [W8 lecture · PLAN-08/lecture](../../../../lectures/lecture-08/session.ncl) · planned
-- **Unknown mapping** · `CONCEPT@TOPIC:testing//measurement-boundary` · action unknown
+- **Exposure** · `CONCEPT@TOPIC:testing//measurement-boundary`
   - Introduction · [W8 lecture · PLAN-08/lecture](../../../../lectures/lecture-08/session.ncl) · planned
 - **Unknown mapping** · `CMP:evaluate-check` · level unknown
   - Introduction · [W8 lecture · PLAN-08/lecture](../../../../lectures/lecture-08/session.ncl) · planned
@@ -115,9 +115,8 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
     Ask what information would be missing without the order.<br>Practice · [W7 lab · OP@LAB-07//EX-02//ACT:inspect//predict-switch-counts](../../../../labs/lab-07/lab/exercises/exercise-02/exercise.ncl) · planned · independent
 - **Unknown earlier action** · `CONCEPT@TOPIC:database//current-state-and-event-history` · explain — Check · [W8 quiz · OP@QUIZ-08//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-08.ncl) · quiz-start · planned · independent · apply
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · [wiki/database.md#latest-accepted-update](../../../../wiki/database.md#latest-accepted-update)
-  - Action unknown — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//history](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.<br>Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
-    Ask what information would be missing without the order.<br>Introduction · [W7 lecture · ACT@PLAN-07//group](../../../../lectures/lecture-07/session.ncl) · planned · Keep the contributing IDs visible beside the aggregate.
-    Ask which records would settle a dispute about an earlier vote.
+  - Action unknown — Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+    Ask what information would be missing without the order.
 - **Unknown decision scope** · `PRIN@TOPIC:database//moving-preserves-total` · apply — Check · [W8 quiz · OP@QUIZ-08//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-08.ncl) · quiz-start · planned · independent · apply
   - Earlier weeks — Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//predict-groups](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
     Keep the post-assessment individual: no neighbour discussion before answers are committed.
@@ -127,9 +126,8 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
   - Earlier weeks — Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//predict-groups](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
     Keep the post-assessment individual: no neighbour discussion before answers are committed.<br>Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//judge-unseen-case](../../../../lectures/lecture-07/session.ncl) · planned · independent · changed case · Ask pairs to name the next values to inspect if the total agrees.
     Keep the post-assessment individual: no neighbour discussion before answers are committed.<br>Practice · [W7 lab · OP@LAB-07//EX-04//ACT:choose//choose-pair-predict](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided<br>Check · [W7 lab checkpoint · OP@LAB-07//EX-04//CHECK:repeat-demo//predict-counts](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided
-- **Unknown earlier action** · `CONCEPT@TOPIC:integration//ci-outcome` · recognize — Introduction · [W8 lecture · PLAN-08/lecture](../../../../lectures/lecture-08/session.ncl) · planned
+- **Unsupported in mappings** · `CONCEPT@TOPIC:integration//ci-outcome` · recognize — Introduction · [W8 lecture · PLAN-08/lecture](../../../../lectures/lecture-08/session.ncl) · planned
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:integration//ci-outcome · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · [design/competencies/cmp/interpret-ci-run.md#L12-L18](../../../../design/competencies/cmp/interpret-ci-run.md#L12-L18)
-  - Action unknown — Introduction · [W2 lecture · OP@PLAN-02//ACT:prepare-change//prepare-change](../../../../lectures/lecture-02/session.ncl) · planned · Mark event, ref, checkout and executed command.
 
 ## Exercise checkpoints
 

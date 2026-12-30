@@ -21,11 +21,11 @@ A check always selects the assessment column, including a check whose own kind i
 | `requires`                                           | Required, may be empty                  | Required, may be empty                    | Required, may be empty        |
 | `introduces`                                         | Required, nonempty                      | Optional, nonempty if present             | Forbidden                     |
 | `practises`                                          | Forbidden                               | Required unless introducing, may be empty | Forbidden                     |
-| `assesses`                                           | Forbidden                               | Forbidden                                 | Required, nonempty            |
+| `assesses`                                           | Forbidden                               | Forbidden                                 | Required, see quiz exception  |
 | `observations`                                       | Optional, nonempty list of descriptions | Forbidden                                 | Forbidden                     |
 | `role`                                               | Required, `introduce`                   | Required                                  | Forbidden                     |
 | `support`, `changed-case`                            | Optional                                | Optional                                  | Forbidden                     |
-| `knowledge`                                          | Optional                                | Optional                                  | Optional                      |
+| Top-level `knowledge`                                | Legacy only                             | Legacy only                               | Legacy only                   |
 | `kind`, `actor`, `guidance`, `competencies`, `tools` | Forbidden                               | Forbidden                                 | Forbidden                     |
 
 A forbidden field is invalid even when empty.
@@ -43,11 +43,13 @@ Neither help nor role supplies a missing target.
 
 ## References and coverage
 
-Write each relationship as a record with optional lists named `concepts`, `principles` and `levels`.
-Put direct [registry](registry.ncl) references in the matching list.
+Write each relationship as a record.
+Use direct [registry](registry.ncl) references to concepts and principles together in each knowledge list.
+For exposure, put the list in `introduces.knowledge`.
+For `requires`, `practises` and `assesses`, put a list under each applicable [action](model.md#what-students-should-retain) in `knowledge`.
+Choose `recognize`, `recall`, `explain` or `apply` according to what students contribute.
+Put exact indicator references in `levels` alongside `knowledge`.
 Omit unused groups.
-Nickel exports a flat list of IDs in that group order, preserving order within each list.
-Use concepts (`r.concepts`), principles (`r.principles`) and exact levels (`r.competencies.<key>.indicators.<indicator>.levels.<level>`).
 Exclude whole competencies, bare indicators, topics, strings, tool records and activity IDs.
 Keep activity ordering and exercise dependencies on their owners.
 
@@ -55,32 +57,28 @@ Keep activity ordering and exercise dependencies on their owners.
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | `requires`   | Earlier preparation needed even to follow a demonstration. Use `{}` for none. No teaching credit.                                           |
 | `introduces` | Exposure through instruction or discovery. No student practice or judgment.                                                                 |
-| `practises`  | Student application, including a first guided attempt. Only named targets count.                                                            |
+| `practises`  | A student attempt at the named performance, including a first guided attempt.                                                               |
 | `assesses`   | A planned opportunity to judge the named performance under the check’s conditions. Actual attainment needs a response and a record of help. |
 
 Compare canonical IDs after resolving aliases.
-List each item once across the relationships of one operation.
+Within one operation, list each pair of item and action once across all relationships.
+Different actions on the same item are independent.
+List each exact level once across the operation.
 Requiring Basic and practising Intermediate on the same indicator is valid.
 Separate modelling and practice of the same level.
 Reserve whole competencies for high-level planning, such as the source competency of a quiz question.
 Never expand a competency into levels, infer a level from guidance or count a level for a related indicator.
 Only explicit exact levels feed exact-level coverage.
-Derive a check’s targets from the union of its solution targets and count the check once.
+Derive a check’s targets from the union of its solution targets.
+Keep every contributing step and count the check once per target.
 
 For student work, `introduces` alone records discovery.
-Combine it with `practises` for application of a different item.
+Use `practises` for any performance the student attempts.
 With no learning target, write `practises = {}` and omit `introduces`.
 The operation keeps its place in the sequence and its prerequisites, including their tools.
 It earns no introduction or practice credit.
 Omitting both fields or supplying `introduces = {}` is invalid.
 
-- **Knowledge.**
-  For each concept or principle whose action matters, add one `knowledge` entry with the same `item` as its relationship and a nonempty list of distinct `actions` from `recognize`, `recall`, `explain` and `apply`.
-  This annotation refines the relationship.
-  It supplies no target by itself.
-  Missing or empty `knowledge` leaves actions unspecified.
-  Keep instructor actions out of student performance counts in the knowledge index.
-  A prerequisite remains a demand even if its action is specified.
 - **Tools.**
   Follow the [tool guide](helpers/README.md#activity-operations).
   Omit `tools` on all operations and use only exact levels for competency references.
@@ -95,7 +93,45 @@ Omitting both fields or supplying `introduces = {}` is invalid.
   Retain relevant prerequisites there.
   Split off a solution operation only when its result is independently judged.
   If nothing is judged, move the work to a student activity.
-  An empty `assesses` or a borrowed target would misdescribe the check.
+  Each solution step needs a nonempty `assesses` except for a [private quiz review gap](#quiz-sampling-and-catalogue-review).
+
+### During migration
+
+The pinned teaching and quiz sources can still use `concepts` and `principles` lists with a separate operation-level `knowledge` annotation.
+The old form allows each item in only one relationship per operation.
+An unannotated prerequisite, practice or assessment keeps its action unresolved.
+An introduction always records exposure, even if an old annotation names an action.
+
+Migrate one whole operation at a time.
+Remove its separate annotation and both old list names when adding relationship-specific knowledge.
+Nickel resolves references to IDs and retains the new knowledge groups.
+Legacy, empty and level-only relationships continue to export flat ID lists.
+The [weekly intent fields](helpers/README.md#weekly-intent) still use their own syntax.
+
+### Worked example — Recalling and applying a rule
+
+In the [hypothetical schedule](helpers/fixtures/relationship-actions.ncl), the instructor models how a vote changes.
+The demonstration introduces the composite key and the rule for replacing a vote.
+
+```nickel
+introduces.knowledge = [r.concepts.composite-key, r.principles.latest-accepted-update],
+```
+
+Students then need to remember the rule to predict and justify the new value.
+The guided attempt gives them practice applying and explaining it.
+
+```nickel
+requires.knowledge.recall = [r.principles.latest-accepted-update],
+practises = {
+  knowledge.apply = [r.principles.latest-accepted-update],
+  knowledge.explain = [r.concepts.composite-key, r.principles.latest-accepted-update],
+  levels = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.basic],
+},
+```
+
+A separate check can ask for the prediction with `assesses.knowledge.apply`.
+Only a prompt that elicits the explanation warrants `assesses.knowledge.explain`.
+Neither claim gives credit for recall.
 
 ## Worked example — Week 1
 

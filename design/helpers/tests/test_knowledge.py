@@ -7,16 +7,106 @@ import unittest
 
 from course_coverage import analyze, scheduled_events
 from labs import index_activities
-from plans import HELPERS, activity_ref, export_nickel, load_registry, prepare_check, validate_activity, validate_operation
+from plans import (HELPERS, activity_ref, check_targets, export_nickel, knowledge_objectives,
+                   load_registry, prepare_check, resolve_exercises, validate_activity, validate_operation)
+from render.progression import occurrences, weekly_outcomes
 from render.render_coverage import describe
+from render.render_quizzes import render as render_quiz
+from render.render_scope import teaching_rows
+from render.weekly_intent import weekly_review
 
 
 CURRICULUM = HELPERS.parent / "curriculum"
 VOLUME = "CONCEPT@TOPIC:containers/storage//named-volume"
 REUSE = "PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data"
+RELATIONSHIP_FIXTURE = HELPERS / "fixtures/relationship-actions.ncl"
+RULE = "PRIN@TOPIC:database//latest-accepted-update"
+KEY = "CONCEPT@TOPIC:database//composite-key"
+
+
+def relationship_plan():
+    registry = load_registry(HELPERS.parent)
+    plan = dict(export_nickel(RELATIONSHIP_FIXTURE), id="PLAN-07", week=7)
+    resolve_exercises(plan, HELPERS.parent, registry)
+    for step in plan["lecture"]["activities"]:
+        validate_activity(step, True, f"ACT@PLAN-07//{step['id']}", registry)
+    for question in plan["quiz-questions"]:
+        prepare_check(question, registry)
+    return plan
+
+
+def test_relationship_credit_and_timing():
+    plan = relationship_plan()
+    course = analyze({7: plan})
+    question, gap = plan["quiz-questions"]
+    checkpoint, = plan["checks"]
+    predict, justify = checkpoint["operations"]
+    assert check_targets(checkpoint) == ([RULE, KEY], ["LVL@CMP:inspect-stored-state//compare-rows/basic"])
+    assert list(knowledge_objectives(predict)) == [f"{RULE} (apply)"]
+    assert list(knowledge_objectives(justify)) == [f"{KEY} (explain)", f"{RULE} (explain, apply)"]
+    quiz, lab = [d for d in course.demands if d.path[0].item == RULE and d.path[0].role == "check"]
+    assert quiz.path[0].source == question["id"] and not quiz.earlier
+    assert quiz.path[0].at["timing"] == "quiz-start"
+    assert quiz.path[0].actions == ("apply",) and quiz.path[0].guidance == "independent"
+    root = lab.path[0]
+    assert root.source == checkpoint["id"] and root.guidance == "guided"
+    assert root.actions == ("apply", "explain")
+    assert [e.at["operation"] for e in root.occurrences] == [predict["id"], justify["id"]]
+    exposure, practice = lab.earlier
+    assert exposure.actions == () and exposure.support == "Diagram."
+    assert practice.actions == ("explain", "apply") and practice.changed_case
+    assert practice.guidance == "guided" and practice.support == "Marked rows."
+    outcomes = "\n".join(weekly_outcomes(plan))
+    assert "explain, apply" in outcomes and "recall" not in outcomes
+
+    query = [e for e in course.events if e.at["operation"].endswith("//query")]
+    assert {e.item for e in query} == {KEY, "TOOL@TOPIC:database//psql",
+                                       "LVL@CMP:inspect-stored-state//query-psql/basic"}
+    assert all(e.role == "assume" for e in query)
+    assert not any(e.role == "check" and e.source == gap["id"] for e in course.events)
+    row, = [r for r in teaching_rows(plan) if r.source == gap["id"]]
+    assert row.column == "assume" and row.refs == [KEY]
+    weekly = weekly_review(plan, course)
+    prediction, = [line for line in weekly if line.startswith("  - Check") and predict["id"] in line]
+    assert prediction.count("Check ·") == 1 and justify["id"] in prediction
+    public = "\n".join([*weekly, *occurrences(course, set()), describe(quiz.path[0])])
+    for private in ("Private", question["prompt"], gap["operations"][0]["action"]):
+        assert private not in public
+
+
+def test_private_answer_key_distinguishes_required_and_assessed_actions():
+    plan = relationship_plan()
+    question, gap = plan["quiz-questions"]
+    plans = [dict(key=f"week-{n}") for n in range(1, 7)]
+    targets = {"week-6": dict(practice=[question["competency"]])}
+    answer_key = render_quiz(dict(plan, quiz="QUIZ-07"), plans, targets)
+    assert f"Requires {RULE} (recall)" in answer_key
+    assert f"Samples {RULE} (apply)" in answer_key
+    assert f"Requires {KEY} (recognize)" in answer_key
+    assert gap["operations"][0]["review-gap"] in answer_key
 
 
 class KnowledgeTests(unittest.TestCase):
+    def assert_index_matches(self, index, events):
+        roles = {"requires": "assume", "introduces": "introduce", "practises": "practise", "checks": "check"}
+        entries = index["by-id"] | index["levels"]
+        self.assertTrue({e.item for e in events} <= entries.keys())
+        for item, entry in entries.items():
+            for field, role in roles.items():
+                uses = [e for e in events if e.item == item and e.role == role]
+                with self.subTest(item=item, field=field):
+                    self.assertEqual(
+                        [(u["plan"], u["source"], u.get("operation"), u["actions"], u["guidance"],
+                          u.get("changed-case"), u.get("actor"), u.get("timing"), u.get("support", ""))
+                         for u in entry[field]],
+                        [(e.at["plan"], e.source, e.at.get("operation"), list(e.actions), e.guidance,
+                          e.changed_case, e.at.get("actor"), e.at.get("timing", "checkpoint" if "check" in e.at else None),
+                          e.support if "check" not in e.at else "") for e in uses],
+                    )
+                if field == "checks":
+                    self.assertEqual([(u["plan"], u["source"]) for u in entry["check-sources"]],
+                                     list(dict.fromkeys((e.at["plan"], e.source) for e in uses)))
+
     def test_course_decisions(self):
         from plans import load_plans
 
@@ -29,16 +119,24 @@ class KnowledgeTests(unittest.TestCase):
         self.assertEqual(index["order"], list(dict.fromkeys(authored + terms)))
         self.assertEqual(set(index["levels"]), {e.item for e in events if e.item.startswith("LVL@")})
         self.assertEqual(set(entries), set(index["order"]))
-        roles = {"requires": "assume", "introduces": "introduce", "practises": "practise", "checks": "check"}
-        for key, entry in (entries | index["levels"]).items():
-            for field, role in roles.items():
-                with self.subTest(key=key, field=field):
-                    self.assertEqual(
-                        [(u["plan"], u["source"], u.get("operation"), u["actions"],
-                          u["guidance"], u.get("changed-case")) for u in entry[field]],
-                        [(e.at["plan"], e.source, e.at.get("operation"), list(e.actions),
-                          e.guidance, e.changed_case) for e in events if e.item == key and e.role == role],
-                    )
+        self.assert_index_matches(index, events)
+
+    def test_relationship_index(self):
+        with TemporaryDirectory() as directory:
+            source = Path(directory) / "index.ncl"
+            source.write_text(f'''(import "{CURRICULUM}/knowledge-index.ncl") []
+                [{{ id = "PLAN-07", spec = import "{RELATIONSHIP_FIXTURE}" }}]''')
+            index = export_nickel(source)
+        plan = relationship_plan()
+        events = [e for e in scheduled_events(plan) if not e.item.startswith("TOOL@")]
+        self.assert_index_matches(index, events)
+        rule = index["by-id"][RULE]
+        self.assertEqual([use["actions"] for use in rule["introduces"]], [[]])
+        self.assertEqual([use["actions"] for use in rule["requires"]], [["recall"]] * 3)
+        self.assertEqual([use["actions"] for use in rule["practises"]], [["explain", "apply"]])
+        self.assertEqual([use["actions"] for use in rule["checks"]], [["apply"], ["apply"], ["explain", "apply"]])
+        self.assertEqual(len(rule["check-sources"]), 2)
+        self.assertNotIn("Private", json.dumps(index))
 
     def test_order_and_missing_decisions(self):
         with TemporaryDirectory() as directory:

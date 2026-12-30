@@ -98,7 +98,7 @@ Incidental tool use earns no practice credit.
   - Introduction · [W10 lecture · PLAN-10/lecture](../../../../lectures/lecture-10/session.ncl) · planned
 - **Unknown mapping** · `CMP:communicate-evidence` · level unknown
   - Introduction · [W10 lecture · PLAN-10/lecture](../../../../lectures/lecture-10/session.ncl) · planned
-- **Unknown mapping** · `PRIN@TOPIC:database//latest-accepted-update` · action unknown
+- **Exposure** · `PRIN@TOPIC:database//latest-accepted-update`
   - Introduction · [W10 lecture · PLAN-10/lecture](../../../../lectures/lecture-10/session.ncl) · planned
 - **Incidental only** · `TOOL@TOPIC:integration//git`
   - Incidental use · [W10 lecture · PLAN-10/lecture](../../../../lectures/lecture-10/session.ncl) · planned
@@ -135,9 +135,8 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
     Keep the post-assessment individual: no neighbour discussion before answers are committed.<br>Practice · [W7 lab · OP@LAB-07//EX-04//ACT:choose//choose-pair-predict](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided<br>Check · [W7 lab checkpoint · OP@LAB-07//EX-04//CHECK:repeat-demo//predict-counts](../../../../labs/lab-07/lab/exercises/exercise-04/exercise.ncl) · planned · guided<br>Check · [W9 quiz · OP@QUIZ-09//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-09.ncl) · quiz-start · planned · independent · apply
 - **Unknown earlier action** · `CONCEPT@TOPIC:database//current-state-and-event-history` · explain — Introduction · [W10 lecture · PLAN-10/lecture](../../../../lectures/lecture-10/session.ncl) · planned
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · [wiki/database.md#latest-accepted-update](../../../../wiki/database.md#latest-accepted-update)
-  - Action unknown — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//history](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.<br>Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
-    Ask what information would be missing without the order.<br>Introduction · [W7 lecture · ACT@PLAN-07//group](../../../../lectures/lecture-07/session.ncl) · planned · Keep the contributing IDs visible beside the aggregate.
-    Ask which records would settle a dispute about an earlier vote.
+  - Action unknown — Practice · [W7 lecture · ACT@PLAN-07//history](../../../../lectures/lecture-07/session.ncl) · planned · guided · Collect predictions before displaying the current view.
+    Ask what information would be missing without the order.
 
 ## Exercise checkpoints
 

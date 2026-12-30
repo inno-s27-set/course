@@ -1,24 +1,37 @@
 # Follow the weekly schedule, including unannotated uses with unknown actions.
 let get = std.record.get_or in
-let ordered = (import "../contracts.ncl").ordered in
+let contracts = import "../contracts.ncl" in
+let ordered = contracts.ordered in
 let many = fun field owner =>
   let entries = get field [] owner in
   if std.is_record entries then ordered owner."%{field}-order" entries else entries
 in
 let each = std.array.flat_map in
-let emit = fun context kind record refs =>
-  let action-map =
+let emit = fun context kind record group =>
+  let pairs = contracts.operation-pairs group in
+  let refs = std.array.dedup (std.array.map (fun pair => pair.item) pairs) in
+  let legacy =
     std.array.fold_left
       (fun acc row => acc & { "%{row.item}" = row.actions })
       {}
       (many "knowledge" record)
+  in
+  let actions-for = fun ref =>
+    if kind == "introduces" then
+      []
+    else if std.is_array group then
+      get ref [] legacy
+    else
+      std.array.map
+        (fun pair => pair.action)
+        (std.array.filter (fun pair => pair.item == ref && pair.action != "") pairs)
   in
   std.array.map
     (fun ref =>
       let occurrence =
         context
         & {
-          actions = if get "actor" "" context == "staff" then [] else get ref [] action-map,
+          actions = actions-for ref,
           guidance | default = "unknown",
         }
         & (
@@ -55,9 +68,9 @@ let activity = fun week step =>
       let point = context & { operation = op.id, support = get "support" (get "support" "" step) op } in
       let guided = point & guidance-for op.role in
       let exposure = if get "actor" "student" step == "staff" then point & { actor = "staff" } else point in
-      emit guided "requires" op (many "requires" op)
-      @ emit exposure "introduces" op (many "introduces" op)
-      @ emit guided "practises" op (many "practises" op)
+      emit guided "requires" op (get "requires" [] op)
+      @ emit exposure "introduces" op (get "introduces" [] op)
+      @ emit guided "practises" op (get "practises" [] op)
     )
     (many "operations" step)
 in

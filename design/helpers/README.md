@@ -444,7 +444,9 @@ Apply the [quiz contract](../assessment/quiz.ncl) to the whole source to derive 
 Keep the source week in `week`, the Bloom level in `level` and the broad competency reference in `competency`.
 The source competency checks eligibility against the teaching week.
 Describe the demand, scope and available help in `sampling`.
-For each quiz operation, omit `tools` and use only concepts, principles or exact indicator levels in `requires` and `assesses`.
+For each quiz operation, omit `tools` and [group knowledge by action](#activity-operations) separately in `requires` and `assesses`.
+Use `levels` for exact indicator levels.
+The sampling label cannot supply a missing knowledge action.
 Compare the prompt, help and expected response with the level’s evidence.
 Reading supplied output cannot establish that the student collected it or operated the interface.
 When no target fits, write `assesses = {}` with a private `review-gap` explaining the missing evidence.
@@ -636,7 +638,8 @@ Set `guidance` to `guided` when instructions supply the key decisions, `independ
 Give one valid method in `operations-order` and `operations`.
 Describe each `action` and its observable `result`.
 Accept other tools, methods and orders that meet the criteria.
-Use direct registry references for each step’s `knowledge` entries with `item` and `actions`, and targets in `assesses`.
+Group the actions each step can reveal in `assesses.knowledge`.
+Keep any prerequisites in `requires`, including when the same item needs a different action.
 The review derives objectives from these steps.
 Bind an assessed interface to an exact level in the solution operation’s `assesses`.
 Quiz questions can declare `software-need` or explain why none is needed in `no-software`.
@@ -710,13 +713,17 @@ Activity `requires` names earlier activities in the same exercise or lecture.
   Give a nonempty `assesses` record unless a private quiz step records a `review-gap`.
   The check supplies guidance.
 
-Group direct registry references under `concepts`, `principles` and `levels` inside each relationship record.
-Each group takes a list.
-Use `levels` for exact indicator levels and omit unused groups.
-List each reference once across relationships.
+For introductions, list concepts and principles together in `introduces.knowledge`.
+For other relationships, put direct registry references under each [knowledge action](../model.md#what-students-should-retain) students need, attempt or demonstrate.
+Use `knowledge.recognize`, `knowledge.recall`, `knowledge.explain` and `knowledge.apply` inside the appropriate relationship.
+List each item and action pair once per operation.
+Use `levels` alongside `knowledge` for exact indicator levels and omit unused groups.
+Keep each exact level unique across relationships.
 Requiring Basic and practising Intermediate on one indicator is valid.
 Only exact levels count towards level coverage.
 
+The [worked example](../operations.md#worked-example--recalling-and-applying-a-rule) shows one operation that requires recall and practises application of the same rule.
+When [migrating an operation](../operations.md#during-migration), replace all its old `concepts` and `principles` groups and remove the separate `knowledge` annotation together.
 The top-level `competencies` field belongs to weekly intent and is invalid on operations.
 Use `contracts.demonstration`, `contracts.learning-operation` or `contracts.assessment-operation` to check a new record strictly in isolation.
 
@@ -733,8 +740,7 @@ Include predictions and explanations that can be shown on paper.
 | `role`             | `assume` for a familiar action, `introduce` for a demonstration, `guided` or `independent` for practice, `practise` if guidance is unknown |
 | `requires`         | Prior concepts, principles or exact levels needed for this action                                                                          |
 | `introduces`       | Material modelled by staff or discovered by students                                                                                       |
-| `knowledge`        | Concept or principle records with an `item` reference and a nonempty list of distinct `actions`                                            |
-| `practises`        | Targets students apply with the stated guidance                                                                                            |
+| `practises`        | Performances students attempt with the stated guidance                                                                                     |
 
 In [lecture and lab operations](../operations.md#worked-example--week-1), omit operation `tools` and reference competencies only by exact level.
 Record setup and conditional availability in the exercise instructions.
@@ -760,14 +766,10 @@ Keep evidence of assistance and any limits on a check with the check.
 > In week 7, students adapt a psql lookup and repeat it against saved rows independently, then interpret the supplied join and compare grouped counts with guidance.
 > Running a supplied replay script provides no evidence of practising the Python interpreter.
 
-Choose [knowledge actions](../model.md#what-students-should-retain) from `recognize`, `recall`, `explain` and `apply`.
-Give an item one role per operation.
-Each `knowledge` entry refines an item already listed in a relationship.
-An annotated prerequisite remains a demand.
-Instructor explanations count as exposure.
+Prerequisites earn no practice or assessment credit.
+Instructor explanations and student discoveries count as exposure.
 Keep broad lecture activity links in `teaching` when the source leaves the action or proficiency level unresolved.
 
-Lecture operations inherit activity support unless they specify their own.
 Use `changed-case` on activity operations when the comparison is known.
 In checks, describe the actual scenario in the prompt and solution.
 
@@ -805,9 +807,8 @@ Reviews and generated views reference operations by that full `OP@…` identity.
 >       action = "Identify the two filters for Ana’s vote in poll 17.",
 >       result = "The lookup needs both poll and voter.",
 >       role = "assume",
->       requires = { concepts = [r.concepts.composite-key] },
+>       requires.knowledge.apply = [r.concepts.composite-key],
 >       practises = {},
->       knowledge = [{ item = r.concepts.composite-key, actions = ["apply"] }],
 >     },
 >     adapt-lookup = {
 >       action = "Adapt the lookup in psql to isolate Ana’s vote before the switch.",
@@ -886,10 +887,10 @@ let r = import "../../../../../design/registry.ncl" in
       operations-order = ["predict-tallies", "run-candidates"],
       operations = {
         predict-tallies = {
-          action = "Predict both tallies for a matching pair.",
+          action = "Use the supplied test oracle to predict both tallies for a matching pair.",
           result = "The predicted counts differ.",
           role = "independent",
-          requires = { concepts = [r.concepts.test-oracle] },
+          requires.knowledge.apply = [r.concepts.test-oracle],
           practises = { levels = [r.competencies.evaluate-repairs.indicators.predict-patches.levels.basic] },
         },
         run-candidates = {
@@ -1012,12 +1013,12 @@ Maintain [wiki terms](../../wiki/README.md) and [competencies](../competencies/R
 Follow the [teaching model](../model.md) when recording support and evidence.
 
 Both reports use `weekly_events(plan)` to combine scheduled activities and checks with the evidence listed below.
-For [operation-based checks](fixtures/operation-checks.ncl), the index records each operation’s knowledge actions and indicator levels at the time of the check.
+For [operation-based checks](fixtures/relationship-actions.ncl), the index records the required and assessed actions and exact levels separately at the time of the check.
 The preparation report counts each target once per check and retains the operations that elicited it.
 A solution’s `requires` records prior learning needed at the check.
 Only tools declared by levels in `assesses` contribute assessed interfaces.
 In activities, `requires` creates an assumption and `introduces` records an introduction.
-Only `practises` records student application.
+Only `practises` records a student attempt at a target.
 The role describes guidance.
 A tool used incidentally earns no practice credit.
 The instructor report uses [course prerequisites](../curriculum/prerequisites.ncl) and scoped background from `inputs.assumed.background`.

@@ -6,11 +6,19 @@ import argparse
 import sys
 
 from format_views import format_pages
-from plans import HELPERS, LEVELS, generated_notice, load_plans
+from plans import HELPERS, LEVELS, generated_notice, load_plans, relationship_targets
 from render.render_competencies import load_competencies
 
 
 QUIZZES = HELPERS.parents[1] / "assessment/quizzes/quiz"
+
+
+def targets_for(step, relationship):
+    # Keep the pinned answer keys stable until each quiz migrates.
+    if isinstance(step[relationship], list):
+        return step[relationship]
+    return [f"{item} ({', '.join(actions)})" if actions else item
+            for item, actions in relationship_targets(step, relationship).items()]
 
 
 def render(plan, plans, targets):
@@ -35,10 +43,10 @@ def render(plan, plans, targets):
         lines.extend([f"### {check['id']}", ""])
         for step in check["operations"]:
             lines.append(f"- {step['action']} {step['result']}")
-            if step["requires"]:
-                lines.append("  - Requires " + ", ".join(step["requires"]))
-            if step["assesses"]:
-                lines.append("  - Samples " + ", ".join(step["assesses"]))
+            if requires := targets_for(step, "requires"):
+                lines.append("  - Requires " + ", ".join(requires))
+            if assesses := targets_for(step, "assesses"):
+                lines.append("  - Samples " + ", ".join(assesses))
             else:
                 lines.append("  - Review gap — " + step["review-gap"])
         lines.append("")

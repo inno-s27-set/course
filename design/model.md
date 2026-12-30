@@ -47,7 +47,7 @@ Competencies can draw on other competencies.
 Record SET targets in [knowledge.ncl](curriculum/knowledge.ncl).
 Select the canonical `.id` of a concept or principle from the [registry](registry.ncl).
 Keep the definition in the wiki and use the existing [indicator expectations](curriculum/expectations.md) for competency proficiency.
-Track tool use on operations.
+Derive tool use from the exact indicator levels on each operation.
 
 Use one row per item in the `decisions` array.
 Mark a trial expectation with `proposed = true` so the [progression review](curriculum/progression.md#knowledge) labels it until the team adopts or revises it.
@@ -65,10 +65,22 @@ The [contract](curriculum/knowledge-contract.ncl) checks the list when you run `
 | Explain (`explain`)     | Give a reason or describe a relationship in their own words.                           |
 | Apply (`apply`)         | Use the concept or rule to decide what to do or predict a result in a particular case. |
 
+For each [operation](operations.md#references-and-coverage), record the action where the student needs it (`requires`), attempts it (`practises`) or shows it for judgment (`assesses`).
+A concept or principle can appear under several actions in the same operation.
+Keep each item and action pair in a single relationship.
+An introduction names the items students encounter without claiming a student performance.
+
+> **Example — Lecture Polls.**
+> Students must remember which update counts before predicting the tally after a voter changes their choice.
+> The prediction requires recall and practises application.
+> Asking students to justify it adds practice explaining the rule.
+
 The export pairs each decision with the uses collected from the weekly plans.
 Read `by-id` with the canonical ID to find the item's `requires`, `introduces`, `practises` and `checks` arrays.
 An empty array means no use was mapped for that role.
-An empty `actions` array on a use means the performance is unknown.
+In `introduces`, an empty `actions` array means exposure.
+For other knowledge uses it means the action is unresolved.
+Keep every solution step in `checks` and use `check-sources` to count each question once for the item.
 The `order` array lists authored decisions first, then items without a decision in order of first scheduled occurrence.
 Those items have no `expectation` field.
 
@@ -194,7 +206,7 @@ Read each item in context, even when an operation has a single overall role.
 - **Demonstrate** when someone models an application.
   Existing `introduce` and `introduces` records can cover either explanation or demonstration.
   Preserve both when evidenced and leave the form unspecified when the source cannot distinguish them.
-- **Practise** when students apply the item (`practise` or `practises`).
+- **Practise** when students attempt a performance (`practise` or `practises`).
   In `guided` practice, instruction supplies the relevant decisions or helps students make them.
   In `independent` practice, students make those decisions themselves.
 - **Assume** when students need prior knowledge (`assume` or an operation’s `requires`).
@@ -317,6 +329,7 @@ It says nothing about which parts students encounter.
 
 For each scheduled activity, check whether the pinned lab and its environment let students perform the operations and observe the expected results.
 Each activity belongs to either the exercise or the plan.
+Each operation belongs to exactly one activity or one check.
 
 Read the symbol beside each entity as the number allowed for one entity at the other end.
 `||` means exactly one, `o|` or `|o` zero or one, `o{` or `}o` zero or more, and `|{` or `}|` one or more.
@@ -334,9 +347,8 @@ erDiagram
     OPERATION }o--o{ PRINCIPLE : requires
     OPERATION }o--o{ PRINCIPLE : introduces
     OPERATION }o--o{ PRINCIPLE : practises
-    OPERATION }o--o{ COMPETENCY : requires
-    OPERATION }o--o{ COMPETENCY : introduces
-    OPERATION }o--o{ COMPETENCY : practises
+    OPERATION }o--o{ CONCEPT : assesses
+    OPERATION }o--o{ PRINCIPLE : assesses
     ACTIVITY }o--o| PROBLEM : investigates
     EXERCISE }o--o| PROBLEM : investigates
     PLAN }o--o| PROBLEM : investigates
@@ -351,13 +363,14 @@ erDiagram
     ACTIVITY }o--o{ CONCEPT : uses
     ACTIVITY }o--o{ PRINCIPLE : uses
     ACTIVITY }o--o{ COMPETENCY : uses
-    ACTIVITY ||--|{ OPERATION : defines
+    ACTIVITY |o--|{ OPERATION : defines
     COMPETENCY ||--|{ INDICATOR : defines
     INDICATOR ||--|{ PROFICIENCY_LEVEL : describes
     OPERATION }o--o{ PROFICIENCY_LEVEL : requires
     OPERATION }o--o{ PROFICIENCY_LEVEL : introduces
     OPERATION }o--o{ PROFICIENCY_LEVEL : practises
-    CHECK }o--o{ PROFICIENCY_LEVEL : assesses
+    CHECK |o--|{ OPERATION : specifies
+    OPERATION }o--o{ PROFICIENCY_LEVEL : assesses
     CHECK ||--o{ EVIDENCE : elicits
     CRITERION }o--o{ EVIDENCE : evaluates
     EVIDENCE }o--o{ COMPETENCY : informs
@@ -516,28 +529,28 @@ Describe supplied choices in the activity’s task or the exercise instructions.
 - **Proposed** describes a link the current format does not capture explicitly.
 - **Judgment** requires a person to interpret evidence.
 
-| Link                                                                                            | Meaning                                                                                      | Source                                                                                                              | Derived inverse                                |
-| ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| Lab schedules exercise                                                                          | A scheduled exercise supplies its local activities and checkpoint once.                      | [Schedule entry](helpers/README.md#schedule-an-exercise) in `lab.ncl`                                               | Order and exercise-owned time budget           |
-| Lecture activity uses concept, principle or competency                                          | Give a role for learning that spans the activity.                                            | Optional `activities[].teaching`                                                                                    | Activities by role                             |
-| Activity defines operation                                                                      | One expected sequence per activity. Each action belongs to that activity alone.              | Ordered [operations](helpers/README.md#activity-operations) in `activities[].operations`                            | Owning activity and position                   |
-| Operation requires, introduces or practises a concept, principle, competency or indicator level | Separate prior learning from planned teaching and practice.                                  | Local `requires`, `introduces` and `practises` lists                                                                | Scheduled actions by learning item and role    |
-| Check assesses indicator level                                                                  | The prompt can reveal this performance under the stated conditions.                          | Solution operations with explicit `assesses`, guidance and limitations                                              | Checks by indicator level                      |
-| Check elicits evidence                                                                          | A student may produce observations or explanations.                                          | The question’s `expected` field describes what to seek. Actual evidence comes from the demonstration or submission. | Check that prompted an observation             |
-| Criterion evaluates evidence                                                                    | Decide which part of the standard the observation meets.                                     | Judgment against the indicator descriptor and the task conditions                                                   | Evidence considered for a criterion            |
-| Evidence informs competency                                                                     | Decide what the student demonstrated with the help received.                                 | Judgment using the CMP's expectations and the observed work                                                         | Evidence supporting a competency judgment      |
-| Exercise cites constraint                                                                       | Cite any applicable limits and explain their effect. Each limit can apply to many exercises. | Pilot links from each exercise to [course constraints](constraints/README.md)                                       | Exercises to review when a limit changes       |
-| Exercise requires prior learning                                                                | Infer what students need before the first activity from their ordered actions.               | Activity assumptions and operation learning records                                                                 | Exercises relying on an item                   |
-| Plan schedules activities and checks                                                            | Combine the lecture and lab schedules with the quiz link.                                    | Plan, lecture session, lab and exercise records                                                                     | Owning week                                    |
-| Plan recommends reading                                                                         | A page supplies background.                                                                  | Optional instructor `notes` path and wiki `readings`                                                                | Plans pointing to a page                       |
-| Week identifies plan                                                                            | Each teaching week has one plan.                                                             | `PLAN-NN` uses the two-digit week number.                                                                           | Weekly plan                                    |
-| Principle relates concepts                                                                      | The rule depends on these distinctions.                                                      | Existing concept links in the principle statement                                                                   | Principles using a concept                     |
-| Problem motivates teaching                                                                      | Use the observations available to students at this point.                                    | [Local problem](helpers/README.md#define-a-problem) in a plan, session, exercise or lecture activity                | Evaluated occurrences and their locations      |
-| Lecture activity or check requires software                                                     | State what the activity needs or why it needs none.                                          | `software-need` or `no-software` on the activity                                                                    | Demonstrations and draft exercises to rehearse |
-| Check requires software                                                                         | Keep grading cases with the assessment or checker.                                           | `software-need` or `no-software` on the check                                                                       | Checks affected by a change                    |
-| Rehearsal tests an activity                                                                     | Evidence applies to the tested revision and environment.                                     | `rehearsal.observations` in the plan’s review, keyed by activity ID                                                 | Missing activity results                       |
-| Tool enables operation                                                                          | Students can perform the action with this tool.                                              | Local `operations[].tools`                                                                                          | Operations available with a tool               |
-| Topic groups concept or principle                                                               | The article defines or explicitly includes the term. An item may belong to several topics.   | [Wiki article](../wiki/CONTRIBUTING.md#writing-a-topic-article) definitions and `members` references                | Topics for an item                             |
+| Link                                                                    | Meaning                                                                                      | Source                                                                                                              | Derived inverse                                |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
+| Lab schedules exercise                                                  | A scheduled exercise supplies its local activities and checkpoint once.                      | [Schedule entry](helpers/README.md#schedule-an-exercise) in `lab.ncl`                                               | Order and exercise-owned time budget           |
+| Lecture activity uses concept, principle or competency                  | Give a role for learning that spans the activity.                                            | Optional `activities[].teaching`                                                                                    | Activities by role                             |
+| Activity defines operation                                              | One expected sequence per activity. Each action belongs to that activity alone.              | Ordered [operations](helpers/README.md#activity-operations) in `activities[].operations`                            | Owning activity and position                   |
+| Operation requires, introduces or practises knowledge or an exact level | Separate prior learning and exposure from student practice.                                  | Knowledge and levels in `requires`, `introduces` and `practises`                                                    | Scheduled actions by learning item and role    |
+| Check assesses a knowledge action or an exact level                     | The prompt can reveal this performance under the stated conditions.                          | Solution operations with explicit `assesses`, guidance and limitations                                              | Checks by knowledge action or indicator level  |
+| Check elicits evidence                                                  | A student may produce observations or explanations.                                          | The question’s `expected` field describes what to seek. Actual evidence comes from the demonstration or submission. | Check that prompted an observation             |
+| Criterion evaluates evidence                                            | Decide which part of the standard the observation meets.                                     | Judgment against the indicator descriptor and the task conditions                                                   | Evidence considered for a criterion            |
+| Evidence informs competency                                             | Decide what the student demonstrated with the help received.                                 | Judgment using the CMP's expectations and the observed work                                                         | Evidence supporting a competency judgment      |
+| Exercise cites constraint                                               | Cite any applicable limits and explain their effect. Each limit can apply to many exercises. | Pilot links from each exercise to [course constraints](constraints/README.md)                                       | Exercises to review when a limit changes       |
+| Exercise requires prior learning                                        | Infer what students need before the first activity from their ordered actions.               | Activity assumptions and operation learning records                                                                 | Exercises relying on an item                   |
+| Plan schedules activities and checks                                    | Combine the lecture and lab schedules with the quiz link.                                    | Plan, lecture session, lab and exercise records                                                                     | Owning week                                    |
+| Plan recommends reading                                                 | A page supplies background.                                                                  | Optional instructor `notes` path and wiki `readings`                                                                | Plans pointing to a page                       |
+| Week identifies plan                                                    | Each teaching week has one plan.                                                             | `PLAN-NN` uses the two-digit week number.                                                                           | Weekly plan                                    |
+| Principle relates concepts                                              | The rule depends on these distinctions.                                                      | Existing concept links in the principle statement                                                                   | Principles using a concept                     |
+| Problem motivates teaching                                              | Use the observations available to students at this point.                                    | [Local problem](helpers/README.md#define-a-problem) in a plan, session, exercise or lecture activity                | Evaluated occurrences and their locations      |
+| Lecture activity or check requires software                             | State what the activity needs or why it needs none.                                          | `software-need` or `no-software` on the activity                                                                    | Demonstrations and draft exercises to rehearse |
+| Check requires software                                                 | Keep grading cases with the assessment or checker.                                           | `software-need` or `no-software` on the check                                                                       | Checks affected by a change                    |
+| Rehearsal tests an activity                                             | Evidence applies to the tested revision and environment.                                     | `rehearsal.observations` in the plan’s review, keyed by activity ID                                                 | Missing activity results                       |
+| Tool enables operation                                                  | Students can perform the action with this tool.                                              | Tools declared by the exact indicator levels on the operation                                                       | Operations available with a tool               |
+| Topic groups concept or principle                                       | The article defines or explicitly includes the term. An item may belong to several topics.   | [Wiki article](../wiki/CONTRIBUTING.md#writing-a-topic-article) definitions and `members` references                | Topics for an item                             |
 
 ### Course review
 

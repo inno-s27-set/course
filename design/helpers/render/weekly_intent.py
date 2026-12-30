@@ -1,7 +1,7 @@
 """Compare authored weekly decisions with the ordered evidence in teaching plans."""
 from collections import defaultdict
 
-from course_coverage import Event, analyze, compare, weekly_events
+from course_coverage import Event, analyze, check_rollups, compare, weekly_events
 from plans import assessed_levels, CURRICULUM, export_nickel, qualify_activity, scheduled, scheduled_checks
 from render.progression import KNOWLEDGE, cell
 
@@ -29,10 +29,15 @@ def targets(group):
             yield item, ""
 
 
-def keys(event):
+def keys(event, *, intrinsic=False):
     actions = event.actions
     if event.item.startswith(KNOWLEDGE) and not actions:
-        actions = (event.performance if event.performance in ("recognize", "explain", "apply") else "?",)
+        # An intrinsic prerequisite can explicitly demand a performance. Quiz
+        # sampling and broad teaching links cannot fill in a missing action.
+        if intrinsic and event.performance in ("recognize", "explain", "apply"):
+            actions = (event.performance,)
+        elif event.role not in ("introduce", "demonstrate"):
+            actions = ("?",)
     for action in actions or ("",):
         yield event.item, action
 
@@ -101,6 +106,14 @@ def material(event, plans):
             + " · ".join(cell(s) for s in context if s))
 
 
+def source_lines(events, plans):
+    # Group only after selecting the action, so each link points to a step
+    # that actually elicits it.
+    for event in check_rollups(events):
+        links = (material(use, plans) for use in event.occurrences or [event])
+        yield f"{ROLES[event.role]} · " + "<br>".join(dict.fromkeys(links))
+
+
 def preparation(need, key, earlier, uncertain, assumed, cycle):
     """Checks are history only. A matching opportunity still needs a scope review."""
     item, action = key
@@ -156,7 +169,7 @@ def weekly_review(plan, course):
                 history[key].append(e)
 
     def sources(events):
-        return "<br>".join(dict.fromkeys(f"{ROLES[e.role]} · {material(e, plans)}" for e in events)) or "None mapped"
+        return "<br>".join(dict.fromkeys(source_lines(events, plans))) or "None mapped"
 
     lines = ["## Weekly intent and evidence", "",
              "Compare the [plan](plan.ncl) with mapped opportunities. Only exact actions and levels match. "
@@ -183,7 +196,9 @@ def outcome_rows(plan, plans, expected, by_target):
     for key in dict.fromkeys([*intended, *by_target]):
         item, action = key
         field = "knowledge" if item.startswith(KNOWLEDGE) else "tools" if item.startswith("TOOL@") else "competencies"
-        if key in intended:
+        if item.startswith(KNOWLEDGE) and not action:
+            status = "Exposure"
+        elif key in intended:
             status = "[Expected](plan.ncl)"
         elif all(e.role == "mention" for e in by_target[key]):
             status = "Incidental only"
@@ -192,13 +207,15 @@ def outcome_rows(plan, plans, expected, by_target):
         else:
             status = "Additional" if field in expected else "Undecided"
         events = by_target[key]
-        missing = [title for title, roles in (("introduction", ("introduce", "demonstrate")),
-                                              ("practice", ("practise",)), ("check", ("check",)))
-                   if not any(e.role in roles for e in events)]
+        missing = []
+        if not any(e.role in ("introduce", "demonstrate") for e in by_target.get((item, ""), [])):
+            missing.append("introduction")
+        for title, role in (("practice", "practise"), ("check", "check")):
+            if not any(e.role == role for e in events):
+                missing.append(title)
         gap = " · No mapped " + " or ".join(missing) if missing and key in intended else ""
         lines.append(f"- **{status}** · {label(key)}{gap}")
-        for event in events:
-            lines.append(f"  - {ROLES[event.role]} · {material(event, plans)}")
+        lines.extend(f"  - {source}" for source in source_lines(events, plans))
 
     for check in scheduled_checks(plan):
         if (any("review-gap" in op for op in check["operations"])
@@ -222,7 +239,7 @@ def preparation_rows(plan, course, history, accepted, sources):
         need = demand.path[-1]
         if need.week != week:
             continue
-        for key in keys(need):
+        for key in keys(need, intrinsic=len(demand.path) > 1):
             groups[key, need.role, need.guidance, need.evidence, need.scope_id, need.scope,
                    need.performance, need.changed_case, need.support, need.unresolved, demand.cycle].append(demand)
     if not groups:

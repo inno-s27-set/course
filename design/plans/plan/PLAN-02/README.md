@@ -86,7 +86,7 @@ Defer advanced history repair and grading written reviews.
 Introductions include demonstrations.
 Incidental tool use earns no practice credit.
 
-- **[Expected](plan.ncl)** · `CONCEPT@TOPIC:integration//revision-identity` · apply · No mapped introduction
+- **[Expected](plan.ncl)** · `CONCEPT@TOPIC:integration//revision-identity` · apply
   - Check · [W2 quiz · OP@QUIZ-02//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · apply
   - Practice · [W2 lab · OP@LAB-02//EX-01//ACT:baseline//baseline](../../../../labs/lab-02/lab/exercises/exercise-01/exercise.ncl) · planned · guided
   - Check · [W2 lab checkpoint · OP@LAB-02//EX-01//CHECK:baseline//show](../../../../labs/lab-02/lab/exercises/exercise-01/exercise.ncl) · planned · guided
@@ -94,11 +94,11 @@ Incidental tool use earns no practice credit.
   - Check · [W2 lab checkpoint · OP@LAB-02//EX-03//CHECK:review//show](../../../../labs/lab-02/lab/exercises/exercise-03/exercise.ncl) · planned · guided
   - Practice · [W2 lab · OP@LAB-02//EX-04//ACT:staging//staging](../../../../labs/lab-02/lab/exercises/exercise-04/exercise.ncl) · planned · guided
   - Check · [W2 lab checkpoint · OP@LAB-02//EX-04//CHECK:staging//show](../../../../labs/lab-02/lab/exercises/exercise-04/exercise.ncl) · planned · guided
-- **[Expected](plan.ncl)** · `CONCEPT@TOPIC:integration//protected-merge` · apply · No mapped introduction
+- **[Expected](plan.ncl)** · `CONCEPT@TOPIC:integration//protected-merge` · apply
   - Practice · [W2 lecture · OP@PLAN-02//ACT:compare-direct-push//compare-direct-push](../../../../lectures/lecture-02/session.ncl) · planned · guided · Mark which steps require a second person.
   - Practice · [W2 lab · OP@LAB-02//EX-03//ACT:review//review](../../../../labs/lab-02/lab/exercises/exercise-03/exercise.ncl) · planned · guided
   - Check · [W2 lab checkpoint · OP@LAB-02//EX-03//CHECK:review//show](../../../../labs/lab-02/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-- **[Expected](plan.ncl)** · `CONCEPT@TOPIC:integration//ci-outcome` · apply · No mapped introduction
+- **[Expected](plan.ncl)** · `CONCEPT@TOPIC:integration//ci-outcome` · apply
   - Practice · [W2 lab · OP@LAB-02//EX-03//ACT:review//review](../../../../labs/lab-02/lab/exercises/exercise-03/exercise.ncl) · planned · guided
   - Check · [W2 lab checkpoint · OP@LAB-02//EX-03//CHECK:review//show](../../../../labs/lab-02/lab/exercises/exercise-03/exercise.ncl) · planned · guided
 - **[Expected](plan.ncl)** · `LVL@CMP:prepare-change//review-diff/basic` · No mapped introduction
@@ -152,7 +152,7 @@ Incidental tool use earns no practice credit.
   - Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned
 - **Unknown mapping** · `CMP:trace-behavior` · level unknown
   - Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned
-- **Unknown mapping** · `CONCEPT@TOPIC:integration//revision-identity` · action unknown
+- **Exposure** · `CONCEPT@TOPIC:integration//revision-identity`
   - Introduction · [W2 lecture · OP@PLAN-02//ACT:opening-incident//opening-incident](../../../../lectures/lecture-02/session.ncl) · planned · Label the process start separately.
   - Introduction · [W2 lecture · OP@PLAN-02//ACT:verify-deployment//verify-deployment](../../../../lectures/lecture-02/session.ncl) · planned · Display the SHA beside each returned poll.
 - **Additional** · `LVL@CMP:trace-behavior//follow-links/basic`
@@ -161,9 +161,9 @@ Incidental tool use earns no practice credit.
   - Practice · [W2 lab · OP@LAB-02//EX-01//ACT:baseline//baseline](../../../../labs/lab-02/lab/exercises/exercise-01/exercise.ncl) · planned · guided
   - Practice · [W2 lab · OP@LAB-02//EX-02//ACT:trace//trace](../../../../labs/lab-02/lab/exercises/exercise-02/exercise.ncl) · planned · guided
   - Practice · [W2 lab · OP@LAB-02//EX-04//ACT:staging//staging](../../../../labs/lab-02/lab/exercises/exercise-04/exercise.ncl) · planned · guided
-- **Unknown mapping** · `CONCEPT@TOPIC:integration//protected-merge` · action unknown
+- **Exposure** · `CONCEPT@TOPIC:integration//protected-merge`
   - Introduction · [W2 lecture · OP@PLAN-02//ACT:prepare-change//prepare-change](../../../../lectures/lecture-02/session.ncl) · planned · Mark event, ref, checkout and executed command.
-- **Unknown mapping** · `CONCEPT@TOPIC:integration//ci-outcome` · action unknown
+- **Exposure** · `CONCEPT@TOPIC:integration//ci-outcome`
   - Introduction · [W2 lecture · OP@PLAN-02//ACT:prepare-change//prepare-change](../../../../lectures/lecture-02/session.ncl) · planned · Mark event, ref, checkout and executed command.
 - **Additional** · `LVL@CMP:verify-deployment//compare-release/basic`
   - Practice · [W2 lab · OP@LAB-02//EX-01//ACT:baseline//baseline](../../../../labs/lab-02/lab/exercises/exercise-01/exercise.ncl) · planned · guided
@@ -204,12 +204,10 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
 - **Unknown decision scope** · `LVL@CMP:prepare-change//review-diff/basic` — Check · [W2 quiz · OP@QUIZ-02//CHECK:q4//select](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · apply
   - Earlier weeks — Introduction · [W1 lecture · OP@PLAN-01//ACT:fresh-checkout//verify-source](../../../../lectures/lecture-01/session.ncl) · planned · Show both streams and reset the change in view.<br>Practice · [W1 lab · OP@LAB-01//EX-03//ACT:compare//compare](../../../../labs/lab-01/lab/exercises/exercise-03/exercise.ncl) · planned · guided
 - **Unknown decision scope** · `CONCEPT@TOPIC:integration//revision-identity` · apply — Check · [W2 quiz · OP@QUIZ-02//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · apply
-- **Unknown earlier action** · `CONCEPT@TOPIC:integration//revision-identity` · apply — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned
+- **Unsupported in mappings** · `CONCEPT@TOPIC:integration//revision-identity` · apply — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:integration//revision-identity · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · [design/competencies/cmp/verify-deployment.md#L12-L19](../../../../design/competencies/cmp/verify-deployment.md#L12-L19)
   - Earlier this week — Check · [W2 quiz · OP@QUIZ-02//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · apply
-  - Action unknown — Introduction · [W2 lecture · OP@PLAN-02//ACT:opening-incident//opening-incident](../../../../lectures/lecture-02/session.ncl) · planned · Label the process start separately.<br>Introduction · [W2 lecture · OP@PLAN-02//ACT:verify-deployment//verify-deployment](../../../../lectures/lecture-02/session.ncl) · planned · Display the SHA beside each returned poll.
-- **Unknown earlier action** · `CONCEPT@TOPIC:integration//protected-merge` · apply — Practice · [W2 lecture · OP@PLAN-02//ACT:compare-direct-push//compare-direct-push](../../../../lectures/lecture-02/session.ncl) · planned · guided · Mark which steps require a second person.
-  - Action unknown — Introduction · [W2 lecture · OP@PLAN-02//ACT:prepare-change//prepare-change](../../../../lectures/lecture-02/session.ncl) · planned · Mark event, ref, checkout and executed command.
+- **Unsupported in mappings** · `CONCEPT@TOPIC:integration//protected-merge` · apply — Practice · [W2 lecture · OP@PLAN-02//ACT:compare-direct-push//compare-direct-push](../../../../lectures/lecture-02/session.ncl) · planned · guided · Mark which steps require a second person.
 - **Prior weeks** · `TOOL@TOPIC:shell//terminal-and-shell` — Requirement · [W2 lab · OP@LAB-02//EX-01//ACT:baseline//baseline](../../../../labs/lab-02/lab/exercises/exercise-01/exercise.ncl) · planned · LVL@CMP:run-known-revision//run-command/basic · guided
   - Earlier weeks — Demonstration · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned<br>Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//checkout](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · LVL@CMP:run-known-revision//run-command/basic · guided<br>Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//checkout](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · LVL@CMP:run-known-revision//activate-shell/basic · guided<br>Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//checkout](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · LVL@CMP:run-known-revision//verify-runtime/basic · guided<br>Practice · [W1 lab · OP@LAB-01//EX-01//ACT:recover//recover](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · LVL@CMP:run-known-revision//activate-shell/basic · guided<br>Check · [W1 lab checkpoint · OP@LAB-01//EX-01//CHECK:restart//show](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · LVL@CMP:run-known-revision//verify-runtime/basic · guided<br>Practice · [W1 lab · OP@LAB-01//EX-03//ACT:capture//capture](../../../../labs/lab-01/lab/exercises/exercise-03/exercise.ncl) · planned · LVL@CMP:run-known-revision//capture-process/basic · guided
 - **Prior weeks** · `TOOL@TOPIC:shell//terminal-and-shell` — Requirement · [W2 lab · OP@LAB-02//EX-02//ACT:trace//trace](../../../../labs/lab-02/lab/exercises/exercise-02/exercise.ncl) · planned · LVL@CMP:run-known-revision//run-command/basic · guided
@@ -276,9 +274,8 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
   - Order unknown — Practice · [W2 lab · OP@LAB-02//EX-02//ACT:trace//trace](../../../../labs/lab-02/lab/exercises/exercise-02/exercise.ncl) · planned · LVL@CMP:prepare-change//check-reversal/basic · guided
 - **Prior weeks** · `PRIN@TOPIC:database//latest-accepted-update` · apply — Practice · [W2 lab · OP@LAB-02//EX-02//ACT:trace//trace](../../../../labs/lab-02/lab/exercises/exercise-02/exercise.ncl) · planned · guided
   - Earlier weeks — Practice · [W1 lecture · OP@PLAN-01//ACT:dict-prediction//dict-prediction](../../../../lectures/lecture-01/session.ncl) · planned · guided · Supply the loop and blank trace rows.<br>Practice · [W1 lab · OP@LAB-01//EX-02//ACT:trace//trace](../../../../labs/lab-01/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Check · [W1 lab checkpoint · OP@LAB-01//EX-02//CHECK:overwrite//show](../../../../labs/lab-01/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-- **Unknown earlier action** · `CONCEPT@TOPIC:database//current-state-and-event-history` · explain — Practice · [W2 lab · OP@LAB-02//EX-02//ACT:trace//trace](../../../../labs/lab-02/lab/exercises/exercise-02/exercise.ncl) · planned · guided
+- **Unsupported in mappings** · `CONCEPT@TOPIC:database//current-state-and-event-history` · explain — Practice · [W2 lab · OP@LAB-02//EX-02//ACT:trace//trace](../../../../labs/lab-02/lab/exercises/exercise-02/exercise.ncl) · planned · guided
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · [wiki/database.md#latest-accepted-update](../../../../wiki/database.md#latest-accepted-update)
-  - Action unknown — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//history](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.
 - **Unsupported in mappings** · `LVL@CMP:prepare-change//check-reversal/basic` — Practice · [W2 lab · OP@LAB-02//EX-02//ACT:trace//trace](../../../../labs/lab-02/lab/exercises/exercise-02/exercise.ncl) · planned · guided
 - **Unsupported in mappings** · `LVL@CMP:explain-transformation//check-execution/basic` — Practice · [W2 lab · OP@LAB-02//EX-02//ACT:trace//trace](../../../../labs/lab-02/lab/exercises/exercise-02/exercise.ncl) · planned · guided
 - **Unsupported in mappings** · `LVL@CMP:reproduce-discrepancy//replay-symptom/basic` — Practice · [W2 lab · OP@LAB-02//EX-02//ACT:trace//trace](../../../../labs/lab-02/lab/exercises/exercise-02/exercise.ncl) · planned · guided
@@ -292,8 +289,7 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
 - **Unsupported in mappings** · `TOOL@TOPIC:integration//github-actions` — Practice · [W2 lab · OP@LAB-02//EX-03//ACT:review//review](../../../../labs/lab-02/lab/exercises/exercise-03/exercise.ncl) · planned · LVL@CMP:interpret-ci-run//read-actions/basic · guided
 - **Earlier in week** · `CONCEPT@TOPIC:integration//protected-merge` · apply — Practice · [W2 lab · OP@LAB-02//EX-03//ACT:review//review](../../../../labs/lab-02/lab/exercises/exercise-03/exercise.ncl) · planned · guided
   - Earlier this week — Practice · [W2 lecture · OP@PLAN-02//ACT:compare-direct-push//compare-direct-push](../../../../lectures/lecture-02/session.ncl) · planned · guided · Mark which steps require a second person.
-- **Unknown earlier action** · `CONCEPT@TOPIC:integration//ci-outcome` · apply — Practice · [W2 lab · OP@LAB-02//EX-03//ACT:review//review](../../../../labs/lab-02/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-  - Action unknown — Introduction · [W2 lecture · OP@PLAN-02//ACT:prepare-change//prepare-change](../../../../lectures/lecture-02/session.ncl) · planned · Mark event, ref, checkout and executed command.
+- **Unsupported in mappings** · `CONCEPT@TOPIC:integration//ci-outcome` · apply — Practice · [W2 lab · OP@LAB-02//EX-03//ACT:review//review](../../../../labs/lab-02/lab/exercises/exercise-03/exercise.ncl) · planned · guided
 - **Unsupported in mappings** · `LVL@CMP:prepare-change//stage-edits/basic` — Practice · [W2 lab · OP@LAB-02//EX-03//ACT:review//review](../../../../labs/lab-02/lab/exercises/exercise-03/exercise.ncl) · planned · guided
 - **Unsupported in mappings** · `LVL@CMP:prepare-change//review-pull-request/basic` — Practice · [W2 lab · OP@LAB-02//EX-03//ACT:review//review](../../../../labs/lab-02/lab/exercises/exercise-03/exercise.ncl) · planned · guided
 - **Unsupported in mappings** · `LVL@CMP:interpret-ci-run//read-actions/basic` — Practice · [W2 lab · OP@LAB-02//EX-03//ACT:review//review](../../../../labs/lab-02/lab/exercises/exercise-03/exercise.ncl) · planned · guided

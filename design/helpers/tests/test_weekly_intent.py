@@ -28,15 +28,16 @@ def page(plan, *others, graph=(), source=scheduled_events):
     return "\n".join(weekly_review(plan, course))
 
 
-def test_removing_practice_leaves_expected_action_and_additional_introduction():
+def test_removing_practice_leaves_expected_action_and_exposure():
     plan = week(1, operation("model", "introduce", "explain"), operation("try"))
     plan["outcomes"] = dict(expected=dict(knowledge=operation("target")["knowledge"]))
     before = page(plan)
-    assert "No mapped introduction or check" in before
-    assert f"**Additional** · `{ITEM}` · explain" in before
+    assert f"**[Expected](plan.ncl)** · `{ITEM}` · apply · No mapped check" in before
+    assert f"**Exposure** · `{ITEM}`" in before
+    assert "explain" not in before
     assert "W1 lecture · model" in before
     plan["lecture"]["activities"][0]["operations"].pop()
-    assert f"**[Expected](plan.ncl)** · `{ITEM}` · apply · No mapped introduction or practice or check" in page(plan)
+    assert f"**[Expected](plan.ncl)** · `{ITEM}` · apply · No mapped practice or check" in page(plan)
 
 
 def test_harder_quiz_does_not_match_target_or_use_later_preparation():
@@ -49,6 +50,21 @@ def test_harder_quiz_does_not_match_target_or_use_later_preparation():
     assert "**Unsupported in mappings**" in result
     assert "W2 quiz · hard](../../../../assessment/quizzes/quiz/QUIZ-02.ncl)" in result
     assert "Earlier this week — Check" in result
+
+
+def test_required_recall_and_quiz_sampling_earn_no_action_credit():
+    plan = week(2, dict(id="predict", role="guided", requires=dict(knowledge=dict(recall=[ITEM])),
+                        practises=dict(knowledge=dict(apply=[ITEM]))))
+    plan["outcomes"] = dict(expected=dict(knowledge=[dict(item=ITEM, actions=["recall", "apply"])]))
+    question = quiz(dict(id="unclassified", requires=[], assesses=[ITEM]))
+    question["sampling"] = dict(performance="apply", guidance="independent")
+    plan["quiz-questions"] = [question]
+    outcomes, preparation = page(plan).split("### Preparation before use")
+    assert f"`{ITEM}` · recall · No mapped introduction or practice or check" in outcomes
+    assert f"`{ITEM}` · apply · No mapped introduction or check" in outcomes
+    assert f"**Unknown mapping** · `{ITEM}` · action unknown" in outcomes
+    assert f"`{ITEM}` · recall — Requirement" in preparation
+    assert f"`{ITEM}` · action unknown — Check" in preparation
 
 
 def test_guidance_and_earlier_checks_are_distinct_from_practice():

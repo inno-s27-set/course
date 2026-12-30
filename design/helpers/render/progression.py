@@ -2,7 +2,7 @@
 from collections import defaultdict
 
 from course_coverage import analyze, scheduled_events
-from plans import (ACTIVITY_ROLES, check_targets, knowledge_actions, operation_learning, HELPERS, competency_page, export_nickel, generated_notice,
+from plans import (ACTIVITY_ROLES, check_targets, operation_learning, HELPERS, competency_page, export_nickel, generated_notice,
                    qualify_activity, scheduled, scheduled_checks, target_parts, wiki_path, wiki_term)
 from render.render_competency_records import expectations, ordered_indicators
 
@@ -37,12 +37,11 @@ def weekly_outcomes(plan):
             if ref.startswith(KNOWLEDGE) and role in ("guided", "independent"):
                 knowledge.append(f"| {term_link(ref, '../../../')} | Unknown | {role.capitalize()} | {cell(step['task'])} |")
         for op in step.get("operations", []):
-            for ref, role in operation_learning(op):
+            for ref, role, actions in operation_learning(op):
                 if role in ("assume", "introduce"):
                     continue
                 if ref.startswith(KNOWLEDGE):
-                    actions = ", ".join(knowledge_actions(op).get(ref, [])) or "Unknown"
-                    knowledge.append(f"| {term_link(ref, '../../../')} | {actions} | "
+                    knowledge.append(f"| {term_link(ref, '../../../')} | {', '.join(actions) or 'Unknown'} | "
                                      f"{op['role'].capitalize()} | {cell(op['action'])} |")
                 if ref.startswith("LVL@"):
                     practice[ref, role].append(op["action"])
@@ -108,8 +107,7 @@ def knowledge_findings(expected, entry):
                 yield f"{extra} · {action}"
     if any(use["guidance"] == "unknown" for use in entry["practises"] + entry["checks"]):
         yield "Support unresolved"
-    if any(not use["actions"] and use.get("actor") != "staff"
-           for field in ("requires", "introduces", "practises", "checks") for use in entry[field]):
+    if any(not use["actions"] for field in ("requires", "practises", "checks") for use in entry[field]):
         yield "Action unresolved"
 
 
@@ -139,7 +137,7 @@ def occurrences(course, detailed):
         performance = "unknown"
         if item.startswith(KNOWLEDGE):
             item = term_link(item)
-            performance = "Exposure" if event.at.get("actor") == "staff" else ", ".join(event.actions) or "unknown"
+            performance = "Exposure" if event.role == "introduce" else ", ".join(event.actions) or "unknown"
         elif item.startswith("LVL@"):
             item, performance = item.rsplit("/", 1)
         help_text = [event.guidance]
@@ -176,7 +174,7 @@ def preparation_gaps(course, detailed):
                 reason = "Review reduced support" if all(e.guidance == "guided" for e in earlier) else "Support unresolved"
             elif any(eligible(e) for e in demand.uncertain):
                 reason = "Order unresolved"
-            elif action and any(not e.actions for e in demand.earlier + demand.uncertain):
+            elif action and any(e.role == "practise" and not e.actions for e in demand.earlier + demand.uncertain):
                 reason = "Earlier action unresolved"
             else:
                 reason = "No earlier match mapped"
@@ -248,7 +246,8 @@ def progression(plans, records, knowledge):
                   "| Source | Item | Role | Performance | Guidance and support |", "| --- | --- | --- | --- | --- |",
                   *occurrences(course, detailed), "",
                   "## Preparation to review", "",
-                  "Requirements need an earlier mapped introduction or practice. Checks need earlier practice. Compare exact actions or levels.",
+                  "Look for earlier practice of the exact knowledge action or level. Exposure alone supplies no knowledge action.",
+                  "An introduction to an exact level can prepare a requirement. Checks need earlier practice.",
                   "Review entry assumptions, timing and changes in help before drawing conclusions.", ""])
     lines.extend(list(preparation_gaps(course, detailed)) or ["No unmatched requirements or checks at a specified performance."])
     lines.extend(["", "## Unresolved mappings", "",

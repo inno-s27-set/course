@@ -73,31 +73,31 @@ Defer Nix authoring and independent Git recovery.
 Introductions include demonstrations.
 Incidental tool use earns no practice credit.
 
-- **[Expected](plan.ncl)** · `CONCEPT@TOPIC:shell//shell-session` · apply · No mapped introduction
+- **[Expected](plan.ncl)** · `CONCEPT@TOPIC:shell//shell-session` · apply
   - Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//checkout](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · guided
   - Practice · [W1 lab · OP@LAB-01//EX-01//ACT:recover//recover](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · guided
   - Check · [W1 lab checkpoint · OP@LAB-01//EX-01//CHECK:restart//show](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · guided
-- **[Expected](plan.ncl)** · `CONCEPT@TOPIC:shell//path` · apply · No mapped introduction
+- **[Expected](plan.ncl)** · `CONCEPT@TOPIC:shell//path` · apply
   - Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//checkout](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · guided
   - Practice · [W1 lab · OP@LAB-01//EX-01//ACT:recover//recover](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · guided
   - Check · [W1 lab checkpoint · OP@LAB-01//EX-01//CHECK:restart//show](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · guided
-- **[Expected](plan.ncl)** · `CONCEPT@TOPIC:devshell//devshell` · apply · No mapped introduction
+- **[Expected](plan.ncl)** · `CONCEPT@TOPIC:devshell//devshell` · apply
   - Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//checkout](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · guided
   - Practice · [W1 lab · OP@LAB-01//EX-01//ACT:recover//recover](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · guided
   - Check · [W1 lab checkpoint · OP@LAB-01//EX-01//CHECK:restart//show](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · guided
-- **[Expected](plan.ncl)** · `CONCEPT@TOPIC:python//dictionary` · apply · No mapped introduction
+- **[Expected](plan.ncl)** · `CONCEPT@TOPIC:python//dictionary` · apply
   - Practice · [W1 lecture · OP@PLAN-01//ACT:dict-prediction//dict-prediction](../../../../lectures/lecture-01/session.ncl) · planned · guided · Supply the loop and blank trace rows.
   - Practice · [W1 lab · OP@LAB-01//EX-02//ACT:trace//trace](../../../../labs/lab-01/lab/exercises/exercise-02/exercise.ncl) · planned · guided
   - Check · [W1 lab checkpoint · OP@LAB-01//EX-02//CHECK:overwrite//show](../../../../labs/lab-01/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-- **[Expected](plan.ncl)** · `PRIN@TOPIC:database//latest-accepted-update` · apply · No mapped introduction
+- **[Expected](plan.ncl)** · `PRIN@TOPIC:database//latest-accepted-update` · apply
   - Practice · [W1 lecture · OP@PLAN-01//ACT:dict-prediction//dict-prediction](../../../../lectures/lecture-01/session.ncl) · planned · guided · Supply the loop and blank trace rows.
   - Practice · [W1 lab · OP@LAB-01//EX-02//ACT:trace//trace](../../../../labs/lab-01/lab/exercises/exercise-02/exercise.ncl) · planned · guided
   - Check · [W1 lab checkpoint · OP@LAB-01//EX-02//CHECK:overwrite//show](../../../../labs/lab-01/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-- **[Expected](plan.ncl)** · `CONCEPT@TOPIC:shell//standard-streams` · apply · No mapped introduction
+- **[Expected](plan.ncl)** · `CONCEPT@TOPIC:shell//standard-streams` · apply
   - Practice · [W1 lab · OP@LAB-01//EX-03//ACT:capture//capture](../../../../labs/lab-01/lab/exercises/exercise-03/exercise.ncl) · planned · guided
   - Practice · [W1 lab · OP@LAB-01//EX-03//ACT:compare//compare](../../../../labs/lab-01/lab/exercises/exercise-03/exercise.ncl) · planned · guided
   - Check · [W1 lab checkpoint · OP@LAB-01//EX-03//CHECK:classify//show](../../../../labs/lab-01/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-- **[Expected](plan.ncl)** · `CONCEPT@TOPIC:shell//exit-status` · apply · No mapped introduction
+- **[Expected](plan.ncl)** · `CONCEPT@TOPIC:shell//exit-status` · apply
   - Practice · [W1 lab · OP@LAB-01//EX-03//ACT:capture//capture](../../../../labs/lab-01/lab/exercises/exercise-03/exercise.ncl) · planned · guided
   - Practice · [W1 lab · OP@LAB-01//EX-03//ACT:compare//compare](../../../../labs/lab-01/lab/exercises/exercise-03/exercise.ncl) · planned · guided
   - Check · [W1 lab checkpoint · OP@LAB-01//EX-03//CHECK:classify//show](../../../../labs/lab-01/lab/exercises/exercise-03/exercise.ncl) · planned · guided
@@ -138,22 +138,22 @@ Incidental tool use earns no practice credit.
   - Introduction · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned
 - **Unknown mapping** · `CMP:explain-transformation` · level unknown
   - Introduction · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned
-- **Unknown mapping** · `CONCEPT@TOPIC:database//current-state-and-event-history` · action unknown
+- **Exposure** · `CONCEPT@TOPIC:database//current-state-and-event-history`
   - Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//history](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.
-- **Unknown mapping** · `CONCEPT@TOPIC:python//dictionary` · action unknown
+- **Exposure** · `CONCEPT@TOPIC:python//dictionary`
   - Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//predict-latest-choice](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.
-- **Unknown mapping** · `PRIN@TOPIC:database//latest-accepted-update` · action unknown
+- **Exposure** · `PRIN@TOPIC:database//latest-accepted-update`
   - Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//predict-latest-choice](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.
-- **Unknown mapping** · `CONCEPT@TOPIC:shell//shell-session` · action unknown
+- **Exposure** · `CONCEPT@TOPIC:shell//shell-session`
   - Introduction · [W1 lecture · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host](../../../../lectures/lecture-01/session.ncl) · planned · Project both paths and the status immediately after each command.
-- **Unknown mapping** · `CONCEPT@TOPIC:shell//path` · action unknown
+- **Exposure** · `CONCEPT@TOPIC:shell//path`
   - Introduction · [W1 lecture · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host](../../../../lectures/lecture-01/session.ncl) · planned · Project both paths and the status immediately after each command.
-- **Unknown mapping** · `CONCEPT@TOPIC:devshell//devshell` · action unknown
+- **Exposure** · `CONCEPT@TOPIC:devshell//devshell`
   - Introduction · [W1 lecture · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host](../../../../lectures/lecture-01/session.ncl) · planned · Project both paths and the status immediately after each command.
-- **Unknown mapping** · `CONCEPT@TOPIC:shell//standard-streams` · action unknown
+- **Exposure** · `CONCEPT@TOPIC:shell//standard-streams`
   - Introduction · [W1 lecture · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host](../../../../lectures/lecture-01/session.ncl) · planned · Project both paths and the status immediately after each command.
   - Introduction · [W1 lecture · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout](../../../../lectures/lecture-01/session.ncl) · planned · Show both streams and reset the change in view.
-- **Unknown mapping** · `CONCEPT@TOPIC:shell//exit-status` · action unknown
+- **Exposure** · `CONCEPT@TOPIC:shell//exit-status`
   - Introduction · [W1 lecture · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host](../../../../lectures/lecture-01/session.ncl) · planned · Project both paths and the status immediately after each command.
   - Introduction · [W1 lecture · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout](../../../../lectures/lecture-01/session.ncl) · planned · Show both streams and reset the change in view.
 - **Additional** · `LVL@CMP:run-known-revision//identify-checkout/basic`
@@ -185,13 +185,10 @@ Checks never supply preparation.
 Unsupported means no suitable preparation or assumption is mapped.
 Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
 
-- **Unknown earlier action** · `CONCEPT@TOPIC:database//current-state-and-event-history` · explain — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//predict-latest-choice](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.
+- **Unsupported in mappings** · `CONCEPT@TOPIC:database//current-state-and-event-history` · explain — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//predict-latest-choice](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · [wiki/database.md#latest-accepted-update](../../../../wiki/database.md#latest-accepted-update)
-  - Action unknown — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//history](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.
-- **Unknown earlier action** · `CONCEPT@TOPIC:python//dictionary` · apply — Practice · [W1 lecture · OP@PLAN-01//ACT:dict-prediction//dict-prediction](../../../../lectures/lecture-01/session.ncl) · planned · guided · Supply the loop and blank trace rows.
-  - Action unknown — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//predict-latest-choice](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.
-- **Unknown earlier action** · `PRIN@TOPIC:database//latest-accepted-update` · apply — Practice · [W1 lecture · OP@PLAN-01//ACT:dict-prediction//dict-prediction](../../../../lectures/lecture-01/session.ncl) · planned · guided · Supply the loop and blank trace rows.
-  - Action unknown — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//predict-latest-choice](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.
+- **Unsupported in mappings** · `CONCEPT@TOPIC:python//dictionary` · apply — Practice · [W1 lecture · OP@PLAN-01//ACT:dict-prediction//dict-prediction](../../../../lectures/lecture-01/session.ncl) · planned · guided · Supply the loop and blank trace rows.
+- **Unsupported in mappings** · `PRIN@TOPIC:database//latest-accepted-update` · apply — Practice · [W1 lecture · OP@PLAN-01//ACT:dict-prediction//dict-prediction](../../../../lectures/lecture-01/session.ncl) · planned · guided · Supply the loop and blank trace rows.
 - **Earlier in week** · `LVL@CMP:explain-transformation//predict-values/basic` — Practice · [W1 lecture · OP@PLAN-01//ACT:dict-prediction//dict-prediction](../../../../lectures/lecture-01/session.ncl) · planned · guided · Supply the loop and blank trace rows.
   - Earlier this week — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//predict-latest-choice](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.
 - **Earlier in week** · `TOOL@TOPIC:shell//terminal-and-shell` — Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//checkout](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · LVL@CMP:run-known-revision//run-command/basic · guided
@@ -210,12 +207,9 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
   - Earlier this week — Demonstration · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned
 - **Earlier in week** · `TOOL@TOPIC:python//python-interpreter` — Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//checkout](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · LVL@CMP:run-known-revision//verify-runtime/basic · guided
   - Earlier this week — Demonstration · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned
-- **Unknown earlier action** · `CONCEPT@TOPIC:shell//shell-session` · apply — Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//checkout](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · guided
-  - Action unknown — Introduction · [W1 lecture · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host](../../../../lectures/lecture-01/session.ncl) · planned · Project both paths and the status immediately after each command.
-- **Unknown earlier action** · `CONCEPT@TOPIC:shell//path` · apply — Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//checkout](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · guided
-  - Action unknown — Introduction · [W1 lecture · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host](../../../../lectures/lecture-01/session.ncl) · planned · Project both paths and the status immediately after each command.
-- **Unknown earlier action** · `CONCEPT@TOPIC:devshell//devshell` · apply — Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//checkout](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · guided
-  - Action unknown — Introduction · [W1 lecture · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host](../../../../lectures/lecture-01/session.ncl) · planned · Project both paths and the status immediately after each command.
+- **Unsupported in mappings** · `CONCEPT@TOPIC:shell//shell-session` · apply — Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//checkout](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · guided
+- **Unsupported in mappings** · `CONCEPT@TOPIC:shell//path` · apply — Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//checkout](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · guided
+- **Unsupported in mappings** · `CONCEPT@TOPIC:devshell//devshell` · apply — Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//checkout](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · guided
 - **Unsupported in mappings** · `LVL@CMP:run-known-revision//run-command/basic` — Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//checkout](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · guided
 - **Unsupported in mappings** · `LVL@CMP:run-known-revision//activate-shell/basic` — Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//checkout](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · guided
 - **Unsupported in mappings** · `LVL@CMP:run-known-revision//verify-runtime/basic` — Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//checkout](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · guided
@@ -262,10 +256,8 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
   - Earlier this week — Practice · [W1 lecture · OP@PLAN-01//ACT:dict-prediction//dict-prediction](../../../../lectures/lecture-01/session.ncl) · planned · guided · Supply the loop and blank trace rows.<br>Practice · [W1 lab · OP@LAB-01//EX-02//ACT:trace//trace](../../../../labs/lab-01/lab/exercises/exercise-02/exercise.ncl) · planned · guided
 - **Earlier in week** · `LVL@CMP:explain-transformation//predict-values/basic` — Check · [W1 lab checkpoint · OP@LAB-01//EX-02//CHECK:overwrite//show](../../../../labs/lab-01/lab/exercises/exercise-02/exercise.ncl) · planned · guided
   - Earlier this week — Introduction · [W1 lecture · OP@PLAN-01//ACT:predict-latest-choice//predict-latest-choice](../../../../lectures/lecture-01/session.ncl) · planned · Model a trace row before and after the overwrite.<br>Practice · [W1 lecture · OP@PLAN-01//ACT:dict-prediction//dict-prediction](../../../../lectures/lecture-01/session.ncl) · planned · guided · Supply the loop and blank trace rows.<br>Practice · [W1 lab · OP@LAB-01//EX-02//ACT:trace//trace](../../../../labs/lab-01/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-- **Unknown earlier action** · `CONCEPT@TOPIC:shell//standard-streams` · apply — Practice · [W1 lab · OP@LAB-01//EX-03//ACT:capture//capture](../../../../labs/lab-01/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-  - Action unknown — Introduction · [W1 lecture · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host](../../../../lectures/lecture-01/session.ncl) · planned · Project both paths and the status immediately after each command.<br>Introduction · [W1 lecture · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout](../../../../lectures/lecture-01/session.ncl) · planned · Show both streams and reset the change in view.
-- **Unknown earlier action** · `CONCEPT@TOPIC:shell//exit-status` · apply — Practice · [W1 lab · OP@LAB-01//EX-03//ACT:capture//capture](../../../../labs/lab-01/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-  - Action unknown — Introduction · [W1 lecture · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host](../../../../lectures/lecture-01/session.ncl) · planned · Project both paths and the status immediately after each command.<br>Introduction · [W1 lecture · OP@PLAN-01//ACT:fresh-checkout//fresh-checkout](../../../../lectures/lecture-01/session.ncl) · planned · Show both streams and reset the change in view.
+- **Unsupported in mappings** · `CONCEPT@TOPIC:shell//standard-streams` · apply — Practice · [W1 lab · OP@LAB-01//EX-03//ACT:capture//capture](../../../../labs/lab-01/lab/exercises/exercise-03/exercise.ncl) · planned · guided
+- **Unsupported in mappings** · `CONCEPT@TOPIC:shell//exit-status` · apply — Practice · [W1 lab · OP@LAB-01//EX-03//ACT:capture//capture](../../../../labs/lab-01/lab/exercises/exercise-03/exercise.ncl) · planned · guided
 - **Unsupported in mappings** · `LVL@CMP:run-known-revision//capture-process/basic` — Practice · [W1 lab · OP@LAB-01//EX-03//ACT:capture//capture](../../../../labs/lab-01/lab/exercises/exercise-03/exercise.ncl) · planned · guided
 - **Earlier in week** · `LVL@CMP:run-known-revision//interpret-run/basic` — Practice · [W1 lab · OP@LAB-01//EX-03//ACT:compare//compare](../../../../labs/lab-01/lab/exercises/exercise-03/exercise.ncl) · planned · guided
   - Earlier this week — Introduction · [W1 lecture · OP@PLAN-01//ACT:shell-versus-host//shell-versus-host](../../../../lectures/lecture-01/session.ncl) · planned · Project both paths and the status immediately after each command.

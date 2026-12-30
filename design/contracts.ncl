@@ -53,9 +53,10 @@ in
 let Operations = fun scope =>
   Named (fun slug => { key = slug, id = if scope == null then slug else "OP@%{scope}//%{slug}" })
 in
+let ActionNames = ["recognize", "recall", "explain", "apply"] in
 let Actions =
   std.contract.Sequence [
-    Array (Choice ["recognize", "recall", "explain", "apply"]),
+    Array (Choice ActionNames),
     std.array.NonEmpty,
     Unique,
   ]
@@ -112,27 +113,61 @@ let LearningTargets = {
   competencies | optional | Array (Direct LevelRef) | Unique,
 }
 in
-# Keep the evidence collectors' flat ID arrays after checking each group.
-let OperationItems =
+let KnowledgeGroups =
+  std.contract.Sequence [
+    { _ : Array Term },
+    std.contract.from_predicate (fun groups =>
+      std.array.all (fun key => std.array.elem key ActionNames) (std.record.fields groups)
+    ),
+  ]
+in
+# Preserve the grouped actions on export. Legacy relationships and level-only
+# lists still export the flat IDs used by the pinned schedules.
+let OperationItems = fun Knowledge =>
   std.contract.Sequence [
     {
+      knowledge | optional | Knowledge,
       concepts | optional | Array (Direct (Reference "^CONCEPT@TOPIC:%{TopicPath}//%{Segment}$")),
       principles | optional | Array (Direct (Reference "^PRIN@TOPIC:%{TopicPath}//%{Segment}$")),
       levels | optional | Array (Direct LevelRef),
     },
+    std.contract.from_predicate (fun groups =>
+      let has = fun key => std.record.has_field key groups in
+      !(has "knowledge" && (has "concepts" || has "principles"))
+    ),
     std.contract.custom (fun _ groups =>
       let get = fun field => std.record.get_or field [] groups in
-      'Ok (get "concepts" @ get "principles" @ get "levels")
+      if std.record.has_field "knowledge" groups then
+        'Ok groups
+      else
+        'Ok (get "concepts" @ get "principles" @ get "levels")
     ),
-    Unique,
   ]
+in
+let Performances = OperationItems KnowledgeGroups in
+# An empty action denotes exposure, an exact level or a legacy reference.
+let Pairs = fun group =>
+  let pairs = fun name => std.array.map (fun ref => { item = ref, action = name }) in
+  if std.is_array group then
+    pairs "" group
+  else
+    let knowledge = std.record.get_or "knowledge" {} group in
+    let terms =
+      if std.is_array knowledge then
+        pairs "" knowledge
+      else
+        std.array.flat_map
+          (fun action => pairs action (std.record.get_or action [] knowledge))
+          ActionNames
+    in
+    terms @ pairs "" (std.record.get_or "levels" [] group)
 in
 let SolutionStep = {
   key | optional | LocalId,
   id | OperationId | default = key,
   action | doc "What the learner or demonstrator does." | Text,
   result | doc "Observable outcome of the action." | Text,
-  requires | optional | OperationItems,
+  requires | optional | Performances,
 }
 in
 # Compare IDs after Direct has resolved registry records, including aliases.
@@ -140,13 +175,24 @@ let Relationships =
   std.contract.from_predicate (fun op =>
     let get = fun field => std.record.get_or field [] op in
     let has = fun field => std.record.has_field field op in
-    let refs = get "requires" @ get "introduces" @ get "practises" @ get "assesses" in
+    let groups = std.array.map get ["requires", "introduces", "practises", "assesses"] in
+    let pairs = std.array.flat_map Pairs groups in
+    let refs = std.array.map (fun pair => pair.item) pairs in
     let annotations = std.array.map (fun entry => entry.item) (get "knowledge") in
+    let compatible =
+      if std.array.any std.is_record groups then
+        !(has "knowledge")
+        && std.array.all
+          (fun group => std.is_record group || std.array.all (std.string.is_match "^LVL@") group)
+          groups
+      else
+        std.array.all (fun item => std.array.elem item refs) annotations
+    in
     has "requires"
-    && (!(has "introduces") || op.introduces != [])
-    && (if has "role" then has "introduces" || has "practises" else get "assesses" != [] || has "review-gap")
-    && refs == std.array.dedup refs
-    && std.array.all (fun item => std.array.elem item refs) annotations
+    && (!(has "introduces") || Pairs op.introduces != [])
+    && (if has "role" then has "introduces" || has "practises" else Pairs (get "assesses") != [] || has "review-gap")
+    && pairs == std.array.dedup pairs
+    && compatible
   )
 in
 let ActorMatches = fun staff op =>
@@ -164,21 +210,23 @@ let ActivityActor =
   )
 in
 let Targets = SolutionStep & { knowledge | optional | Objectives } in
-let AssessmentStep = Targets & { assesses | optional | OperationItems } in
+let AssessmentStep = Targets & { assesses | optional | Performances } in
 let ActivityStep = {
   id | ActivityOperationId,
   action | doc "What the learner or demonstrator does." | Text,
   result | doc "Observable outcome of the action." | Text,
   role | doc "How this operation contributes to learning." | Role,
-  introduces | optional | OperationItems,
-  practises | optional | OperationItems,
+  introduces | optional | OperationItems (Array Term),
+  practises | optional | Performances,
   observations | optional | Array Text | std.array.NonEmpty,
   changed-case | optional | Bool,
 }
 in
-let LectureStep = ActivityStep & {
-  support | doc "Guidance or materials available for the task." | optional | Text,
-}
+let LectureStep =
+  ActivityStep
+  & {
+    support | doc "Guidance or materials available for the task." | optional | Text,
+  }
 in
 let ActivityOperation =
   std.contract.Sequence [Targets & LectureStep, Relationships]
@@ -281,24 +329,25 @@ in
 # A paper question may have no defensible catalogue target. Require a private reason.
 let QuizStep =
   std.contract.Sequence [
-    SolutionStep & { knowledge | optional | Objectives, assesses | OperationItems, review-gap | optional | Text },
+    Targets & { assesses | Performances, review-gap | optional | Text },
     std.contract.from_predicate (fun op =>
-      (std.record.has_field "review-gap" op) == (op.assesses == [])
+      (std.record.has_field "review-gap" op) == (Pairs op.assesses == [])
     ),
   ]
 in
-let Check = fun step => {
-  kind | [| 'Demonstration, 'OralExplanation, 'WrittenResponse, 'ArtifactInspection, 'Quiz |],
-  prompt | doc "Question or instruction presented to the student." | Text,
-  expected | doc "What a successful response must show." | Text,
-  guidance | Guidance,
-  ta-instructions | optional | Text,
-  hint | optional | Text,
-  limitations | optional | Text,
-  operation-scope | not_exported | default = null,
-  operations-order | Order operations,
-  operations | Operations operation-scope | { _ : step } | { _ : Relationships },
-}
+let Check = fun step =>
+  {
+    kind | [| 'Demonstration, 'OralExplanation, 'WrittenResponse, 'ArtifactInspection, 'Quiz |],
+    prompt | doc "Question or instruction presented to the student." | Text,
+    expected | doc "What a successful response must show." | Text,
+    guidance | Guidance,
+    ta-instructions | optional | Text,
+    hint | optional | Text,
+    limitations | optional | Text,
+    operation-scope | not_exported | default = null,
+    operations-order | Order operations,
+    operations | Operations operation-scope | { _ : step } | { _ : Relationships },
+  }
 in
 let Checks = fun kind scope =>
   Named (fun slug =>
@@ -381,6 +430,7 @@ in
   knowledge-actions = Actions,
   learning-targets = LearningTargets,
   operation-id = OperationId,
+  operation-pairs = Pairs,
   operation = ActivityOperation,
   activity-actor = ActivityActor,
   demonstration = std.contract.Sequence [ActivityOperation, std.contract.from_predicate (ActorMatches true)],
