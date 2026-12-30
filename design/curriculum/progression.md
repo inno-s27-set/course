@@ -19,7 +19,7 @@ See [scheduled occurrences](#scheduled-occurrences) for sources and support and 
 
 ## Knowledge
 
-Compare [SET expectations](knowledge.ncl) with student practice and checks separately.
+Compare [SET expectations](knowledge.md) with student practice and checks separately.
 Pending includes omitted decisions.
 Proposed actions are under review.
 See the [pilot findings](reviews/knowledge-pilot.md) for Weeks 3, 4 and 7.

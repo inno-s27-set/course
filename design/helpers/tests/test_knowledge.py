@@ -12,7 +12,7 @@ from course_evidence import CourseEvidence, export_events
 from labs import index_activities
 from plans import (HELPERS, activity_ref, check_targets, export_nickel, knowledge_objectives,
                    load_registry, prepare_check, resolve_exercises, validate_activity, validate_operation)
-from render.progression import occurrences, weekly_outcomes
+from render.progression import knowledge_page, occurrences, weekly_outcomes
 from render.render_coverage import describe
 from render.render_quizzes import render as render_quiz
 from render.render_scope import teaching_rows
@@ -157,6 +157,32 @@ class KnowledgeTests(unittest.TestCase):
         self.assertNotIn("expectation", volume)
         self.assertEqual(volume["practises"][0]["guidance"], "unknown")
         self.assertEqual(volume["checks"], [])
+
+    def test_knowledge_page_follows_decisions_only(self):
+        with TemporaryDirectory() as directory:
+            def trial(name, activity, action):
+                source = Path(directory) / f"{name}.ncl"
+                source.write_text(f'''(import "{CURRICULUM}/knowledge-index.ncl")
+                    ((import "{HELPERS}/fixtures/knowledge.ncl") @
+                     [{{ item = "{KEY}", expectation = ["{action}"], proposed = true }}])
+                    [{{ id = "PLAN-01", spec.lecture.activities = [
+                        {{ id = "trial", teaching."{activity}" = "practise" }}
+                    ] }}]''')
+                return export_nickel(source)
+
+            original = trial("original", KEY, "apply")
+            moved = trial("moved", RULE, "apply")
+            revised = trial("revised", RULE, "recall")
+        self.assertNotEqual(original["order"], moved["order"])
+        page = knowledge_page(original)
+        self.assertEqual(page, knowledge_page(moved))
+        self.assertIn("#composite-key) | Proposed | — | — | — | ✓ |", page)
+        self.assertIn("#named-volume) | Adopted | ✓ | — | ✓ | — |", page)
+        self.assertIn("#bind-mount) | Excluded |", page)
+        self.assertIn("#restart-preserves-writable-layer) | Pending |", page)
+        self.assertIn("#latest-accepted-update) | Omitted |", page)
+        self.assertEqual(knowledge_page(revised), page.replace(
+            "Proposed | — | — | — | ✓ |", "Proposed | — | ✓ | — | — |"))
 
     def test_storage_example(self):
         entries = export_nickel(HELPERS / "fixtures/knowledge.ncl")

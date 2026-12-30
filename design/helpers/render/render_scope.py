@@ -7,7 +7,7 @@ from posixpath import normpath
 
 from course_evidence import CourseEvidence, teaching_rows, topic_memberships
 from format_views import format_pages
-from render.progression import progression, weekly_outcomes
+from render.progression import knowledge_page, progression, weekly_outcomes
 from render.weekly_intent import weekly_review
 from plans import assessed_levels, check_format, knowledge_objectives, numbered_text
 from plans import catalogue_levels, checkpoint_lines, check_levels, competency_page, target_parts
@@ -161,6 +161,7 @@ def views(plans, root=PLANS):
                 lines.extend([f"### {exercise['title']}", "", *instructor_checkpoint(exercise), ""])
         output[root / "plan" / ident / "README.md"] = "\n".join(lines).rstrip() + "\n"
     output[root / "README.md"] = "\n".join(index) + "\n"
+    output[CURRICULUM / "knowledge.md"] = knowledge_page(evidence.knowledge)
     output[CURRICULUM / "progression.md"] = progression(
         plans, evidence.records, evidence.knowledge, course=evidence.scheduled)
     output[CURRICULUM / "topic-coverage.md"] = topic_coverage(plans, evidence.members, snapshot=evidence)

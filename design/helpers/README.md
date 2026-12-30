@@ -581,7 +581,9 @@ It also compares each action in [knowledge.ncl](../curriculum/knowledge.ncl) wit
 When adding a week, include its plan in the import list in `knowledge.ncl` in week order.
 The [Nickel collector](../curriculum/knowledge-index.ncl) derives occurrences from those plans.
 The knowledge tests compare them with the preparation analysis across all plan directories.
-An omitted decision stays pending.
+The [knowledge page](../curriculum/knowledge.md) distinguishes omitted decisions from explicit pending decisions.
+The progression review treats both as unresolved.
+After editing the decisions, regenerate both pages with `uv run python -B design/helpers/render/render_scope.py` and repeat with `--check`.
 An excluded item can still have additional practice or checks.
 Follow the source links to review guidance, supplied information and changes of case.
 The preparation section looks for earlier direct matches in schedule order.

@@ -8,6 +8,32 @@ The agreed structure follows the system across weeks, uses problems to drive lab
 The [syllabus](../../syllabus.md) lists candidate skills and project choices.
 Inclusion there does not yet imply a graded outcome.
 
+## Why follow one vote?
+
+The [2026 Software Project assignments](swp-evidence.md) motivate work on reproducibility, review and release verification.
+The [Lecture Polls proposal](../course-decisions/cdr/evaluate-lecture-polls.md) keeps the voting rule familiar as students move from Python to HTTP and SQL.
+A changed vote gives them a prediction to test at each boundary.
+When the result is wrong, they can locate the first discrepancy and [evaluate supplied repairs](../course-decisions/cdr/evaluate-supplied-repairs.md) even with the patches visible.
+
+Use the [proficiency targets](expectations.md) and [knowledge actions](knowledge.md) to choose what students should decide for themselves.
+The [curriculum guide](README.md) links practice examples, pilots and historical reviews.
+Check the [weekly plans](../plans/README.md) for opportunities to practise and the [assessment rules](../assessment/assessment.md) for what earns credit.
+
+### Scope decisions still to test
+
+- **How much architecture and administration?**
+  Start with enough to trace a handler call and locate a failed request on staging.
+  Staff supply diagrams, infrastructure and decision records.
+  Review that boundary after students attempt the trace.
+- **What can we cut?**
+  Preserve prediction, a changed case and verification.
+  Time [both builds on the previous lab's VM](../delivery/verify-release.md#early-staging-exercises-proposal), including login and cloning, and the [first OpenObserve lookup](../delivery/evaluate-evidence.md#introducing-openobserve) alongside network checks.
+  Try the [proposed cuts](weeks.md#practice-budget) and repeat novice trials before adopting a budget.
+- **What can staff verify individually?**
+  A workflow verifies its runner and a deployment check can verify behavior.
+  To establish who can operate a debugger, observe the student choosing a breakpoint and inspecting the caller.
+  Test whether staff can fit that observation into the [proposed visits](weeks.md#proposed-three-period-pilot).
+
 ## Purpose and handoff
 
 Prepare first-year students to work on a customer product in a summer Software Project team without routine technical guidance.

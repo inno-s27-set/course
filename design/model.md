@@ -44,6 +44,7 @@ Competencies can draw on other competencies.
 
 ## What students should retain
 
+Read the [knowledge expectations](curriculum/knowledge.md) independently of the weekly schedule.
 Record SET targets in [knowledge.ncl](curriculum/knowledge.ncl).
 Select the canonical `.id` of a concept or principle from the [registry](registry.ncl).
 Keep the definition in the wiki and use the existing [indicator expectations](curriculum/expectations.md) for competency proficiency.

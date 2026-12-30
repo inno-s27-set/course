@@ -1,8 +1,9 @@
-"""Derive weekly learning and course alignment from scheduled evidence."""
+"""Render knowledge decisions, weekly learning and alignment with scheduled evidence."""
 from collections import defaultdict
 
 from course_coverage import analyze, scheduled_events
-from plans import (ACTIVITY_ROLES, check_targets, operation_learning, HELPERS, competency_page, export_nickel, generated_notice,
+from plans import (ACTIVITY_ROLES, KNOWLEDGE_ACTIONS, check_targets, course_terms, operation_learning,
+                   HELPERS, competency_page, export_nickel, generated_notice,
                    qualify_activity, scheduled, scheduled_checks, target_parts, wiki_path, wiki_term)
 from render.render_competency_records import expectations, ordered_indicators
 
@@ -23,6 +24,37 @@ def cell(text):
 
 def term_link(ref, prefix="../"):
     return f"[{cell(wiki_term(ref)['title'])}]({prefix}{wiki_path(ref)})"
+
+
+def knowledge_page(index):
+    """Use wiki membership for the rows so the schedule cannot change the scope."""
+    lines = [generated_notice("render_scope.py", "design/curriculum/knowledge.ncl"), "",
+             "# SET knowledge expectations", "",
+             "Each row links to a course concept or principle in the wiki.",
+             "Read the [four actions](../model.md#what-students-should-retain) independently.",
+             "A tick marks an intended action. A dash leaves that action unspecified.", "",
+             "Proposed targets await review. Adopted targets are agreed.",
+             "Pending flags an open question. Omitted means no decision was recorded.",
+             "Excluded items serve as background only.", "",
+             "Edit [knowledge.ncl](knowledge.ncl). Compare [scheduled practice and checks](progression.md#knowledge)",
+             "separately from [proficiency expectations](expectations.md) and [grading rules](../assessment/assessment.md)."]
+    for prefix, heading in (("CONCEPT@", "Concepts"), ("PRIN@", "Principles")):
+        lines.extend(["", f"## {heading}", "",
+                      "| Term | Decision | " + " | ".join(a.title() for a in KNOWLEDGE_ACTIONS) + " |",
+                      "| --- | --- | --- | --- | --- | --- |"])
+        terms = (ref for ref in course_terms() if ref.startswith(prefix))
+        for ref in sorted(terms, key=lambda ref: (wiki_term(ref)["title"].casefold(), ref)):
+            decision = index["by-id"].get(ref, {})
+            expected = decision.get("expectation", "omitted")
+            if isinstance(expected, str):
+                status = expected.title()
+                actions = ()
+            else:
+                status = "Proposed" if decision.get("proposed") else "Adopted"
+                actions = expected
+            marks = ["✓" if action in actions else "—" for action in KNOWLEDGE_ACTIONS]
+            lines.append("| " + " | ".join([term_link(ref), status, *marks]) + " |")
+    return "\n".join(lines) + "\n"
 
 
 def weekly_outcomes(plan):
@@ -196,7 +228,7 @@ def progression(plans, records, knowledge, *, course=None):
              "Only exact actions and levels count. Gaps concern direct mappings in these plans. A dash means no mapping or finding.",
              "See [scheduled occurrences](#scheduled-occurrences) for sources and support and the [preparation report](../coverage.md) for indirect requirements.", "",
              "## Knowledge", "",
-             "Compare [SET expectations](knowledge.ncl) with student practice and checks separately. Pending includes omitted decisions.",
+             "Compare [SET expectations](knowledge.md) with student practice and checks separately. Pending includes omitted decisions.",
              "Proposed actions are under review. See the [pilot findings](reviews/knowledge-pilot.md) for Weeks 3, 4 and 7.",
              "Unknown actions earn no match. A missing check invites review only. Some targets need no individual assessment.", "",
              "| Concept or principle | Expected | Practice | Checks | Review |", "| --- | --- | --- | --- | --- |"]
