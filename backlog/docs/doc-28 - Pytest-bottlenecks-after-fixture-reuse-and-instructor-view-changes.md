@@ -2,7 +2,7 @@
 id: doc-28
 title: Pytest bottlenecks after fixture reuse and instructor view changes
 created_date: '2026-12-30T19:20:05Z'
-updated_date: '2026-12-30T19:43:44Z'
+updated_date: '2026-12-30T19:47:24Z'
 labels:
   - performance
   - testing
@@ -146,3 +146,34 @@ pytest.main([
 ```
 
 For the uncached run, set `plans.EXPORT_CACHE` to a fresh `dict` subclass whose `__contains__` always returns `False`. This preserves fingerprints, deep copies, higher-level fixtures and validation while forcing every export to evaluate. For the separate probe, keep the real cache and assign one process-local temporary path to `TopicTests.checkout` and `PlanValidationTests.checkout` at the start of each method’s setup. Build `_draft_baseline` at this path using `_checkout`, `write_draft` and `load_plans`, removing the tree in `finally`. Fall back to the original private draft directory if the path is occupied. Leave per-method setup and cleanup intact.
+
+## TASK-320 isolated private labs
+
+Keep all ten isolated checkouts and their independent exercise comparisons. At `3aa653b` three fresh processes each passed one test and ten subtests. The pytest call took 6.242, 6.988 and 8.323 s. In the middle run Nickel used 6.676 s (95.5%), split between ten schedules (2.572 s) and 38 standalone exercises (4.105 s). Setting up all ten checkouts took just 14 ms. Even eliminating setup and cleanup entirely would save under 25 ms in that run. The separate pytest setup phase had a median of 1.018 s and includes the public Lab 7 template.
+
+Each column reports its own median in milliseconds across three runs, except for the invariant call count. The intervals are disjoint. Sums of per-lab medians can differ from the median of totals.
+
+| Lab | Setup | Nickel calls | Nickel | Other generation | Cleanup and reporting |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 01 | 1.23 | 4 | 800.10 | 29.87 | 0.66 |
+| 02 | 1.27 | 5 | 1042.06 | 39.64 | 0.60 |
+| 03 | 1.20 | 5 | 1265.40 | 36.91 | 0.90 |
+| 04 | 1.17 | 4 | 973.86 | 34.45 | 0.80 |
+| 05 | 1.37 | 5 | 165.41 | 15.57 | 0.58 |
+| 06 | 1.19 | 5 | 170.96 | 16.64 | 0.59 |
+| 07 | 1.71 | 5 | 1530.71 | 43.57 | 0.64 |
+| 08 | 1.32 | 5 | 177.88 | 18.48 | 0.65 |
+| 09 | 1.53 | 5 | 188.42 | 18.29 | 0.62 |
+| 10 | 1.63 | 5 | 179.31 | 20.67 | 1.02 |
+
+All 48 entry files had distinct content digests. Five files under `design/` appeared with the same paths and digests in every fingerprint — `catalog-contracts.ncl`, `contracts.ncl`, `labs/draft.ncl`, `labs/exercise.ncl` and `registry-ids.ncl`. They are dependencies inside larger evaluations. Sharing the checkout path would still leave 48 distinct exports.
+
+All 38 exercise sources also appeared in their respective schedule fingerprints. The generator exports each exercise directly under `spec.ncl` and compares both student and TA renderings with the scheduled version. Reusing the scheduled value would compare it with itself and hide swapped imports. The separate `test_swapped_imports_cannot_overwrite_student_pages` regression passed. Preloading schedules from the full checkout would also allow sibling imports that these tests must reject.
+
+To reproduce, run this selection three times in fresh processes from the root.
+
+```sh
+.venv/bin/python -m pytest -q design/helpers/tests/test_labs.py::LabTests::test_private_instructions_render_without_sibling_labs
+```
+
+For the split, use a temporary pytest plugin at collection time. Wrap `LabTests.subTest`, the test module’s `generate` and `plans.nickel_run` with `time.perf_counter`. Within each subtest, measure setup until entry to `generate(check=True)`, then cleanup and reporting from its return until subtest exit. Check that the lab has no siblings. Subtract the sum of nested Nickel durations from generation to get the remaining time, which includes fingerprinting, validation, rendering and file checks. Save the calling `export_nickel` frame’s resolved entry and fingerprint outside the Nickel timer. Compare entry digests and intersect the sets of dependency paths and digests. Use `pytest_runtest_logreport` for the outer phase durations.
