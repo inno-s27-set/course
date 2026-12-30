@@ -74,7 +74,7 @@ Check [when to attend the defense](exam.md#when-to-attend-the-defense) if you su
 
 ### My checks passed. Am I ready for the defense?
 
-Prepare to [defend a changed case](exam.md#defend-a-changed-case) by predicting how two repairs behave when an input changes, then test your prediction.
+Try [choosing between two shipping repairs](practice.md#which-shipping-repair-would-you-defend), then compare your reasoning with the [live defense steps](exam.md#defend-a-changed-case).
 
 ### Is a high lab score enough to pass SET?
 

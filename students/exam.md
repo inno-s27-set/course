@@ -77,6 +77,8 @@ A passing check alone cannot explain why you chose the repair.
    Compare its result with both predictions and explain whether your conclusion changes.
 3. Choose a next check and explain how its possible results would change your decision.
 
+Try the optional [shipping repair case](practice.md#which-shipping-repair-would-you-defend) to practise this sequence.
+
 These steps describe the evidence to prepare.
 [Exam minimums and reassessment rules](assessment.md#overall-result-and-reassessment) are still provisional.
 

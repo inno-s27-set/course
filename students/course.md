@@ -21,4 +21,4 @@ Keeping a volume lets votes survive replacement, but your team now needs a way t
 In Software Project, your team will deliver a product to a customer.
 You’ll need to agree on what must survive an upgrade, demonstrate that it does and explain how the customer can recover from a failure.
 
-Try a [similar investigation with greenhouse data](../wiki/examples/data-loss-after-redeployment.md) or return to the [student handbook](README.md).
+Try [finding a missing vote when the volume stays the same](practice.md#where-did-the-vote-go), work through a [similar investigation with greenhouse data](../wiki/examples/data-loss-after-redeployment.md) or return to the [student handbook](README.md).
