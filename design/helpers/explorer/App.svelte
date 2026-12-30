@@ -1,6 +1,7 @@
 <script lang="ts">
   import { tick, untrack } from "svelte"
   import type { Dataset } from "./dataset"
+  import Paths from "./Paths.svelte"
   import { createIndex, distinct, empty } from "./search"
   let { data }: { data: Dataset } = $props()
   const index = untrack(() => createIndex(data))
@@ -79,6 +80,7 @@
       {#if row.decision.actions.length}<p>Expected actions · {row.decision.actions.join(", ")}</p>{/if}
       {#each row.decision.findings as finding}<p>{finding}</p>{/each}
     {/if}
+    <Paths {data} {row} {url} {byId} />
     {#if row.links.length}
       <details>
         <summary>Related records ({row.links.length})</summary>

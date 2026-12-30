@@ -15,7 +15,7 @@ class Entity(TypedDict):
 class Relation(TypedDict):
     origin: str
     kind: Literal["member", "indicator", "level", "uses", "requires", "contains",
-                  "checkpoint", "mapped"]
+                  "checkpoint", "mapped", "sequence"]
     target: str
     performance: str
     reason: str
@@ -50,6 +50,24 @@ class Check(TypedDict):
     status: str
     evidence: str
     reviewGap: bool
+    classification: str
+    format: str
+    guidance: str
+
+
+class Boundary(TypedDict):
+    owner: str
+    item: str
+    role: str
+    status: str
+    order: int
+
+
+class Background(TypedDict):
+    week: str
+    item: str
+    scope: str
+    source: str
 
 
 class Occurrence(TypedDict):
@@ -78,6 +96,9 @@ class Finding(TypedDict):
     preparation: str
     severity: str
     cycle: bool
+    steps: list[str]
+    matches: list[str]
+    comparisons: list[str]
     earlier: list[str]
     later: list[str]
     uncertain: list[str]
@@ -99,7 +120,9 @@ class Progression(TypedDict):
 
 
 class Dataset(TypedDict):
-    version: Literal[2]
+    version: Literal[3]
+    boundaries: list[Boundary]
+    background: list[Background]
     catalogue: list[Catalogue]
     progression: list[Progression]
     entities: list[Entity]
@@ -176,6 +199,11 @@ def validate(payload):
             if ref not in known:
                 raise ValueError(f"Broken reference {ref}")
 
+    for row in data["boundaries"]:
+        require(entities, row["owner"], row["item"])
+    for row in data["background"]:
+        require(entities, row["item"])
+        require(weeks, row["week"])
     for edge in data["relations"]:
         require(entities, edge["origin"], edge["target"])
     for row in data["catalogue"]:
@@ -200,6 +228,9 @@ def validate(payload):
         if not finding["path"] or not finding["triggers"]:
             raise ValueError("Empty demand path or triggers")
         require(entities, *finding["path"])
+        require(finding["earlier"], *finding["matches"])
+        if len(finding["steps"]) != len(finding["path"]) - 1:
+            raise ValueError("Missing prerequisite citation")
         for field in ("triggers", "earlier", "later", "uncertain"):
             require(events, *finding[field])
     return data

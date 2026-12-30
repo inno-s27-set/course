@@ -1021,7 +1021,7 @@ Repeat the affected review or walkthrough before updating the revision.
 ## Export the public curriculum dataset
 
 Run the [exporter](export_explorer.py) from the repository root with the same checkouts as the preparation review.
-Each build validates the serialized JSON against [contract version 2](explorer/contract.py) and generates [TypeScript interfaces](explorer/dataset.ts) from the same fields.
+Each build validates the serialized JSON against [contract version 3](explorer/contract.py) and generates [TypeScript interfaces](explorer/dataset.ts) from the same fields.
 Commit the interfaces alongside contract changes.
 The snapshot is an intermediate build product.
 Use `--output` to inspect a copy or compare it with a fresh build.
@@ -1053,9 +1053,16 @@ Increment the literal `version` for incompatible changes and update consumers to
   Empty support means no public detail is supplied.
 - `findings` groups trigger event IDs for each demand path, including repeated targets in a check.
   Read the path from the demand to the required item.
+  Each step cites the requirement and its source.
   Use the earlier, later and uncertain event IDs for precedence.
+  Only `matches` satisfy the preparation rule.
+  Check comparisons and sampling classifications use the assessment view’s rules.
   Display order alone cannot establish it.
   Unresolved endpoints have their own entities and cycles remain explicit.
+- `boundaries` preserves the separate exercise entry and step review.
+  `background` records weekly assumptions with their sources.
+  A `sequence` relation means the origin explicitly follows the target.
+  Treat downstream uses as candidates for review when moving an activity.
 
 Project only approved public fields from [shared course evidence](course_evidence.py).
 Keep private quiz operations, answer keys, sampling notes, staff instructions, student records and filesystem paths out of the payload.

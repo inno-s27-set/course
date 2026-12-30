@@ -143,3 +143,31 @@ def test_duplicates_and_version(export):
     data["version"] = 1
     with pytest.raises(ValueError, match="version"):
         validate(json.dumps(data))
+
+
+def test_paths_and_assessment_use_report_judgments(export):
+    from competency_model import load_competencies
+    from course_coverage import prepares
+    from render.render_assessment import classification, comparison
+    from render.render_prerequisites import lab_indexes, trace
+    from render.weekly_intent import keys
+
+    course, _, data = export
+    ids = {id(event): row["id"] for event, row in zip(course.preparation.events, data["events"], strict=True)}
+    for demand, row in zip(course.preparation.demands, data["findings"], strict=True):
+        assert row["matches"] == [ids[id(e)] for e in demand.earlier
+                                  if not demand.cycle and prepares(e, demand.path[-1])]
+        for step, citation in zip(demand.path[1:], row["steps"], strict=True):
+            assert step.source in citation and step.reason in citation
+        root = demand.path[0]
+        if len(demand.path) == 1 and root.role == "check" and not root.item.startswith("TOOL@"):
+            assert len(row["comparisons"]) == len(list(keys(root)))
+            for (_, action), text in zip(keys(root), row["comparisons"], strict=True):
+                assert comparison(course, root, action) in text
+    prompts = {c["id"]: c for plan in course.plans.values() for c in scheduled_checks(plan)}
+    classes = load_competencies()
+    for check in data["checks"]:
+        assert check["classification"] == classification(prompts[check["id"]], classes)
+    assert [(b["owner"], b["item"], b["status"]) for b in data["boundaries"]] == [
+        (use.source, item, status) for item, use, status, _ in trace(course.plans, lab_indexes(course.plans))]
+    assert any(r["kind"] == "sequence" and r["origin"].startswith("ACT@") for r in data["relations"])

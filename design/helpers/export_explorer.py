@@ -5,9 +5,15 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
+from competency_model import load_competencies
+from course_coverage import prepares
 from course_evidence import CourseEvidence
 from explorer.contract import typescript, validate
-from plans import HELPERS, competency_page, qualify_activity, scheduled, wiki_path
+from plans import (HELPERS, check_format, competency_page, qualify_activity, scheduled,
+                   scheduled_checks, wiki_path)
+from render.render_assessment import classification, comparison
+from render.render_prerequisites import lab_indexes, trace
+from render.weekly_intent import keys
 from render.progression import KNOWLEDGE, alignment, knowledge_findings
 
 TYPES = HELPERS / "explorer/dataset.ts"
@@ -84,6 +90,9 @@ def snapshot(course, db):
 
     plans = {key: p["id"] for key, p in course.plans.items()}
     titles = dict(db.execute("SELECT id, title FROM item WHERE kind IN ('Competency', 'Draft')"))
+    background = []
+    classifications = load_competencies()
+    prompts = {c["id"]: c for plan in course.plans.values() for c in scheduled_checks(plan)}
     by_week = {}
     owners = set()
     for key, plan in sorted(course.plans.items(), key=lambda pair: pair[1]["week"]):
@@ -94,15 +103,20 @@ def snapshot(course, db):
         weeks.append(dict(id=week, number=number, key=key, status=plan.get("status", "unknown"),
                           reviewed=sorted(plan.get("reviewed-items", []))))
         for earlier in plan.get("requires", []):
-            link(week, "requires", plans[earlier])
+            link(week, "sequence", plans[earlier])
+        for claim in plan.get("inputs", {}).get("assumed", {}).get("background", []):
+            background.append(dict(week=week, item=endpoint(claim["item"]), scope=claim["scope"], source=claim["source"]))
         for ref, exercise in sorted(plan.get("exercises", {}).items()):
             entity(ref, "exercise", exercise["title"], directory + "activities.md")
             link(week, "contains", ref)
+        activities = {step["id"]: qualify_activity(plan, step) for step in scheduled(plan)}
         for step in scheduled(plan):
             ref = qualify_activity(plan, step)
             owners.add(ref)
             entity(ref, "activity", step["task"], directory + "activities.md")
             link(step.get("exercise", week), "contains", ref)
+            for earlier in step.get("requires", []):
+                link(ref, "sequence", activities[earlier])
     # The public catalogue also covers draft sessions with timed tasks
     # that have no operation-level schedule. Never export check bodies.
     known = {e["id"] for e in entities}
@@ -138,7 +152,10 @@ def snapshot(course, db):
         link(week, "contains", ref)
         if checkpoint:
             link(ref, "checkpoint", checkpoint)
-        checks.append(dict(id=ref, status=status, evidence=evidence, reviewGap=bool(gap)))
+        prompt = prompts[ref]
+        checks.append(dict(id=ref, status=status, evidence=evidence, reviewGap=bool(gap),
+                           classification=classification(prompt, classifications), format=check_format(prompt),
+                           guidance=prompt.get("guidance", "unknown")))
     for cmp, item in db.execute("SELECT cmp, item FROM mapping ORDER BY cmp, item"):
         link(cmp, "mapped", plans.get(item, item))
 
@@ -168,12 +185,24 @@ def snapshot(course, db):
 
     for demand in course.preparation.demands:
         root = demand.path[0]
-        findings.append(dict(triggers=ids(root.occurrences or [root]),
+        # Reuse the report's match rule. Paths are already bounded at cycles.
+        steps = [" · ".join(filter(None, (e.performance, e.scope_id, e.scope, e.reason, e.source)))
+                 for e in demand.path[1:]]
+        comparisons = []
+        if len(demand.path) == 1 and root.role == "check" and not root.item.startswith("TOOL@"):
+            comparisons = [" · ".join(filter(None, (action, comparison(course, root, action))))
+                           for _, action in keys(root)]
+        matches = [e for e in demand.earlier if not demand.cycle and prepares(e, demand.path[-1])]
+        findings.append(dict(steps=steps, matches=ids(matches), comparisons=comparisons,
+                             triggers=ids(root.occurrences or [root]),
                              path=[unresolved[e.item] if e.unresolved else e.item for e in demand.path],
                              introduction=demand.introduction, preparation=demand.preparation,
                              severity=demand.severity, cycle=demand.cycle,
                              earlier=ids(demand.earlier), later=ids(demand.later), uncertain=ids(demand.uncertain)))
-    return dict(version=2, catalogue=catalogue, progression=progression, entities=entities, relations=relations, decisions=decisions, weeks=weeks,
+    boundaries = [dict(owner=use.source, item=item, role=use.role, status=status, order=use.order or 0)
+                  for item, use, status, _ in trace(course.plans, lab_indexes(course.plans))]
+    return dict(version=3, boundaries=boundaries, background=background, catalogue=catalogue,
+                progression=progression, entities=entities, relations=relations, decisions=decisions, weeks=weeks,
                 checks=checks, events=events, findings=findings,
                 mappings=[dict(week=w, item=i, role=r) for w, i, r in sorted(course.mapped)])
 

@@ -8,8 +8,10 @@ try {
     document.getElementById("dataset")!.textContent!,
   );
   if (
-    data.version !== 2 ||
+    data.version !== 3 ||
     ![
+      data.boundaries,
+      data.background,
       data.catalogue,
       data.progression,
       data.entities,

@@ -117,6 +117,7 @@ export function createIndex(data: Dataset) {
       .toLowerCase();
     return {
       item,
+      children,
       search,
       members,
       events,
