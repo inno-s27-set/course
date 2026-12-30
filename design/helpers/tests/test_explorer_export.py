@@ -31,6 +31,29 @@ def test_reproducible_build_and_public_sources(export):
     assert any(check["reviewGap"] for check in data["checks"])
 
 
+def test_catalogue_lookups_and_progression(export):
+    course, _, data = export
+    keys = {w["key"]: w["id"] for w in data["weeks"]}
+    records = {e["id"] for e in data["entities"]}
+    catalogue = {row["item"]: row for row in data["catalogue"]}
+    with course.database() as db:
+        for ref, kind, body, minutes in db.execute("SELECT id,kind,body,minutes FROM item"):
+            ident = keys.get(ref, ref)
+            assert ident in records
+            if kind == "Check":
+                assert ident not in catalogue
+            else:
+                assert catalogue[ident]["description"] == body
+                assert catalogue[ident]["minutes"] == (minutes or 0)
+        for ref, gap, performance in db.execute("SELECT id,gap,performance FROM cmp"):
+            assert catalogue[ref]["gap"] == gap
+            assert catalogue[ref]["description"] == performance
+        assert data["progression"] == [
+            dict(item=ref, week=keys[key], stage=stage, detail=detail, source=source or "")
+            for ref, key, stage, detail, source in db.execute("SELECT * FROM progression ORDER BY rowid")
+        ]
+
+
 def test_memberships_and_sparse_review_scope(export):
     course, _, data = export
     members = [(edge["origin"], edge["target"]) for edge in data["relations"] if edge["kind"] == "member"]
@@ -117,6 +140,6 @@ def test_duplicates_and_version(export):
         with pytest.raises(ValueError, match="duplicate"):
             validate(json.dumps(data))
         data[collection].pop()
-    data["version"] = 2
+    data["version"] = 1
     with pytest.raises(ValueError, match="version"):
         validate(json.dumps(data))

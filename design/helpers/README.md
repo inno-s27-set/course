@@ -1021,7 +1021,7 @@ Repeat the affected review or walkthrough before updating the revision.
 ## Export the public curriculum dataset
 
 Run the [exporter](export_explorer.py) from the repository root with the same checkouts as the preparation review.
-Each build validates the serialized JSON against [contract version 1](explorer/contract.py) and generates [TypeScript interfaces](explorer/dataset.ts) from the same fields.
+Each build validates the serialized JSON against [contract version 2](explorer/contract.py) and generates [TypeScript interfaces](explorer/dataset.ts) from the same fields.
 Commit the interfaces alongside contract changes.
 The snapshot is an intermediate build product.
 Use `--output` to inspect a copy or compare it with a fresh build.
@@ -1039,6 +1039,8 @@ Increment the literal `version` for incompatible changes and update consumers to
   Follow `relations` from origin to target for topic membership, containment, indicator levels, tools, competency mappings and prerequisites.
   Each `source` is a Markdown path relative to the course checkout.
   Readers need that checkout to open it.
+- `catalogue` adds public target descriptions, weekly problems, evidence gaps and timed activities.
+  `progression` preserves the competency review by week with links to classified checks.
 - `weeks` records review scope and `mappings` contains only positive weekly teaching roles.
   A missing role is a gap only when the week's `reviewed` list includes the item.
   Otherwise its coverage is unknown.

@@ -83,8 +83,25 @@ class Finding(TypedDict):
     uncertain: list[str]
 
 
+class Catalogue(TypedDict):
+    item: str
+    description: str
+    gap: str
+    minutes: int
+
+
+class Progression(TypedDict):
+    item: str
+    week: str
+    stage: str
+    detail: str
+    source: str
+
+
 class Dataset(TypedDict):
-    version: Literal[1]
+    version: Literal[2]
+    catalogue: list[Catalogue]
+    progression: list[Progression]
     entities: list[Entity]
     relations: list[Relation]
     decisions: list[Decision]
@@ -161,6 +178,13 @@ def validate(payload):
 
     for edge in data["relations"]:
         require(entities, edge["origin"], edge["target"])
+    for row in data["catalogue"]:
+        require(entities, row["item"])
+    for row in data["progression"]:
+        require(entities, row["item"])
+        require(weeks, row["week"])
+        if row["source"]:
+            require(checks, row["source"])
     for decision in data["decisions"]:
         require(entities, decision["item"])
     for week in data["weeks"]:

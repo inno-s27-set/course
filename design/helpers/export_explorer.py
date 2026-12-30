@@ -103,6 +103,29 @@ def snapshot(course, db):
             owners.add(ref)
             entity(ref, "activity", step["task"], directory + "activities.md")
             link(step.get("exercise", week), "contains", ref)
+    # The public catalogue also covers draft sessions with timed tasks
+    # that have no operation-level schedule. Never export check bodies.
+    known = {e["id"] for e in entities}
+    catalogue = [dict(item=ref, description=performance, gap=gap, minutes=0)
+                 for ref, gap, performance in db.execute("SELECT id, gap, performance FROM cmp ORDER BY id")]
+    for ref, number, kind, title, body, minutes, minima, activities, assessed in db.execute("""
+            SELECT i.id,i.week,i.kind,i.title,i.body,i.minutes,c.minima,c.activities,c.checks
+            FROM item i LEFT JOIN coverage c ON i.id=c.id
+            WHERE i.kind != 'Check' ORDER BY i.week,i.rowid"""):
+        week = by_week[number]
+        ident = plans.get(ref, ref)
+        if ident not in known:
+            entity(ident, "activity", title, f"design/plans/plan/{week}/activities.md")
+            link(week, "contains", ident)
+        gap = ""
+        if kind == "Competency":
+            gap = "Partial minimum" if minima else "No individual minimum"
+            if not activities or not assessed:
+                gap += " · Missing practice or check"
+        catalogue.append(dict(item=ident, description=body, gap=gap, minutes=minutes or 0))
+    progression = [dict(item=ref, week=plans[key], stage=stage, detail=detail, source=source or "")
+                   for ref, key, stage, detail, source in db.execute("SELECT * FROM progression ORDER BY rowid")]
+
     # Include checks with no mapped operations. Never read the item's body,
     # question text, answer, private source path or solution operation slug.
     for ref, number, title, status, evidence, checkpoint, gap in db.execute("""
@@ -150,7 +173,7 @@ def snapshot(course, db):
                              introduction=demand.introduction, preparation=demand.preparation,
                              severity=demand.severity, cycle=demand.cycle,
                              earlier=ids(demand.earlier), later=ids(demand.later), uncertain=ids(demand.uncertain)))
-    return dict(version=1, entities=entities, relations=relations, decisions=decisions, weeks=weeks,
+    return dict(version=2, catalogue=catalogue, progression=progression, entities=entities, relations=relations, decisions=decisions, weeks=weeks,
                 checks=checks, events=events, findings=findings,
                 mappings=[dict(week=w, item=i, role=r) for w, i, r in sorted(course.mapped)])
 
