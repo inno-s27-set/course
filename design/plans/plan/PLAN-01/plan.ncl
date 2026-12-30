@@ -5,9 +5,17 @@ let r = import "../../../registry.ncl" in
     background = [claims.prior-programming],
   },
   outcomes.expected = {
-    knowledge = [{ item = r.concepts.shell-session, actions = ["apply"] }, { item = r.concepts.path, actions = ["apply"] }, { item = r.concepts.devshell, actions = ["apply"] }, { item = r.concepts.dictionary, actions = ["apply"] }, { item = r.principles.latest-accepted-update, actions = ["apply"] }, { item = r.concepts.standard-streams, actions = ["apply"] }, { item = r.concepts.exit-status, actions = ["apply"] }],
+    knowledge.apply = [
+      r.concepts.shell-session,
+      r.concepts.path,
+      r.concepts.devshell,
+      r.concepts.dictionary,
+      r.principles.latest-accepted-update,
+      r.concepts.standard-streams,
+      r.concepts.exit-status,
+    ],
     tools = [r.tools.terminal-and-shell, r.tools.nix, r.tools.python-interpreter, r.tools.git],
-    competencies = [r.competencies.run-known-revision.indicators.start-and-check.levels.basic, r.competencies.explain-transformation.indicators.predict-values.levels.basic, r.competencies.run-known-revision.indicators.interpret-run.levels.basic],
+    levels = [r.competencies.run-known-revision.indicators.start-and-check.levels.basic, r.competencies.explain-transformation.indicators.predict-values.levels.basic, r.competencies.run-known-revision.indicators.interpret-run.levels.basic],
     scope = m%"
       Use the supplied commands locally, predict both counts and distinguish a missing script from a completed run with stale A by citing both streams and status.
       Use the platform guide.

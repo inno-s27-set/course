@@ -107,19 +107,19 @@ let Objectives =
   ]
 in
 let ToolList = std.contract.Sequence [ Array (Direct ToolId), Unique] in
-let LearningTargets = {
-  knowledge | optional | Objectives,
-  tools | optional | ToolList,
-  competencies | optional | Array (Direct LevelRef) | Unique,
-}
-in
-let KnowledgeGroups =
+let KnowledgeGroups = fun Items =>
   std.contract.Sequence [
-    { _ : Array Term },
+    { _ : Items },
     std.contract.from_predicate (fun groups =>
       std.array.all (fun key => std.array.elem key ActionNames) (std.record.fields groups)
     ),
   ]
+in
+let LearningTargets = {
+  knowledge | optional | KnowledgeGroups (std.contract.Sequence [Array Term, Unique]),
+  tools | optional | ToolList,
+  levels | optional | Array (Direct LevelRef) | Unique,
+}
 in
 # Preserve the grouped actions on export. Legacy relationships and level-only
 # lists still export the flat IDs used by the pinned schedules.
@@ -144,7 +144,7 @@ let OperationItems = fun Knowledge =>
     ),
   ]
 in
-let Performances = OperationItems KnowledgeGroups in
+let Performances = OperationItems (KnowledgeGroups (Array Term)) in
 # An empty action denotes exposure, an exact level or a legacy reference.
 let Pairs = fun group =>
   let pairs = fun name => std.array.map (fun ref => { item = ref, action = name }) in

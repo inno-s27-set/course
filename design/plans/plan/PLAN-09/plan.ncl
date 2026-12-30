@@ -5,11 +5,9 @@ let r = import "../../../registry.ncl" in
     background = [claims.trace-timeout, claims.stale-revision, claims.stopped-service],
   },
   outcomes.expected = {
-    knowledge = [
-      { item = r.concepts.measurement-boundary, actions = ["apply"] },
-    ],
+    knowledge.apply = [r.concepts.measurement-boundary],
     tools = [r.tools.openobserve],
-    competencies = [r.competencies.reconcile-metric.indicators.group-records.levels.basic],
+    levels = [r.competencies.reconcile-metric.indicators.group-records.levels.basic],
     scope = m%"
       Separate duplicate events from failed requests and judge the load report against the requirement.
       Use staff instrumentation and seeded activity.

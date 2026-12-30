@@ -253,14 +253,14 @@ Further uses may be missing.
 
 ### Python debugger
 
-- [W5 · lecture](../plans/plan/PLAN-05/plan.ncl#L36) — Demonstrated
+- [W5 · lecture](../plans/plan/PLAN-05/plan.ncl#L34) — Demonstrated
 - [W6 · lecture](../plans/plan/PLAN-06/plan.ncl#L19) — Demonstrated
 
 <a id="tool-browser"></a>
 
 ### Browser
 
-- [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L38) — Demonstrated
+- [W2 · lecture](../plans/plan/PLAN-02/plan.ncl#L42) — Demonstrated
 - [W2 · trace-link](../../lectures/lecture-02/session.ncl#L53) — Demonstrated · OP@PLAN-02//ACT:trace-link//trace-link · Follow both labels in the browser and compare the displayed destinations and revisions with the expected results. · staff · introduces LVL@CMP:trace-behavior//follow-links/basic
 - [W2 · verify-deployment](../../lectures/lecture-02/session.ncl#L94) — Demonstrated · OP@PLAN-02//ACT:verify-deployment//verify-deployment · Follow both links in the laptop browser before and after VM replacement and compare the displayed IDs with the merge. · staff · introduces LVL@CMP:trace-behavior//follow-links/basic
 - [W2 · ACT@LAB-02//EX-01//baseline](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-01//ACT:baseline//baseline · Identify the baseline and follow both links from the list. · guided · student · practises LVL@CMP:trace-behavior//follow-links/basic
@@ -268,14 +268,14 @@ Further uses may be missing.
   Trace Ana’s overwrite and compare both browser responses with the parent and the supplied diff. · guided · student · practises LVL@CMP:trace-behavior//follow-links/basic
 - [W2 · ACT@LAB-02//EX-04//staging](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-04//ACT:staging//staging · Check the VM checkout and compare laptop responses before and after deployment.
   Reopen both links from the list and compare destinations and visible build IDs after replacement. · guided · student · practises LVL@CMP:trace-behavior//follow-links/basic
-- [W5 · lecture](../plans/plan/PLAN-05/plan.ncl#L36) — Mentioned
-- [W9 · lecture](../plans/plan/PLAN-09/plan.ncl#L23) — Mentioned
+- [W5 · lecture](../plans/plan/PLAN-05/plan.ncl#L34) — Mentioned
+- [W9 · lecture](../plans/plan/PLAN-09/plan.ncl#L21) — Mentioned
 
 <a id="tool-browser-devtools"></a>
 
 ### Browser DevTools
 
-- [W5 · lecture](../plans/plan/PLAN-05/plan.ncl#L36) — Mentioned
+- [W5 · lecture](../plans/plan/PLAN-05/plan.ncl#L34) — Mentioned
 
 <a id="tool-docker"></a>
 
@@ -321,7 +321,7 @@ Further uses may be missing.
 
 ### Nix
 
-- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L20) — Demonstrated
+- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L28) — Demonstrated
 - [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided · student · practises LVL@CMP:run-known-revision//activate-shell/basic
 - [W1 · ACT@LAB-01//EX-01//recover](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:recover//recover · Repeat activation in a fresh terminal and record any recovery steps. · guided · student · practises LVL@CMP:run-known-revision//activate-shell/basic
 
@@ -329,7 +329,7 @@ Further uses may be missing.
 
 ### Git
 
-- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L20) — Demonstrated
+- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L28) — Demonstrated
 - [W2 · ACT@LAB-02//EX-02//trace](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-02//ACT:trace//trace · Compare the regression with its parent and check the supplied patch in reverse.
   Trace Ana’s overwrite and compare both browser responses with the parent and the supplied diff. · guided · student · practises LVL@CMP:prepare-change//check-reversal/basic
 - [W2 · ACT@LAB-02//EX-03//review](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-03//ACT:review//review · Stage the reverse patch and test both links.
@@ -352,7 +352,7 @@ Further uses may be missing.
 - [W2 · ACT@LAB-02//EX-03//review](../plans/plan/PLAN-02/README.md#operations-and-tools) — Practised · OP@LAB-02//EX-03//ACT:review//review · Stage the reverse patch and test both links.
   Check the PR target, observe the blocked merge and match the reviewer to the approved head.
   Read event, ref, checkout and tally output in the branch and main push runs. · guided · student · practises LVL@CMP:interpret-ci-run//read-actions/basic
-- [W8 · lecture](../plans/plan/PLAN-08/plan.ncl#L21) — Mentioned
+- [W8 · lecture](../plans/plan/PLAN-08/plan.ncl#L19) — Mentioned
 
 <a id="tool-curl"></a>
 
@@ -370,22 +370,22 @@ Further uses may be missing.
 - [W4 · ACT@LAB-04//EX-02//probe](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · Predict and try the same direct request to the assigned IP from the VM and then the laptop.
   Refresh the stream after each attempt. · guided · student · practises LVL@CMP:trace-behavior//read-view/basic
 - [W4 · ACT@LAB-04//EX-03//retest](../plans/plan/PLAN-04/README.md#operations-and-tools) — Practised · OP@LAB-04//EX-03//ACT:retest//match-events · Match the responses to fresh application events. · guided · student · practises LVL@CMP:trace-behavior//read-view/basic
-- [W5 · lecture](../plans/plan/PLAN-05/plan.ncl#L36) — Mentioned
-- [W9 · lecture](../plans/plan/PLAN-09/plan.ncl#L23) — Demonstrated
+- [W5 · lecture](../plans/plan/PLAN-05/plan.ncl#L34) — Mentioned
+- [W9 · lecture](../plans/plan/PLAN-09/plan.ncl#L21) — Demonstrated
 - [W10 · lecture](../plans/plan/PLAN-10/plan.ncl#L19) — Mentioned
 
 <a id="tool-python-interpreter"></a>
 
 ### Python interpreter
 
-- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L20) — Demonstrated
+- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L28) — Demonstrated
 - [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided · student · practises LVL@CMP:run-known-revision//verify-runtime/basic
 
 <a id="tool-terminal-and-shell"></a>
 
 ### Terminal and shell
 
-- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L20) — Demonstrated
+- [W1 · lecture](../plans/plan/PLAN-01/plan.ncl#L28) — Demonstrated
 - [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided · student · practises LVL@CMP:run-known-revision//run-command/basic
 - [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided · student · practises LVL@CMP:run-known-revision//activate-shell/basic
 - [W1 · ACT@LAB-01//EX-01//checkout](../plans/plan/PLAN-01/README.md#operations-and-tools) — Practised · OP@LAB-01//EX-01//ACT:checkout//checkout · Fork the release, verify a clean clone, activate the shell and run the first vote. · guided · student · practises LVL@CMP:run-known-revision//verify-runtime/basic
@@ -411,4 +411,4 @@ Further uses may be missing.
 
 ### pytest
 
-- [W8 · lecture](../plans/plan/PLAN-08/plan.ncl#L21) — Demonstrated
+- [W8 · lecture](../plans/plan/PLAN-08/plan.ncl#L19) — Demonstrated

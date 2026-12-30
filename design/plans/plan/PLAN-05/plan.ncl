@@ -5,9 +5,7 @@ let r = import "../../../registry.ncl" in
     background = [claims.trace-access],
   },
   outcomes.expected = {
-    knowledge = [
-      { item = r.concepts.authorization, actions = ["apply"] },
-    ],
+    knowledge.apply = [r.concepts.authorization],
     tools = [r.tools.browser-devtools],
     scope = m%"
       Distinguish missing authentication from denied access on a changed request.

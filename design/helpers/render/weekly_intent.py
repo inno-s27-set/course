@@ -5,7 +5,7 @@ from course_coverage import Event, analyze, check_rollups, compare, weekly_event
 from plans import assessed_levels, CURRICULUM, export_nickel, qualify_activity, scheduled, scheduled_checks
 from render.progression import KNOWLEDGE, cell
 
-CATEGORIES = ("knowledge", "competencies", "tools")
+CATEGORIES = {"knowledge": "knowledge", "levels": "competencies", "tools": "tools"}
 ROLES = {"introduce": "Introduction", "demonstrate": "Demonstration",
          "practise": "Practice", "check": "Check", "assume": "Requirement",
          "mention": "Incidental use"}
@@ -21,10 +21,10 @@ def teaching_course(plans):
 
 
 def targets(group):
-    for row in group.get("knowledge", []):
-        for action in row["actions"]:
-            yield row["item"], action
-    for field in ("competencies", "tools"):
+    for action, items in group.get("knowledge", {}).items():
+        for item in items:
+            yield item, action
+    for field in ("levels", "tools"):
         for item in group.get(field, []):
             yield item, ""
 
@@ -51,8 +51,8 @@ def label(key):
 
 
 def decisions(group):
-    omitted = [field for field in CATEGORIES if field not in group]
-    empty = [field for field in CATEGORIES if group.get(field) == []]
+    omitted = [name for field, name in CATEGORIES.items() if field not in group]
+    empty = [name for field, name in CATEGORIES.items() if field in group and not group[field]]
     if group.get("scope"):
         yield group["scope"]
     if omitted:
@@ -195,7 +195,7 @@ def outcome_rows(plan, plans, expected, by_target):
     intended = dict.fromkeys(targets(expected))
     for key in dict.fromkeys([*intended, *by_target]):
         item, action = key
-        field = "knowledge" if item.startswith(KNOWLEDGE) else "tools" if item.startswith("TOOL@") else "competencies"
+        field = "knowledge" if item.startswith(KNOWLEDGE) else "tools" if item.startswith("TOOL@") else "levels"
         if item.startswith(KNOWLEDGE) and not action:
             status = "Exposure"
         elif key in intended:

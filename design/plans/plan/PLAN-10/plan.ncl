@@ -5,7 +5,7 @@ let r = import "../../../registry.ncl" in
     background = [claims.trace-handler, claims.compare-repairs],
   },
   outcomes.expected = {
-    competencies = [r.competencies.evaluate-repairs.indicators.verify-selection.levels.intermediate],
+    levels = [r.competencies.evaluate-repairs.indicators.verify-selection.levels.intermediate],
     scope = m%"
       Justify the repair choice and verify the original failure and the working comparison independently.
       Work individually under supervision with working source, fault changes, both repairs, supplied references and conventional tools.

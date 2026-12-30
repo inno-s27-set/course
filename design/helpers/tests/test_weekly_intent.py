@@ -30,7 +30,7 @@ def page(plan, *others, graph=(), source=scheduled_events):
 
 def test_removing_practice_leaves_expected_action_and_exposure():
     plan = week(1, operation("model", "introduce", "explain"), operation("try"))
-    plan["outcomes"] = dict(expected=dict(knowledge=operation("target")["knowledge"]))
+    plan["outcomes"] = dict(expected=dict(knowledge={"apply": [ITEM]}))
     before = page(plan)
     assert f"**[Expected](plan.ncl)** · `{ITEM}` · apply · No mapped check" in before
     assert f"**Exposure** · `{ITEM}`" in before
@@ -42,7 +42,7 @@ def test_removing_practice_leaves_expected_action_and_exposure():
 
 def test_harder_quiz_does_not_match_target_or_use_later_preparation():
     plan = week(2, dict(id="later", role="independent", requires=[], practises=[HIGH]))
-    plan["outcomes"] = dict(expected=dict(competencies=[BASIC]))
+    plan["outcomes"] = dict(expected=dict(levels=[BASIC]))
     plan["quiz-questions"] = [quiz(dict(id="hard", requires=[], assesses=[HIGH]))]
     result = page(plan)
     assert f"`{BASIC}` · No mapped introduction or practice or check" in result
@@ -55,7 +55,7 @@ def test_harder_quiz_does_not_match_target_or_use_later_preparation():
 def test_required_recall_and_quiz_sampling_earn_no_action_credit():
     plan = week(2, dict(id="predict", role="guided", requires=dict(knowledge=dict(recall=[ITEM])),
                         practises=dict(knowledge=dict(apply=[ITEM]))))
-    plan["outcomes"] = dict(expected=dict(knowledge=[dict(item=ITEM, actions=["recall", "apply"])]))
+    plan["outcomes"] = dict(expected=dict(knowledge={"recall": [ITEM], "apply": [ITEM]}))
     question = quiz(dict(id="unclassified", requires=[], assesses=[ITEM]))
     question["sampling"] = dict(performance="apply", guidance="independent")
     plan["quiz-questions"] = [question]
@@ -81,7 +81,7 @@ def test_guidance_and_earlier_checks_are_distinct_from_practice():
     assert "future" not in result
     first["lecture"]["activities"][0]["operations"][0]["role"] = "independent"
     assert "**Prior weeks**" in page(second, first)
-    second["inputs"] = dict(assumed=dict(knowledge=operation("target")["knowledge"], scope="Supplied command only"))
+    second["inputs"] = dict(assumed=dict(knowledge={"apply": [ITEM]}, scope="Supplied command only"))
     result = page(second, later)
     assert "Supplied command only" in result and "**Assumed · verify scope" in result
     assert "Earlier weeks — Check" not in result
@@ -131,7 +131,7 @@ def test_incomparable_evidence_cannot_prepare_itself_or_another_use():
 
 def test_decision_scope_and_empty_categories():
     first, second = week(1), week(2)
-    second["outcomes"] = dict(expected=dict(competencies=[]))
+    second["outcomes"] = dict(expected=dict(levels=[]))
 
     def source(p):
         at = dict(plan=p["id"], location="lecture", anchor="filter")
@@ -139,7 +139,13 @@ def test_decision_scope_and_empty_categories():
                     scope_id="choose-filter" if p is second else "copy-filter")
 
     result = page(second, first, source=source)
+    assert "Undecided — knowledge, tools" in result
     assert "None selected — competencies" in result
+    second["outcomes"]["expected"] = {"knowledge": {}}
+    empty = page(second, first, source=source)
+    assert "None selected — knowledge" in empty
+    assert "Undecided — competencies, tools" in empty
+    assert f"**Undecided** · `{BASIC}`" in empty
     assert f"**Additional** · `{BASIC}`" in result
     assert "**Unsupported in mappings**" in result
     assert "choose-filter" in result and "copy-filter" in result

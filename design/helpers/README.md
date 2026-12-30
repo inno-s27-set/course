@@ -484,7 +484,7 @@ Use [exercise links](#schedule-an-exercise) for lab exercises.
 Check assumed operations against earlier practice in the [tool review](../curriculum/tools.md).
 
 Identify each plan by week and directory ID.
-Put depth limits in `outcomes.expected.scope` and cognitive actions on the individual knowledge items.
+Put depth limits in `outcomes.expected.scope` and group knowledge by action.
 Put a lecture’s optional `question` in its [session](../../lectures/lecture-01/session.ncl) and describe the [problem](#define-a-problem) where students investigate it.
 A lecture may have its own title.
 
@@ -519,11 +519,12 @@ Removing an exercise should leave its intended outcome visible.
 Checks come from assessment operations.
 Never add `inputs.checked`.
 
-Both groups accept direct registry references in `knowledge`, `tools` and `competencies`.
-Give each concept or principle one nonempty list of distinct actions from `recognize`, `recall`, `explain` and `apply`.
-Select an exact indicator level when the intended performance and help are clear.
+Group direct concept and principle references under `knowledge.recognize`, `knowledge.recall`, `knowledge.explain` or `knowledge.apply`.
+An item can appear under several actions and in both groups, but only once per action in each group.
+List direct tool references in `tools` and exact indicator levels in `levels` when the intended performance and help are clear.
 The plan contract exports IDs.
-Omit undecided categories and use `[]` only for a deliberate choice of none.
+Omit undecided categories.
+Use `knowledge = {}`, `levels = []` or `tools = []` for a deliberate choice of none.
 Use `scope` to record the task, conditions and limits, including any choice of tools or supplied help.
 
 > **Example — Staging.**
@@ -538,8 +539,8 @@ Use `scope` to record the task, conditions and limits, including any choice of t
 >     scope = "Run a supplied staging command with the guide available.",
 >   },
 >   outcomes.expected = {
->     knowledge = [{ item = r.principles.replacement-reuses-mounted-data, actions = ["apply"] }],
->     competencies = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.basic],
+>     knowledge.apply = [r.principles.replacement-reuses-mounted-data],
+>     levels = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.basic],
 >   },
 > }
 > ```
@@ -724,7 +725,7 @@ Only exact levels count towards level coverage.
 
 The [worked example](../operations.md#worked-example--recalling-and-applying-a-rule) shows one operation that requires recall and practises application of the same rule.
 When [migrating an operation](../operations.md#during-migration), replace all its old `concepts` and `principles` groups and remove the separate `knowledge` annotation together.
-The top-level `competencies` field belongs to weekly intent and is invalid on operations.
+Weekly intent and operations both use `levels` for exact competency levels.
 Use `contracts.demonstration`, `contracts.learning-operation` or `contracts.assessment-operation` to check a new record strictly in isolation.
 
 Define a nonempty `operations` record in the [activity source](#scheduling-activities).

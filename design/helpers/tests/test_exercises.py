@@ -62,9 +62,10 @@ class ExerciseTests(unittest.TestCase):
         self.source.write_text("""
             let r = import "../../../registry.ncl" in
             let intent = {
-              knowledge = [{ item = r.principles.moving-preserves-total, actions = ["explain", "apply"] }],
+              knowledge.explain = [r.principles.moving-preserves-total],
+              knowledge.apply = [r.principles.moving-preserves-total],
               tools = [r.tools.psql],
-              competencies = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.basic],
+              levels = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.basic],
             } in
             {
               inputs.assumed = intent,
@@ -74,10 +75,10 @@ class ExerciseTests(unittest.TestCase):
         plan = self.plan()
         for group in (plan["inputs"]["assumed"], plan["outcomes"]["expected"]):
             self.assertEqual(group, {
-                "knowledge": [{"item": "PRIN@TOPIC:database//moving-preserves-total",
-                               "actions": ["explain", "apply"]}],
+                "knowledge": {action: ["PRIN@TOPIC:database//moving-preserves-total"]
+                              for action in ("explain", "apply")},
                 "tools": ["TOOL@TOPIC:database//psql"],
-                "competencies": ["LVL@CMP:inspect-stored-state//compare-rows/basic"],
+                "levels": ["LVL@CMP:inspect-stored-state//compare-rows/basic"],
             })
 
     def test_unresolved_background_and_open_targets(self):
@@ -85,22 +86,27 @@ class ExerciseTests(unittest.TestCase):
           inputs.assumed.background = [{
             item = { unresolved = "Java" }, scope = "Run supplied programs", source = "Entry survey",
           }],
-          outcomes.expected.tools = [],
+          outcomes.expected = { knowledge = {}, levels = [], tools = [] },
         }""")
         plan = self.plan()
         self.assertEqual(plan["inputs"]["assumed"]["background"], [
             {"item": {"unresolved": "Java"}, "scope": "Run supplied programs", "source": "Entry survey"},
         ])
-        self.assertEqual(plan["outcomes"]["expected"], {"tools": []})
+        self.assertEqual(plan["outcomes"]["expected"], {"knowledge": {}, "levels": [], "tools": []})
 
     def test_invalid_weekly_intent(self):
         for field in (
             "targets = []", "outcomes = []", "inputs.checked = []",
             'inputs.assumed.tools = ["TOOL@TOPIC:database//psql"]',
             'inputs.assumed.background = [{ item = { unresolved = " " }, scope = "Run", source = "Guide" }]',
-            'outcomes.expected.knowledge = [{ item = r.concepts.authorization, actions = ["know"] }]',
-            'outcomes.expected.competencies = [r.competencies.inspect-stored-state]',
-            'inputs.assumed.competencies = [{ id = "LVL@CMP:inspect-stored-state//missing/basic" }]',
+            'outcomes.expected.knowledge = [{ item = r.concepts.authorization, actions = ["apply"] }]',
+            'outcomes.expected.competencies = []',
+            'inputs.assumed.knowledge.know = [r.concepts.authorization]',
+            'inputs.assumed.knowledge.apply = [r.concepts.authorization, r.concepts.authorization]',
+            'outcomes.expected.knowledge.recall = [r.tools.psql]',
+            'outcomes.expected.knowledge.apply = [{ id = "PRIN@TOPIC:database//missing" }]',
+            'outcomes.expected.levels = [r.competencies.inspect-stored-state]',
+            'inputs.assumed.levels = [{ id = "LVL@CMP:inspect-stored-state//missing/basic" }]',
         ):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 self.source.write_text('let r = import "../../../registry.ncl" in ' + PLAN + "& {" + field + "}")

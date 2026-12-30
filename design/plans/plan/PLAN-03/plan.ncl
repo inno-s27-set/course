@@ -9,9 +9,7 @@ let LAB = import "../../../../labs/lab-03/lab/lab.ncl" in
     scope = "Prior staging experience extends only to running a supplied command. Manual deployment remains unverified.",
   },
   outcomes.expected = {
-    knowledge = [
-      { item = r.principles.replacement-reuses-mounted-data, actions = ["apply"] },
-    ],
+    knowledge.apply = [r.principles.replacement-reuses-mounted-data],
     tools = [r.tools.docker-compose],
     scope = m%"
       Predict and verify which votes persist under a changed mount configuration.

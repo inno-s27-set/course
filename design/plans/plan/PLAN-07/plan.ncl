@@ -7,11 +7,11 @@ let LAB = import "../../../../labs/lab-07/lab/lab.ncl" in
     background = [claims.correlate-request, claims.locate-handler],
   },
   outcomes.expected = {
-    knowledge = [
-      { item = r.principles.latest-accepted-update, actions = ["apply"] },
-      { item = r.principles.moving-preserves-total, actions = ["apply"] },
+    knowledge.apply = [
+      r.principles.latest-accepted-update,
+      r.principles.moving-preserves-total,
     ],
-    competencies = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.intermediate],
+    levels = [r.competencies.inspect-stored-state.indicators.compare-rows.levels.intermediate],
     scope = m%"
       Predict the tally for another poll, adapt the supplied filter and explain what the original check missed.
       Adapt supplied filters and interpret a supplied join.

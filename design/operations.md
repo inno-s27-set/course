@@ -106,7 +106,7 @@ Migrate one whole operation at a time.
 Remove its separate annotation and both old list names when adding relationship-specific knowledge.
 Nickel resolves references to IDs and retains the new knowledge groups.
 Legacy, empty and level-only relationships continue to export flat ID lists.
-The [weekly intent fields](helpers/README.md#weekly-intent) still use their own syntax.
+The [weekly intent fields](helpers/README.md#weekly-intent) use the same action groups and exact levels.
 
 ### Worked example — Recalling and applying a rule
 

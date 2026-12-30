@@ -9,11 +9,9 @@ let LAB = import "../../../../labs/lab-04/lab/lab.ncl" in
     scope = "Prior staging experience extends only to running a supplied command. Manual deployment remains unverified.",
   },
   outcomes.expected = {
-    knowledge = [
-      { item = r.principles.loopback-only-publication, actions = ["apply"] },
-    ],
+    knowledge.apply = [r.principles.loopback-only-publication],
     tools = [r.tools.ssh],
-    competencies = [r.competencies.run-known-revision.indicators.identify-checkout.levels.basic],
+    levels = [r.competencies.run-known-revision.indicators.identify-checkout.levels.basic],
     scope = m%"
       Match the staging checkout to the intended revision and explain which path each probe tests.
       Use the assigned IP and port.

@@ -5,9 +5,7 @@ let r = import "../../../registry.ncl" in
     background = [claims.inspect-workflow, claims.distinguish-tallies],
   },
   outcomes.expected = {
-    knowledge = [
-      { item = r.concepts.test-oracle, actions = ["apply"] },
-    ],
+    knowledge.apply = [r.concepts.test-oracle],
     scope = m%"
       Show which incorrect tally passes and bound the claim supported by the CI run.
       Run and critique supplied tests.
