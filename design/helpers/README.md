@@ -1426,6 +1426,7 @@ Edit the [interface](explorer/App.svelte) and [path review](explorer/Paths.svelt
 ## TA workload
 
 Open the [weekly workload review](../views/workload.md) for student budgets, TA scenarios and defense capacity.
+Regenerate and check the [student time guide](../../students/views/workload.md) alongside the review with the commands below.
 The [renderer](render/render_workload.py) counts each session once and compares the tasks inside it with the available minutes.
 If the [time constraint](../constraints/con/course-workload.md), [independent allowance](../views/workload.md#student-minutes-by-week) or [defense pilot](../assessment/competency-evidence.md#what-the-exam-can-establish) changes, update the numeric assumptions in the renderer and rerun `uv run pytest design/helpers/tests/test_workload_view.py`.
 

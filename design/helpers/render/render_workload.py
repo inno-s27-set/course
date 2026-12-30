@@ -4,11 +4,13 @@ if not __package__:
 
 import argparse
 
-from format_views import format_page
+from format_views import format_pages
 from plans import CURRICULUM, ROUTINE, export_nickel, generated_notice, load_plans
 from simulate_workload import STUDY, requests, schedule, simulate
 
 OUTPUT = CURRICULUM.parent / "views/workload.md"
+
+STUDENT_OUTPUT = CURRICULUM.parents[1] / "students/views/workload.md"
 
 # Numeric assumptions from course-workload, the scope proposal and the exam pilot.
 # Tests check the figures against the published sources.
@@ -99,11 +101,65 @@ def defense(lab, *, live=LIVE):
             f"With {lab['minutes']} minutes available, {result}.")
 
 
-def render(plans, config):
-    weeks = {p["week"]: p for p in plans.values()}
+def course_budget():
     scheduled = 10 * LECTURE + 11 * LAB
     independent = COURSE - scheduled
     reserve = independent - 10 * CATCH_UP - 9 * REVISION
+    return scheduled, independent, reserve
+
+
+def render_student(plans):
+    weeks = {p["week"]: p for p in plans.values()}
+    scheduled, independent, reserve = course_budget()
+    routine = ", ".join(f"{minutes} for {name}" for minutes, name in ROUTINE)
+    sections = [
+        generated_notice("render_workload.py", "design/plans/plan/PLAN-*/plan.ncl"),
+        "# How much time should I allow?",
+        f"The [semester roadmap](../schedule.md) reserves {scheduled / 60:g} hours in class and "
+        f"{independent / 60:g} hours for independent work. Of those independent hours, "
+        f"{reserve / 60:g} remain unallocated. Use Moodle for official dates and deadlines.",
+        "## Minutes by week",
+        "The lab block already includes the shared routine and exercises. "
+        f"The routine allows {routine}. The [quiz](../quizzes.md) has a **{ROUTINE[0][0]}-minute limit**. "
+        "In Week 10 it opens the investigation session instead. "
+        "Unknown means the plan has no estimate yet.",
+        f"Include [before-class setup](../setup.md#before-class) in Week 1’s {CATCH_UP} minutes. "
+        "Use the revision allowance before each quiz, including any earlier material.",
+    ]
+    rows = ["| Week | Lecture | Lab block | Routine inside lab | Setup and catch-up | Quiz revision |",
+            "| --- | ---: | ---: | ---: | ---: | --- |"]
+    exercises = ["## Pacing inside the lab",
+                 "Use these estimates to pace yourself. Check the lab instructions for deadlines."]
+    for week in range(1, 12):
+        plan = weeks.get(week, {})
+        lab = plan.get("lab", {})
+        lecture = plan.get("lecture", {}).get("minutes", "unknown") if week <= 10 else "—"
+        routine_time = lab.get("routine-minutes", 0) if lab else "unknown"
+        revision = f"[{REVISION} for Week {week - 1}](../revision.md#week-{week - 1})" if 2 <= week <= 10 else "—"
+        rows.append(f"| [Week {week}](weeks.md#week-{week}) | {lecture} | {lab.get('minutes', 'unknown')} "
+                    f"| {routine_time} | {CATCH_UP if week <= 10 else '—'} | {revision} |")
+        exercises.append(f"### Week {week}")
+        tasks = lab.get("tasks", [])
+        if week == 11:
+            exercises.append("The block covers the whole group. Check Moodle for your own slot and "
+                             "[when to attend](../exam.md#when-to-attend-the-defense). "
+                             "The length of your individual slot is still unconfirmed.")
+            continue
+        if week == 10:
+            if tasks and "minutes" in lab:
+                exercises.append(f"After the {tasks[0][0]}-minute quiz, you have **{lab['minutes'] - tasks[0][0]} "
+                                 "minutes** for the [investigation](../exam.md#session-10-investigation), "
+                                 "including setup and submission. [Submit before leaving](../exam.md#submit-and-freeze-your-work).")
+            tasks = tasks[1:]
+        exercises.append("\n".join(f"- **{title}** — {minutes} minutes" for minutes, title in tasks)
+                         or "Exercise estimates unknown.")
+    return "\n\n".join([*sections, "\n".join(rows), *exercises,
+                         "[Semester roadmap](../schedule.md) · [Student guides](README.md)"]) + "\n"
+
+
+def render(plans, config):
+    weeks = {p["week"]: p for p in plans.values()}
+    scheduled, independent, reserve = course_budget()
     known = sum(plan.get(kind, {}).get("minutes", 0) for plan in weeks.values() for kind in ("lecture", "lab"))
     reconciliation = "The budgets match." if scheduled == known else f"Session minutes · {balance(scheduled, known)}."
     routine = ", ".join(f"{minutes} for {name}" for minutes, name in ROUTINE)
@@ -163,12 +219,15 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Fail if the review is stale")
     args = parser.parse_args(argv)
-    result = format_page(OUTPUT, render(load_plans(), export_nickel(STUDY / "scenarios.ncl")))
-    if args.check:
-        if not OUTPUT.exists() or OUTPUT.read_text() != result:
-            parser.error(f"Stale {OUTPUT}. Run render_workload.py")
-    else:
-        OUTPUT.write_text(result)
+    plans = load_plans()
+    pages = {OUTPUT: render(plans, export_nickel(STUDY / "scenarios.ncl")),
+             STUDENT_OUTPUT: render_student(plans)}
+    for path, result in format_pages(pages).items():
+        if args.check:
+            if not path.exists() or path.read_text() != result:
+                parser.error(f"Stale {path}. Run render_workload.py")
+        else:
+            path.write_text(result)
 
 
 if __name__ == "__main__":

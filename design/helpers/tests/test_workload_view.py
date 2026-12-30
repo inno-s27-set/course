@@ -5,7 +5,8 @@ import re
 import pytest
 
 from plans import CURRICULUM, export_nickel, heading_anchor, load_plans
-from render.render_workload import COURSE, GROUP, LAB, LECTURE, OUTPUT, defense, render, student_row
+from render.render_workload import (CATCH_UP, COURSE, GROUP, LAB, LECTURE, OUTPUT, REVISION,
+                                    STUDENT_OUTPUT, defense, render, render_student, student_row)
 from simulate_workload import STUDY
 
 
@@ -68,14 +69,59 @@ def test_defense_slot_includes_scoring_and_transition(review):
     assert "session runs 20 minutes over" in defense(lab, live=7)
 
 
-def test_workload_links(review):
-    _, _, page = review
+@pytest.mark.parametrize("output", [OUTPUT, STUDENT_OUTPUT])
+def test_workload_links(review, output):
+    plans, _, page = review
+    if output == STUDENT_OUTPUT:
+        page = render_student(plans)
     for link in set(re.findall(r"\]\(([^)]+)\)", page)):
         path, _, anchor = link.partition("#")
-        target = OUTPUT.parent / path
+        target = output.parent / path
         if path:
             assert target.is_file(), link
         if anchor:
             content = target.read_text() if path else page
             assert anchor in {heading_anchor(line.lstrip("# ")) for line in content.splitlines()
                               if line.startswith("#")}, link
+
+
+def test_student_pacing_reconciles_with_shared_budgets(review):
+    plans, _, _ = review
+    page = render_student(plans)
+    rows = [line.split(" | ") for line in page.splitlines() if line.startswith("| [Week")]
+    assert len(rows) == 11
+    scheduled = independent = 0
+    for week, row in enumerate(rows, 1):
+        lab = plans[week]["lab"]
+        assert f"(weeks.md#week-{week})" in row[0]
+        assert row[1] == (str(LECTURE) if week <= 10 else "—")
+        assert int(row[2]) == lab["minutes"]
+        assert int(row[3]) == lab.get("routine-minutes", 0)
+        assert row[4] == (str(CATCH_UP) if week <= 10 else "—")
+        scheduled += int(row[2]) + (int(row[1]) if week <= 10 else 0)
+        if week <= 10:
+            independent += int(row[4])
+        if 2 <= week <= 10:
+            assert f"[{REVISION} for Week {week - 1}](../revision.md#week-{week - 1})" in row[5]
+            independent += REVISION
+        else:
+            assert row[5] == "— |"
+        section = page.split(f"### Week {week}\n")[1].split("### Week")[0]
+        estimates = [int(n) for n in re.findall(r"— (\d+) minutes", section)]
+        if week == 11:
+            assert not estimates and "whole group" in section
+            continue
+        quiz = lab["tasks"][0][0] if week == 10 else 0
+        assert sum(estimates) + int(row[3]) + quiz == int(row[2])
+        for minutes, title in lab["tasks"][1 if quiz else 0:]:
+            assert f"**{title}** — {minutes} minutes" in section
+    assert scheduled == 48 * 60 and COURSE - scheduled - independent == 8.5 * 60
+    assert "before-class setup" in page and "15-minute limit" in page and "165 minutes" in page
+    for private in ("Late rush", "TA", "queue", "scoring", "scenario", "transition", "staff", "design/"):
+        assert private not in page.split("-->")[-1]
+
+
+def test_missing_student_schedule_preserves_reservations():
+    page = render_student({})
+    assert "unknown | unknown | unknown | 120" in page
+    assert "Exercise estimates unknown" in page and "8.5 remain unallocated" in page

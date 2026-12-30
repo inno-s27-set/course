@@ -2,6 +2,8 @@
 
 - **What is coming up?**
   Open the [semester roadmap](../schedule.md) for the problem, preparation, submission and quiz in each session.
+- **How much time should I allow?**
+  Check [weekly preparation and exercise estimates](workload.md).
 - **How do I catch up after missing a week?**
   Choose the week in the [catch-up guide](weeks.md), revisit the earlier goals and try the self-check.
   Check [missed work](../faq.md#missed-work) separately.
