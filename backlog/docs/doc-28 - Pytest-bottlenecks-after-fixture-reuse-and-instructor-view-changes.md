@@ -2,7 +2,7 @@
 id: doc-28
 title: Pytest bottlenecks after fixture reuse and instructor view changes
 created_date: '2026-12-30T19:20:05Z'
-updated_date: '2026-12-30T19:34:47Z'
+updated_date: '2026-12-30T19:43:44Z'
 labels:
   - performance
   - testing
@@ -100,3 +100,49 @@ Three fresh processes per version ran the same 17 tests and 63 subtests on 2026-
 From the root, use `.venv/bin/python` and the doc-27 wrapper around `nickel.run`. Before timing, read `design/competencies/cmp/*.ncl` into a mapping from filename to bytes. Count each call before evaluation, including failures. Classify the resolved entry from `export_nickel` as unchanged when its filename and bytes match that mapping. Time `pytest.main(["-q", "design/helpers/tests/test_competency_records.py", "-k", "not checkout_isolation"])` with `time.perf_counter`.
 
 Each method recreates the writable design tree at the same class-local path. The existing cache checks sources and imports. All 18 tests including the new isolation regression passed individually and together with 63 subtests. Editing a source and deleting its page left both intact in the next checkout. Check mode detected drift and preserved stale pages, the index and the expectations table.
+
+## TASK-319 weekly plan evaluations
+
+At `6e32fd1` on 2026-12-30, six selected tests ran in collection order in a fresh process for each configuration. The first test paid for the shared baseline. Each cell under Nickel gives calls and total evaluator seconds, including failures. The pytest call phase includes that time. The rows describe this selection, so cache warmth can differ from a full suite.
+
+| Test (abbreviated) | Pytest call (s) | Nickel | Nickel by source (calls / s) |
+| --- | ---: | ---: | --- |
+| All weeks use local briefs | 11.887 | 44 / 10.598 | Weekly plans 11 / 3.938, knowledge 1 / 4.312, competencies 20 / 1.095, quizzes 9 / 0.689, registry 1 / 0.371, prerequisites 1 / 0.135, SWP evidence 1 / 0.059 |
+| Checkpoint reordering | 6.947 | 12 / 6.180 | Weekly plans 11 / 5.427 including PLAN-07 at 1.032, standalone Lab 7 schedule 1 / 0.753 |
+| Draft without exercises | 6.283 | 12 / 5.581 | Weekly plans 11 / 5.515, new PLAN-12 1 / 0.067 |
+| Lecture ownership and defense | 8.421 | 30 / 8.084 | Plans without the weekly contract 10 / 3.817, standalone labs 10 / 3.193, lecture sessions 10 / 1.074 |
+| Shared topics and repeated teaching | 6.026 | 13 / 5.555 | Weekly plans 11 / 5.418, PLAN-12 before and after the edit 2 / 0.138 |
+| Forward prerequisite | 5.859 | 11 / 5.564 | Weekly plans 11 / 5.564 including PLAN-01 at 0.735 |
+
+Comparing each entry and contract with their recursive source fingerprints showed where the inputs actually differed. For this comparison only, express paths relative to the checkout, retaining file digests and ordered import targets. Never use that normalization for cache lookup. Nickel resolves imports relative to real paths and can distinguish aliases.
+
+- Reordering the checks changed only `labs/lab-07/lab/exercises/exercise-04/exercise.ncl` in the 76-file PLAN-07 fingerprint. Preserve the independent before-edit schedule load and the edited evaluation. Copying ten labs also redirects imports for other weeks. Their bytes match, but a clean symlinked checkout cannot stand in for those local files.
+- The standard draft adds PLAN-12. Adding the named-volume introduction changes only that entry among its 63 fingerprint files. The second topic load already reuses weeks 1–11. The forward reference to `count` changes only PLAN-01 among its 73 files. Keep cross-week validation on each load to detect the ordering error.
+- Lecture ownership compares composition against independently exported labs and inspects sessions. Its ten plan expressions omit the weekly contract, so substituting the validated baseline would change the check. The first knowledge export is expensive but occurs once.
+
+### Comparison and recommendation
+
+All six tests passed in each run, including the expected prerequisite error. Each configuration has one wall-time sample. The call counts are more useful than the timing differences for estimating repeatable savings.
+
+| Export behavior | Nickel calls | Nickel seconds | Wall seconds |
+| --- | ---: | ---: | ---: |
+| Forced misses | 342 | 105.953 | 111.885 |
+| Current cache | 122 | 41.563 | 45.569 |
+| Current cache with a shared checkout path (temporary probe) | 100 | 31.855 | 35.996 |
+
+The best measured opportunity is to rebuild the draft, topic and prerequisite trees sequentially at the same private path. The probe saved 22 evaluations and about 9.6 seconds overall. Topics evaluated only the changed PLAN-12 (0.058 s), and the prerequisite case evaluated only PLAN-01 (0.768 s). This keeps the production cache key, independent input files and full validation. Reserve the path exclusively per worker, clean it between uses and give nested loads a separate directory. Verify isolation and alternate test orders before adopting this fixture. The spike leaves the tests unchanged.
+
+### Reproduce the profile
+
+Use the root `.venv/bin/python` with `design/helpers` first on `sys.path`. Import `plans` and time `plans.nickel_run` in a `try/finally` using `time.perf_counter`. Outside the timer, log `PYTEST_CURRENT_TEST`, `resolved`, `resolved_contract` and `fingerprint` from the calling `export_nickel` frame. Sum by test and entry type. Record ordinary pytest call durations from `pytest_runtest_logreport` and wall time around this invocation.
+
+```python
+pytest.main([
+    "-q", "design/helpers/tests/plans", "-k",
+    "all_weeks_use_local_briefs or checkpoint_reordering or draft_without_exercises "
+    "or lecture_ownership_and_defense or shared_topics_and_repeated_teaching "
+    "or forward_prerequisite",
+])
+```
+
+For the uncached run, set `plans.EXPORT_CACHE` to a fresh `dict` subclass whose `__contains__` always returns `False`. This preserves fingerprints, deep copies, higher-level fixtures and validation while forcing every export to evaluate. For the separate probe, keep the real cache and assign one process-local temporary path to `TopicTests.checkout` and `PlanValidationTests.checkout` at the start of each method’s setup. Build `_draft_baseline` at this path using `_checkout`, `write_draft` and `load_plans`, removing the tree in `finally`. Fall back to the original private draft directory if the path is occupied. Leave per-method setup and cleanup intact.
