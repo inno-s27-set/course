@@ -61,17 +61,14 @@ def test_pinned_consumers_reach_the_replacements():
         if fragment:
             assert fragment in {heading_anchor(line.lstrip("# ")) for line in target.read_text().splitlines()
                                 if line.startswith("#")}
-        return target
 
     lecture = DESIGN.parent / "lectures/lecture-07/README.md"
-    route = follow(lecture, "../../design/curriculum/topic-coverage.md")
-    follow(route, "../views/explorer.html")
-    follow(route, "../views/schedule.md#linked-teaching-minutes")
+    follow(lecture, "../../design/views/explorer.html")
+    follow(lecture, "../../design/views/schedule.md#linked-teaching-minutes")
     assessment = DESIGN.parent / "assessment/practical-checks.md"
     for ordinal in ("first", "second"):
         anchor = f"#verify-the-{ordinal}-repair"
-        route = follow(assessment, "../design/curriculum/weeks.md" + anchor)
-        follow(route, "week-7.md" + anchor)
+        follow(assessment, "../design/curriculum/week-7.md" + anchor)
 
 
 def test_access_case_citation_identifies_the_proposed_scenario():

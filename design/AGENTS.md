@@ -81,7 +81,7 @@ Regenerate and commit every changed output alongside its inputs.
 The [explorer build](helpers/README.md#build-the-offline-explorer) bundles `helpers/explorer/` and the [public export](helpers/README.md#export-the-public-curriculum-dataset) in `views/explorer.html`.
 Treat every embedded field as public.
 Keep quiz bodies, solutions and private staff details out of the export.
-Keep the [two compatibility routes](curriculum/reviews/instructor-views.md#remaining-consumers) until both private consumers have moved.
+Check the [pinned lecture and assessment links](curriculum/reviews/instructor-views.md#updated-consumers) when moving their targets.
 
 Keep each plan ID tied to its week.
 Change teaching order by editing the content of the affected plans.

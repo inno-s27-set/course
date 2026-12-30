@@ -129,13 +129,11 @@ It compares the entire embedded JSON with that marked-input export.
 Public lab teaching prompts remain visible by design.
 Private input text and comparison files stay outside this review.
 
-## Remaining consumers
+## Updated consumers
 
-The [Week 7 lecture](../../../lectures/lecture-07/README.md) still uses the [topic route](../topic-coverage.md).
-The lecture maintainers can link to the [explorer instructions](../../views/README.md#search-across-weeks-offline) when changing that pin.
-The [practical check guide](../../../assessment/practical-checks.md) still uses the [first](../weeks.md#verify-the-first-repair) and [second](../weeks.md#verify-the-second-repair) repair anchors.
-The assessment maintainers can switch to the [first](../week-7.md#verify-the-first-repair) and [second](../week-7.md#verify-the-second-repair) pilot checkpoints when changing their pin.
-Remove each compatibility page only after checking its replacement in the pinned checkout.
+The [Week 7 lecture](../../../lectures/lecture-07/README.md) now links directly to the [offline explorer](../../views/explorer.html) and the [counting rule](../../views/schedule.md#linked-teaching-minutes).
+The [practical check guide](../../../assessment/practical-checks.md) links to the [first](../week-7.md#verify-the-first-repair) and [second](../week-7.md#verify-the-second-repair) repair checkpoints in the Week 7 pilot.
+The [navigation tests](../../helpers/tests/test_instructor_index.py) check these destinations against the pinned repositories.
 
 The [Week 5 scenario](../scenarios.md#weekly-plan), [Week 1 setup](../../plans/plan/PLAN-01/setup.md), [rehearsal guidance](../../delivery/rehearsal.md) and [linked teaching minutes](../../views/schedule.md#linked-teaching-minutes) now have permanent destinations.
 The Week 5 citation change updates its input revision.
