@@ -13,7 +13,7 @@ Given a transient failure on a disposable instance, the student can restore the 
 ## Why it matters
 
 A demo can come back online after a full reset while the customer’s original data has disappeared.
-See the [containers example](../../plans/plan/PLAN-03/README.md#activity-schedule).
+See the [containers example](../../plans/plan/PLAN-03/activities.md#activity-schedule).
 
 ## Proficiency by indicator
 

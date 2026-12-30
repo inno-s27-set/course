@@ -125,13 +125,13 @@ class ActivityTests(PlanTestCase):
         self.assertEqual(curriculum["pilot"]["CHECK@LAB-07//EX-02//filter-demo"], ["Agreed", "Sample"])
         self.assertEqual(curriculum["check-targets"]["CHECK@LAB-07//EX-02//filter-demo"], [
             "CMP:trace-behavior", "CMP:inspect-stored-state", "CMP:reconcile-metric"])
-        page = views(plans, self.root)[self.records / "PLAN-07/README.md"]
+        page = views(plans, self.root)[self.records / "PLAN-07/evidence.md"]
         table = page.split("## Assessment coverage", 1)[1]
         rows = [line for line in table.splitlines() if line.startswith("|")][2:]
         self.assertEqual(len(rows), len(checks))
         for row, check in zip(rows, checks):
             self.assertIn(f"{check_format(check)} · {check['id']}", row)
-            self.assertIn(" ".join(check["expected"].splitlines()), row)
+            self.assertIn("[Checkpoint](activities.md#", row)
             self.assertIn(" ".join(check["limitations"].splitlines()), row)
             if check_targets(check)[1] is None:
                 self.assertIn("Indicator levels unresolved", row)
@@ -145,7 +145,7 @@ class ActivityTests(PlanTestCase):
         plans = load_plans(self.root)
         questions = plans["count"]["exercises"]["EX@LAB-07//EX-04"]["checkpoint"]["checks"]
         self.assertEqual(questions, before[::-1])
-        page = views(plans, self.root)[self.records / "PLAN-07/README.md"]
+        page = views(plans, self.root)[self.records / "PLAN-07/activities.md"]
         student = render(plans["count"]["exercises"]["EX@LAB-07//EX-04"]).decode()
         for output in (page, student):
             first, second = [q["prompt"] for q in questions]
@@ -153,14 +153,15 @@ class ActivityTests(PlanTestCase):
             self.assertLess(output.index(first), output.index(second))
         self.assertLess(page.index("ACT@LAB-07//EX-04//vary"), page.index(first))
         for question in questions:
-            self.assertIn(question["hint"], page)
+            self.assertNotIn(question["hint"], page)
             self.assertNotIn(question["hint"], student)
             self.assertNotIn(question["expected"], student)
 
     def test_multiline_actions_and_support_share_a_single_row(self):
         step = dict(id="predict", minutes=5, task="Predict.\nCompare.", support="Use A | B.\nRecord help.")
         row = activity_table([step], {})[2]
-        self.assertEqual(row, r"| 5 | **Student practice** · predict — Predict. Compare. | Use A \| B. Record help. |")
+        self.assertIn("Predict. Compare.", row)
+        self.assertIn(r"| Use A \| B. Record help. |", row)
 
     def test_exercises_own_their_goals_and_evidence(self):
         plans = load_plans(self.root)
@@ -168,12 +169,12 @@ class ActivityTests(PlanTestCase):
         self.assertIn("Locate the failed hop", exercise["instructor"][0]["text"])
         record = plans["count"]["exercises"]["EX@LAB-07//EX-03"]
         evidence = [check["expected"] for check in record["checkpoint"]["checks"]]
-        guide = views(plans, self.root)[self.records / "PLAN-07/README.md"]
+        guide = views(plans, self.root)[self.records / "PLAN-07/activities.md"]
         student = render(plans["count"]["exercises"]["EX@LAB-07//EX-03"]).decode()
-        self.assertIn(record["instructor"]["notes"], guide)
+        self.assertNotIn(record["instructor"]["notes"], guide)
         self.assertNotIn("**Exercise criteria**", guide)
         for criterion in evidence:
-            self.assertIn(criterion, guide)
+            self.assertNotIn(criterion, guide)
             self.assertNotIn(criterion, student)
 
     def test_changed_vote_scenarios(self):
@@ -205,7 +206,7 @@ class ActivityTests(PlanTestCase):
         linked = views(plans, self.root)
         for step in steps:
             link = "(brief.md#" + heading_anchor(step["exercise"]) + ")"
-            rows = [line for line in linked[page].splitlines() if link in line]
+            rows = [line for line in (linked[page] + linked[page.with_name("activities.md")]).splitlines() if link in line]
             self.assertEqual(len(rows), 2)
             self.assertIn("Lab exercises", rows[0])
             self.assertIn(step["id"], rows[1])

@@ -240,7 +240,7 @@ class ReviewTests(unittest.TestCase):
         row = next(line for line in guide.splitlines() if "· CHECK@LAB-07//EX-02//filter-demo" in line)
         card = html(db, self.pilot).split('<article id="CHECK@LAB-07//EX-02//filter-demo"')[1].split("</article>")[0]
         for text in (row, card):
-            for phrase in (guided["expected"], "guided", "Supply the query", "Can assess LVL@CMP:inspect-stored-state//compare-rows/basic"):
+            for phrase in ("guided", "Supply the query", "Can assess LVL@CMP:inspect-stored-state//compare-rows/basic"):
                 self.assertIn(phrase, text)
             self.assertNotIn("compare-rows/intermediate", text)
             self.assertNotIn("match-events/basic", text)

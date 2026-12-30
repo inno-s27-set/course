@@ -41,8 +41,8 @@ Ask what a [lookup by poll and voter](../delivery/trace-vote.md#find-the-changed
 Ana should have B and Ben should have A.
 Trying this extension requires [identifiable vote retrieval](../plans/plan/PLAN-07/brief.md#exlab-07ex-02), which the [pilot](../delivery/full-pilot.md) still lacks.
 
-[Week 7](../plans/plan/PLAN-07/README.md#teaching-links) uses a local comparison of two tally functions.
-[The Week 7 candidate comparison](../plans/plan/PLAN-07/README.md#assessment-coverage) asks which pair exposes an incorrect even split and why checking only the total misses it.
+[Week 7](../plans/plan/PLAN-07/evidence.md#teaching-links) uses a local comparison of two tally functions.
+[The Week 7 candidate comparison](../plans/plan/PLAN-07/evidence.md#assessment-coverage) asks which pair exposes an incorrect even split and why checking only the total misses it.
 [Week 8](../plans/plan/PLAN-08/README.md) asks what a green workflow establishes.
 Use the [public practice repairs](../assessment/grading.md#lecture-polls-practice-example) in the 70-minute investigation.
 Budget 40 minutes for the assertion, browser replay and workflow check and 30 for a local comparison.
@@ -143,8 +143,8 @@ What if neither response carries an ID?
 Time, path and status leave the two events ambiguous.
 Repeat in isolation or obtain a shared identifier before attributing either event.
 
-[Week 4](../plans/plan/PLAN-04/README.md#activity-schedule) practises only the isolated, read-only version in [the staging investigation](../plans/plan/PLAN-04/brief.md#exlab-04ex-02).
-The guided probe and retest share the [Week 4 route demonstration](../plans/plan/PLAN-04/README.md#assessment-coverage) with Networking.
+[Week 4](../plans/plan/PLAN-04/activities.md#activity-schedule) practises only the isolated, read-only version in [the staging investigation](../plans/plan/PLAN-04/brief.md#exlab-04ex-02).
+The guided probe and retest share the [Week 4 route demonstration](../plans/plan/PLAN-04/evidence.md#assessment-coverage) with Networking.
 They establish application reachability.
 The vote investigation remains a proposal.
 
@@ -278,7 +278,7 @@ Even 1,000 fast handler calls would leave client latency unresolved.
 
 [Week 9](../plans/plan/PLAN-09/README.md) provides a report for interpretation.
 Running the poll test remains a proposal.
-The [Week 7 test runs](../plans/plan/PLAN-07/README.md#teaching-links) practise test execution on functional cases only.
+The [Week 7 test runs](../plans/plan/PLAN-07/evidence.md#teaching-links) practise test execution on functional cases only.
 
 ### Proposed lab
 

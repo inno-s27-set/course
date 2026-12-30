@@ -143,6 +143,12 @@ def knowledge_findings(expected, entry):
         yield "Action unresolved"
 
 
+def weekly_section(anchor):
+    if anchor in ("", "overview"):
+        return "README.md"
+    return "activities.md" if anchor == "activity-schedule" else "evidence.md"
+
+
 def source_link(event, detailed, suffix=""):
     point = event.at
     anchor = ""
@@ -156,7 +162,7 @@ def source_link(event, detailed, suffix=""):
         elif "activity" in point:
             anchor = "#activity-schedule"
     source = point.get("operation") or event.source
-    return f"[Week {event.week} · {source}{suffix}](../plans/plan/{point['plan']}/README.md{anchor})"
+    return f"[Week {event.week} · {source}{suffix}](../plans/plan/{point['plan']}/{weekly_section(anchor.lstrip('#'))}{anchor})"
 
 
 def occurrences(course, detailed):

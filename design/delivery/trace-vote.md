@@ -172,7 +172,7 @@ What if the fresh response itself says A = 2, B = 0 and the page agrees?
 The discrepancy is already present in the response.
 Check [stored choices](../delivery/trace-vote.md#find-the-changed-row-and-explain-both-counts) and the counting path before blaming rendering.
 
-[Week 7](../plans/plan/PLAN-07/README.md#teaching-links) already guides page checks, including the sampled repeat demonstration.
+[Week 7](../plans/plan/PLAN-07/evidence.md#teaching-links) already guides page checks, including the sampled repeat demonstration.
 The walkthrough also compares the stored choices with the result returned after closing.
 
 ### Teaching notes
@@ -202,7 +202,7 @@ The browser comparison is part of the scheduled trace.
 Count its minutes only once.
 
 Use the existing page check when rehearsing the full trace.
-[ACT@LAB-07//EX-02//page](../plans/plan/PLAN-07/README.md#activity-schedule) now covers this comparison in Lab 07.
+[ACT@LAB-07//EX-02//page](../plans/plan/PLAN-07/activities.md#activity-schedule) now covers this comparison in Lab 07.
 Keep the poll, voter and build fixed for the comparison.
 Record Ana’s change while voting is open and compare the fresh results response with the page after closure.
 Identify the first observed discrepancy.
@@ -355,7 +355,7 @@ Use the documented latest accepted version per poll and voter before grouping.
 Without a reliable order, ask for a current-state view.
 Counting distinct voters within each historical choice would count Ana twice.
 
-See the [Week 7 walkthrough](../plans/plan/PLAN-07/README.md#teaching-links) for the corresponding activities.
+See the [Week 7 walkthrough](../plans/plan/PLAN-07/evidence.md#teaching-links) for the corresponding activities.
 
 ### What does running a SQL script demonstrate?
 
@@ -406,8 +406,8 @@ Save the unaided prediction, filters and last step before giving a hint.
 
 #### Provisional outcomes after the walkthrough
 
-Use the [weekly learning outcomes](../plans/plan/PLAN-07/README.md#weekly-learning-outcomes) to plan the pilot.
-Review [assessment coverage](../plans/plan/PLAN-07/README.md#assessment-coverage) before drawing conclusions from a passing API case.
+Use the [weekly learning outcomes](../plans/plan/PLAN-07/evidence.md#weekly-learning-outcomes) to plan the pilot.
+Review [assessment coverage](../plans/plan/PLAN-07/evidence.md#assessment-coverage) before drawing conclusions from a passing API case.
 Record any guidance during the pilot and measure TA observation time separately.
 Revisit the criteria and timing after observing a first-year student.
 
@@ -539,7 +539,7 @@ The trace narrows the search without identifying a particular line.
 What if the handler receives A = 2, B = 0 despite correct repository rows?
 Follow the service calculation from those rows to its return value.
 
-[Week 7](../plans/plan/PLAN-07/README.md#teaching-links) shares page inspection, source navigation and debugger practice across topics.
+[Week 7](../plans/plan/PLAN-07/evidence.md#teaching-links) shares page inspection, source navigation and debugger practice across topics.
 Its voting walkthrough leaves the proposed diagram interpretation unassessed.
 
 ### Teaching notes

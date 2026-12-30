@@ -2,7 +2,7 @@
 from render.render_competencies import html, load_competencies, model
 from render.render_scope import views
 from render.render_tools import render as render_tools
-from plans import CURRICULUM, load_plans
+from plans import CURRICULUM, heading_anchor, load_plans, scheduled
 
 from .support import PlanTestCase
 
@@ -47,7 +47,7 @@ class PlanViewTests(PlanTestCase):
             self.assertNotIn("Target Bloom level", page)
             self.assertIn(plan["outcomes"]["expected"]["scope"], page)
         setup = pages[self.records / "PLAN-01/README.md"]
-        for detail in ("Docker", "Nix authoring", "Did the tally start"):
+        for detail in ("Lab 0", "Docker", "Nix authoring", "Did the tally start"):
             self.assertIn(detail, setup)
         for week in range(1, 11):
             page = pages[self.records / f"PLAN-{week:02}/README.md"]
@@ -55,8 +55,57 @@ class PlanViewTests(PlanTestCase):
 
     def test_draft_schedule_keeps_checkpoints(self):
         plans = load_plans(self.root)
-        page = views(plans, self.root)[self.records / "PLAN-05/README.md"]
+        page = views(plans, self.root)[self.records / "PLAN-05/activities.md"]
         self.assertIn("## Exercise checkpoints", page)
+
+    def test_weekly_navigation_and_check_identity(self):
+        plans = load_plans(self.root)
+        pages = views(plans, self.root)
+        for plan in plans.values():
+            folder = self.records / plan["id"]
+            overview, activities, evidence = (pages[folder / name] for name in
+                                               ("README.md", "activities.md", "evidence.md"))
+            for page in (activities, evidence):
+                self.assertIn("(README.md)", page)
+                self.assertIn("(brief.md)", page)
+            self.assertIn("(activities.md#activity-schedule)", overview)
+            self.assertIn("(evidence.md#weekly-intent-and-evidence)", overview)
+            self.assertNotIn("## Weekly intent and evidence", overview)
+            for filename, detail in (("activities.md", activities), ("evidence.md", evidence)):
+                for heading in detail.splitlines():
+                    if heading.startswith("## "):
+                        anchor = heading_anchor(heading[3:])
+                        self.assertIn(f'id="{anchor}"', overview)
+                        self.assertIn(f"({filename}#{anchor})", overview)
+            steps = scheduled(plan)
+            rows = [line.split("|")[1].strip() for line in activities.splitlines()
+                    if line.startswith("| ") and line.split("|")[1].strip().isdigit()]
+            self.assertEqual(rows, [str(step["minutes"]) for step in steps])
+            for step in steps:
+                anchor = heading_anchor(step["id"])
+                self.assertIn(f"(evidence.md#op-{anchor})", activities)
+                self.assertIn(f'(activities.md#step-{anchor})', evidence)
+                self.assertIn(f'id="op-{anchor}"', evidence)
+                self.assertIn(f'id="step-{anchor}"', activities)
+            for question in plan.get("quiz-questions", []):
+                self.assertIn(question["id"], evidence)
+                self.assertNotIn(question["id"], activities)
+            checks = plan.get("checks", [])
+            self.assertEqual(activities.count("#### CHECK@"), len(checks))
+            for check in checks:
+                ref = check["id"]
+                self.assertIn(f"#### {ref}\n", activities)
+                self.assertIn(f"(activities.md#{heading_anchor(ref)})", overview)
+                self.assertIn(f'(evidence.md#{heading_anchor(ref)})', activities)
+                self.assertIn(f'id="{heading_anchor(ref)}"', evidence)
+                if check.get("ta-instructions"):
+                    self.assertNotIn(check["ta-instructions"], overview + activities + evidence)
+            for kind in ("lecture", "lab"):
+                if kind in plan:
+                    self.assertIn(f"· {plan[kind]['minutes']} minutes", activities)
+        defense = pages[self.records / "PLAN-11/activities.md"]
+        for part in ("Defense activities · 180 minutes", "150 min", "30 min"):
+            self.assertIn(part, defense)
 
     def test_week_numbers_across_reviews(self):
         plans = self.draft()

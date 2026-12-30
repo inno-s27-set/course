@@ -1,0 +1,51 @@
+<!--
+This file is generated. Do not edit it directly.
+Edit design/plans/plan/PLAN-11/plan.ncl or its imports instead.
+Regenerate with render_scope.py.
+-->
+
+# PLAN-11 · Week 11 · Evidence
+
+[Overview](README.md) · [Activities](activities.md) · [Evidence](evidence.md) · [Instructor brief](brief.md) · [Edit plan](plan.ncl)
+
+## Weekly intent and evidence
+
+Compare the [plan](plan.ncl) with mapped opportunities.
+Only exact actions and levels match.
+Assumptions and checks establish no individual attainment.
+Missing checks invite review only.
+
+### Assumed on entry
+
+Undecided — knowledge, competencies, tools.
+
+- Background · CMP:run-known-revision — Have the frozen Week 10 revision and fixture ready before the individual slot.
+  No incoming diagnostic. ([design/assessment/exam.md#lab-11-timing-sheet](../../../../design/assessment/exam.md#lab-11-timing-sheet)).
+  Earlier weeks — Introduction · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned
+- Background · Keep replay edits separate from the frozen submission — Use original inputs and both repairs while preserving submitted work. ([design/plans/plan/PLAN-11/plan.ncl · software-requirements](../../../../design/plans/plan/PLAN-11/plan.ncl)).
+  Earlier weeks — None mapped
+
+### Expected and scheduled outcomes
+
+Reproduce decisive evidence with tools of your choice.
+Predict both repairs on a changed case and choose a distinguishing check.
+Students may consult all diffs and choose their tools.
+Students who pass early in lab 10 are excused.
+Slot length remains provisional.
+Undecided — knowledge, competencies.
+None selected — tools.
+
+Introductions include demonstrations.
+Incidental tool use earns no practice credit.
+
+No outcomes or teaching mapped.
+
+### Preparation before use
+
+Compare the first use of each demand under the stated guidance.
+Unordered uses remain separate.
+Checks never supply preparation.
+Unsupported means no suitable preparation or assumption is mapped.
+Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
+
+No requirements mapped.

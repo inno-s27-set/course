@@ -177,8 +177,8 @@ class LectureTests(PlanTestCase):
             with self.assertRaisesRegex(ValueError, "local prerequisites"):
                 validate(plans)
         pages = views(plans, self.root)
-        page = pages[self.records / "PLAN-07/README.md"]
-        guide = page.split("## Activity schedule")[1]
+        page = pages[self.records / "PLAN-07/evidence.md"]
+        guide = pages[self.records / "PLAN-07/activities.md"].split("## Activity schedule")[1]
         self.assertIn("The 180-minute lab includes 100 minutes for the 4 exercises "
                       "and 80 minutes for the shared routine.", guide)
         self.assertLess(guide.index("· model —"), guide.index("· forecast —"))
@@ -205,7 +205,7 @@ class LectureTests(PlanTestCase):
 
     def test_empty_and_omitted_lecture(self):
         plans = load_plans(self.root)
-        page = self.records / "PLAN-03/README.md"
+        page = self.records / "PLAN-03/activities.md"
         plans["persistence"]["lecture"].pop("activities", None)
         plans["persistence"]["activities"][0].pop("requires", None)
         self.assertNotIn("No individual lecture activities", views(plans, self.root)[page])

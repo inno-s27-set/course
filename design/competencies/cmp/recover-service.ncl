@@ -6,7 +6,7 @@ let topics = (import "../../../wiki/registry.ncl").topics in
   description = "Given a transient failure on a disposable instance, the student can restore the affected service while preserving an unaffected dependency and its data.",
   rationale = m%"
     A demo can come back online after a full reset while the customer’s original data has disappeared.
-    See the [containers example](../../plans/plan/PLAN-03/README.md#activity-schedule).
+    See the [containers example](../../plans/plan/PLAN-03/activities.md#activity-schedule).
   "%,
   indicators-order = ["capture-baseline", "isolate-restart", "verify-recovery", "change-container", "inspect-mount", "compare-instances", "map-write", "retry-save"],
   indicators = {

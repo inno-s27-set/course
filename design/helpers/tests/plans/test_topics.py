@@ -12,7 +12,7 @@ class TopicTests(PlanTestCase):
     def test_teaching_links(self):
         plans = load_plans(self.root)
         pages = views(plans, self.root)
-        page = pages[self.records / "PLAN-03/README.md"]
+        page = pages[self.records / "PLAN-03/evidence.md"]
         self.assertIn("CONCEPT@TOPIC:containers/storage//bind-mount", topic_memberships()["TOPIC:containers/storage"])
         self.assertNotIn("CONCEPT@TOPIC:containers/storage//bind-mount", page)
         for source, role, ref in [
@@ -27,6 +27,7 @@ class TopicTests(PlanTestCase):
             if source == "CHECK@LAB-03//EX-04//mount-demo":
                 self.assertNotIn("PRIN@TOPIC:containers/storage//restart-preserves-writable-layer", row)
         self.assertNotIn("Software Project —", page)
+        page = pages[self.records / "PLAN-03/README.md"]
         self.assertIn("Lecture · 90 min", page)
         self.assertIn("Lab · 180 min", page)
         self.assertEqual([m for m, _ in plans["persistence"]["lab"]["tasks"]], [5, 10, 35, 50])
@@ -39,20 +40,20 @@ class TopicTests(PlanTestCase):
     def test_reading_and_actions_alone_do_not_imply_roles(self):
         plans = load_plans(self.root)
         pages = views(plans, self.root)
-        self.assertIn("| ACT@LAB-07//EX-03//compare | 2. Guided practice |", pages[self.records / "PLAN-07/README.md"])
+        self.assertIn("| ACT@LAB-07//EX-03//compare | 2. Guided practice |", pages[self.records / "PLAN-07/evidence.md"])
         plans["count"]["lecture"].pop("activities")
         for step in plans["count"]["activities"]:
             for op in step["operations"]:
                 op.update(requires={}, practises={})
                 op.pop("introduces", None)
         pages = views(plans, self.root)
-        self.assertIn("## Teaching links", pages[self.records / "PLAN-01/README.md"])
-        self.assertIn("## Teaching links", pages[self.records / "PLAN-02/README.md"])
-        page = pages[self.records / "PLAN-07/README.md"]
+        self.assertIn("## Teaching links", pages[self.records / "PLAN-01/evidence.md"])
+        self.assertIn("## Teaching links", pages[self.records / "PLAN-02/evidence.md"])
+        page = pages[self.records / "PLAN-07/evidence.md"]
         links = page.split("## Teaching links")[1].split("\n## ")[0]
         self.assertNotIn("| ACT@LAB-07", links)
         self.assertIn("| CHECK@LAB-07", links)
-        self.assertIn("capture Ana’s switch to B", pages[self.records / "PLAN-07/README.md"])
+        self.assertIn("capture Ana’s switch to B", pages[self.records / "PLAN-07/evidence.md"])
 
     def test_partial_mapping_and_unspecified_help(self):
         plans = load_plans(self.root)
@@ -61,7 +62,7 @@ class TopicTests(PlanTestCase):
         checks["CHECK@LAB-03//EX-02//recovery-demo"]["guidance"] = "unknown"
         for op in checks["CHECK@LAB-03//EX-04//mount-demo"]["operations"]:
             op["assesses"] = dict(knowledge=dict(apply=["CONCEPT@TOPIC:containers/storage//named-volume"]))
-        page = views(plans, self.root)[self.records / "PLAN-03/README.md"]
+        page = views(plans, self.root)[self.records / "PLAN-03/evidence.md"]
         self.assertIn("| CHECK@LAB-03//EX-02//recovery-demo | Demonstration (unknown) |", page)
         row = next(line for line in page.splitlines() if line.startswith("| CHECK@LAB-03//EX-04//mount-demo | Demonstration"))
         self.assertIn("CONCEPT@TOPIC:containers/storage//named-volume", row)
@@ -72,7 +73,7 @@ class TopicTests(PlanTestCase):
         plan = plans["persistence"]
         plan["reviewed-items"] = ["CONCEPT@TOPIC:containers/storage//container-writable-layer"]
         page = views(plans, self.root)[CURRICULUM / "topic-coverage.md"]
-        self.assertIn("[predict-latest-choice](../plans/plan/PLAN-01/README.md#operations-and-tools)", page)
+        self.assertIn("[predict-latest-choice](../plans/plan/PLAN-01/evidence.md#operations-and-tools)", page)
         rows = {
             line[3:line.index(" · ")]: line for line in page.splitlines()
             if line.startswith("| [") and "PLAN-03/" in line
@@ -84,7 +85,7 @@ class TopicTests(PlanTestCase):
         self.assertIn("[ACT@LAB-03//EX-04//repair]", rows["CONCEPT@TOPIC:containers/storage//named-volume"])
         inspection = "\n".join(line for line in page.splitlines() if "CMP:inspect-stored-state" in line and "PLAN-07/" in line)
         for slug in ("adapt-lookup", "repeat-lookup"):
-            self.assertIn(f"[ACT@LAB-07//EX-02//inspect](../plans/plan/PLAN-07/README.md#operations-and-tools) · OP@LAB-07//EX-02//ACT:inspect//{slug}", inspection)
+            self.assertIn(f"[ACT@LAB-07//EX-02//inspect](../plans/plan/PLAN-07/evidence.md#operations-and-tools) · OP@LAB-07//EX-02//ACT:inspect//{slug}", inspection)
         self.assertIn("[lookup]", inspection)
         plan["reviewed-items"] = ["CONCEPT@TOPIC:database//unknown"]
         with self.assertRaisesRegex(ValueError, "CONCEPT@TOPIC:database reference"):
@@ -110,8 +111,8 @@ class TopicTests(PlanTestCase):
             "CHECK@LAB-04//EX-01//build-demo": ("EX@LAB-04//EX-01", ["LVL@CMP:run-known-revision//identify-checkout/basic", "LVL@CMP:verify-deployment//compare-release/basic"], "guided"),
             "CHECK@LAB-04//EX-03//route-demo": ("EX@LAB-04//EX-03", ["LVL@CMP:localize-reachability-failure//verify-route/basic", "LVL@CMP:trace-behavior//correlate-response/basic"], "guided"),
         })
-        page = views(plans, self.root)[self.records / "PLAN-04/README.md"]
-        self.assertEqual(page.count("(brief.md#exlab-04ex-02)"), 2)
+        page = views(plans, self.root)[self.records / "PLAN-04/activities.md"]
+        self.assertEqual(page.count("(brief.md#exlab-04ex-02)"), 1)
 
     def test_networking_across_weeks(self):
         page = views(load_plans(self.root), self.root)[CURRICULUM / "topic-coverage.md"]

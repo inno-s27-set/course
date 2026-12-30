@@ -10,7 +10,8 @@ These drafts follow a vote from Python rules through HTTP and SQL to an individu
 See [Lecture Polls](../course-decisions/cdr/evaluate-lecture-polls.md) for the proposed teaching application.
 
 Review [planning completeness and rehearsal evidence](review.md) by week.
-Follow each instructor brief for exercise, setup and assessment requirements.
+Open a week for its overview, activities and evidence.
+Use the brief for setup and verification.
 Review [indicator progression](../curriculum/progression.md) across weeks.
 Edit lectures in their sessions and lab activities and checks in the [lab specifications](../labs/README.md#lab-owned-nickel-specifications).
 See [editing instructions](../helpers/README.md) and the [scope review](../curriculum/scope.md).

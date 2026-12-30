@@ -6,21 +6,38 @@ Regenerate with render_scope.py.
 
 # PLAN-04 · Week 4
 
-[Week 4](../../README.md) · [Edit plan](plan.ncl)
+[Week 4](../../README.md) · [Overview](README.md) · [Activities](activities.md) · [Evidence](evidence.md) · [Instructor brief](brief.md) · [Edit plan](plan.ncl)
 
 ## Overview
 
 Prerequisites — [PLAN-02](../PLAN-02/README.md), [PLAN-03](../PLAN-03/README.md)
 
-Quiz — QUIZ-04
-
 Use the [Networking example](../../../delivery/verify-release.md#locate-a-failed-connection-from-the-laptop) to separate the client location from the destination address.
 
-See the [activity schedule](#activity-schedule), [operations and tools](#operations-and-tools), [weekly learning outcomes](#weekly-learning-outcomes) and [assessment coverage](#assessment-coverage).
+Prior staging use and patch application expected.
+No individual verification supplied.
+
+Inspect a running container before interpreting its publication.
+
+[Entry assumptions](evidence.md#assumed-on-entry) · [Preparation before use](evidence.md#preparation-before-use)
+
+### Intended outcomes
+
+Match the staging checkout to the intended revision and explain which path each probe tests.
+Use the assigned IP and port.
+Defer DNS administration, TLS provisioning and production operations.
+
+### Key checks
+
+Quiz — QUIZ-04
+
+- [CHECK@LAB-04//EX-01//build-demo](activities.md#checklab-04ex-01build-demo) · Demonstration (guided)
+- [CHECK@LAB-04//EX-03//route-demo](activities.md#checklab-04ex-03route-demo) · Demonstration (guided)
 
 ### Teaching materials
 
 - Implementation — [Instructor brief](brief.md)
+- [Lecture session](../../../../lectures/lecture-04/session.ncl)
 - Lab exercises — [EX@LAB-04//EX-01 · 1.
   Verify the running build](brief.md#exlab-04ex-01), [EX@LAB-04//EX-02 · 2.
   Trace the unreachable request](brief.md#exlab-04ex-02), [EX@LAB-04//EX-03 · 3.
@@ -28,6 +45,8 @@ See the [activity schedule](#activity-schedule), [operations and tools](#operati
 - [Private TA guide](../../../../labs/lab-04/TA.md)
 
 ## Lecture · 90 min
+
+[Run the lecture](activities.md#lecture-activities--90-minutes)
 
 > **Problem.**
 > A developer tests the staging API on the VM.
@@ -37,398 +56,18 @@ See the [activity schedule](#activity-schedule), [operations and tools](#operati
 > Both hosts should reach the API while the administrative viewer stays private.
 > The team needs to let a customer try the release without exposing administrative data.
 
-Building from source makes the checkout visible but takes time and can diverge from CI.
-Compare pulling a pinned image.
-Trace a laptop request through a published VM port to Caddy and the application.
-Predict which destinations a loopback-only mapping accepts.
-Introduce the exam format.
-
 ## Lab · 180 min
+
+[Run the lab](activities.md#lab-activities--180-minutes)
 
 Allow 80 minutes for the [shared routine](../../../curriculum/scope.md#student-and-staff-time).
 
-- 35 min — 1.
-  Verify the running build
-- 35 min — 2.
-  Trace the unreachable request
-- 30 min — 3.
-  Retest the route
-
-## Weekly intent and evidence
-
-Compare the [plan](plan.ncl) with mapped opportunities.
-Only exact actions and levels match.
-Assumptions and checks establish no individual attainment.
-Missing checks invite review only.
-
-### Assumed on entry
-
-Prior staging experience extends only to running a supplied command.
-Manual deployment remains unverified.
-Undecided — knowledge, competencies.
-
-- `TOOL@TOPIC:shell//terminal-and-shell` · Earlier weeks — Demonstration · [W1 lecture · PLAN-01/lecture](../../../../lectures/lecture-01/session.ncl) · planned<br>Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//checkout](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · LVL@CMP:run-known-revision//run-command/basic · guided<br>Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//checkout](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · LVL@CMP:run-known-revision//activate-shell/basic · guided<br>Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//checkout](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · LVL@CMP:run-known-revision//verify-runtime/basic · guided<br>Practice · [W1 lab · OP@LAB-01//EX-01//ACT:recover//recover](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · LVL@CMP:run-known-revision//activate-shell/basic · guided<br>Check · [W1 lab checkpoint · OP@LAB-01//EX-01//CHECK:restart//show](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · LVL@CMP:run-known-revision//verify-runtime/basic · guided<br>Practice · [W1 lab · OP@LAB-01//EX-03//ACT:capture//capture](../../../../labs/lab-01/lab/exercises/exercise-03/exercise.ncl) · planned · LVL@CMP:run-known-revision//capture-process/basic · guided
-- Background · CMP:verify-deployment — Prior staging use and patch application expected.
-  No individual verification supplied. ([design/plans/plan/PLAN-04/plan.ncl · inputs.assumed.background](../../../../design/plans/plan/PLAN-04/plan.ncl)).
-  Earlier weeks — Introduction · [W2 lecture · PLAN-02/lecture](../../../../lectures/lecture-02/session.ncl) · planned
-- Background · TOOL@TOPIC:containers/storage//docker-compose — Inspect a running container before interpreting its publication. ([labs/lab-04/lab/exercises/exercise-02/exercise.ncl · Assume](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl)).
-  Earlier weeks — Practice · [W3 lab · OP@LAB-03//EX-02//ACT:recover//restart-hung-app](../../../../labs/lab-03/lab/exercises/exercise-02/exercise.ncl) · planned · LVL@CMP:recover-service//change-container/basic · guided<br>Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//run-unavailable-control](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · LVL@CMP:recover-service//change-container/basic · guided
-
-### Expected and scheduled outcomes
-
-Match the staging checkout to the intended revision and explain which path each probe tests.
-Use the assigned IP and port.
-Defer DNS administration, TLS provisioning and production operations.
-
-Introductions include demonstrations.
-Incidental tool use earns no practice credit.
-
-- **[Expected](plan.ncl)** · `PRIN@TOPIC:networking//loopback-only-publication` · apply
-  - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-  - Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//repeat-requests](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-  - Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//diagnose](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-- **[Expected](plan.ncl)** · `LVL@CMP:run-known-revision//identify-checkout/basic` · No mapped introduction
-  - Practice · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//connect-and-compare-checkout](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
-  - Check · [W4 lab checkpoint · OP@LAB-04//EX-01//CHECK:build-demo//identify-host](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
-- **[Expected](plan.ncl)** · `TOOL@TOPIC:ssh//ssh` · No mapped introduction or check
-  - Practice · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//connect-and-compare-checkout](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · LVL@CMP:run-known-revision//connect-host/basic · guided
-- **Additional** · `PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data` · apply
-  - Check · [W4 quiz · OP@QUIZ-04//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply
-- **Additional** · `LVL@CMP:recover-service//map-write/intermediate`
-  - Check · [W4 quiz · OP@QUIZ-04//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply
-- **Additional** · `CONCEPT@TOPIC:containers/storage//named-volume` · apply
-  - Check · [W4 quiz · OP@QUIZ-04//CHECK:q4//select](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply
-- **Additional** · `LVL@CMP:prepare-change//review-diff/basic`
-  - Check · [W4 quiz · OP@QUIZ-04//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply
-- **Exposure** · `CONCEPT@TOPIC:networking//loopback-address`
-  - Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
-- **Exposure** · `CONCEPT@TOPIC:networking//published-port`
-  - Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
-- **Exposure** · `PRIN@TOPIC:networking//loopback-only-publication`
-  - Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
-- **Additional** · `LVL@CMP:run-known-revision//connect-host/basic`
-  - Practice · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//connect-and-compare-checkout](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
-- **Additional** · `LVL@CMP:verify-deployment//compare-release/basic`
-  - Practice · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
-  - Check · [W4 lab checkpoint · OP@LAB-04//EX-01//CHECK:build-demo//probe-build](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
-  - Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-- **Additional** · `TOOL@TOPIC:networking//curl`
-  - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//request-loopback](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · LVL@CMP:localize-reachability-failure//probe-curl/basic · guided
-  - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · LVL@CMP:localize-reachability-failure//probe-curl/basic · guided
-- **Additional** · `LVL@CMP:localize-reachability-failure//probe-curl/basic`
-  - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//request-loopback](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-  - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-- **Additional** · `TOOL@TOPIC:observability//openobserve`
-  - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//match-control-event](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · LVL@CMP:trace-behavior//read-view/basic · guided
-  - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · LVL@CMP:trace-behavior//read-view/basic · guided
-  - Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//match-events](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · LVL@CMP:trace-behavior//read-view/basic · guided
-- **Additional** · `LVL@CMP:trace-behavior//read-view/basic`
-  - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//match-control-event](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-  - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-  - Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//match-events](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-- **Additional** · `LVL@CMP:trace-behavior//correlate-response/basic`
-  - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//match-control-event](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-  - Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//match-events](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-  - Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//match-event](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-- **Additional** · `LVL@CMP:localize-reachability-failure//compare-probes/basic`
-  - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-- **Additional** · `CONCEPT@TOPIC:networking//loopback-address` · explain
-  - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-- **Additional** · `CONCEPT@TOPIC:networking//published-port` · explain
-  - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-  - Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//explain-results](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-- **Additional** · `PRIN@TOPIC:networking//loopback-only-publication` · explain
-  - Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-  - Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//explain-results](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-- **Additional** · `LVL@CMP:localize-reachability-failure//verify-route/basic`
-  - Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//repeat-requests](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-  - Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//verify-route](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-- **Additional** · `CONCEPT@TOPIC:networking//loopback-address` · recognize
-  - Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//explain-results](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-- **Unknown indicator level** · [W4 quiz · CHECK@QUIZ-04//q2](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · planned · independent
-
-### Preparation before use
-
-Compare the first use of each demand under the stated guidance.
-Unordered uses remain separate.
-Checks never supply preparation.
-Unsupported means no suitable preparation or assumption is mapped.
-Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
-
-- **Unknown decision scope** · `PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data` · apply — Check · [W4 quiz · OP@QUIZ-04//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply
-  - Earlier weeks — Practice · [W3 lecture · OP@PLAN-03//ACT:predict-source//compare-lookups](../../../../lectures/lecture-03/session.ncl) · planned · guided · changed case · Ask what evidence would distinguish a disconnected volume from deletion.<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-locally-and-replace](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided · changed case<br>Practice · [W3 lab · OP@LAB-03//EX-04//ACT:repair//save-and-replace-in-staging](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided<br>Check · [W3 lab checkpoint · OP@LAB-03//EX-04//CHECK:mount-demo//predict](../../../../labs/lab-03/lab/exercises/exercise-04/exercise.ncl) · planned · guided
-- **Unsupported in mappings** · `CONCEPT@TOPIC:containers/storage//container-mount` · explain — Check · [W4 quiz · OP@QUIZ-04//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply
-  - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:containers/storage//container-mount · explain · A repeated destination alone cannot identify the retained source.
-    A named volume and a host directory are alternatives. · [wiki/containers/storage.md#replacement-reuses-mounted-data](../../../../wiki/containers/storage.md#replacement-reuses-mounted-data)
-- **Unknown decision scope** · `LVL@CMP:recover-service//map-write/intermediate` — Check · [W4 quiz · OP@QUIZ-04//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply
-- **Unknown decision scope** · `CONCEPT@TOPIC:containers/storage//named-volume` · apply — Check · [W4 quiz · OP@QUIZ-04//CHECK:q4//select](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply
-  - Earlier weeks — Practice · [W3 lab · OP@LAB-03//EX-03//ACT:compare//compare-mount](../../../../labs/lab-03/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-- **Unknown decision scope** · `LVL@CMP:prepare-change//review-diff/basic` — Check · [W4 quiz · OP@QUIZ-04//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-04.ncl) · quiz-start · planned · independent · apply
-  - Earlier weeks — Introduction · [W1 lecture · OP@PLAN-01//ACT:fresh-checkout//verify-source](../../../../lectures/lecture-01/session.ncl) · planned · Show both streams and reset the change in view.<br>Practice · [W1 lab · OP@LAB-01//EX-03//ACT:compare//compare](../../../../labs/lab-01/lab/exercises/exercise-03/exercise.ncl) · planned · guided<br>Check · [W2 quiz · OP@QUIZ-02//CHECK:q4//select](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · apply<br>Practice · [W2 lab · OP@LAB-02//EX-03//ACT:review//review](../../../../labs/lab-02/lab/exercises/exercise-03/exercise.ncl) · planned · guided<br>Check · [W2 lab checkpoint · OP@LAB-02//EX-03//CHECK:review//show](../../../../labs/lab-02/lab/exercises/exercise-03/exercise.ncl) · planned · guided<br>Check · [W3 quiz · OP@QUIZ-03//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply
-- **Unsupported in mappings** · `CONCEPT@TOPIC:networking//loopback-address` · explain — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
-  - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:networking//loopback-address · explain · Whether the destination is local depends on where the client runs. · [wiki/networking.md#loopback-only-publication](../../../../wiki/networking.md#loopback-only-publication)
-- **Unsupported in mappings** · `CONCEPT@TOPIC:networking//published-port` · explain — Introduction · [W4 lecture · PLAN-04/lecture](../../../../lectures/lecture-04/session.ncl) · planned
-  - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:networking//published-port · explain · The host address of the publication determines which direct requests can use it. · [wiki/networking.md#loopback-only-publication](../../../../wiki/networking.md#loopback-only-publication)
-- **Unsupported in mappings** · `TOOL@TOPIC:ssh//ssh` — Practice · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//connect-and-compare-checkout](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · LVL@CMP:run-known-revision//connect-host/basic · guided
-- **Unsupported in mappings** · `LVL@CMP:run-known-revision//connect-host/basic` — Practice · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//connect-and-compare-checkout](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
-- **Prior weeks** · `LVL@CMP:run-known-revision//identify-checkout/basic` — Practice · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//connect-and-compare-checkout](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
-  - Earlier weeks — Introduction · [W1 lecture · OP@PLAN-01//ACT:fresh-checkout//verify-source](../../../../lectures/lecture-01/session.ncl) · planned · Show both streams and reset the change in view.<br>Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//checkout](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · guided<br>Check · [W2 quiz · OP@QUIZ-02//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · recognize<br>Practice · [W2 lab · OP@LAB-02//EX-04//ACT:staging//staging](../../../../labs/lab-02/lab/exercises/exercise-04/exercise.ncl) · planned · guided<br>Check · [W3 quiz · OP@QUIZ-03//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · recognize
-- **Prior weeks** · `LVL@CMP:verify-deployment//compare-release/basic` — Practice · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
-  - Earlier weeks — Practice · [W2 lab · OP@LAB-02//EX-01//ACT:baseline//baseline](../../../../labs/lab-02/lab/exercises/exercise-01/exercise.ncl) · planned · guided<br>Check · [W2 lab checkpoint · OP@LAB-02//EX-01//CHECK:baseline//show](../../../../labs/lab-02/lab/exercises/exercise-01/exercise.ncl) · planned · guided<br>Check · [W3 quiz · OP@QUIZ-03//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply
-  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-- **Prior weeks** · `LVL@CMP:verify-deployment//compare-release/basic` — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-  - Earlier weeks — Practice · [W2 lab · OP@LAB-02//EX-01//ACT:baseline//baseline](../../../../labs/lab-02/lab/exercises/exercise-01/exercise.ncl) · planned · guided<br>Check · [W2 lab checkpoint · OP@LAB-02//EX-01//CHECK:baseline//show](../../../../labs/lab-02/lab/exercises/exercise-01/exercise.ncl) · planned · guided<br>Check · [W3 quiz · OP@QUIZ-03//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply
-  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided<br>Check · [W4 lab checkpoint · OP@LAB-04//EX-01//CHECK:build-demo//probe-build](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
-- **Earlier in week** · `LVL@CMP:run-known-revision//identify-checkout/basic` — Check · [W4 lab checkpoint · OP@LAB-04//EX-01//CHECK:build-demo//identify-host](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
-  - Earlier weeks — Introduction · [W1 lecture · OP@PLAN-01//ACT:fresh-checkout//verify-source](../../../../lectures/lecture-01/session.ncl) · planned · Show both streams and reset the change in view.<br>Practice · [W1 lab · OP@LAB-01//EX-01//ACT:checkout//checkout](../../../../labs/lab-01/lab/exercises/exercise-01/exercise.ncl) · planned · guided<br>Check · [W2 quiz · OP@QUIZ-02//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-02.ncl) · quiz-start · planned · independent · recognize<br>Practice · [W2 lab · OP@LAB-02//EX-04//ACT:staging//staging](../../../../labs/lab-02/lab/exercises/exercise-04/exercise.ncl) · planned · guided<br>Check · [W3 quiz · OP@QUIZ-03//CHECK:q5//select](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · recognize
-  - Earlier this week — Practice · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//connect-and-compare-checkout](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
-- **Earlier in week** · `LVL@CMP:verify-deployment//compare-release/basic` — Check · [W4 lab checkpoint · OP@LAB-04//EX-01//CHECK:build-demo//probe-build](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
-  - Earlier weeks — Practice · [W2 lab · OP@LAB-02//EX-01//ACT:baseline//baseline](../../../../labs/lab-02/lab/exercises/exercise-01/exercise.ncl) · planned · guided<br>Check · [W2 lab checkpoint · OP@LAB-02//EX-01//CHECK:baseline//show](../../../../labs/lab-02/lab/exercises/exercise-01/exercise.ncl) · planned · guided<br>Check · [W3 quiz · OP@QUIZ-03//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply
-  - Earlier this week — Practice · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
-  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-- **Unsupported in mappings** · `TOOL@TOPIC:networking//curl` — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//request-loopback](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · LVL@CMP:localize-reachability-failure//probe-curl/basic · guided
-- **Unsupported in mappings** · `LVL@CMP:localize-reachability-failure//probe-curl/basic` — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//request-loopback](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-- **Unknown order** · `TOOL@TOPIC:observability//openobserve` — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//match-control-event](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · LVL@CMP:trace-behavior//read-view/basic · guided
-  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//match-events](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · LVL@CMP:trace-behavior//read-view/basic · guided
-- **Unknown order** · `TOOL@TOPIC:observability//openobserve` — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//match-events](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · LVL@CMP:trace-behavior//read-view/basic · guided
-  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//match-control-event](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · LVL@CMP:trace-behavior//read-view/basic · guided<br>Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · LVL@CMP:trace-behavior//read-view/basic · guided
-- **Unknown order** · `LVL@CMP:trace-behavior//read-view/basic` — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//match-control-event](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//match-events](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-- **Unknown order** · `LVL@CMP:trace-behavior//read-view/basic` — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//match-events](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//match-control-event](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided<br>Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-- **Unknown order** · `LVL@CMP:trace-behavior//correlate-response/basic` — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//match-control-event](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//match-events](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided<br>Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//match-event](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-- **Unknown order** · `LVL@CMP:trace-behavior//correlate-response/basic` — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//match-events](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//match-control-event](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-- **Unknown order** · `PRIN@TOPIC:networking//loopback-only-publication` · apply — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//repeat-requests](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided<br>Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//diagnose](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-- **Unknown order** · `PRIN@TOPIC:networking//loopback-only-publication` · apply — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//repeat-requests](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-- **Unsupported in mappings** · `LVL@CMP:localize-reachability-failure//compare-probes/basic` — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-- **Unsupported in mappings** · `CONCEPT@TOPIC:networking//loopback-address` · apply — Requirement · [W4 lab · OP@LAB-04//EX-02//ACT:probe//locate-loopback](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned
-- **Unsupported in mappings** · `CONCEPT@TOPIC:networking//loopback-address` · explain — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-- **Unsupported in mappings** · `CONCEPT@TOPIC:networking//published-port` · explain — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-  - Order unknown — Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//explain-results](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-- **Unsupported in mappings** · `PRIN@TOPIC:networking//loopback-only-publication` · explain — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-  - Order unknown — Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//explain-results](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-- **Earlier in week** · `LVL@CMP:verify-deployment//compare-release/basic` — Requirement · [W4 lab · OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned
-  - Earlier weeks — Practice · [W2 lab · OP@LAB-02//EX-01//ACT:baseline//baseline](../../../../labs/lab-02/lab/exercises/exercise-01/exercise.ncl) · planned · guided<br>Check · [W2 lab checkpoint · OP@LAB-02//EX-01//CHECK:baseline//show](../../../../labs/lab-02/lab/exercises/exercise-01/exercise.ncl) · planned · guided<br>Check · [W3 quiz · OP@QUIZ-03//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-03.ncl) · quiz-start · planned · independent · apply
-  - Earlier this week — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided<br>Check · [W4 lab checkpoint · OP@LAB-04//EX-01//CHECK:build-demo//probe-build](../../../../labs/lab-04/lab/exercises/exercise-01/exercise.ncl) · planned · guided
-- **Unsupported in mappings** · `CONCEPT@TOPIC:networking//published-port` · recognize — Requirement · [W4 lab · OP@LAB-04//EX-03//ACT:retest//read-port](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned
-- **Unsupported in mappings** · `LVL@CMP:localize-reachability-failure//verify-route/basic` — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//repeat-requests](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-- **Unsupported in mappings** · `CONCEPT@TOPIC:networking//loopback-address` · recognize — Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//explain-results](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-- **Unknown order** · `CONCEPT@TOPIC:networking//published-port` · explain — Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//explain-results](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-- **Unknown order** · `PRIN@TOPIC:networking//loopback-only-publication` · explain — Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//explain-results](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//explain-destinations](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-- **Earlier in week** · `PRIN@TOPIC:networking//loopback-only-publication` · apply — Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//diagnose](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-  - Earlier this week — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//repeat-requests](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-- **Earlier in week** · `LVL@CMP:localize-reachability-failure//verify-route/basic` — Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//verify-route](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-  - Earlier this week — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//repeat-requests](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-- **Earlier in week** · `LVL@CMP:trace-behavior//correlate-response/basic` — Check · [W4 lab checkpoint · OP@LAB-04//EX-03//CHECK:route-demo//match-event](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-  - Earlier this week — Practice · [W4 lab · OP@LAB-04//EX-03//ACT:retest//match-events](../../../../labs/lab-04/lab/exercises/exercise-03/exercise.ncl) · planned · guided
-  - Order unknown — Practice · [W4 lab · OP@LAB-04//EX-02//ACT:probe//match-control-event](../../../../labs/lab-04/lab/exercises/exercise-02/exercise.ncl) · planned · guided
-
-## Curriculum inventory
-
-## Weekly learning outcomes
-
-These actions come from scheduled student practice.
-The levels describe the task with the available help.
-See [course progression](../../../curriculum/progression.md) for introductions, prerequisites and checks.
-
-| Performance                                                                                                 | Level | Support | What students practise                                                                                                                                                                                                                                 |
-| ----------------------------------------------------------------------------------------------------------- | ----- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [Open an SSH session on the assigned host](../../../competencies/cmp/run-known-revision.md)                 | Basic | Guided  | Connect to the assigned VM and compare the checkout with the requested commit.                                                                                                                                                                         |
-| [Match a checkout to the requested revision](../../../competencies/cmp/run-known-revision.md)               | Basic | Guided  | Connect to the assigned VM and compare the checkout with the requested commit.                                                                                                                                                                         |
-| [Compare the running release with the requested revision](../../../competencies/cmp/verify-deployment.md)   | Basic | Guided  | Build and deploy the checkout. Probe the embedded revision over VM loopback.<br>Probe the running revision over VM loopback before redeploying.                                                                                                        |
-| [Send a direct request with curl](../../../competencies/cmp/localize-reachability-failure.md)               | Basic | Guided  | Request the poll directly over VM loopback and verify its ID.<br>Predict and try the same direct request to the assigned IP from the VM and then the laptop. Refresh the stream after each attempt.                                                    |
-| [Read a prepared OpenObserve event view](../../../competencies/cmp/trace-behavior.md)                       | Basic | Guided  | Match the control to a fresh event by time, path and status.<br>Predict and try the same direct request to the assigned IP from the VM and then the laptop. Refresh the stream after each attempt.<br>Match the responses to fresh application events. |
-| [Match a response to an application event](../../../competencies/cmp/trace-behavior.md)                     | Basic | Guided  | Match the control to a fresh event by time, path and status.<br>Match the responses to fresh application events.                                                                                                                                       |
-| [Compare the same operation from two locations](../../../competencies/cmp/localize-reachability-failure.md) | Basic | Guided  | Predict and try the same direct request to the assigned IP from the VM and then the laptop. Refresh the stream after each attempt.                                                                                                                     |
-| [Verify a direct route to a service](../../../competencies/cmp/localize-reachability-failure.md)            | Basic | Guided  | Repeat all three requests one at a time.                                                                                                                                                                                                               |
-
-| Knowledge                                                                                                                       | Action  | Support | What students practise                                                                                                             |
-| ------------------------------------------------------------------------------------------------------------------------------- | ------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| [A loopback-only publication excludes direct requests to the host IP](../../../../wiki/networking.md#loopback-only-publication) | apply   | Guided  | Predict and try the same direct request to the assigned IP from the VM and then the laptop. Refresh the stream after each attempt. |
-| [Loopback address](../../../../wiki/networking.md#loopback-address)                                                             | explain | Guided  | Explain which destinations the publication accepts.                                                                                |
-| [Published port](../../../../wiki/networking.md#published-port)                                                                 | explain | Guided  | Explain which destinations the publication accepts.                                                                                |
-| [A loopback-only publication excludes direct requests to the host IP](../../../../wiki/networking.md#loopback-only-publication) | explain | Guided  | Explain which destinations the publication accepts.                                                                                |
-| [A loopback-only publication excludes direct requests to the host IP](../../../../wiki/networking.md#loopback-only-publication) | apply   | Guided  | Repeat all three requests one at a time.                                                                                           |
-
-## Activity schedule
-
-The 180-minute lab includes 100 minutes for the 3 exercises and 80 minutes for the shared routine.
-
-### 1. Verify the running build · 35 minutes
-
-| Minutes | Action                                                                                                                                                                                                                                                                            |
-| ------: | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|      35 | **Student practice** · [EX@LAB-04//EX-01 · 1. Verify the running build](brief.md#exlab-04ex-01) · ACT@LAB-04//EX-01//verify-build — Connect to the assigned VM over SSH. Check the host and checkout, build and deploy, then compare the running revision with the requested one. |
-
-**Exercise checkpoint**
-
-**Check your understanding**
-
-A TA may ask any of these questions.
-
-1. Which revision is serving requests on the VM, and what evidence distinguishes it from the checkout?
-
-**Question 1**
-
-**Demonstration** · CHECK@LAB-04//EX-01//build-demo · Guidance · guided
-
-**Expected outcome**
-
-Show the VM identity, checkout and running revision.
-Explain which observation establishes what is serving requests.
-
-**TA instructions**
-
-Ask what the supplied commands establish when a response lacks a build ID.
-
-**Hint on request**
-
-Which observation came from the running service itself?
-
-**Limitations**
-
-A matching checkout alone is insufficient.
-
-**One valid method**
-
-Accept other methods, tools and orders that establish the expected outcome.
-
-1. Show the assigned VM and compare the checkout with the requested revision.
-   The host and checkout are identified separately from the running build. · LVL@CMP:run-known-revision//identify-checkout/basic
-2. Compare the revision returned over VM loopback with the requested commit.
-   The embedded ID identifies the serving build, which remains unverified if the ID is missing. · LVL@CMP:verify-deployment//compare-release/basic
-
-### 2. Trace the unreachable request · 35 minutes
-
-| Minutes | Action                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|      35 | **Student practice** · [EX@LAB-04//EX-02 · 2. Trace the unreachable request](brief.md#exlab-04ex-02) · ACT@LAB-04//EX-02//probe — Open OpenObserve through the SSH tunnel. From the VM, use curl against loopback. Verify the poll ID and match the response to a new event by time, path and status. Predict and try the assigned VM IP from the VM, then the laptop. Refresh after each attempt. Identify the running container and inspect the published address and Caddy route to explain the two failures. |
-
-**Exercise checkpoint**
-
-Incomplete checkpoint.
-This draft has no questions yet.
-
-### 3. Retest the route · 30 minutes
-
-| Minutes | Action                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| ------: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|      30 | **Student practice** · [EX@LAB-04//EX-03 · 3. Retest the route](brief.md#exlab-04ex-03) · ACT@LAB-04//EX-03//retest — Advance the checkout to the patch and verify that loopback still reports the old build. Redeploy. Compare the running revision with the intended release again. Verify both publications and the unchanged upstream. Repeat all three requests one at a time. Verify the poll ID each time and match each response to a distinct new application event. Check the viewer still binds only to loopback. |
-
-**Exercise checkpoint**
-
-**Check your understanding**
-
-A TA may ask any of these questions.
-
-1. How does the original binding explain all three connection results?
-   Show both repaired bindings, the poll ID returned directly to the laptop and the matching application event.
-   If only the laptop failed while the VM could still reach its assigned IP, what would you check next and why?
-
-**Question 1**
-
-**Demonstration** · CHECK@LAB-04//EX-03//route-demo · Guidance · guided
-
-**Expected outcome**
-
-Identify whose loopback the SSH shell uses and explain all three initial results from the original binding.
-Show both bindings after repair, the poll ID from the direct laptop request and its matching event.
-If only the laptop failed while the VM still reached its assigned IP, explain why loopback alone would no longer fit and choose the next check.
-
-**TA instructions**
-
-Refer to the host diagram and prepared event view.
-Ask about the laptop-only failure after the demonstration.
-
-**Hint on request**
-
-Mark the machine that originates each request on the host diagram.
-
-**Limitations**
-
-A working SSH tunnel cannot establish direct access.
-A laptop-only failure does not identify a specific firewall or VPN fault.
-
-**One valid method**
-
-Accept other methods, tools and orders that establish the expected outcome.
-
-1. Identify the client and destination for each original request.
-   The SSH shell runs on the VM, where the loopback request succeeds.
-   Both the VM and laptop fail to connect to the assigned IP because the original publication binds only to VM loopback. · CONCEPT@TOPIC:networking//loopback-address (recognize) · CONCEPT@TOPIC:networking//published-port (explain) · PRIN@TOPIC:networking//loopback-only-publication (explain)
-2. Show both repaired bindings and request the poll directly from the laptop without forwarding or a proxy.
-   The VM publishes on loopback and its assigned IP, and the direct response contains the expected poll ID. · LVL@CMP:localize-reachability-failure//verify-route/basic
-3. Find the application event for the fresh laptop request.
-   The event matches the request time, path and response status. · LVL@CMP:trace-behavior//correlate-response/basic
-4. Suppose only the laptop fails while the VM still reaches its assigned IP.
-   Choose and justify a next check.
-   VM success rules out loopback-only publication.
-   Checking the laptop’s network path or access rules can narrow down the remaining failure. · PRIN@TOPIC:networking//loopback-only-publication (apply)
-
-## Teaching links
-
-Demonstrations show what a prompt asks for.
-Actual performance and help received can vary.
-Unlisted items have unknown coverage.
-
-| Source                          | Role                    | Item                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| ------------------------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Lecture                         | Exposure                | [CONCEPT@TOPIC:networking//loopback-address · Loopback address](../../../../wiki/networking.md#loopback-address)<br>[CONCEPT@TOPIC:networking//published-port · Published port](../../../../wiki/networking.md#published-port)<br>[PRIN@TOPIC:networking//loopback-only-publication · A loopback-only publication excludes direct requests to the host IP](../../../../wiki/networking.md#loopback-only-publication)                                                                                                                                                                                                                                                                                                                                                 |
-| ACT@LAB-04//EX-01//verify-build | 1. Guided practice      | [LVL@CMP:run-known-revision//connect-host/basic · Run a known revision (connect-host/basic)](../../../competencies/cmp/run-known-revision.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| ACT@LAB-04//EX-01//verify-build | 1. Guided practice      | [LVL@CMP:run-known-revision//identify-checkout/basic · Run a known revision (identify-checkout/basic)](../../../competencies/cmp/run-known-revision.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| ACT@LAB-04//EX-01//verify-build | 2. Guided practice      | [LVL@CMP:verify-deployment//compare-release/basic · Verify a deployed revision (compare-release/basic)](../../../competencies/cmp/verify-deployment.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| ACT@LAB-04//EX-02//probe        | 2. Guided practice      | [LVL@CMP:localize-reachability-failure//probe-curl/basic · Localize a service reachability failure (probe-curl/basic)](../../../competencies/cmp/localize-reachability-failure.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| ACT@LAB-04//EX-02//probe        | 3. Guided practice      | [LVL@CMP:trace-behavior//read-view/basic · Trace system behavior (read-view/basic)](../../../competencies/cmp/trace-behavior.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| ACT@LAB-04//EX-02//probe        | 3. Guided practice      | [LVL@CMP:trace-behavior//correlate-response/basic · Trace system behavior (correlate-response/basic)](../../../competencies/cmp/trace-behavior.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| ACT@LAB-04//EX-02//probe        | 4. Guided practice      | [PRIN@TOPIC:networking//loopback-only-publication · A loopback-only publication excludes direct requests to the host IP](../../../../wiki/networking.md#loopback-only-publication)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| ACT@LAB-04//EX-02//probe        | 4. Guided practice      | [LVL@CMP:localize-reachability-failure//probe-curl/basic · Localize a service reachability failure (probe-curl/basic)](../../../competencies/cmp/localize-reachability-failure.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| ACT@LAB-04//EX-02//probe        | 4. Guided practice      | [LVL@CMP:trace-behavior//read-view/basic · Trace system behavior (read-view/basic)](../../../competencies/cmp/trace-behavior.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| ACT@LAB-04//EX-02//probe        | 4. Guided practice      | [LVL@CMP:localize-reachability-failure//compare-probes/basic · Localize a service reachability failure (compare-probes/basic)](../../../competencies/cmp/localize-reachability-failure.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ACT@LAB-04//EX-02//probe        | 6. Assumed prerequisite | [CONCEPT@TOPIC:networking//loopback-address · Loopback address](../../../../wiki/networking.md#loopback-address)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| ACT@LAB-04//EX-02//probe        | 7. Guided practice      | [CONCEPT@TOPIC:networking//loopback-address · Loopback address](../../../../wiki/networking.md#loopback-address)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| ACT@LAB-04//EX-02//probe        | 7. Guided practice      | [CONCEPT@TOPIC:networking//published-port · Published port](../../../../wiki/networking.md#published-port)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ACT@LAB-04//EX-02//probe        | 7. Guided practice      | [PRIN@TOPIC:networking//loopback-only-publication · A loopback-only publication excludes direct requests to the host IP](../../../../wiki/networking.md#loopback-only-publication)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| ACT@LAB-04//EX-03//retest       | 2. Guided practice      | [LVL@CMP:verify-deployment//compare-release/basic · Verify a deployed revision (compare-release/basic)](../../../competencies/cmp/verify-deployment.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| ACT@LAB-04//EX-03//retest       | 3. Assumed prerequisite | [LVL@CMP:verify-deployment//compare-release/basic · Verify a deployed revision (compare-release/basic)](../../../competencies/cmp/verify-deployment.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| ACT@LAB-04//EX-03//retest       | 4. Assumed prerequisite | [CONCEPT@TOPIC:networking//published-port · Published port](../../../../wiki/networking.md#published-port)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ACT@LAB-04//EX-03//retest       | 5. Guided practice      | [PRIN@TOPIC:networking//loopback-only-publication · A loopback-only publication excludes direct requests to the host IP](../../../../wiki/networking.md#loopback-only-publication)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| ACT@LAB-04//EX-03//retest       | 5. Guided practice      | [LVL@CMP:localize-reachability-failure//verify-route/basic · Localize a service reachability failure (verify-route/basic)](../../../competencies/cmp/localize-reachability-failure.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| ACT@LAB-04//EX-03//retest       | 6. Guided practice      | [LVL@CMP:trace-behavior//read-view/basic · Trace system behavior (read-view/basic)](../../../competencies/cmp/trace-behavior.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| ACT@LAB-04//EX-03//retest       | 6. Guided practice      | [LVL@CMP:trace-behavior//correlate-response/basic · Trace system behavior (correlate-response/basic)](../../../competencies/cmp/trace-behavior.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| CHECK@QUIZ-04//q1               | Quiz (independent)      | [PRIN@TOPIC:containers/storage//replacement-reuses-mounted-data · A replacement can reuse mounted data](../../../../wiki/containers/storage.md#replacement-reuses-mounted-data)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| CHECK@QUIZ-04//q3               | Quiz (independent)      | [LVL@CMP:recover-service//map-write/intermediate · Recover one service without losing state (map-write/intermediate)](../../../competencies/cmp/recover-service.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| CHECK@QUIZ-04//q4               | Quiz (independent)      | [CONCEPT@TOPIC:containers/storage//named-volume · Named volume](../../../../wiki/containers/storage.md#named-volume)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| CHECK@QUIZ-04//q5               | Quiz (independent)      | [LVL@CMP:prepare-change//review-diff/basic · Prepare a focused change for review (review-diff/basic)](../../../competencies/cmp/prepare-change.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| CHECK@LAB-04//EX-01//build-demo | Demonstration (guided)  | [LVL@CMP:run-known-revision//identify-checkout/basic · Run a known revision (identify-checkout/basic)](../../../competencies/cmp/run-known-revision.md)<br>[LVL@CMP:verify-deployment//compare-release/basic · Verify a deployed revision (compare-release/basic)](../../../competencies/cmp/verify-deployment.md)                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| CHECK@LAB-04//EX-03//route-demo | Demonstration (guided)  | [CONCEPT@TOPIC:networking//loopback-address · Loopback address](../../../../wiki/networking.md#loopback-address)<br>[CONCEPT@TOPIC:networking//published-port · Published port](../../../../wiki/networking.md#published-port)<br>[PRIN@TOPIC:networking//loopback-only-publication · A loopback-only publication excludes direct requests to the host IP](../../../../wiki/networking.md#loopback-only-publication)<br>[LVL@CMP:localize-reachability-failure//verify-route/basic · Localize a service reachability failure (verify-route/basic)](../../../competencies/cmp/localize-reachability-failure.md)<br>[LVL@CMP:trace-behavior//correlate-response/basic · Trace system behavior (correlate-response/basic)](../../../competencies/cmp/trace-behavior.md) |
-
-## Operations and tools
-
-Each row shows one expected path.
-Students may take another path.
-Results describe what to look for.
-Tools come from all exact levels referenced by the operation.
-
-| Activity                        | Operations and tools                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| ACT@LAB-04//EX-01//verify-build | OP@LAB-04//EX-01//ACT:verify-build//connect-and-compare-checkout · Connect to the assigned VM and compare the checkout with the requested commit. The assigned host, requested commit and checkout ID are recorded separately. (Guided practice · [TOOL@TOPIC:ssh//ssh · SSH](../../../../wiki/ssh.md#ssh))<br>OP@LAB-04//EX-01//ACT:verify-build//build-deploy-and-probe · Build and deploy the checkout. Probe the embedded revision over VM loopback. The reported build matches the requested revision or remains unverified. (Guided practice · No tool claim)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| ACT@LAB-04//EX-02//probe        | OP@LAB-04//EX-02//ACT:probe//check-viewer-binding · Check the viewer binding on the VM and open the filtered OpenObserve view through SSH. The viewer listens only on VM loopback and is reachable through the tunnel. (Guided practice · No tool claim)<br>OP@LAB-04//EX-02//ACT:probe//request-loopback · Request the poll directly over VM loopback and verify its ID. The response contains the assigned poll ID. (Guided practice · [TOOL@TOPIC:networking//curl · curl](../../../../wiki/networking.md#curl))<br>OP@LAB-04//EX-02//ACT:probe//match-control-event · Match the control to a fresh event by time, path and status. The loopback control has a matching event. (Guided practice · [TOOL@TOPIC:observability//openobserve · OpenObserve](../../../../wiki/observability.md#openobserve))<br>OP@LAB-04//EX-02//ACT:probe//predict-and-try-assigned-ip · Predict and try the same direct request to the assigned IP from the VM and then the laptop. Refresh the stream after each attempt. Both connections fail before HTTP. Neither produces a matching event. (Guided practice · [TOOL@TOPIC:networking//curl · curl](../../../../wiki/networking.md#curl), [TOOL@TOPIC:observability//openobserve · OpenObserve](../../../../wiki/observability.md#openobserve))<br>OP@LAB-04//EX-02//ACT:probe//inspect-publication-route · Inspect the running container’s publication and the Caddy route. Caddy publishes port 8080 only on VM loopback and routes the poll path to the application. (Assumed prerequisite · No tool claim)<br>OP@LAB-04//EX-02//ACT:probe//locate-loopback · Identify the machine addressed by loopback from the SSH shell. Loopback refers to the VM. (Assumed prerequisite · No tool claim)<br>OP@LAB-04//EX-02//ACT:probe//explain-destinations · Explain which destinations the publication accepts. The binding explains both failures. (Guided practice · No tool claim) |
-| ACT@LAB-04//EX-03//retest       | OP@LAB-04//EX-03//ACT:retest//advance-checkout · Advance the VM checkout to the supplied binding patch and inspect the diff. The checkout adds the assigned IP and retains loopback. The viewer configuration is unchanged. (Assumed prerequisite · No tool claim)<br>OP@LAB-04//EX-03//ACT:retest//probe-before-redeploy · Probe the running revision over VM loopback before redeploying. The old build still serves requests. A missing ID leaves the build unverified. (Guided practice · No tool claim)<br>OP@LAB-04//EX-03//ACT:retest//redeploy-and-compare · Redeploy and compare the serving revision and routes. The VM serves the patched commit on both addresses with the original upstream. (Assumed prerequisite · No tool claim)<br>OP@LAB-04//EX-03//ACT:retest//read-port · Identify the published port in the repaired bindings. Both addresses use VM port 8080. (Assumed prerequisite · No tool claim)<br>OP@LAB-04//EX-03//ACT:retest//repeat-requests · Repeat all three requests one at a time. Each response identifies the assigned poll. (Guided practice · No tool claim)<br>OP@LAB-04//EX-03//ACT:retest//match-events · Match the responses to fresh application events. Three distinct events confirm the route. (Guided practice · [TOOL@TOPIC:observability//openobserve · OpenObserve](../../../../wiki/observability.md#openobserve))<br>OP@LAB-04//EX-03//ACT:retest//recheck-publication · Recheck the viewer publication and refresh it through SSH. The viewer remains bound only to VM loopback. (Guided practice · No tool claim)                                                                                                                                                                                                                                                                                                                                               |
-
-## Assessment coverage
-
-Levels describe what the prompt can reveal.
-Individual attainment depends on the response and help received.
-
-| Check                                           | What to check                                                                                                                                                                                                                                                                                                                                                   | Guidance and limits                                                                                                                     | Indicator levels                                                                                                       |
-| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Demonstration · CHECK@LAB-04//EX-01//build-demo | Show the VM identity, checkout and running revision. Explain which observation establishes what is serving requests.                                                                                                                                                                                                                                            | guided · A matching checkout alone is insufficient.                                                                                     | Can assess LVL@CMP:run-known-revision//identify-checkout/basic, LVL@CMP:verify-deployment//compare-release/basic       |
-| Demonstration · CHECK@LAB-04//EX-03//route-demo | Identify whose loopback the SSH shell uses and explain all three initial results from the original binding. Show both bindings after repair, the poll ID from the direct laptop request and its matching event. If only the laptop failed while the VM still reached its assigned IP, explain why loopback alone would no longer fit and choose the next check. | guided · A working SSH tunnel cannot establish direct access. A laptop-only failure does not identify a specific firewall or VPN fault. | Can assess LVL@CMP:localize-reachability-failure//verify-route/basic, LVL@CMP:trace-behavior//correlate-response/basic |
+## Section links
+
+- <a id="activity-schedule"></a>[Activity schedule](activities.md#activity-schedule)
+- <a id="weekly-intent-and-evidence"></a>[Weekly intent and evidence](evidence.md#weekly-intent-and-evidence)
+- <a id="curriculum-inventory"></a>[Curriculum inventory](evidence.md#curriculum-inventory)
+- <a id="weekly-learning-outcomes"></a>[Weekly learning outcomes](evidence.md#weekly-learning-outcomes)
+- <a id="teaching-links"></a>[Teaching links](evidence.md#teaching-links)
+- <a id="operations-and-tools"></a>[Operations and tools](evidence.md#operations-and-tools)
+- <a id="assessment-coverage"></a>[Assessment coverage](evidence.md#assessment-coverage)

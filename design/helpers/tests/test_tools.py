@@ -212,13 +212,13 @@ class ToolTests(unittest.TestCase):
         self.assertIn("[W7](#tool-pgadmin)", result)
         self.assertIn('id="tool-pgadmin"', result)
         self.assertIn("### pgAdmin", result)
-        self.assertIn("[W7 · CHECK@LAB-07//EX-02//filter-demo](../plans/plan/PLAN-07/README.md#assessment-coverage)", result)
+        self.assertIn("[W7 · CHECK@LAB-07//EX-02//filter-demo](../plans/plan/PLAN-07/evidence.md#assessment-coverage)", result)
         session = "lectures/lecture-07/session.ncl"
         lines = (PLANS.parents[1] / session).read_text().splitlines()
         lookup = next(i for i, line in enumerate(lines, 1) if line.strip() == "lookup = {")
         self.assertIn(f"[W7 · lookup](../../{session}#L{lookup})", result)
         self.assertNotIn("ACT:recover//submit-save", result)
-        self.assertRegex(result, r"W7 · ACT@LAB-07//EX-02//join\]\(../plans/plan/PLAN-07/README.md#operations-and-tools\) — Practised · OP@LAB-07//EX-02//ACT:join//join-accounts · Join the choices .* · guided")
+        self.assertRegex(result, r"W7 · ACT@LAB-07//EX-02//join\]\(../plans/plan/PLAN-07/evidence.md#operations-and-tools\) — Practised · OP@LAB-07//EX-02//ACT:join//join-accounts · Join the choices .* · guided")
 
     def test_invalid_references(self):
         for tools in (["TOOL@TOPIC:database//unknown"], ["TOOL@TOPIC:browser//browser", "TOOL@TOPIC:browser//browser"], ["OP@LAB-07//EX-02//ACT:join//missing"]):

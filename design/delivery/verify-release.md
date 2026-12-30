@@ -34,7 +34,7 @@ What if the probe returns no revision?
 Record identity as unresolved and obtain a build identifier before blaming the tested change.
 If the green run only checked formatting, even a matching build leaves vote behavior untested.
 
-[Week 4](../plans/plan/PLAN-04/README.md#activity-schedule) guides deployment and revision verification and samples it in the build demonstration.
+[Week 4](../plans/plan/PLAN-04/activities.md#activity-schedule) guides deployment and revision verification and samples it in the build demonstration.
 [The staging investigation](../plans/plan/PLAN-04/brief.md#exlab-04ex-03) assumes deployment during the route retest.
 Check the intended revision again after the patch.
 The workflow comparison is an extension.
@@ -121,7 +121,7 @@ If setup overruns, reduce build time or simplify the exercise while retaining bo
 
 #### Week 3 — Will a vote survive replacement?
 
-Use the [local recovery and persistence exercise](../plans/plan/PLAN-03/README.md#activity-schedule) to diagnose the mount and test the patch.
+Use the [local recovery and persistence exercise](../plans/plan/PLAN-03/activities.md#activity-schedule) to diagnose the mount and test the patch.
 Deploy the merged fix and check it against a fresh record on staging.
 Use a supplied operation to replace just the disposable database container while preserving named volumes.
 Check that its container ID changed and retrieve the same vote by poll, voter and choice.
@@ -184,7 +184,7 @@ Course staff provide Dockerfiles, Compose configurations and any necessary modif
 Students read configurations, predict their effects, diagnose failures, apply patches and verify behavior.
 Independent configuration authoring and unaided edits are outside the assessed scope.
 
-See the [persistence plan](../plans/plan/PLAN-03/README.md#activity-schedule) for targeted recovery and the storage lab.
+See the [persistence plan](../plans/plan/PLAN-03/activities.md#activity-schedule) for targeted recovery and the storage lab.
 
 ### Worked example — Check what survives container replacement
 

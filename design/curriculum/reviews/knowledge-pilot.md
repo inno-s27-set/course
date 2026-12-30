@@ -14,14 +14,14 @@ Gaps refer only to direct mappings, including the checks represented in these pl
 
 ## Worked example — Week 3, changing the mounted volume
 
-In [the storage lab](../../plans/plan/PLAN-03/README.md#operations-and-tools), Ada saves B in poll 32.
+In [the storage lab](../../plans/plan/PLAN-03/evidence.md#operations-and-tools), Ada saves B in poll 32.
 In `save-locally-and-replace`, the destination stays at `/data`.
 Mounting `records`, empty `spare` and then `records` gives B, no vote and B.
 The middle lookup succeeds.
 It cannot establish that the first volume was deleted.
 
 The guided prediction applies the reuse rule.
-The proposed [mount-demo](../../plans/plan/PLAN-03/README.md#assessment-coverage) asks for that prediction before hints and an explanation using source and destination.
+The proposed [mount-demo](../../plans/plan/PLAN-03/evidence.md#assessment-coverage) asks for that prediction before hints and an explanation using source and destination.
 Staff supply the inspection command.
 The check matches Explain for the named volume and reuse, and adds Apply beyond the proposed reuse target.
 The lecture's `compare-lookups` and the local switch already practise Apply.
@@ -37,13 +37,13 @@ Keep the current Explain proposal visible until that decision.
 
 ## Worked example — Week 4, explaining a failed connection
 
-In [the network probes](../../plans/plan/PLAN-04/README.md#operations-and-tools), `request-loopback` supplies a host-labelled command and a known poll ID.
+In [the network probes](../../plans/plan/PLAN-04/evidence.md#operations-and-tools), `request-loopback` supplies a host-labelled command and a known poll ID.
 A correct response alone leaves the student's understanding of loopback unknown.
 In `predict-and-try-assigned-ip` students predict the outcome from the VM and laptop.
 In `explain-destinations` they use the binding to account for both failures before HTTP.
 Port 8080 accepts VM loopback traffic only, so neither direct request to the assigned IP can use that publication.
 
-The guided [route-demo](../../plans/plan/PLAN-04/README.md#assessment-coverage) asks whose loopback the SSH shell uses.
+The guided [route-demo](../../plans/plan/PLAN-04/evidence.md#assessment-coverage) asks whose loopback the SSH shell uses.
 This samples recognition with the diagram.
 If the VM reaches its assigned IP and only the laptop fails, a loopback-only binding no longer explains both observations.
 Applying the rule to reject that cause leaves the specific network fault open.
@@ -56,7 +56,7 @@ Ask students to label the originating host before running each command to see wh
 
 ## Worked example — Week 7, predicting a tally and selecting a row
 
-In [the database work](../../plans/plan/PLAN-07/README.md#operations-and-tools), `predict-switch-counts` asks for the tally after Ana switches from A to B in poll 17.
+In [the database work](../../plans/plan/PLAN-07/evidence.md#operations-and-tools), `predict-switch-counts` asks for the tally after Ana switches from A to B in poll 17.
 Ben stays at A, giving 1/1.
 This applies the latest accepted update rule without requiring SQL.
 In `select-key` students identify the poll and voter, then in `adapt-lookup` they keep poll 17 and change Ben's voter ID to Ana's.
@@ -65,7 +65,7 @@ The TA guidance reserves the template naming both columns for use after the unai
 Even an individual attempt leaves independent choice of columns unresolved.
 
 The guided lecture operation `mark-affected-row` asks for the row and a reason when neither column alone suffices.
-The [filter-demo](../../plans/plan/PLAN-07/README.md#assessment-coverage) asks how the changed row accounts for the refreshed counts and permits a supplied lookup.
+The [filter-demo](../../plans/plan/PLAN-07/evidence.md#assessment-coverage) asks how the changed row accounts for the refreshed counts and permits a supplied lookup.
 It can sample an explanation of replacement.
 It cannot establish independent key selection or a prediction made before seeing the counts.
 
@@ -113,7 +113,7 @@ The same 12 private review gaps remain without assessment credit for a mapped ta
   Their reason must connect the VM’s loopback interface to the destinations excluded by the binding.
   The supplied commands leave independent destination choice open.
 - **Lab 7, Exercise 2, `join-accounts`** — Remove the composite-key prerequisite.
-  The [guided comparison](../../plans/plan/PLAN-07/README.md#operations-and-tools) joins accounts by voter and compares saved rows.
+  The [guided comparison](../../plans/plan/PLAN-07/evidence.md#operations-and-tools) joins accounts by voter and compares saved rows.
   The supplied lookup already names both filters.
   Students can report which controls stayed unchanged without choosing a unique row by poll and voter again.
   Keep the application requirement at `select-key` and check who chose the filters before help.

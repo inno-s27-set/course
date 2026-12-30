@@ -9,6 +9,7 @@ from typing import NamedTuple
 from format_views import format_page
 from plans import (CURRICULUM, activity_ref, activity_slug, entry_requirements, exercise_ends, exercise_part,
                    exercise_ref, generated_notice, item_folder, lecture_activity_ref, load_plans, scheduled_checks)
+from render.progression import weekly_section
 from render.render_scope import catalogue_link, teaching_rows
 
 
@@ -29,7 +30,7 @@ class Event(NamedTuple):
             source += f" · {self.operation}"
         if self.role == "assessment":
             anchor = "overview" if source.startswith("CHECK@QUIZ-") else "assessment-coverage"
-            source = f"[{source}](../plans/plan/PLAN-{self.week:02}/README.md#{anchor})"
+            source = f"[{source}](../plans/plan/PLAN-{self.week:02}/{weekly_section(anchor)}#{anchor})"
         return f"W{self.week} {position} · {source} · {self.role}{detail}"
 
 

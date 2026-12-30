@@ -31,8 +31,8 @@ None shows how students learn to match a concrete request to a parameterized rou
 > The request ID identifies one exchange.
 
 The [prerequisite report](prerequisites.md) therefore leaves earlier coverage unknown.
-The [first attempt](../plans/plan/PLAN-07/README.md#operations-and-tools) assumes CMP:locate-code in `inspect` before guided practice in `join` and `page`.
-The [filter demonstration](../plans/plan/PLAN-07/README.md#assessment-coverage) samples stored state.
+The [first attempt](../plans/plan/PLAN-07/evidence.md#operations-and-tools) assumes CMP:locate-code in `inspect` before guided practice in `join` and `page`.
+The [filter demonstration](../plans/plan/PLAN-07/evidence.md#assessment-coverage) samples stored state.
 For TASK-116, record whether students find the handler before seeing the component map or receiving a route hint, and time any help separately.
 
 ## What the pilot leaves open

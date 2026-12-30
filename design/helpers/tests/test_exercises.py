@@ -143,7 +143,7 @@ class ExerciseTests(unittest.TestCase):
         self.assertEqual([a["id"] for a in plan["activities"]], ["ACT@LAB-01//EX-01//run", "ACT@LAB-01//EX-01//judge"])
         self.assertEqual([a.get("requires") for a in plan["activities"]], [[], ["ACT@LAB-01//EX-01//run"]])
         self.assertEqual(schedule(plan, 5, 10)["last"], 135)
-        guide = views(plans, self.plans)[self.source.with_name("README.md")]
+        guide = views(plans, self.plans)[self.source.with_name("activities.md")]
         self.assertIn("ACT@LAB-01//EX-01//judge", guide)
         self.assertNotIn("SV-", guide)
         generate(self.design)
@@ -159,7 +159,7 @@ class ExerciseTests(unittest.TestCase):
         self.assertNotEqual(revision, input_revision(plan, {}, {}, self.design))
         profiles = {c["id"]: ["Proposed", "Sample"] for c in plan["checks"]}
         tools = tool_review(plans, {"checks": {"PLAN-01": profiles}}, self.plans)
-        self.assertIn("[W1 · ACT@LAB-01//EX-01//run](../plans/plan/PLAN-01/README.md#operations-and-tools)", tools)
+        self.assertIn("[W1 · ACT@LAB-01//EX-01//run](../plans/plan/PLAN-01/evidence.md#operations-and-tools)", tools)
 
     def test_mixed_schedule_retains_draft_budget(self):
         self.lab.write_text(LAB.replace("180", "190").replace(

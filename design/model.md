@@ -133,7 +133,7 @@ A proficiency level describes what students do with the available help.
 
 In each [weekly plan](helpers/README.md#weekly-intent), instructors declare the preparation they accept without verification in `inputs.assumed` and the intended performance in `outcomes.expected`.
 These decisions survive changes to the schedule.
-The generated [weekly learning outcomes](plans/plan/PLAN-07/README.md#weekly-learning-outcomes) group student actions by the exact indicator levels they practise.
+The generated [weekly learning outcomes](plans/plan/PLAN-07/evidence.md#weekly-learning-outcomes) group student actions by the exact indicator levels they practise.
 The problem and operation supply the context.
 An operation can practise several levels, introduce another skill and require prior knowledge.
 The [progression review](curriculum/progression.md) keeps these roles separate so a prerequisite or demonstration cannot count as practice.
@@ -144,7 +144,7 @@ Use the indicator’s performance description and the exercise’s criteria to j
 A check’s limit identifies what remains unverified.
 
 > **Example — Lecture Polls.**
-> In [Week 7](plans/plan/PLAN-07/README.md#operations-and-tools), students adapt a query and repeat it after a vote changes.
+> In [Week 7](plans/plan/PLAN-07/evidence.md#operations-and-tools), students adapt a query and repeat it after a vote changes.
 > They practise [comparing rows](competencies/cmp/inspect-stored-state.md) at Intermediate.
 > The guided question permits a supplied lookup, so it samples Basic comparison.
 > Matching the request to the event is a separate judgment.
@@ -411,7 +411,7 @@ Keep the directory IDs fixed.
 A summary plan can omit the lists of activities and checks.
 
 > **Example — Lecture Polls.**
-> The [week 7 plan](plans/plan/PLAN-07/README.md#assessment-coverage) separates the replay demonstration from the API checks.
+> The [week 7 plan](plans/plan/PLAN-07/evidence.md#assessment-coverage) separates the replay demonstration from the API checks.
 > Only the demonstration asks for an explanation of the extra row.
 
 ### Exercises and lab implementations
