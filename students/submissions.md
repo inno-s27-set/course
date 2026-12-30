@@ -82,8 +82,8 @@ Check for confirmation before assuming extra time.
 
 ## Lab 10 and the defense
 
-Submit your [individual investigation report and applied repair](../design/assessment/exam.md#lab-10) together before leaving, by the end of session 10.
-The submission stays frozen for your [defense](../design/assessment/exam.md#individual-defense).
+Submit your [individual investigation report and applied repair](exam.md#session-10-investigation) together before leaving, by the end of session 10.
+The submission stays frozen for your [defense](exam.md#defend-a-changed-case).
 The ordinary lab retry rules do not apply.
 
 If a receipt is available, check its revision and time before leaving.

@@ -1,6 +1,7 @@
 # TA grading guide for the individual exam
 
-This page states what students must demonstrate in the individual exam.
+Use the [student exam guide](../../students/exam.md) for the investigation and defense tasks.
+This guide describes how to trial the proposed minimums.
 The candidate patches are visible from the start.
 Students may already know every diff and consult them in both supervised sessions.
 They are judged on how they support the diagnosis, not on when they discovered it.

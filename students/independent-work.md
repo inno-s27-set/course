@@ -6,13 +6,13 @@ You can evaluate a claim printed in an exercise.
 
 ## References, tools and human help
 
-| Activity                                                        | What you can use                                            | Who can help and what you do yourself                                                                                             |
-| --------------------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| [Lab practice](labs.md)                                         | Lab guide, wiki, troubleshooting steps and supplied repairs | Discuss observations and review changes with your partner. Ask a TA for hints or a complete repair sequence without penalty.      |
-| [Practical check](labs.md#request-a-practical-check)            | Keep your lab references and tools open.                    | A TA can give hints and record a guided check. Demonstrate the step yourself, even if your partner helped you practise.           |
-| Paper quiz                                                      | Closed book, no electronic devices                          | Answer alone.                                                                                                                     |
-| [Exam investigation](../design/assessment/exam.md#lab-10)       | Supplied requirements, course references, tests and patches | Staff can clarify instructions. Work alone, choose your evidence and keep exam work to yourself.                                  |
-| [Live defense](../design/assessment/exam.md#individual-defense) | The same references and tools as the investigation          | No peer help or sharing. Staff can clarify instructions. Only decisions you make independently earn credit if you receive a hint. |
+| Activity                                               | What you can use                                            | Who can help and what you do yourself                                                                                             |
+| ------------------------------------------------------ | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| [Lab practice](labs.md)                                | Lab guide, wiki, troubleshooting steps and supplied repairs | Discuss observations and review changes with your partner. Ask a TA for hints or a complete repair sequence without penalty.      |
+| [Practical check](labs.md#request-a-practical-check)   | Keep your lab references and tools open.                    | A TA can give hints and record a guided check. Demonstrate the step yourself, even if your partner helped you practise.           |
+| Paper quiz                                             | Closed book, no electronic devices                          | Answer alone.                                                                                                                     |
+| [Exam investigation](exam.md#session-10-investigation) | Supplied requirements, course references, tests and patches | Staff can clarify instructions. Work alone, choose your evidence and keep exam work to yourself.                                  |
+| [Live defense](exam.md#defend-a-changed-case)          | The same references and tools as the investigation          | No peer help or sharing. Staff can clarify instructions. Only decisions you make independently earn credit if you receive a hint. |
 
 ## Reading a repair and making your own decision
 

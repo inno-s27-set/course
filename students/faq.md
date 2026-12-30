@@ -64,9 +64,17 @@ Check how the [quiz calculation](assessment.md#quizzes-and-missed-quizzes) handl
 
 Start with [Week 3 revision](revision.md#week-3) and follow its earlier-week links for the [cumulative question](quizzes.md#what-to-revise).
 
+### What do I submit in session 10?
+
+[Submit the report and applied repair together](exam.md#submit-and-freeze-your-work) before leaving and check your receipt.
+
+### Do I need to come to session 11?
+
+Check [when to attend the defense](exam.md#when-to-attend-the-defense) if you submitted early.
+
 ### My checks passed. Am I ready for the defense?
 
-Try the [individual defense exercise](../design/assessment/exam.md#individual-defense) by predicting how two repairs behave when an input changes, then test your prediction.
+Prepare to [defend a changed case](exam.md#defend-a-changed-case) by predicting how two repairs behave when an input changes, then test your prediction.
 
 ### Is a high lab score enough to pass SET?
 

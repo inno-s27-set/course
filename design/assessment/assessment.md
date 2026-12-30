@@ -126,8 +126,8 @@ That archive is keyed by student, assessment and attempt.
 
 Each [required competency in the pilot](competency-evidence.md#required) needs individual evidence from the student.
 Lab results and selected quiz answers cannot replace that evidence.
-The evidence to supply is listed in the [exam report](exam.md#proposed-report-in-the-assigned-repository).
-In the [defense](exam.md#individual-defense), every student justifies both predictions before running the changed case.
+The evidence to supply is listed in the [exam report](../../students/exam.md#submit-and-freeze-your-work).
+In the [defense](../../students/exam.md#defend-a-changed-case), every student justifies both predictions before running the changed case.
 Every student also independently chooses and interprets a check.
 
 ## Lab weights
@@ -245,9 +245,9 @@ Use the [public question and explanation](../../students/quizzes.md#practice-exa
 Under the Friday and Saturday timetable, both groups of students share the same deadline for each of labs 1–9.
 Submit the lab, including its report, by 23:59 on the Thursday following the lab.
 Lab 9 is due on the Thursday before session 10, subject to [outage extensions](#submission-outages).
-Session 10 opens with the last quiz, leaving 165 minutes for the [supervised investigation](exam.md#lab-10).
+Session 10 opens with the last quiz, leaving 165 minutes for the [supervised investigation](../../students/exam.md#session-10-investigation).
 Submit the report and applied repair before leaving, by the end of that session.
-The submitted work stays frozen for the [individual defense](exam.md#individual-defense).
+The submitted work stays frozen for the [individual defense](../../students/exam.md#defend-a-changed-case).
 Students who pass an early voluntary defense in session 10 are excused from session 11.
 Schedule everyone else in session 11.
 No regular coursework is due after the final session.
@@ -352,7 +352,7 @@ Students below 24/30 who also missed a check must satisfy both requirements.
 Share the [student submission guide](../../students/submissions.md) for labs 1–9, including [corrections](../../students/submissions.md#fix-a-problem-and-try-again) and [outages](../../students/submissions.md#if-the-site-or-checker-is-down).
 Students use a course web interface to request official checks and view their results for labs 1–9.
 The same interface handles [requests for individual practical checks](#requesting-a-practical-check).
-The [exam submission](exam.md#lab-10) is separate from lab checking.
+The [exam submission](../../students/exam.md#session-10-investigation) is separate from lab checking.
 
 ### Proposed student workflow
 
@@ -585,7 +585,7 @@ Supply a lab-specific `REPORT.md` template in each repository.
 Each student completes it in their own fork during the investigation.
 TAs occasionally sample entries for feedback.
 They can do this during a spot check.
-Keep the [exam report](exam.md#proposed-report-in-the-assigned-repository) separate.
+Keep the [exam report](../../students/exam.md#submit-and-freeze-your-work) separate.
 
 The proposed checker examines the submitted revision.
 
