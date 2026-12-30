@@ -1,4 +1,5 @@
 import contextlib
+from copy import deepcopy
 import io
 from pathlib import Path
 import shutil
@@ -12,8 +13,12 @@ import build
 
 
 class WikiTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls._baseline = build.load()
+
     def setUp(self):
-        self.spec = build.load()
+        self.spec = deepcopy(self._baseline)
 
     def checkout(self):
         temp = tempfile.TemporaryDirectory()
