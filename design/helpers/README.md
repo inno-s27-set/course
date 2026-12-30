@@ -439,7 +439,10 @@ Import the lab once and read its exercise records by ID, as in [PLAN-07](../plan
 Open the [register](../plans/README.md) and follow the source link for a plan.
 Run `render_scope.py` to rebuild the [course schedule](../views/schedule.md) and each weekly overview, [activity schedule](../plans/plan/PLAN-03/activities.md) and [evidence review](../plans/plan/PLAN-03/evidence.md).
 The same command regenerates the [student roadmap](../../students/schedule.md) and [weekly catch-up guide](../../students/views/weeks.md).
-Run it with `--check` to detect drift in both.
+It also builds [skills](../../students/views/skills.md) and [knowledge](../../students/views/knowledge.md) from the competency records, knowledge decisions and scheduled practice.
+Match practice to the exact level or action and show guided and independent opportunities separately.
+Keep staff demonstrations, assessment prompts and proposed pass rules out of practice evidence.
+Run it with `--check` to detect drift in all four pages.
 Keep the first line of each expected outcome and the motivating problem suitable for students.
 The guide uses direct prerequisites, public exercise titles, expected behavior and wiki terms.
 Check for private content before publishing.

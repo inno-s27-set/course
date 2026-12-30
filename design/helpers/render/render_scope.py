@@ -9,6 +9,7 @@ from format_views import format_pages
 from render.progression_view import progression_view
 from render.progression import knowledge_page, weekly_outcomes
 from render.weekly_intent import weekly_review
+from render.student_learning import learning_pages
 from render.student_weeks import motivating_problem, student_pages
 from plans import assessed_levels, check_format, knowledge_objectives, numbered_text
 from plans import catalogue_levels, checkpoint_lines, check_levels, competency_page, target_parts
@@ -195,6 +196,7 @@ def views(plans, root=PLANS):
     output[root / "README.md"] = "\n".join(index) + "\n"
     output[CURRICULUM / "knowledge.md"] = knowledge_page(evidence.knowledge)
     output.update(student_pages(plans, root.parents[1] / "students", HEADER))
+    output.update(learning_pages(evidence, root.parents[1] / "students/views"))
     return output
 
 
