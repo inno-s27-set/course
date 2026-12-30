@@ -2,7 +2,7 @@
 id: doc-28
 title: Pytest bottlenecks after fixture reuse and instructor view changes
 created_date: '2026-12-30T19:20:05Z'
-updated_date: '2026-12-30T19:20:43Z'
+updated_date: '2026-12-30T19:27:57Z'
 labels:
   - performance
   - testing
@@ -57,3 +57,20 @@ Start with TASK-316 because it has a measured prototype. TASK-317 and TASK-318 c
 - **TASK-308** — Measure memory growth and parallel speedup before recommending a worker count.
 
 For each comparison, record the revision, command, run count, median time, relevant call counts and test outcomes. Use the same selection and machine for both versions. Check changed tests alone and together, then verify the full serial suite after fixture changes.
+
+## TASK-316 drift tests
+
+On 2026-12-30 both tests passed in three fresh processes at `6f73c9a` and three with the TASK-316 changes on the same machine. The counts below are launches of `inno-md-format-treefmt` per test in every run. Times cover the pytest call phase in seconds, including the first Nix lookup in briefs.
+
+| Test | Launches before → after | Before | After | Median before → after |
+| --- | ---: | --- | --- | ---: |
+| Briefs | 4 → 2 | 10.368, 13.381, 14.246 | 10.890, 10.820, 11.180 | 13.381 → 10.890 |
+| Tools | 3 → 1 | 6.427, 5.963, 6.593 | 3.079, 3.198, 2.970 | 6.427 → 3.079 |
+
+To reproduce, save the TASK-315 Python probe from doc-27 as `/tmp/profile_drift316.py`. Change `trace(tools, "format_page", "format")` to `trace(tools, "format_pages", "format")` because tools now uses batch formatting. Run this on each version from the repository root.
+
+```sh
+for run in 1 2 3; do env -u REUSE .venv/bin/python /tmp/profile_drift316.py; done
+```
+
+Both brief writes run the formatter independently. Only the second write shares results with the checks. Tools shares its one write with both checks. The tests still render every batch and compare against disk, including after making a file stale. Reuse assumes stable formatter behavior during each test. Changes to ordered paths, raw text or mode miss the cache. A separate real formatter probe confirmed three calls for four requests covering the original text, a repeat, edited text and a switch to `prettier`.

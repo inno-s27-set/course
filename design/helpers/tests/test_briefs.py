@@ -6,9 +6,12 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from plans import HELPERS, load_plans
+from render import render_briefs
 from render.render_briefs import generate, render, specification_gaps
 from competency_model import load_competencies
 from render.render_tools import coverage, inventory
+
+from .drift import reuse_formatting
 
 
 class BriefTests(unittest.TestCase):
@@ -103,14 +106,16 @@ class BriefTests(unittest.TestCase):
                 self.assertNotIn(b"SV-", page)
                 self.assertNotIn(b"CAP-", page)
             self.assertEqual(len(pages), len(self.plans))
-            generate(root)
-            self.assertEqual(pages, {p: p.read_bytes() for p in pages})
-            generate(root, check=True)
-            page = root / "plans/plan/PLAN-07/brief.md"
-            page.write_text("stale")
-            with self.assertRaisesRegex(SystemExit, "brief.md"):
+            # Keep the first write independent of the second for the byte comparison.
+            with reuse_formatting(render_briefs):
+                generate(root)
+                self.assertEqual(pages, {p: p.read_bytes() for p in pages})
                 generate(root, check=True)
-            self.assertEqual(page.read_text(), "stale")
+                page = root / "plans/plan/PLAN-07/brief.md"
+                page.write_text("stale")
+                with self.assertRaisesRegex(SystemExit, "brief.md"):
+                    generate(root, check=True)
+                self.assertEqual(page.read_text(), "stale")
 
 
 if __name__ == "__main__":

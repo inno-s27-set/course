@@ -7,7 +7,10 @@ import unittest
 
 from plans import PLANS, heading_anchor, load_plans
 from competency_model import load_competencies
+from render import render_tools
 from render.render_tools import VIEW, coverage, generate, Use, inventory, render, source_lines
+
+from .drift import reuse_formatting
 
 
 def test_activity_link_ignores_matching_slide_and_operation(tmp_path):
@@ -276,12 +279,13 @@ class ToolTests(unittest.TestCase):
     def test_drift(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "tools.md"
-            generate(path, False)
-            generate(path, True)
-            path.write_text("obsolete")
-            with self.assertRaisesRegex(ValueError, "Stale"):
+            with reuse_formatting(render_tools):
+                generate(path, False)
                 generate(path, True)
-            self.assertEqual(path.read_text(), "obsolete")
+                path.write_text("obsolete")
+                with self.assertRaisesRegex(ValueError, "Stale"):
+                    generate(path, True)
+                self.assertEqual(path.read_text(), "obsolete")
 
 
 if __name__ == "__main__":
