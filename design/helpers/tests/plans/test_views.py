@@ -112,7 +112,7 @@ class PlanViewTests(PlanTestCase):
             self.assertIn(f"[Private TA guide](../../../../labs/lab-{week:02}/TA.md)", page)
 
     def test_draft_schedule_keeps_checkpoints(self):
-        plans = load_plans(self.root)
+        plans = unchanged_plans()
         page = views(plans, self.root)[self.records / "PLAN-05/activities.md"]
         self.assertIn("## Exercise checkpoints", page)
 
