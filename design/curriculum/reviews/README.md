@@ -10,6 +10,7 @@ The [prerequisite graph](../prerequisites.ncl) collects shared requirements from
 It applies to every week.
 Keep requirements specific to one decision with its operation, as described in the [authoring guide](../../helpers/README.md#review-preparation-before-use).
 
+The [instructor views comparison](instructor-views.md) records the eleven-week checks and migration destinations before report retirement.
 The [historical findings](findings.md) and [migration comparison](inventory.md#results-after-migration) describe earlier versions of the reports.
 Track unresolved assessment paths in TASK-192 with their sources and limits.
 A missing mapping cannot establish either a curriculum gap or readiness.

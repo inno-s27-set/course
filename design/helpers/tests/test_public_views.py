@@ -1,0 +1,65 @@
+"""Exercise every public teaching view with marked private quiz inputs."""
+from copy import deepcopy
+import json
+import re
+
+from competency_model import load_competencies
+from course_evidence import CourseEvidence
+from export_explorer import build
+from plans import HELPERS, PLANS, export_nickel, scheduled_checks
+from render import (render_assessment, render_briefs, render_preparation, render_readiness,
+                    render_revision, render_scope, render_tools, render_workload)
+from simulate_workload import STUDY
+
+
+def test_publication_boundary(monkeypatch):
+    plans = deepcopy(CourseEvidence.load().plans)
+    sentinel = "PRIVATE_QUIZ_30416"
+    marked = set()
+    for plan in plans.values():
+        for check in scheduled_checks(plan):
+            # Public lab checkpoints intentionally include their teaching prompts.
+            if check["kind"] != "Quiz":
+                continue
+            marked.add(check["id"])
+            check.update(dict.fromkeys(("prompt", "expected", "hint", "student", "answers",
+                                        "criteria", "ta-instructions", "credentials"), sentinel))
+            for op in check["operations"]:
+                op.update(action=sentinel, result=sentinel)
+    assert marked
+    course = CourseEvidence(plans)
+    policy = load_competencies()
+    monkeypatch.setattr(render_readiness, "load_plans", lambda root: plans)
+    pages = [
+        *render_scope.views(plans).values(),
+        *(render_briefs.render(p) for p in plans.values()),
+        *render_readiness.views().values(),
+        render_assessment.render(course, policy),
+        render_preparation.render(course.preparation),
+        render_revision.render(course.preparation),
+        render_workload.render(plans, export_nickel(STUDY / "scenarios.ncl")),
+        *render_tools.reports(plans, policy, PLANS),
+    ]
+    for page in pages:
+        assert sentinel not in page
+    html = (HELPERS.parent / "views/explorer.html").read_text()
+    assert sentinel not in html
+    embedded = re.search(r'<script type="application/json" id="dataset">(.*?)</script>', html, re.S)
+    assert embedded
+    data = json.loads(embedded[1])
+    assert marked <= {c["id"] for c in data["checks"]}
+    assert json.loads(build(course)) == data
+
+
+def test_professional_mappings_and_entry_claims():
+    course = CourseEvidence.load()
+    data = json.loads(build(course))
+    weeks = {k: p["id"] for k, p in course.plans.items()}
+    with course.database() as db:
+        expected = sorted((cmp, weeks.get(item, item)) for cmp, item in db.execute("SELECT cmp, item FROM mapping"))
+    assert sorted((r["origin"], r["target"]) for r in data["relations"] if r["kind"] == "mapped") == expected
+    aliases = {e["id"]: e["title"] for e in data["entities"] if e["kind"] == "unresolved"}
+    assert sorted((b["week"], aliases.get(b["item"], b["item"]), b["scope"], b["source"])
+                  for b in data["background"]) == sorted(
+        (p["id"], b["item"] if isinstance(b["item"], str) else b["item"]["unresolved"], b["scope"], b["source"]) for p in course.plans.values()
+        for b in p.get("inputs", {}).get("assumed", {}).get("background", []))
