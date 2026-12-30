@@ -2,7 +2,7 @@
 id: doc-27
 title: Remaining pytest bottlenecks after fixture reuse
 created_date: '2026-12-30T16:25:33Z'
-updated_date: '2026-12-30T17:15:27Z'
+updated_date: '2026-12-30T17:22:07Z'
 labels:
   - performance
   - testing
@@ -90,3 +90,17 @@ From the root, use `.venv/bin/python` with the evaluator timer above and time `p
 A separate check loaded the eleven weeks, left a marker file and ran method cleanup. The next instance had a clean tree at the same path. I changed the scope in PLAN-01, then replaced that edit with a forward prerequisite on `count`, then restored the plan and edited the question in a local copy of its imported lecture. Each load evaluated only PLAN-01. Repeating each load with `plans.EXPORT_CACHE` temporarily replaced by an empty dictionary evaluated all eleven weeks and returned identical data or the same cross-week error (`setup needs earlier plans for ['count']`). A third instance matched the original data with zero weekly evaluations despite a nested mutation of the earlier result. Class cleanup removed the parent directory.
 
 The readings, repeated teaching, forward prerequisite and checkpoint reordering tests passed individually. All three tests in `design/helpers/tests/test_nickel_cache.py` passed. The serial suite (`.venv/bin/python -m pytest -q --durations=12`) passed 554 tests and 734 subtests in 260.63 s. The separate checks overlapped its early stages.
+
+## TASK-314 exercise registry reuse
+
+On 2026-12-30, I compared `9a5e823` with the same checkout after changing `ExerciseTests`. Each row is one fresh process on the same machine, so the median is the single observation. All runs passed 39 subtests. The first two passed the same 19 tests and the last passed 20.
+
+| Fixture | Registry calls | Registry Nickel (s) | All calls | All Nickel (s) | Module wall (s) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Per method | 19 | 6.87 | 118 | 20.68 | 25.65 |
+| Per class with fresh files per method | 2 | 0.65 | 96 | 13.31 | 17.89 |
+| Per class including the new regression | 4 | 1.49 | 98 | 16.49 | 21.66 |
+
+From the root, use `.venv/bin/python` with the evaluator timer above and time `pytest.main(["-q", "design/helpers/tests/test_exercises.py"])`. For the middle row append `["-k", "not registry_edits_are_local_to_one_checkout"]`. Count all resolved entries named `registry.ncl`, including the repository registry loaded by the standalone module. The 18 temporary wrappers now share one path. The existing cache checks source bytes and imports, so the fixture can recreate the writable files for each test without changing production behavior. Five other evaluations also disappeared.
+
+The new test passed alone. It warmed the wrapper, added a local import and observed both values of a same-size edit to that import. After modifying the exercise and schedule and rebuilding the checkout at the same path, the marker file was gone, the registry matched its original value and both sources matched the fixture text. The serial suite (`.venv/bin/python -m pytest -q --durations=12`) passed 555 tests and 734 subtests in 202.93 s.

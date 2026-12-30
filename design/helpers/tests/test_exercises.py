@@ -2,11 +2,12 @@
 from contextlib import redirect_stderr
 from io import StringIO
 from pathlib import Path
+from shutil import rmtree
 import subprocess
 from tempfile import TemporaryDirectory
 import unittest
 
-from plans import check_directory, check_sources, load_plans, validate
+from plans import check_directory, check_sources, load_plans, load_registry, validate
 from render.render_briefs import generate, render
 from render.render_competencies import load_competencies, model
 from render.render_readiness import build_status, evidence, input_revision
@@ -18,14 +19,23 @@ from .exercise_sources import EX, LAB, PLAN
 
 
 class ExerciseTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        # A stable path lets the export cache recheck the same registry wrapper.
+        cls.course = Path(cls.enterClassContext(TemporaryDirectory())) / "course"
+
     def setUp(self):
-        folder = TemporaryDirectory()
-        self.addCleanup(folder.cleanup)
-        self.course = Path(folder.name)
+        self.course.mkdir()
+        self.addCleanup(rmtree, self.course)
         self.design = self.course / "design"
         self.plans = self.design / "plans"
         self.source = self.plans / "plan/PLAN-01/plan.ncl"
         self.exercise = self.course / "labs/lab-01/lab/exercises/exercise-01/exercise.ncl"
+        self.lab = self.exercise.parents[2] / "lab.ncl"
+        self.write_course()
+
+    def write_course(self):
         for path, text in ((self.source, PLAN), (self.exercise, EX)):
             path.parent.mkdir(parents=True)
             path.write_text(text)
@@ -33,11 +43,28 @@ class ExerciseTests(unittest.TestCase):
         (self.design / "catalog-contracts.ncl").symlink_to(Path(__file__).parents[2] / "catalog-contracts.ncl")
         (self.design / "registry-ids.ncl").symlink_to(Path(__file__).parents[2] / "registry-ids.ncl")
         (self.design / "registry.ncl").write_text(f'import "{Path(__file__).parents[2]}/registry.ncl"')
-        self.lab = self.exercise.parents[2] / "lab.ncl"
         self.lab.write_text(LAB)
 
     def plan(self):
         return load_plans(self.plans)["PLAN-01"]
+
+    def test_registry_edits_are_local_to_one_checkout(self):
+        original = load_registry(self.design)
+        registry = self.design / "registry.ncl"
+        registry.write_text(f'({registry.read_text()}) & {{ marker = import "marker.ncl" }}')
+        marker = self.design / "marker.ncl"
+        for value in (1, 2):
+            marker.write_text(str(value))
+            self.assertEqual(load_registry(self.design)["marker"], value)
+
+        self.exercise.write_text("{}")
+        self.lab.write_text("{}")
+        rmtree(self.course)
+        self.write_course()
+        self.assertFalse(marker.exists())
+        self.assertEqual(load_registry(self.design), original)
+        self.assertEqual(self.exercise.read_text(), EX)
+        self.assertEqual(self.lab.read_text(), LAB)
 
     def test_local_and_qualified_keys_follow_the_same_contract(self):
         for old, new in (
