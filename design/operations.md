@@ -97,7 +97,7 @@ Omitting both fields or supplying `introduces = {}` is invalid.
 
 ### During migration
 
-The pinned teaching and quiz sources can still use `concepts` and `principles` lists with a separate operation-level `knowledge` annotation.
+The compatibility reader still accepts `concepts` and `principles` lists with a separate operation-level `knowledge` annotation.
 The old form allows each item in only one relationship per operation.
 An unannotated prerequisite, practice or assessment keeps its action unresolved.
 An introduction always records exposure, even if an old annotation names an action.
@@ -216,7 +216,8 @@ For each [quiz question](assessment/quiz.ncl), retain the source competency and 
 Derive assessed targets only from the solution operations.
 Compare the prompt, available help and expected response with the evidence for each level.
 A supplied observation can support interpretation without establishing how the student would collect it.
-Where the response directly tests a concept or principle, annotate only the action the response reveals.
+Record actions needed to follow the solution under `requires.knowledge`.
+Record only actions the response reveals under `assesses.knowledge`.
 Do not infer a knowledge action from the sampling label alone.
 
 If no target fits, record the missing evidence in a private `review-gap` beside `assesses = {}`.

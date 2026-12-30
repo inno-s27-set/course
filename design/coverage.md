@@ -1770,7 +1770,7 @@ See [assumed background](#assumed-background) for staff expectations.
   Keep the post-assessment individual: no neighbour discussion before answers are committed. · ACT@PLAN-07//forecast-counts · knowledge apply · earlier teaching W7 introduce · uncertain teaching W7 practise
 - PRIN@TOPIC:database//moving-preserves-total · **unknown** · earlier / unknown · [W7](plans/plan/PLAN-07/README.md) · lab · ACT@LAB-07//EX-04//choose · exercise EX-04 · activity choose · operation OP@LAB-07//EX-04//ACT:choose//fix-total · assume · unknown · unknown · ACT@LAB-07//EX-04//choose · knowledge apply · earlier teaching W7 introduce, W7 practise
 - PRIN@TOPIC:database//moving-preserves-total · **unknown** · earlier / unknown · [W8](plans/plan/PLAN-08/README.md) · quiz · CHECK@QUIZ-08//q2 · operation OP@QUIZ-08//CHECK:q2//select · timing quiz-start · check · apply · independent · CHECK@QUIZ-08//q2 · knowledge apply · earlier teaching W7 introduce, W7 practise
-- PRIN@TOPIC:database//moving-preserves-total · **unknown** · earlier / unknown · [W8](plans/plan/PLAN-08/README.md) · quiz · CHECK@QUIZ-08//q3 · operation OP@QUIZ-08//CHECK:q3//select · timing quiz-start · check · explain · independent · CHECK@QUIZ-08//q3 · knowledge explain · earlier teaching W7 introduce, W7 practise
+- PRIN@TOPIC:database//moving-preserves-total · **unknown** · earlier / unknown · [W8](plans/plan/PLAN-08/README.md) · quiz · CHECK@QUIZ-08//q3 · operation OP@QUIZ-08//CHECK:q3//select · timing quiz-start · check · explain · independent · CHECK@QUIZ-08//q3 · knowledge recognize · earlier teaching W7 introduce, W7 practise
 
 **Authored · unused**
 

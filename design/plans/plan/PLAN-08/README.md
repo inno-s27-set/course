@@ -85,7 +85,7 @@ Incidental tool use earns no practice credit.
   - Check · [W8 quiz · OP@QUIZ-08//CHECK:q1//select](../../../../assessment/quizzes/quiz/QUIZ-08.ncl) · quiz-start · planned · independent · apply
 - **Additional** · `PRIN@TOPIC:database//moving-preserves-total` · apply
   - Check · [W8 quiz · OP@QUIZ-08//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-08.ncl) · quiz-start · planned · independent · apply
-- **Additional** · `PRIN@TOPIC:database//moving-preserves-total` · explain
+- **Additional** · `PRIN@TOPIC:database//moving-preserves-total` · recognize
   - Check · [W8 quiz · OP@QUIZ-08//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-08.ncl) · quiz-start · planned · independent · explain
 - **Exposure** · `CONCEPT@TOPIC:testing//test-oracle`
   - Introduction · [W8 lecture · PLAN-08/lecture](../../../../lectures/lecture-08/session.ncl) · planned
@@ -120,7 +120,7 @@ Missing evidence leaves [preparation](../../../coverage.md#findings) unknown.
 - **Unknown decision scope** · `PRIN@TOPIC:database//moving-preserves-total` · apply — Check · [W8 quiz · OP@QUIZ-08//CHECK:q2//select](../../../../assessment/quizzes/quiz/QUIZ-08.ncl) · quiz-start · planned · independent · apply
   - Earlier weeks — Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//predict-groups](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.
     Keep the post-assessment individual: no neighbour discussion before answers are committed.
-- **Unknown decision scope** · `PRIN@TOPIC:database//moving-preserves-total` · explain — Check · [W8 quiz · OP@QUIZ-08//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-08.ncl) · quiz-start · planned · independent · explain
+- **Unknown decision scope** · `PRIN@TOPIC:database//moving-preserves-total` · recognize — Check · [W8 quiz · OP@QUIZ-08//CHECK:q3//select](../../../../assessment/quizzes/quiz/QUIZ-08.ncl) · quiz-start · planned · independent · explain
 - **Prior weeks** · `CONCEPT@TOPIC:testing//test-oracle` · apply — Introduction · [W8 lecture · PLAN-08/lecture](../../../../lectures/lecture-08/session.ncl) · planned
   - [Prerequisite](../../../curriculum/prerequisites.ncl) · CONCEPT@TOPIC:testing//test-oracle · apply · To identify a violation that escapes a check, determine which observed values decide whether it passes. · [design/competencies/cmp/evaluate-check.md#L12-L20](../../../../design/competencies/cmp/evaluate-check.md#L12-L20)
   - Earlier weeks — Practice · [W7 lecture · OP@PLAN-07//ACT:forecast-counts//predict-groups](../../../../lectures/lecture-07/session.ncl) · planned · guided · Ask pairs to name the next values to inspect if the total agrees.

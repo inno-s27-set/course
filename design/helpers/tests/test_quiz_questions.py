@@ -21,7 +21,7 @@ def test_quiz_schedule_and_sampling():
             assert question["id"] not in seen
             seen.add(question["id"])
             assert check_tools(question) == ([], True)
-            assert all("tools" not in op and bool(op["assesses"]) != bool(op.get("review-gap"))
+            assert all("tools" not in op and "knowledge" not in op and bool(op["assesses"]) != bool(op.get("review-gap"))
                        for op in question["operations"])
             samples = [e for e in events if e.role == "check" and e.at["check"] == question["id"]]
             items, levels = check_targets(question)
@@ -57,7 +57,9 @@ def test_printed_evidence_and_repeated_targets():
     first, last = question["operations"]
     basic = last["assesses"]["levels"][-1]
     higher = basic.removesuffix("basic") + "intermediate"
-    first.update(requires=[basic], assesses=[higher])
+    port, = last["assesses"]["knowledge"]["recognize"]
+    first["requires"] = {"levels": [basic], "knowledge": {"recall": [port]}}
+    first["assesses"]["levels"] = [higher]
     last["assesses"]["levels"].append(higher)
     registry = load_registry(HELPERS.parent)
     prepare_check(question, registry)
@@ -68,24 +70,30 @@ def test_printed_evidence_and_repeated_targets():
     course = analyze({4: plan})
     assert not any(e.item.startswith("TOOL@") for e in course.events)
     assert any(e.role == "assume" and e.item == basic for e in course.events)
+    prerequisite, = [e for e in course.events if e.item == port and e.role == "assume"]
+    assert prerequisite.actions == ("recall",)
+    assessed, = [d.path[0] for d in course.demands if d.path[0].item == port and d.path[0].role == "check"]
+    assert assessed.actions == ("recognize", "explain")
+    assert [e.actions for e in assessed.occurrences] == [("recognize",), ("recognize", "explain")]
     root, = [d.path[0] for d in course.demands if d.path[0].item == higher]
     assert [e.at["operation"] for e in root.occurrences] == [first["id"], last["id"]]
     public = describe(root) + material(root, {plan["id"]: plan}) + "\n".join(occurrences(course, set()))
     for private in (question["prompt"], question["expected"], root.scope, root.support, last["action"], last["result"]):
         assert private and private not in public
 
+    level_only = dict(first, requires=[basic], assesses=[higher])
     for field in ("requires", "assesses"):
         for invalid in (question["competency"], next(k for k, tools in registry["level_tools"].items() if tools)):
             with pytest.raises(ValueError, match="Unsupported quiz reference|Unknown or conflicting operation references"):
-                prepare_check(dict(question, operations=[dict(first, **{field: [invalid]})]), registry)
+                prepare_check(dict(question, operations=[dict(level_only, **{field: [invalid]})]), registry)
 
 
 @pytest.mark.parametrize("fields", [
-    "requires = {}, tools.environment = [], assesses = { concepts = [r.concepts.published-port] }",
+    "requires = {}, tools.environment = [], assesses = { knowledge.recognize = [r.concepts.published-port] }",
     "requires = {}, assesses = { competencies = [r.competencies.trace-behavior] }",
-    "requires = { competencies = [r.competencies.trace-behavior] }, assesses = { concepts = [r.concepts.published-port] }",
+    "requires = { competencies = [r.competencies.trace-behavior] }, assesses = { knowledge.recognize = [r.concepts.published-port] }",
     "requires = {}, assesses = {}",
-    'requires = {}, review-gap = "Unclear.", assesses = { concepts = [r.concepts.published-port] }',
+    'requires = {}, review-gap = "Unclear.", assesses = { knowledge.recognize = [r.concepts.published-port] }',
 ])
 def test_invalid_quiz_targets(tmp_path, fields):
     path = tmp_path / "quiz.ncl"
