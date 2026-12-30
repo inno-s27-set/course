@@ -19,7 +19,9 @@ See [how to work in pairs](labs.md), [request a practical check](labs.md#request
 
 ## Get unstuck
 
-Find the error in the [wiki](../wiki/README.md) or check [how to connect to your lab VM](../wiki/ssh.md).
+<!-- TODO use a better link about connecting to the VM -->
+
+Find the symptoms in the [wiki](../wiki/README.md#symptoms) or check [how to connect to your lab VM](../wiki/ssh.md).
 If you’re still blocked, show a TA the step you tried, what you expected and the first error.
 Remove passwords, tokens and private keys before sharing anything.
 
