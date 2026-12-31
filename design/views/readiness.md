@@ -54,7 +54,7 @@ Outline **Complete** · Learning design **Complete** · Activity design **Comple
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
 
-Input revision `e91f496cc9c5771d6312567b50362dfe827e5199e9fcc2a76648b32bf3450553`
+Input revision `7cb0a3e13a85fdfc381b9796c0858e5c3d8e4ce20607b6d7ca68ec72ddfe97c2`
 
 ## Week 2
 
@@ -73,7 +73,7 @@ Outline **Complete** · Learning design **Gaps** · Activity design **Complete**
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
 
-Input revision `0c56e5b32efb9819fd04d11fac92a12f1fe7e4a8e6113e804bf7ed7a73f48c00`
+Input revision `bf5dc5f9975fe93c5831da4c564b1fc10b043907fa3857754538aa5d00c2b983`
 
 ## Week 3
 
@@ -91,7 +91,7 @@ Outline **Complete** · Learning design **Gaps** · Activity design **Complete**
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
 
-Input revision `6172a65c6fd1c69705a805665d3a2a47e7921b6670655ffdfe9faaa5a6f50971`
+Input revision `6fd55b1681fce384f2cda9440e9ef6784ee8210bf9e0ec4f039201a5cb7b45c9`
 
 ## Week 4
 
@@ -118,7 +118,7 @@ Outline **Complete** · Learning design **Gaps** · Activity design **Gaps** · 
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
 
-Input revision `10dbbec5f0d53f58791916ddb61f5f9d2b937b46b573ecb991a1d15a3e6699ba`
+Input revision `72750a3108c4edd67f0b393992ef3cc607d52130b09948998190207a25584458`
 
 ## Week 5
 
@@ -152,7 +152,7 @@ Outline **Complete** · Learning design **Gaps** · Activity design **Gaps** · 
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
 
-Input revision `1d0cad1b8e3864918f0833bdbef47ff205851440d377ab5f1c6360ec27d1cedf`
+Input revision `8b49ad4f15a6fabf011d1bd55b514bba7792a7910e7bfb8a7a4c4ca27ee1d969`
 
 ## Week 6
 
@@ -184,7 +184,7 @@ Outline **Complete** · Learning design **Gaps** · Activity design **Gaps** · 
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
 
-Input revision `753dea83e1d0cddda38e3b9d4a774cfd9c3ecd6c63eb1d773ef75bdc9000329e`
+Input revision `993a2c9f5709452a8aec01cf57beb67fd79ea521a04f04dc73cc7ffcc3c2f589`
 
 ## Week 7
 
@@ -204,7 +204,7 @@ Outline **Complete** · Learning design **Gaps** · Activity design **Complete**
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
 
-Input revision `c4e78f0402e90f47f17fc99ef4456110b713ac6b572e9c44451391ff17e61d32`
+Input revision `e1420651c5edd045aecdabb30db55f4cbf2d8a506dfc01a17e5b8eea992c4c34`
 
 ## Week 8
 
@@ -238,7 +238,7 @@ Outline **Complete** · Learning design **Gaps** · Activity design **Gaps** · 
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
 
-Input revision `b3e5e235bd47a0382ab6de714be6e898b77c706315309c5d797ae686b2ba533f`
+Input revision `2d0a559b0da7380d94d2f1ea4fbc1e11a0f50fcca2a81a8a31671ceb7e4a8015`
 
 ## Week 9
 
@@ -270,7 +270,7 @@ Outline **Complete** · Learning design **Gaps** · Activity design **Gaps** · 
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
 
-Input revision `1034ca743f4e35d17517ea2e13d7effadf5b2931db55ecb260130ca17dfca569`
+Input revision `fddf1581560c4c8e81bd70d82291ba3c563ee412cafaa32daced87d3125871fd`
 
 ## Week 10
 
@@ -304,7 +304,7 @@ Outline **Complete** · Learning design **Gaps** · Activity design **Gaps** · 
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
 
-Input revision `a2eef447dadbdb6eb19d71c898b7fcfbbebe3406265b8aac4c1797ec46a4bd64`
+Input revision `4d516dfd28d0d665293c8c5107a488894941c535121ac63c85f67ce51ac1045f`
 
 ## Week 11
 
@@ -328,4 +328,4 @@ Outline **Complete** · Learning design **Gaps** · Activity design **Gaps** · 
 - **Rehearsal** · Unknown.
   - No timed walkthrough recorded.
 
-Input revision `a75d02304d3bb4df798a799f946f0ad06addab2ed52b2ceb4e60228fbc0beed9`
+Input revision `cf0fb6255a6833485d3f65a0795315f3187db8350edd56c083bc4d26fa040772`
