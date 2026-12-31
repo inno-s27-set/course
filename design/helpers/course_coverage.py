@@ -5,7 +5,7 @@ from dataclasses import dataclass, replace
 from plans import (
     CURRICULUM, tool_claims, scheduled_checks, activity_local, activity_ref, exercise_ends, exercise_ref,
     export_nickel, load_plans, load_registry, relationship_targets, operation_learning, operation_ref_for_step,
-    operation_slug, qualify_activity, wiki_readings,
+    operation_slug, qualify_activity,
 )
 
 
@@ -161,7 +161,7 @@ def local_evidence(plan):
     yield from rows(plan.get("exam-evidence", []), "design/assessment/exam.ncl", "exam", plan)
     for reading in plan.get("reading-evidence", []):
         ref = reading["assignment"]
-        if ref not in plan.get("readings", []) or ref not in wiki_readings():
+        if not any(entry["id"] == ref for entry in plan.get("readings", [])):
             raise ValueError(f"Unknown reading assignment {ref} in {ident}")
 
 

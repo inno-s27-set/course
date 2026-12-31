@@ -10,6 +10,22 @@ in
 let Session = import "session.ncl" in
 let coverage-types = import "../curriculum/coverage-types.ncl" in
 let Intent = contracts.learning-targets & { scope | optional | contracts.text } in
+let wiki = import "../../wiki/contracts.ncl" in
+let examples = (import "../registry.ncl").examples in
+let ExampleRef =
+  std.contract.custom (fun _ ref =>
+    if !(std.is_record ref && std.record.has_field "topics" ref && std.string.is_match "^EXAMPLE:" ref.id) then
+      'Error { message = "Expected a worked example" }
+    else
+      let key = std.string.replace "EXAMPLE:" "" ref.id in
+      let example = examples."%{key}" in
+      if example.id == ref.id then
+        'Ok (wiki.Link example { id = example.id, title = example.title, page = "examples/%{key}.md" })
+      else
+        'Error { message = "Unknown worked example" }
+  )
+in
+let Reading = std.contract.any_of [wiki.TopicReference, ExampleRef] in
 let Plan = {
   inputs
     | optional
@@ -22,7 +38,7 @@ let Plan = {
   problem | optional | contracts.problem,
   quiz | optional | String,
   key | optional | contracts.key,
-  readings | optional | Array String,
+  readings | optional | Array Reading | contracts.unique-refs,
   reading-evidence
     | optional
     | Array {

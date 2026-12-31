@@ -173,6 +173,8 @@ in
   Term = TermContract,
   Section = SectionContract,
   Article = ArticleContract,
+  TopicReference = TopicRef,
+  Link = link,
   Example = { title | Text, body | Text, topics | References TopicRef, terms | References ExampleTerm },
   Wiki = WikiContract,
   Prefixes = prefixes,

@@ -623,7 +623,9 @@ def validate(plans, registry=None, design=HELPERS.parent):
             if path.is_absolute() or ".." in path.parts or path.suffix != ".md" or not (design / path).is_file():
                 raise ValueError(f"Invalid exam reference for {key}: {reference}")
         readings = plan.get("readings", [])
-        if not distinct(readings) or any(ref not in wiki_readings() for ref in readings):
+        if (not isinstance(readings, list)
+                or not distinct([entry.get("id") if isinstance(entry, dict) else None for entry in readings])
+                or any(entry != wiki_readings().get(entry["id"]) for entry in readings)):
             raise ValueError(f"Invalid wiki readings for {key}: {readings}")
         for kind in ("lecture", "lab"):
             session = plan.get(kind, {})
@@ -663,7 +665,8 @@ def wiki_catalog():
 @cache
 def wiki_readings():
     catalog = wiki_catalog()
-    return {entry["id"]: entry for entry in catalog["topics"] + catalog["examples"]}
+    return {entry["id"]: {field: entry[field] for field in ("id", "title", "page")}
+            for entry in catalog["topics"] + catalog["examples"]}
 
 
 def course_terms():

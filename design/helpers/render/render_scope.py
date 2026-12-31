@@ -15,7 +15,7 @@ from render.student_weeks import motivating_problem, student_pages
 from plans import assessed_levels, check_format, knowledge_objectives, numbered_text
 from plans import catalogue_levels, checkpoint_lines, check_levels, competency_page, target_parts
 from plans import catalogue_title as read_title
-from plans import (wiki_readings, wiki_path, ACTIVITY_ROLES, CURRICULUM, HELPERS, heading_anchor, item_folder, operation_ref_for_step, PLANS,
+from plans import (wiki_path, ACTIVITY_ROLES, CURRICULUM, HELPERS, heading_anchor, item_folder, operation_ref_for_step, PLANS,
                    activity_operations, operation_tools, generated_notice, load_plans, scheduled, validate, validate_schedule)
 
 HEADER = generated_notice("render_scope.py",
@@ -275,8 +275,7 @@ def item_links(refs):
     return "<br>".join(links)
 
 
-def reading_link(ref, prefix):
-    entry = wiki_readings()[ref]
+def reading_link(entry, prefix):
     return f"[{entry['title']}]({prefix}../wiki/{entry['page']})"
 
 

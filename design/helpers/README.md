@@ -358,10 +358,11 @@ Registry definitions remain records.
 When adding a relationship, preserve the record through validation and select the fields each consumer needs before serialization.
 An explorer edge can use the ID alone, while a rendered link needs a label and destination.
 Topics and worked examples use the same [path-based bindings](../../wiki/CONTRIBUTING.md#writing-a-topic-article) as the wiki.
-List them in a plan’s optional `readings` array to link them from the weekly plan.
+List the records in the optional `readings` array in the order they should appear on the weekly plan.
+Each link exports only the canonical ID, title and wiki page.
 
 > **Example.**
-> With `r` bound to the registry, add `readings = [r.topics."containers/storage".id, r.examples.data-loss-after-redeployment.id]` to a plan.
+> With `r` bound to the registry, add `readings = [r.topics."containers/storage", r.examples.data-loss-after-redeployment]` to a plan.
 
 Use lowercase kebab-case for Nickel field names and local keys.
 Keep uppercase ID prefixes such as `CMP`, `LAB` and `EX` in full references.

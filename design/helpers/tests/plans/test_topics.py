@@ -4,7 +4,7 @@ from copy import deepcopy
 from competency_model import load_competencies, model
 from course_evidence import CourseEvidence, topic_memberships
 from render.render_scope import views
-from plans import check_targets, load_plans, validate
+from plans import check_targets, export_nickel, load_plans, validate
 
 from .support import PlanTestCase, unchanged_plans, write_draft
 
@@ -144,17 +144,59 @@ class TopicTests(PlanTestCase):
         for topic in ("TOPIC:networking", "TOPIC:containers/storage"):
             self.assertEqual(members[topic].count(port), 1)
         plans = load_plans(self.root)
+        self.assertNotIn("readings", plans["setup"])
         before = CourseEvidence(plans)
         path = self.records / "PLAN-01/plan.ncl"
         path.write_text('let r = import "../../../registry.ncl" in ' + path.read_text()
-                        + '& {readings = [r.topics."containers/storage".id, r.examples.data-loss-after-redeployment.id]}')
-        pages = views(load_plans(self.root), self.root)
-        after = CourseEvidence(load_plans(self.root))
+                        + '& {readings = [r.topics."containers/storage", r.examples.data-loss-after-redeployment]}')
+        updated = load_plans(self.root)
+        self.assertEqual(updated["setup"]["readings"], [
+            dict(id="TOPIC:containers/storage", title="Where containers store data", page="containers/storage.md"),
+            dict(id="EXAMPLE:data-loss-after-redeployment", title="Data loss after redeployment",
+                 page="examples/data-loss-after-redeployment.md"),
+        ])
+        pages = views(updated, self.root)
+        after = CourseEvidence(updated)
         self.assertEqual(before.mapped, after.mapped)
         self.assertEqual(before.teaching, after.teaching)
         page = pages[path.with_name("README.md")]
-        self.assertIn("(../../../../wiki/containers/storage.md)", page)
-        self.assertIn("(../../../../wiki/examples/data-loss-after-redeployment.md)", page)
+        self.assertIn("[Where containers store data](../../../../wiki/containers/storage.md), "
+                      "[Data loss after redeployment](../../../../wiki/examples/data-loss-after-redeployment.md)", page)
+
+    def test_readings_keep_canonical_metadata_until_export(self):
+        path = self.root / "probe.ncl"
+        path.write_text('''
+            let r = import "../registry.ncl" in
+            let plan = {
+              readings = [
+                r.topics.database & { private = "Instructor notes" },
+                std.record.update "title" "Spoof" r.examples.meal-counts,
+              ]
+            } | (import "plan.ncl") in
+            {
+              topic = (std.array.at 0 plan.readings).article.title,
+              has-body = std.record.has_field "body" (std.array.at 1 plan.readings),
+              links = plan.readings,
+            }
+        ''')
+        result = export_nickel(path)
+        self.assertEqual(result["topic"], result["links"][0]["title"])
+        self.assertTrue(result["has-body"])
+        self.assertNotEqual(result["links"][1]["title"], "Spoof")
+        for entry in result["links"]:
+            self.assertEqual(set(entry), {"id", "title", "page"})
+
+    def test_reading_contract_rejects_invalid_records(self):
+        path = self.root / "probe.ncl"
+        for ref in [
+            "r.topics.database.id", "r.concepts.composite-key", "r.tools.git", "r.competencies.prepare-change",
+            'std.record.update "id" "TOPIC:missing" r.topics.database',
+            'std.record.update "id" "EXAMPLE:missing" r.examples.meal-counts',
+            "r.topics.database, r.topics.database",
+        ]:
+            with self.subTest(ref=ref), self.assertRaises(ValueError):
+                path.write_text('let r = import "../registry.ncl" in { readings = [' + ref + '] }')
+                export_nickel(path, self.root / "plan.ncl")
 
     def test_invalid_wiki_readings(self):
         plans = unchanged_plans()

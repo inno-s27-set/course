@@ -47,7 +47,7 @@ class WeeklyEvidenceTests(unittest.TestCase):
         ]
         with self.assertRaisesRegex(ValueError, "assignment"):
             weekly_events(self.plan)
-        self.plan["readings"] = [ref]
+        self.plan["readings"] = [wiki_readings()[ref]]
         self.assertEqual(weekly_events(self.plan), [])
 
 class ScheduledToolTests(unittest.TestCase):
