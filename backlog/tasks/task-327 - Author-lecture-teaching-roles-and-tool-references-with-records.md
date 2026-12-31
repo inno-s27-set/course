@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@codex'
 created_date: '2026-12-31T14:17:31Z'
-updated_date: '2026-12-31T14:51:14Z'
+updated_date: '2026-12-31T15:02:33Z'
 labels:
   - nickel
 dependencies:
@@ -37,6 +37,7 @@ modified_files:
   - lectures/lecture-07/build.ncl
   - lectures/lecture-07/coverage.ncl
   - lectures/lecture-07/lecture.ncl
+  - design/views/tools.md
 ordinal: 162000
 ---
 
@@ -75,6 +76,8 @@ Lecture sessions and slides encode teaching targets as map keys, forcing authors
 Canonical records remain available in session summaries, slide links and activity coverage. Validate each teaching list by target ID before mapping to roles for the export and knowledge index. Lecture 07 combines repeated identical roles across slides while retaining conflicts for validation.
 
 72 tests and 448 subtests passed, including the slide sequence and activity coverage. Four focused tests and 18 subtests passed again after consolidating the slide contract. All 11 plans and 10 lab exports, the instructor explorer snapshot and Lecture 07 deck JSON matched the original. Scope, Nickel formatting, ESLint, Prettier and whitespace checks passed. Both PDFs compiled in a temporary directory. The checked-in instructor PDF already includes extra pgAdmin labels absent from the original and current build data. Left this pre-existing difference unchanged. Full unrelated suites were not run.
+
+The broader drift check caught three shifted Lecture 03 source links. Regenerated the tools view and verified the three activity lines and render_tools.py --check.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary
