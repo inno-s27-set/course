@@ -326,4 +326,9 @@ let cmp = r.competencies | { _ | c.export-id } in
       ["Independent assessment", [cmp.diagnose-discrepancy, cmp.evaluate-repairs, cmp.communicate-evidence], "Students justify both predictions aloud before running a changed case, independently choose and interpret one check and explain the next. A choice supplied by a hint needs a fresh independent demonstration."],
     ],
   },
-} | { prerequisites | (import "coverage-types.ncl").Prerequisites, .. }
+} | {
+  prerequisites | (import "coverage-types.ncl").Prerequisites,
+  targets | { _ | { entity-type | [| 'WeeklyTarget |] | default = 'WeeklyTarget, .. } },
+  final | Array { entity-type | [| 'FinalCriterion |] | default = 'FinalCriterion, .. },
+  ..
+}

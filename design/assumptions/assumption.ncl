@@ -1,5 +1,6 @@
 let contracts = import "../contracts.ncl" in
 {
+  entity-type | [| 'Assumption |] | default = 'Assumption,
   id
     | doc "Stable assumption reference in the form ASM:<key>."
     | contracts.assumption-id

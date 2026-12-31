@@ -1,6 +1,7 @@
 let contracts = import "../contracts.ncl" in
 let Cell = std.contract.Sequence [contracts.text, std.string.Matches "^[^|\\r\\n]+$"] in
 {
+  entity-type | [| 'SuccessThreshold |] | default = 'SuccessThreshold,
   id
     | doc "Stable goal reference in the form TOS:<key>."
     | contracts.tos-id

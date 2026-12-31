@@ -1,6 +1,7 @@
 let contracts = import "../contracts.ncl" in
 let Cell = std.contract.Sequence [contracts.text, std.string.Matches "^[^|\\r\\n]+$"] in
 {
+  entity-type | [| 'CourseDecision |] | default = 'CourseDecision,
   id
     | doc "Stable course reference in the form CDR:<key>."
     | contracts.decision-id

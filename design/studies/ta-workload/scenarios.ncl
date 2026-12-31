@@ -21,4 +21,7 @@
       last.due = [23, 25, 27],
     },
   },
+} | {
+  scenarios | { _ | { entity-type | [| 'WorkloadScenario |] | default = 'WorkloadScenario, .. } },
+  ..
 }

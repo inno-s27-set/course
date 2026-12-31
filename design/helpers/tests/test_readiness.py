@@ -181,6 +181,8 @@ class ReadinessTests(unittest.TestCase):
                 (root / path).write_text("{}")
                 paths.append(path)
             previous = input_revision(self.plan, self.profiles, {}, root)
+            tagged = input_revision(self.plan, self.profiles, {"entity-type": "WeeklyTarget"}, root)
+            self.assertEqual(previous, tagged)
             self.profiles["CHECK@LAB-03//EX-04//mount-demo"] = ["Agreed", "Sample"]
             changed = input_revision(self.plan, self.profiles, {}, root)
             self.assertNotEqual(previous, changed)

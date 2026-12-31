@@ -1,6 +1,7 @@
 let contracts = import "../contracts.ncl" in
 std.contract.Sequence [
   {
+    entity-type | [| 'Constraint |] | default = 'Constraint,
     id
       | doc "Stable course reference in the form CON:<key>."
       | contracts.constraint-id

@@ -401,31 +401,60 @@ Some relationships require judgment.
 > **Example.**
 > A reviewer decides which part of a criterion a student's work meets.
 
-### Catalogue
+### Entity types and identity
 
-The [wiki contracts](../wiki/contracts.ncl) give each topic and worked investigation the `entity-type` values `Topic` and `Example`, respectively.
-A term's existing `kind` determines its type.
-The values `concept`, `principle` and `tool` map to `Concept`, `Principle` and `Tool`.
-The [competency contract](competencies/competency.ncl) supplies `Competency` for the record, `Indicator` for each keyed action and `IndicatorLevel` for each level.
-Authors can omit these tags. The contracts reject conflicting values.
+A full definition carries `entity-type` when the course can address it independently, including by a local key or a directory.
+Omit the field when authoring. The defining contract supplies the default and rejects conflicting values.
+Scheduling can qualify an ID without changing the type or making a local key globally unique.
 The [course registry](registry.ncl) preserves the types on definitions.
-Links still export only the fields their readers need.
+
+| Exported `entity-type`         | Owning contract                                     | Identity scope                                                  |
+| ------------------------------ | --------------------------------------------------- | --------------------------------------------------------------- |
+| `Plan`                         | [plan.ncl](plans/plan.ncl)                          | Weekly directory `PLAN-NN`                                      |
+| `Lecture`                      | [contracts.ncl](contracts.ncl)                      | [Lecture session](plans/session.ncl) for the week               |
+| `Slide`                        | [contracts.ncl](contracts.ncl)                      | Slide key within the lecture                                    |
+| `LectureActivity`              | [contracts.ncl](contracts.ncl)                      | Activity key within the plan                                    |
+| `Lab`                          | [lab.ncl](labs/lab.ncl)                             | Lab directory, scheduled as `LAB-NN`                            |
+| `Exercise`                     | [exercise.ncl](labs/exercise.ncl)                   | Exercise key within the lab, including [drafts](labs/draft.ncl) |
+| `LabActivity`                  | [contracts.ncl](contracts.ncl)                      | Activity key within the exercise                                |
+| `Quiz`                         | [quiz.ncl](assessment/quiz.ncl)                     | Course quiz ID `QUIZ-NN`                                        |
+| `Check`                        | [contracts.ncl](contracts.ncl)                      | Check key within its quiz or exercise                           |
+| `Operation`                    | [contracts.ncl](contracts.ncl)                      | Step key within its activity or check                           |
+| `Topic`                        | [contracts.ncl](../wiki/contracts.ncl)              | Wiki topic path                                                 |
+| `Concept`, `Principle`, `Tool` | [contracts.ncl](../wiki/contracts.ncl)              | Term key within its topic and kind                              |
+| `Example`                      | [contracts.ncl](../wiki/contracts.ncl)              | Worked investigation key within the wiki                        |
+| `Competency`                   | [competency.ncl](competencies/competency.ncl)       | Course competency `CMP:<key>`                                   |
+| `Indicator`                    | [competency.ncl](competencies/competency.ncl)       | Indicator key within a competency                               |
+| `IndicatorLevel`               | [competency.ncl](competencies/competency.ncl)       | Level name within an indicator                                  |
+| `WeeklyTarget`                 | [competencies.ncl](curriculum/competencies.ncl)     | Plan key in `targets`                                           |
+| `FinalCriterion`               | [competencies.ncl](curriculum/competencies.ncl)     | Criterion ID within `final`                                     |
+| `CoverageClaim`                | [coverage-types.ncl](curriculum/coverage-types.ncl) | Local key in [background claims](assumptions/coverage.ncl)      |
+| `WorkloadScenario`             | [scenarios.ncl](studies/ta-workload/scenarios.ncl)  | Scenario name within the TA workload study                      |
+| `Assumption`                   | [assumption.ncl](assumptions/assumption.ncl)        | Course premise `ASM:<key>`                                      |
+| `Constraint`                   | [constraint.ncl](constraints/constraint.ncl)        | Course limit `CON:<key>`                                        |
+| `Risk`                         | [risk.ncl](risks/risk.ncl)                          | Course risk `RISK:<key>`                                        |
+| `PainPoint`                    | [pain-point.ncl](pain-points/pain-point.ncl)        | Recorded difficulty `PP:<key>`                                  |
+| `SuccessThreshold`             | [tos.ncl](threshold-of-success/tos.ncl)             | Iteration goal `TOS:<key>`                                      |
+| `CourseDecision`               | [decision.ncl](course-decisions/decision.ncl)       | Course decision `CDR:<key>`                                     |
+
+A wiki term’s `kind` determines its type. Quiz questions and checkpoint checks both export `Check` and retain their assessment method in `kind`.
+A named coverage claim describes assumed preparation. A plan can also supply anonymous background without a tag.
+An `Assumption` records a course premise to verify.
+
+Keep compact links, teaching maps and generated indexes in their existing forms.
+Knowledge expectations, prerequisite edges, evidence annotations, check classifications and progression rows describe relationships to existing items.
+Their target IDs and scope labels identify what the relationship concerns.
+Profiles and gaps hold text. Shared workload arrivals and timing groups supply parameters for the named scenarios.
+Plan inputs and outcomes, defense timings, checkpoints, guidance, troubleshooting, student text and document sections group properties of their owners.
+Embedded problems retain their `kind` and have no independent identity.
+
+### Catalogue
 
 Each [wiki article](../wiki/CONTRIBUTING.md#writing-a-topic-article) groups the terms it defines.
 Use its `members` field to include terms defined elsewhere.
 Catalogue backlinks, index entries and incidental mentions help readers navigate.
 
 ### Plans and assessment
-
-The [teaching contracts](contracts.ncl) supply `entity-type` on full definitions.
-Lectures, slides and lecture activities export `Lecture`, `Slide` and `LectureActivity`.
-[Labs](labs/lab.ncl), exercises (including drafts) and lab activities export `Lab`, `Exercise` and `LabActivity`.
-Scheduling can qualify an ID without changing its type.
-A [quiz](assessment/quiz.ncl) exports `Quiz`.
-Quiz questions and checkpoint checks both export `Check` and retain their assessment method in `kind`.
-Operations export `Operation` in both activities and checks.
-Omit the tag when authoring. The contracts reject conflicting values.
-Embedded problems keep their `kind` and have no independent identity.
 
 A lecture can pose a `question` and a plan can describe a `problem` shared across the week.
 Keep cases specific to a session, activity or exercise with that material.

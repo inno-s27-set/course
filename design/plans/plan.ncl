@@ -27,6 +27,7 @@ let ExampleRef =
 in
 let Reading = std.contract.any_of [wiki.TopicReference, ExampleRef] in
 let Plan = {
+  entity-type | [| 'Plan |] | default = 'Plan,
   inputs
     | optional
     | {

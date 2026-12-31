@@ -34,6 +34,8 @@ def input_revision(plan, profiles, target, root=DESIGN):
     for event in level_events(plan):
         owner, _ = target_parts(event.item)
         paths.add(f"competencies/cmp/{owner.removeprefix('CMP:')}.ncl")
+    if target is not None:
+        target = {key: value for key, value in target.items() if key != "entity-type"}
     digest = sha256(json.dumps([profiles, target], sort_keys=True).encode())
     for path in sorted(paths):
         source = root / path

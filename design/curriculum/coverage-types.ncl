@@ -22,8 +22,9 @@ let Claim = {
 }
 in
 {
-  Assumption = Claim,
-  Assumptions = Array Claim,
+  # Only claims defined by key acquire a type. Plans also allow inline background.
+  Assumption = Claim & { entity-type | [| 'CoverageClaim |] | default = 'CoverageClaim },
+  Assumptions = Array (Claim & { entity-type | optional | [| 'CoverageClaim |] }),
   Prerequisites = Edges,
   Dependencies = { intrinsic | Edges },
 }

@@ -2,6 +2,7 @@ let contracts = import "../contracts.ncl" in
 let Cell = std.contract.Sequence [contracts.text, std.string.Matches "^[^|\\r\\n]+$"] in
 let Rating = std.string.Matches "^(low|medium|high)$" in
 {
+  entity-type | [| 'Risk |] | default = 'Risk,
   id
     | doc "Stable risk reference in the form RISK:<key>."
     | contracts.risk-id

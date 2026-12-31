@@ -74,6 +74,8 @@ def requests(events, *sources):
     arrivals = {kind: [] for kind in ("help", "due", "optional", "leave")}
     for source in sources:
         for event, groups in source.items():
+            if event == "entity-type":
+                continue
             for kind, offsets in groups.items():
                 arrivals[kind].extend(events[event] + offset for offset in offsets)
     return arrivals

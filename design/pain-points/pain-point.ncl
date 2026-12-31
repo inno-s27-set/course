@@ -1,6 +1,7 @@
 let contracts = import "../contracts.ncl" in
 let Cell = std.contract.Sequence [contracts.text, std.string.Matches "^[^|\\r\\n]+$"] in
 {
+  entity-type | [| 'PainPoint |] | default = 'PainPoint,
   id
     | doc "Stable pain point reference in the form PP:<key>."
     | contracts.pain-point-id
