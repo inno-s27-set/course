@@ -159,6 +159,7 @@ let Pairs = fun group =>
   terms @ pairs "" (std.record.get_or "levels" [] group)
 in
 let SolutionStep = {
+  entity-type | [| 'Operation |] | default = 'Operation,
   key | optional | LocalId,
   id | OperationId | default = key,
   action | doc "What the learner or demonstrator does." | Text,
@@ -237,6 +238,7 @@ let LabStep = {
 }
 in
 let LabActivity = {
+  entity-type | [| 'LabActivity |] | default = 'LabActivity,
   # `key` is the local slug; `id` is that slug or the full ACT@ identity.
   key | optional | LocalId,
   id
@@ -320,6 +322,7 @@ let QuizStep =
 in
 let Check = fun step =>
   {
+    entity-type | [| 'Check |] | default = 'Check,
     kind | [| 'Demonstration, 'OralExplanation, 'WrittenResponse, 'ArtifactInspection, 'Quiz |],
     prompt | doc "Question or instruction presented to the student." | Text,
     expected | doc "What a successful response must show." | Text,
@@ -348,6 +351,7 @@ let Software = {
 }
 in
 let LectureActivityFields = {
+  entity-type | [| 'LectureActivity |] | default = 'LectureActivity,
   problem | optional | Problem,
   key | optional | LocalId,
   id
@@ -386,12 +390,14 @@ let WithLocalIds =
   )
 in
 let Slide = {
+  entity-type | [| 'Slide |] | default = 'Slide,
   id | LocalId,
   teaching | Teaching | default = [],
   boppps | optional | BopppsPhase,
 }
 in
 let LectureLinks = {
+  entity-type | [| 'Lecture |] | default = 'Lecture,
   introduce | optional | Array (Direct catalog.item-id) | catalog.unique-refs,
   mentioned-tools | optional | ToolList,
   demonstrated-tools | optional | ToolList,

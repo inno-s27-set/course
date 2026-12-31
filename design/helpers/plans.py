@@ -450,7 +450,7 @@ def prepare_check(check, registry):
     scope, _, name = check["id"].removeprefix("CHECK@").rpartition("//")
     prefix = re.escape(scope)
     quiz = check["id"].startswith("CHECK@QUIZ-")
-    allowed = {"key", "id", "action", "result", "requires", "assesses"}
+    allowed = {"entity-type", "key", "id", "action", "result", "requires", "assesses"}
     if quiz:
         allowed.add("review-gap")
     seen = set()
@@ -475,6 +475,8 @@ def prepare_check(check, registry):
 
 
 def validate_targets(op, registry):
+    if op.get("entity-type", "Operation") != "Operation":
+        raise ValueError(f"Invalid operation type at {op['id']}")
     support = op.get("support", "")
     if (not isinstance(op.get("changed-case", False), bool)
             or "support" in op and (not isinstance(support, str) or not support.strip())):
@@ -822,7 +824,7 @@ def validate_operation(op, actor, location, registry=None):
     learning = ("requires", "introduces", "practises")
     ident = op.get("id") if isinstance(op, dict) else None
     slug = ident.split("//")[-1] if isinstance(ident, str) else ""
-    allowed = {"id", "key", "action", "result", "role", "changed-case", *learning}
+    allowed = {"entity-type", "id", "key", "action", "result", "role", "changed-case", *learning}
     if isinstance(ident, str) and ident.startswith("OP@LAB-"):
         allowed.update({"student-section", "guidance", "troubleshooting"})
     else:

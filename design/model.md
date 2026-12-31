@@ -409,6 +409,16 @@ Catalogue backlinks, index entries and incidental mentions help readers navigate
 
 ### Plans and assessment
 
+The [teaching contracts](contracts.ncl) supply `entity-type` on full definitions.
+Lectures, slides and lecture activities export `Lecture`, `Slide` and `LectureActivity`.
+[Labs](labs/lab.ncl), exercises (including drafts) and lab activities export `Lab`, `Exercise` and `LabActivity`.
+Scheduling can qualify an ID without changing its type.
+A [quiz](assessment/quiz.ncl) exports `Quiz`.
+Quiz questions and checkpoint checks both export `Check` and retain their assessment method in `kind`.
+Operations export `Operation` in both activities and checks.
+Omit the tag when authoring. The contracts reject conflicting values.
+Embedded problems keep their `kind` and have no independent identity.
+
 A lecture can pose a `question` and a plan can describe a `problem` shared across the week.
 Keep cases specific to a session, activity or exercise with that material.
 The directory ID (`PLAN-NN`) gives the teaching week as a two-digit number.

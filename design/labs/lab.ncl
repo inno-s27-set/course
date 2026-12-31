@@ -1,5 +1,6 @@
 let contracts = import "../contracts.ncl" in
 {
+  entity-type | [| 'Lab |] | default = 'Lab,
   problem | optional | contracts.problem,
   intro | contracts.text,
   setup | optional | contracts.text,

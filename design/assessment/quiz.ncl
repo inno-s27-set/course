@@ -18,6 +18,7 @@ let Question =
   }
 in
 {
+  entity-type | [| 'Quiz |] | default = 'Quiz,
   id | std.string.Matches "^QUIZ-[0-9]{2}$",
   checks-order | contracts.order checks,
   checks

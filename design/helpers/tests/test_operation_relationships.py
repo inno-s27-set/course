@@ -68,6 +68,8 @@ def nickel_operation(tmp_path, contract, groups):
 
 @pytest.mark.parametrize("learning", [True, False])
 @pytest.mark.parametrize("source,fields", [
+    ("requires = {}, target.levels = [basic], entity-type = 'Check",
+     {"requires": {}, "target": dict(levels=[BASIC]), "entity-type": "Check"}),
     ("requires = {}, target.levels = [basic], knowledge = []",
      dict(requires={}, target=dict(levels=[BASIC]), knowledge=[])),
     ("requires.concepts = [], target.levels = [basic]",

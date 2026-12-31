@@ -23,7 +23,8 @@ class LectureTests(PlanTestCase):
             name = path.parent.name
             with self.subTest(lecture=name):
                 session = export_nickel(path)
-                self.assertEqual(session["slides"], expected[name])
+                slides = [slide | {"entity-type": "Slide"} for slide in expected[name]]
+                self.assertEqual(session["slides"], slides)
                 self.assertNotIn("slide-order", session)
                 self.assertNotIn("slide-by-id", session)
                 if name != "lecture-07":

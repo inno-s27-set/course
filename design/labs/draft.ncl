@@ -1,5 +1,6 @@
 let contracts = import "../contracts.ncl" in
 let Fields = {
+  entity-type | [| 'Exercise |] | default = 'Exercise,
   problem | optional | contracts.problem,
   # Standalone sources acquire these fields when scheduled.
   key | optional | contracts.lab-exercise-id,
