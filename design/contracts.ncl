@@ -435,6 +435,7 @@ in
   learning-operation = std.contract.Sequence [ActivityOperation, std.contract.from_predicate (ActorMatches false)],
   assessment-operation = AssessmentOperation,
   competency-id = CompetencyId,
+  competency-ref = Direct (Reference "^CMP:%{Segment}$"),
   assumption-id = std.string.Matches "^ASM:%{Segment}$",
   constraint-id = std.string.Matches "^CON:%{Segment}$",
   pain-point-id = std.string.Matches "^PP:%{Segment}$",

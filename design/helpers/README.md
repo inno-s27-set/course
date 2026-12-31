@@ -518,8 +518,12 @@ The plan schedules that quiz once with `quiz = "QUIZ-NN"`.
 Use `checks` and list every local key once in `checks-order`.
 Apply the [quiz contract](../assessment/quiz.ncl) to the whole source to derive the quiz format, guidance and scoped IDs.
 Keep the source week in `week`, the Bloom level in `level` and the broad competency reference in `competency`.
-The quiz contract currently requires a string in `competency`, so select `.id` from the registry record.
-The source competency checks eligibility against the teaching week.
+Pass the registry record so the contract can validate the competency and the renderer can check eligibility against the teaching week.
+
+> **Example.**
+> In the fourth question of QUIZ-02, set `competency = r.competencies.prepare-change`.
+> The validated record retains its title and the export helper supplies `"CMP:prepare-change"`.
+
 Describe the demand, scope and available help in `sampling`.
 For each quiz operation, omit `tools` and [group knowledge by action](#activity-operations) separately in `requires` and `assesses`.
 Use `levels` for exact indicator levels.

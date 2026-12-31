@@ -18,7 +18,7 @@ let quiz =
     checks =
       let question = {
         week = 6,
-        competency = r.competencies.inspect-stored-state.id,
+        competency = r.competencies.inspect-stored-state,
         level = "Apply",
         sampling = { guidance = "independent", scope = "Private scope.", support = "Private help.", performance = "apply" },
         prompt = "Which vote remains?",

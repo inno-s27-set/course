@@ -5,7 +5,7 @@ let Question =
     id | std.string.Matches "^CHECK@QUIZ-[0-9]{2}//[a-z][a-z0-9-]*$",
     kind = 'Quiz,
     week | std.number.PosNat,
-    competency | std.string.Matches "^CMP:[a-z][a-z0-9-]*$",
+    competency | contracts.competency-ref,
     level | contracts.text,
     sampling
       | {

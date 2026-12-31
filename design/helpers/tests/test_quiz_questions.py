@@ -15,9 +15,9 @@ def test_quiz_schedule_and_sampling():
         assert len(questions) == (5 if 2 <= plan["week"] <= 10 else 0)
         events = [e for e in scheduled_events(plan) if e.at["location"] == "quiz"]
         assert all(e.at["timing"] == "quiz-start" and not e.item.startswith(("CMP:", "TOOL@")) for e in events)
-        for question in questions:
+        for number, question in enumerate(questions, 1):
             assert question["kind"] == "Quiz"
-            assert question["id"].startswith(f"CHECK@{plan['quiz']}//")
+            assert question["id"] == f"CHECK@{plan['quiz']}//q{number}"
             assert question["id"] not in seen
             seen.add(question["id"])
             assert check_tools(question) == ([], True)
@@ -30,6 +30,36 @@ def test_quiz_schedule_and_sampling():
                 assert event.guidance == question["guidance"]
                 assert all(getattr(event, k) == v for k, v in question["sampling"].items())
     assert len(seen) == 45
+
+
+def test_quiz_competency_metadata_and_export(tmp_path):
+    probe = tmp_path / "question.ncl"
+    probe.write_text(f'''
+        let quiz = import "{QUIZZES}/QUIZ-02.ncl" in
+        let target = quiz.checks.q4.competency in
+        {{ title = target.title, competency = target }}
+    ''')
+    assert export_nickel(probe) == {
+        "title": "Prepare a focused change for review",
+        "competency": "CMP:prepare-change",
+    }
+
+
+@pytest.mark.parametrize("target", [
+    'r.competencies.run-known-revision.id',
+    'r.concepts.test-oracle',
+    'r.tools.git',
+    '{ key = "missing", id = "CMP:missing" }',
+])
+def test_invalid_quiz_competency(tmp_path, target):
+    source = (QUIZZES / "QUIZ-02.ncl").read_text().replace(
+        "../../../design/", f"{HELPERS.parent}/")
+    original = "competency = r.competencies.run-known-revision,"
+    assert original in source
+    path = tmp_path / "quiz.ncl"
+    path.write_text(source.replace(original, f"competency = {target},", 1))
+    with pytest.raises(ValueError):
+        export_nickel(path)
 
 
 def test_question_order_and_scope(tmp_path):

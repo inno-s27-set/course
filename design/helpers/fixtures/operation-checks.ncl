@@ -48,7 +48,7 @@ in
   quiz =
     let sample = {
       week = 3,
-      competency = r.competencies.trace-behavior.id,
+      competency = r.competencies.trace-behavior,
       level = "Apply",
       sampling = { guidance = "unknown", scope = "Match events", support = "Provide a trace.", performance = "apply" },
       prompt = "Which recorded request and event belong together?",
