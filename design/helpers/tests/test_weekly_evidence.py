@@ -60,7 +60,16 @@ class ScheduledToolTests(unittest.TestCase):
         self.assertNotIn("swp-evidence", plan)
         events = [e for e in weekly_events(plan) if e.at["location"] == "software-project"]
         self.assertEqual([e.item for e in events], [ITEM, "TOOL@TOPIC:integration//github"])
-        self.assertEqual(events[0].source, "external/swp_26/Assignment_02.md#L155-L174")
+        self.assertEqual(events[0].source, "external.md#runnable-foundation")
+
+    def test_project_citations_link_to_local_summaries(self):
+        guide = (CURRICULUM.parent / "external.md").read_text()
+        sections = {"external.md#" + line[4:].lower().replace(" ", "-")
+                    for line in guide.splitlines() if line.startswith("### ")}
+        evidence = export_nickel(CURRICULUM / "swp-evidence.ncl")
+        for rows in evidence.values():
+            for row in rows:
+                self.assertIn(row["source"], sections)
 
     def test_all_project_citations_reach_their_scheduled_week(self):
         evidence = export_nickel(CURRICULUM / "swp-evidence.ncl")

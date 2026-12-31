@@ -1,3 +1,4 @@
+let external = import "../external.ncl" in
 let contracts = import "../contracts.ncl" in
 let r = import "../registry.ncl" in
 {
@@ -10,7 +11,7 @@ let r = import "../registry.ncl" in
       guidance = "unknown",
       anchor = "2026 customer handover",
       timing = "unknown",
-      source = "external/swp_26/Artifact_Requirements.md#L584-L595",
+      source = external.customer-handover,
       scope = "Communicate troubleshooting guidance and known limitations",
       support = m%"
         Historical customer-facing documentation requirement.
@@ -27,7 +28,7 @@ let r = import "../registry.ncl" in
       guidance = "unknown",
       anchor = "2026 bug report",
       timing = "unknown",
-      source = "external/swp_26/Repository_Requirements.md#L126-L132",
+      source = external.bug-reports,
       scope = "Document reproducible steps, environment, expected and actual behavior and fix criteria",
       support = m%"
         Template requirement.
@@ -44,7 +45,7 @@ let r = import "../registry.ncl" in
       guidance = "unknown",
       anchor = "Customer trial",
       timing = "unknown",
-      source = "external/swp_26/Assignment_06.md#L198-L206",
+      source = external.customer-trial,
       scope = "Record customer use and turn reported problems into traceable actions",
       support = m%"
         Historical trial expectation.
@@ -61,7 +62,7 @@ let r = import "../registry.ncl" in
       guidance = "unknown",
       anchor = "2026 release acceptance",
       timing = "unknown",
-      source = "external/swp_26/Assignment_04.md#L223-L227",
+      source = external.continuous-integration,
       scope = "Verify protected-branch CI evidence",
       support = "Run links, reports and documented exceptions required.",
     },
@@ -73,7 +74,7 @@ let r = import "../registry.ncl" in
       guidance = "unknown",
       anchor = "2026 release acceptance",
       timing = "unknown",
-      source = "external/swp_26/Assignment_04.md#L257-L271",
+      source = external.acceptance-testing,
       scope = "Document customer acceptance runs",
       support = m%"
         Three active scenarios.
@@ -90,7 +91,7 @@ let r = import "../registry.ncl" in
       guidance = "unknown",
       anchor = "2026 verification",
       timing = "unknown",
-      source = "external/swp_26/Assignment_06.md#L216-L220",
+      source = external.merge-checks,
       scope = "Verify acceptance criteria before merge",
       support = m%"
         Maintain affected tests.
@@ -107,7 +108,7 @@ let r = import "../registry.ncl" in
       guidance = "unknown",
       anchor = "2026 assignments",
       timing = "unknown",
-      source = "external/swp_26/Assignment_05.md#L189-L199",
+      source = external.sequence-diagrams,
       scope = "Explain a multi-component request and its boundaries",
       support = m%"
         SWP requires a sequence diagram.
@@ -122,7 +123,7 @@ let r = import "../registry.ncl" in
       guidance = "unknown",
       anchor = "2026 assignments",
       timing = "unknown",
-      source = "external/swp_26/Assignment_06.md#L212-L220",
+      source = external.maintenance,
       scope = "Verify maintenance acceptance criteria before merge",
       support = m%"
         Keep affected tests current.
@@ -139,7 +140,7 @@ let r = import "../registry.ncl" in
       guidance = "unknown",
       anchor = "2026 customer access",
       timing = "unknown",
-      source = "external/swp_26/Assignment_05.md#L279",
+      source = external.customer-access,
       scope = "Provide customer and TA access to the increment",
       support = "No owner-only poll rule specified.",
     },
@@ -151,7 +152,7 @@ let r = import "../registry.ncl" in
       guidance = "unknown",
       anchor = "2026 customer access",
       timing = "unknown",
-      source = "external/swp_26/Assignment_05.md#L22",
+      source = external.private-evidence,
       scope = "Separate private access details from public evidence",
       support = "Private submission channel specified.",
     },
@@ -165,7 +166,7 @@ let r = import "../registry.ncl" in
       guidance = "unknown",
       anchor = "Sprint release",
       timing = "unknown",
-      source = "external/swp_26/Assignment_04.md#L233-L244",
+      source = external.sprint-release,
       scope = "Make the released increment accessible to the customer and TA",
       support = m%"
         Agreed access method allowed.
@@ -182,7 +183,7 @@ let r = import "../registry.ncl" in
       guidance = "unknown",
       anchor = "Development process",
       timing = "unknown",
-      source = "external/swp_26/Artifact_Requirements.md#L574",
+      source = external.development-setup,
       scope = "Document reproducible development setup",
       support = m%"
         Containers are one option.
@@ -199,7 +200,7 @@ let r = import "../registry.ncl" in
       guidance = "unknown",
       anchor = "2026 individual contributions",
       timing = "unknown",
-      source = "external/swp_26/Assignment_03.md#L105-L110",
+      source = external.individual-contributions,
       scope = "Push an individual commit",
       support = "Historical individual requirement.",
     },
@@ -211,7 +212,7 @@ let r = import "../registry.ncl" in
       guidance = "unknown",
       anchor = "2026 individual contributions",
       timing = "unknown",
-      source = "external/swp_26/Assignment_03.md#L105-L110",
+      source = external.individual-contributions,
       scope = "Open an issue-linked PR and approve a peer change",
       support = m%"
         SWP also requires a meaningful comment.
@@ -228,7 +229,7 @@ let r = import "../registry.ncl" in
       guidance = "unknown",
       anchor = "2026 expectations",
       timing = "unknown",
-      source = "external/swp_26/Assignment_02.md#L155-L174",
+      source = external.runnable-foundation,
       scope = "Verify a runnable foundation",
       support = m%"
         Mocks allowed.
@@ -243,7 +244,7 @@ let r = import "../registry.ncl" in
       guidance = "unknown",
       anchor = "2026 expectations",
       timing = "unknown",
-      source = "external/swp_26/Assignment_03.md#L105-L110",
+      source = external.individual-contributions,
       scope = "Review a pull request",
       support = m%"
         Each member must approve and comment.

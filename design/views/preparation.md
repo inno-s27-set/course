@@ -123,9 +123,9 @@ Take unresolved assessment paths to [TASK-192](../../backlog/tasks/task-192%20-%
 - **Direct · unknown** · planned · CONCEPT@TOPIC:shell//exit-status · [W1](../plans/plan/PLAN-01/README.md) · assessment · CHECK@LAB-01//EX-03//classify · operation OP@LAB-01//EX-03//CHECK:classify//show · check · performance unknown · guidance guided · knowledge apply · First introduction W1 · Introduced earlier · Preparation unknown · Earlier [18](#opportunity-18), [23](#opportunity-23), [52](#opportunity-52), [56](#opportunity-56)
 - **Direct · unknown** · planned · LVL@CMP:run-known-revision//interpret-run/basic · [W1](../plans/plan/PLAN-01/README.md) · assessment · CHECK@LAB-01//EX-03//classify · operation OP@LAB-01//EX-03//CHECK:classify//show · check · performance unknown · guidance guided · First introduction W1 · Introduced earlier · Preparation unknown · Earlier [19](#opportunity-19), [57](#opportunity-57)
 - **Direct · unknown** · planned · CMP:run-known-revision · [W1](../plans/plan/PLAN-01/README.md) · software-project · 2026 expectations · timing unknown · practise · performance apply · guidance unknown · Verify a runnable foundation · Mocks allowed.
-  Local smoke testing covers only the tested environment. · external/swp_26/Assignment_02.md#L155-L174 · First introduction W1 · Prior introduction unknown · Preparation unknown · Order unknown [1](#opportunity-1)
+  Local smoke testing covers only the tested environment. · [runnable foundation](../external.md#runnable-foundation) · First introduction W1 · Prior introduction unknown · Preparation unknown · Order unknown [1](#opportunity-1)
 - **Direct · unknown** · planned · TOOL@TOPIC:integration//github · [W1](../plans/plan/PLAN-01/README.md) · software-project · 2026 expectations · timing unknown · practise · performance apply · guidance unknown · Review a pull request · Each member must approve and comment.
-  Guided patch review alone cannot establish comment quality. · external/swp_26/Assignment_03.md#L105-L110 · First introduction — · Prior introduction unknown · Preparation unknown · Later [94](#opportunity-94), [114](#opportunity-114)
+  Guided patch review alone cannot establish comment quality. · [individual contributions](../external.md#individual-contributions) · First introduction — · Prior introduction unknown · Preparation unknown · Later [94](#opportunity-94), [114](#opportunity-114)
 
 ## Week 2
 
@@ -219,9 +219,9 @@ Take unresolved assessment paths to [TASK-192](../../backlog/tasks/task-192%20-%
 - **Direct · unknown** · planned · LVL@CMP:verify-deployment//replay-endpoint/basic · [W2](../plans/plan/PLAN-02/README.md) · assessment · CHECK@LAB-02//EX-04//staging · operation OP@LAB-02//EX-04//CHECK:staging//show · check · performance unknown · guidance guided · First introduction W2 · Introduced earlier · Preparation unknown · Earlier [77](#opportunity-77), [110](#opportunity-110)
 - **Direct · unknown** · planned · LVL@CMP:verify-deployment//report-findings/basic · [W2](../plans/plan/PLAN-02/README.md) · assessment · CHECK@LAB-02//EX-04//staging · operation OP@LAB-02//EX-04//CHECK:staging//show · check · performance unknown · guidance guided · First introduction W2 · Introduced earlier · Preparation unknown · Earlier [78](#opportunity-78), [111](#opportunity-111)
 - **Direct · unknown** · planned · CMP:communicate-evidence · [W2](../plans/plan/PLAN-02/README.md) · lab · Week 2 boundary · timing week-end · practise · performance explain · guidance guided · Distinguish prediction, observation and interpretation · Example asks for the actual destination and last successful deployment revision. · design/assessment/assessment.md#example-report-entry-for-week-2 · First introduction W10 · Prior introduction unknown · Preparation unknown · Later [169](#opportunity-169), [285](#opportunity-285), [291](#opportunity-291), [293](#opportunity-293), [294](#opportunity-294)
-- **Direct · unknown** · planned · TOOL@TOPIC:integration//git · [W2](../plans/plan/PLAN-02/README.md) · software-project · 2026 individual contributions · timing unknown · practise · performance apply · guidance unknown · Push an individual commit · Historical individual requirement. · external/swp_26/Assignment_03.md#L105-L110 · First introduction W1 · Introduced earlier · Preparation unknown · Earlier [6](#opportunity-6) · Order unknown [85](#opportunity-85), [93](#opportunity-93)
+- **Direct · unknown** · planned · TOOL@TOPIC:integration//git · [W2](../plans/plan/PLAN-02/README.md) · software-project · 2026 individual contributions · timing unknown · practise · performance apply · guidance unknown · Push an individual commit · Historical individual requirement. · [individual contributions](../external.md#individual-contributions) · First introduction W1 · Introduced earlier · Preparation unknown · Earlier [6](#opportunity-6) · Order unknown [85](#opportunity-85), [93](#opportunity-93)
 - **Direct · unknown** · planned · TOOL@TOPIC:integration//github · [W2](../plans/plan/PLAN-02/README.md) · software-project · 2026 individual contributions · timing unknown · practise · performance apply · guidance unknown · Open an issue-linked PR and approve a peer change · SWP also requires a meaningful comment.
-  SET approval metadata cannot establish its quality. · external/swp_26/Assignment_03.md#L105-L110 · First introduction — · Prior introduction unknown · Preparation unknown · Earlier [60](#opportunity-60) · Order unknown [94](#opportunity-94)
+  SET approval metadata cannot establish its quality. · [individual contributions](../external.md#individual-contributions) · First introduction — · Prior introduction unknown · Preparation unknown · Earlier [60](#opportunity-60) · Order unknown [94](#opportunity-94)
 
 ## Week 3
 
@@ -359,7 +359,7 @@ Take unresolved assessment paths to [TASK-192](../../backlog/tasks/task-192%20-%
 - **Direct · unknown** · planned · LVL@CMP:recover-service//map-write/basic · [W3](../plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-04//mount-demo · operation OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount · check · performance unknown · guidance guided · First introduction W3 · Introduced earlier · Preparation unknown · Earlier [124](#opportunity-124), [153](#opportunity-153), [158](#opportunity-158), [164](#opportunity-164) · Order unknown [148](#opportunity-148)
 - **Direct · unknown** · planned · LVL@CMP:diagnose-discrepancy//explain-mechanism/basic · [W3](../plans/plan/PLAN-03/README.md) · assessment · CHECK@LAB-03//EX-04//mount-demo · operation OP@LAB-03//EX-04//CHECK:mount-demo//inspect-mount · check · performance unknown · guidance guided · First introduction — · Prior introduction unknown · Preparation unknown · Later [240](#opportunity-240), [265](#opportunity-265) · Order unknown [150](#opportunity-150)
 - **Direct · unknown** · planned · CMP:communicate-evidence · [W3](../plans/plan/PLAN-03/README.md) · software-project · Development process · timing unknown · practise · performance explain · guidance unknown · Document reproducible development setup · Containers are one option.
-  The lab can supply evidence about required mounts. · external/swp_26/Artifact_Requirements.md#L574 · First introduction W10 · Prior introduction unknown · Preparation unknown · Earlier [112](#opportunity-112) · Later [285](#opportunity-285), [291](#opportunity-291), [293](#opportunity-293), [294](#opportunity-294)
+  The lab can supply evidence about required mounts. · [development setup](../external.md#development-setup) · First introduction W10 · Prior introduction unknown · Preparation unknown · Earlier [112](#opportunity-112) · Later [285](#opportunity-285), [291](#opportunity-291), [293](#opportunity-293), [294](#opportunity-294)
 
 ## Week 4
 
@@ -455,9 +455,9 @@ Take unresolved assessment paths to [TASK-192](../../backlog/tasks/task-192%20-%
 - **Direct · unknown** · planned · LVL@CMP:localize-reachability-failure//verify-route/basic · [W4](../plans/plan/PLAN-04/README.md) · assessment · CHECK@LAB-04//EX-03//route-demo · operation OP@LAB-04//EX-03//CHECK:route-demo//verify-route · check · performance unknown · guidance guided · First introduction — · Prior introduction unknown · Preparation unknown · Earlier [193](#opportunity-193)
 - **Direct · unknown** · planned · LVL@CMP:trace-behavior//correlate-response/basic · [W4](../plans/plan/PLAN-04/README.md) · assessment · CHECK@LAB-04//EX-03//route-demo · operation OP@LAB-04//EX-03//CHECK:route-demo//match-event · check · performance unknown · guidance guided · First introduction — · Prior introduction unknown · Preparation unknown · Earlier [196](#opportunity-196) · Order unknown [181](#opportunity-181)
 - **Direct · unknown** · planned · CMP:verify-deployment · [W4](../plans/plan/PLAN-04/README.md) · software-project · Sprint release · timing unknown · practise · performance apply · guidance unknown · Make the released increment accessible to the customer and TA · Agreed access method allowed.
-  One laptop check cannot establish continued availability. · external/swp_26/Assignment_04.md#L233-L244 · First introduction W2 · Introduced earlier · Preparation unknown · Earlier [62](#opportunity-62) · Later [204](#opportunity-204)
+  One laptop check cannot establish continued availability. · [sprint release](../external.md#sprint-release) · First introduction W2 · Introduced earlier · Preparation unknown · Earlier [62](#opportunity-62) · Later [204](#opportunity-204)
 - **Indirect · unknown** · planned · CMP:verify-deployment · [W4](../plans/plan/PLAN-04/README.md) · software-project · Sprint release · timing unknown · practise · performance apply · guidance unknown · Make the released increment accessible to the customer and TA · Agreed access method allowed.
-  One laptop check cannot establish continued availability. · external/swp_26/Assignment_04.md#L233-L244 · → CONCEPT@TOPIC:integration//revision-identity · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · First introduction W2 · Introduced earlier · Preparation unknown · Earlier [65](#opportunity-65), [74](#opportunity-74), [81](#opportunity-81), [96](#opportunity-96), [106](#opportunity-106)
+  One laptop check cannot establish continued availability. · [sprint release](../external.md#sprint-release) · → CONCEPT@TOPIC:integration//revision-identity · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · First introduction W2 · Introduced earlier · Preparation unknown · Earlier [65](#opportunity-65), [74](#opportunity-74), [81](#opportunity-81), [96](#opportunity-96), [106](#opportunity-106)
 
 ## Week 5
 
@@ -478,9 +478,9 @@ Take unresolved assessment paths to [TASK-192](../../backlog/tasks/task-192%20-%
 - **Indirect · unknown** · planned · CMP:verify-access-rule · [W5](../plans/plan/PLAN-05/README.md) · lecture · PLAN-05/lecture · introduce · performance unknown · guidance unknown · form unspecified · → CONCEPT@TOPIC:access//authorization · apply · Choosing permitted and restricted controls requires applying the action and resource rule to each actor. · design/competencies/cmp/verify-access-rule.md#L12-L18 · First introduction W5 · Prior introduction unknown · Preparation unknown · Order unknown [198](#opportunity-198)
 - **Indirect · unknown** · planned · CMP:locate-code · [W5](../plans/plan/PLAN-05/README.md) · lecture · PLAN-05/lecture · introduce · performance unknown · guidance unknown · form unspecified · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/locate-code.md#L12-L18 · unresolved endpoint · First introduction — · Prior introduction unknown · Preparation unknown
 - **Direct · unknown** · planned · Match response ID to application event · [W5](../plans/plan/PLAN-05/README.md) · lab · Week 5 boundary · timing week-end · practise · performance apply · guidance guided · Match the response to its event · Planned browser and documented API comparison with the same identity. · design/curriculum/scenarios.md#L20 · unresolved endpoint · First introduction — · Prior introduction unknown · Preparation unknown
-- **Direct · unknown** · planned · CMP:verify-deployment · [W5](../plans/plan/PLAN-05/README.md) · software-project · 2026 customer access · timing unknown · practise · performance apply · guidance unknown · Provide customer and TA access to the increment · No owner-only poll rule specified. · external/swp_26/Assignment_05.md#L279 · First introduction W2 · Introduced earlier · Preparation unknown · Earlier [62](#opportunity-62), [197](#opportunity-197)
-- **Indirect · unknown** · planned · CMP:verify-deployment · [W5](../plans/plan/PLAN-05/README.md) · software-project · 2026 customer access · timing unknown · practise · performance apply · guidance unknown · Provide customer and TA access to the increment · No owner-only poll rule specified. · external/swp_26/Assignment_05.md#L279 · → CONCEPT@TOPIC:integration//revision-identity · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · First introduction W2 · Introduced earlier · Preparation unknown · Earlier [65](#opportunity-65), [74](#opportunity-74), [81](#opportunity-81), [96](#opportunity-96), [106](#opportunity-106)
-- **Direct · unknown** · planned · CMP:prevent-credential-disclosure · [W5](../plans/plan/PLAN-05/README.md) · software-project · 2026 customer access · timing unknown · assume · performance apply · guidance unknown · Separate private access details from public evidence · Private submission channel specified. · external/swp_26/Assignment_05.md#L22 · First introduction — · Prior introduction unknown · Preparation unknown
+- **Direct · unknown** · planned · CMP:verify-deployment · [W5](../plans/plan/PLAN-05/README.md) · software-project · 2026 customer access · timing unknown · practise · performance apply · guidance unknown · Provide customer and TA access to the increment · No owner-only poll rule specified. · [customer access](../external.md#customer-access) · First introduction W2 · Introduced earlier · Preparation unknown · Earlier [62](#opportunity-62), [197](#opportunity-197)
+- **Indirect · unknown** · planned · CMP:verify-deployment · [W5](../plans/plan/PLAN-05/README.md) · software-project · 2026 customer access · timing unknown · practise · performance apply · guidance unknown · Provide customer and TA access to the increment · No owner-only poll rule specified. · [customer access](../external.md#customer-access) · → CONCEPT@TOPIC:integration//revision-identity · apply · Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct. · design/competencies/cmp/verify-deployment.md#L12-L19 · First introduction W2 · Introduced earlier · Preparation unknown · Earlier [65](#opportunity-65), [74](#opportunity-74), [81](#opportunity-81), [96](#opportunity-96), [106](#opportunity-106)
+- **Direct · unknown** · planned · CMP:prevent-credential-disclosure · [W5](../plans/plan/PLAN-05/README.md) · software-project · 2026 customer access · timing unknown · assume · performance apply · guidance unknown · Separate private access details from public evidence · Private submission channel specified. · [private evidence](../external.md#private-evidence) · First introduction — · Prior introduction unknown · Preparation unknown
 
 ## Week 6
 
@@ -500,9 +500,9 @@ Take unresolved assessment paths to [TASK-192](../../backlog/tasks/task-192%20-%
 - **Direct · unknown** · planned · CONCEPT@TOPIC:networking//published-port · [W6](../plans/plan/PLAN-06/README.md) · quiz · CHECK@QUIZ-06//q5 · operation OP@QUIZ-06//CHECK:q5//select · timing quiz-start · check · performance apply · guidance independent · knowledge apply · First introduction W4 · Introduced earlier · Preparation unknown · Earlier [171](#opportunity-171), [189](#opportunity-189)
 - **Indirect · unknown** · planned · CMP:locate-code · [W6](../plans/plan/PLAN-06/README.md) · lecture · PLAN-06/lecture · introduce · performance unknown · guidance unknown · form unspecified · → Follow calls from an entry point to the responsible operation · apply · Finding the decision requires distinguishing code that forwards an input from code that acts on it. · design/competencies/cmp/locate-code.md#L12-L18 · unresolved endpoint · First introduction — · Prior introduction unknown · Preparation unknown
 - **Direct · unknown** · planned · CMP:trace-behavior · [W6](../plans/plan/PLAN-06/README.md) · software-project · 2026 assignments · timing unknown · practise · performance explain · guidance unknown · Explain a multi-component request and its boundaries · SWP requires a sequence diagram.
-  Week 6 traces supplied code only. · external/swp_26/Assignment_05.md#L189-L199 · First introduction W2 · Introduced earlier · Preparation unknown · Earlier [63](#opportunity-63), [200](#opportunity-200) · Later [283](#opportunity-283) · Order unknown [207](#opportunity-207)
+  Week 6 traces supplied code only. · [sequence diagrams](../external.md#sequence-diagrams) · First introduction W2 · Introduced earlier · Preparation unknown · Earlier [63](#opportunity-63), [200](#opportunity-200) · Later [283](#opportunity-283) · Order unknown [207](#opportunity-207)
 - **Direct · unknown** · planned · CMP:judge-compliance · [W6](../plans/plan/PLAN-06/README.md) · software-project · 2026 assignments · timing unknown · practise · performance apply · guidance unknown · Verify maintenance acceptance criteria before merge · Keep affected tests current.
-  Running supplied checks samples only part of this work. · external/swp_26/Assignment_06.md#L212-L220 · First introduction W10 · Prior introduction unknown · Preparation unknown · Later [273](#opportunity-273), [280](#opportunity-280), [289](#opportunity-289)
+  Running supplied checks samples only part of this work. · [maintenance](../external.md#maintenance) · First introduction W10 · Prior introduction unknown · Preparation unknown · Later [273](#opportunity-273), [280](#opportunity-280), [289](#opportunity-289)
 
 ## Week 7
 
@@ -666,7 +666,7 @@ Take unresolved assessment paths to [TASK-192](../../backlog/tasks/task-192%20-%
 - **Direct · unknown** · planned · CONCEPT@TOPIC:testing//test-oracle · [W7](../plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-04//claim · operation OP@LAB-07//EX-04//CHECK:claim//bound-claim · check · performance unknown · guidance unknown · knowledge explain · First introduction W8 · Prior introduction unknown · Preparation unknown · Earlier [236](#opportunity-236), [239](#opportunity-239), [241](#opportunity-241), [267](#opportunity-267) · Later [274](#opportunity-274)
 - **Direct · unknown** · planned · LVL@CMP:evaluate-check//find-escape/basic · [W7](../plans/plan/PLAN-07/README.md) · assessment · CHECK@LAB-07//EX-04//claim · operation OP@LAB-07//EX-04//CHECK:claim//bound-claim · check · performance unknown · guidance unknown · First introduction — · Prior introduction unknown · Preparation unknown · Earlier [242](#opportunity-242)
 - **Direct · unknown** · planned · CMP:judge-compliance · [W7](../plans/plan/PLAN-07/README.md) · software-project · 2026 verification · timing unknown · practise · performance apply · guidance unknown · Verify acceptance criteria before merge · Maintain affected tests.
-  The local exercise compares functions only. · external/swp_26/Assignment_06.md#L216-L220 · First introduction W10 · Prior introduction unknown · Preparation unknown · Earlier [210](#opportunity-210) · Later [280](#opportunity-280), [289](#opportunity-289)
+  The local exercise compares functions only. · [merge checks](../external.md#merge-checks) · First introduction W10 · Prior introduction unknown · Preparation unknown · Earlier [210](#opportunity-210) · Later [280](#opportunity-280), [289](#opportunity-289)
 
 ## Week 8
 
@@ -687,10 +687,10 @@ Take unresolved assessment paths to [TASK-192](../../backlog/tasks/task-192%20-%
 - **Direct · unknown** · planned · PRIN@TOPIC:database//moving-preserves-total · [W8](../plans/plan/PLAN-08/README.md) · quiz · CHECK@QUIZ-08//q3 · operation OP@QUIZ-08//CHECK:q3//select · timing quiz-start · check · performance explain · guidance independent · knowledge recognize · First introduction W7 · Introduced earlier · Preparation unknown · Earlier [231](#opportunity-231), [237](#opportunity-237), [238](#opportunity-238)
 - **Indirect · unknown** · planned · CMP:evaluate-check · [W8](../plans/plan/PLAN-08/README.md) · lecture · PLAN-08/lecture · introduce · performance unknown · guidance unknown · form unspecified · → CONCEPT@TOPIC:testing//test-oracle · apply · To identify a violation that escapes a check, determine which observed values decide whether it passes. · design/competencies/cmp/evaluate-check.md#L12-L20 · First introduction W8 · Prior introduction unknown · Preparation unknown · Earlier [236](#opportunity-236), [239](#opportunity-239), [241](#opportunity-241), [267](#opportunity-267) · Order unknown [274](#opportunity-274)
 - **Indirect · ok** · planned · CMP:interpret-ci-run · [W8](../plans/plan/PLAN-08/README.md) · lecture · PLAN-08/lecture · introduce · performance unknown · guidance unknown · form unspecified · → CONCEPT@TOPIC:integration//ci-outcome · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · design/competencies/cmp/interpret-ci-run.md#L12-L18 · First introduction W2 · Introduced earlier · Preparation sufficient · Earlier [70](#opportunity-70) (match), [98](#opportunity-98)
-- **Direct · unknown** · planned · CMP:interpret-ci-run · [W8](../plans/plan/PLAN-08/README.md) · software-project · 2026 release acceptance · timing unknown · practise · performance apply · guidance unknown · Verify protected-branch CI evidence · Run links, reports and documented exceptions required. · external/swp_26/Assignment_04.md#L223-L227 · First introduction W8 · Prior introduction unknown · Preparation unknown · Order unknown [277](#opportunity-277)
-- **Indirect · ok** · planned · CMP:interpret-ci-run · [W8](../plans/plan/PLAN-08/README.md) · software-project · 2026 release acceptance · timing unknown · practise · performance apply · guidance unknown · Verify protected-branch CI evidence · Run links, reports and documented exceptions required. · external/swp_26/Assignment_04.md#L223-L227 · → CONCEPT@TOPIC:integration//ci-outcome · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · design/competencies/cmp/interpret-ci-run.md#L12-L18 · First introduction W2 · Introduced earlier · Preparation sufficient · Earlier [70](#opportunity-70) (match), [98](#opportunity-98)
+- **Direct · unknown** · planned · CMP:interpret-ci-run · [W8](../plans/plan/PLAN-08/README.md) · software-project · 2026 release acceptance · timing unknown · practise · performance apply · guidance unknown · Verify protected-branch CI evidence · Run links, reports and documented exceptions required. · [continuous integration](../external.md#continuous-integration) · First introduction W8 · Prior introduction unknown · Preparation unknown · Order unknown [277](#opportunity-277)
+- **Indirect · ok** · planned · CMP:interpret-ci-run · [W8](../plans/plan/PLAN-08/README.md) · software-project · 2026 release acceptance · timing unknown · practise · performance apply · guidance unknown · Verify protected-branch CI evidence · Run links, reports and documented exceptions required. · [continuous integration](../external.md#continuous-integration) · → CONCEPT@TOPIC:integration//ci-outcome · recognize · A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence. · design/competencies/cmp/interpret-ci-run.md#L12-L18 · First introduction W2 · Introduced earlier · Preparation sufficient · Earlier [70](#opportunity-70) (match), [98](#opportunity-98)
 - **Direct · unknown** · planned · CMP:judge-compliance · [W8](../plans/plan/PLAN-08/README.md) · software-project · 2026 release acceptance · timing unknown · practise · performance apply · guidance unknown · Document customer acceptance runs · Three active scenarios.
-  One browser replay samples only a single journey. · external/swp_26/Assignment_04.md#L257-L271 · First introduction W10 · Prior introduction unknown · Preparation unknown · Earlier [210](#opportunity-210), [273](#opportunity-273) · Later [289](#opportunity-289)
+  One browser replay samples only a single journey. · [acceptance testing](../external.md#acceptance-testing) · First introduction W10 · Prior introduction unknown · Preparation unknown · Earlier [210](#opportunity-210), [273](#opportunity-273) · Later [289](#opportunity-289)
 
 ## Week 9
 
@@ -714,7 +714,7 @@ Take unresolved assessment paths to [TASK-192](../../backlog/tasks/task-192%20-%
 - **Indirect · unknown** · planned · PRIN@TOPIC:database//latest-accepted-update · [W9](../plans/plan/PLAN-09/README.md) · quiz · CHECK@QUIZ-09//q5 · operation OP@QUIZ-09//CHECK:q5//select · timing quiz-start · check · performance apply · guidance independent · knowledge apply · → CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · wiki/database.md#latest-accepted-update · First introduction W1 · Introduced earlier · Preparation unknown · Earlier [7](#opportunity-7), [216](#opportunity-216), [218](#opportunity-218), [230](#opportunity-230)
 - **Indirect · unknown** · planned · CMP:reconcile-metric · [W9](../plans/plan/PLAN-09/README.md) · lecture · PLAN-09/lecture · introduce · performance unknown · guidance unknown · form unspecified · → Identify the counting unit and group its records by ID · apply · Recomputing an aggregate requires identifying what each record represents and which records belong to one counted entity. · design/competencies/cmp/reconcile-metric.md#L12-L18 · unresolved endpoint · First introduction — · Prior introduction unknown · Preparation unknown
 - **Direct · unknown** · planned · CMP:communicate-evidence · [W9](../plans/plan/PLAN-09/README.md) · software-project · Customer trial · timing unknown · practise · performance apply · guidance unknown · Record customer use and turn reported problems into traceable actions · Historical trial expectation.
-  Telemetry can support follow-up without establishing the customer's experience. · external/swp_26/Assignment_06.md#L198-L206 · First introduction W10 · Prior introduction unknown · Preparation unknown · Earlier [112](#opportunity-112), [169](#opportunity-169) · Later [291](#opportunity-291), [293](#opportunity-293), [294](#opportunity-294)
+  Telemetry can support follow-up without establishing the customer's experience. · [customer trial](../external.md#customer-trial) · First introduction W10 · Prior introduction unknown · Preparation unknown · Earlier [112](#opportunity-112), [169](#opportunity-169) · Later [291](#opportunity-291), [293](#opportunity-293), [294](#opportunity-294)
 
 ## Week 10
 
@@ -737,7 +737,7 @@ Take unresolved assessment paths to [TASK-192](../../backlog/tasks/task-192%20-%
 - **Indirect · unknown** · planned · CMP:evaluate-check · [W10](../plans/plan/PLAN-10/README.md) · lecture · PLAN-10/lecture · introduce · performance unknown · guidance unknown · form unspecified · → CONCEPT@TOPIC:testing//test-oracle · apply · To identify a violation that escapes a check, determine which observed values decide whether it passes. · design/competencies/cmp/evaluate-check.md#L12-L20 · First introduction W8 · Introduced earlier · Preparation unknown · Earlier [236](#opportunity-236), [239](#opportunity-239), [241](#opportunity-241), [267](#opportunity-267), [274](#opportunity-274)
 - **Indirect · unknown** · planned · PRIN@TOPIC:database//latest-accepted-update · [W10](../plans/plan/PLAN-10/README.md) · lecture · PLAN-10/lecture · introduce · performance unknown · guidance unknown · form unspecified · → CONCEPT@TOPIC:database//current-state-and-event-history · explain · Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates. · wiki/database.md#latest-accepted-update · First introduction W1 · Introduced earlier · Preparation unknown · Earlier [7](#opportunity-7), [216](#opportunity-216), [218](#opportunity-218), [230](#opportunity-230)
 - **Direct · unknown** · planned · CMP:communicate-evidence · [W10](../plans/plan/PLAN-10/README.md) · software-project · 2026 bug report · timing unknown · practise · performance apply · guidance unknown · Document reproducible steps, environment, expected and actual behavior and fix criteria · Template requirement.
-  No prior proficiency inferred. · external/swp_26/Repository_Requirements.md#L126-L132 · First introduction W10 · Prior introduction unknown · Preparation unknown · Earlier [112](#opportunity-112), [169](#opportunity-169), [285](#opportunity-285) · Later [294](#opportunity-294) · Order unknown [291](#opportunity-291)
+  No prior proficiency inferred. · [bug reports](../external.md#bug-reports) · First introduction W10 · Prior introduction unknown · Preparation unknown · Earlier [112](#opportunity-112), [169](#opportunity-169), [285](#opportunity-285) · Later [294](#opportunity-294) · Order unknown [291](#opportunity-291)
 
 ## Week 11
 
@@ -752,7 +752,7 @@ Take unresolved assessment paths to [TASK-192](../../backlog/tasks/task-192%20-%
 ### Demand paths
 
 - **Direct · unknown** · planned · CMP:communicate-evidence · [W11](../plans/plan/PLAN-11/README.md) · software-project · 2026 customer handover · timing unknown · practise · performance explain · guidance unknown · Communicate troubleshooting guidance and known limitations · Historical customer-facing documentation requirement.
-  Oral reasoning samples only part of this work. · external/swp_26/Artifact_Requirements.md#L584-L595 · First introduction W10 · Introduced earlier · Preparation unknown · Earlier [112](#opportunity-112), [169](#opportunity-169), [285](#opportunity-285), [291](#opportunity-291), [293](#opportunity-293)
+  Oral reasoning samples only part of this work. · [customer handover](../external.md#customer-handover) · First introduction W10 · Introduced earlier · Preparation unknown · Earlier [112](#opportunity-112), [169](#opportunity-169), [285](#opportunity-285), [291](#opportunity-291), [293](#opportunity-293)
 - **Direct · unknown** · planned · Keep replay edits separate from the frozen submission · [W11](../plans/plan/PLAN-11/README.md) · exam · Before the individual slot · timing unknown · assume · performance procedure · guidance unknown · Isolate the replay workspace · No fixed pre-session deadline or student provisioning procedure. · design/plans/plan/PLAN-11/plan.ncl · software-requirements · unresolved endpoint · First introduction — · Prior introduction unknown · Preparation unknown
 
 ## Introduction-only warnings
@@ -1010,12 +1010,12 @@ LVL@CMP:prepare-change//review-diff/basic · planned · [W1](../plans/plan/PLAN-
 ### Opportunity 59
 
 CMP:run-known-revision · planned · [W1](../plans/plan/PLAN-01/README.md) · software-project · 2026 expectations · timing unknown · practise · performance apply · guidance unknown · Verify a runnable foundation · Mocks allowed.
-Local smoke testing covers only the tested environment. · external/swp_26/Assignment_02.md#L155-L174
+Local smoke testing covers only the tested environment. · [runnable foundation](../external.md#runnable-foundation)
 
 ### Opportunity 60
 
 TOOL@TOPIC:integration//github · planned · [W1](../plans/plan/PLAN-01/README.md) · software-project · 2026 expectations · timing unknown · practise · performance apply · guidance unknown · Review a pull request · Each member must approve and comment.
-Guided patch review alone cannot establish comment quality. · external/swp_26/Assignment_03.md#L105-L110
+Guided patch review alone cannot establish comment quality. · [individual contributions](../external.md#individual-contributions)
 
 ### Opportunity 61
 
@@ -1227,12 +1227,12 @@ CMP:communicate-evidence · planned · [W2](../plans/plan/PLAN-02/README.md) · 
 
 ### Opportunity 113
 
-TOOL@TOPIC:integration//git · planned · [W2](../plans/plan/PLAN-02/README.md) · software-project · 2026 individual contributions · timing unknown · practise · performance apply · guidance unknown · Push an individual commit · Historical individual requirement. · external/swp_26/Assignment_03.md#L105-L110
+TOOL@TOPIC:integration//git · planned · [W2](../plans/plan/PLAN-02/README.md) · software-project · 2026 individual contributions · timing unknown · practise · performance apply · guidance unknown · Push an individual commit · Historical individual requirement. · [individual contributions](../external.md#individual-contributions)
 
 ### Opportunity 114
 
 TOOL@TOPIC:integration//github · planned · [W2](../plans/plan/PLAN-02/README.md) · software-project · 2026 individual contributions · timing unknown · practise · performance apply · guidance unknown · Open an issue-linked PR and approve a peer change · SWP also requires a meaningful comment.
-SET approval metadata cannot establish its quality. · external/swp_26/Assignment_03.md#L105-L110
+SET approval metadata cannot establish its quality. · [individual contributions](../external.md#individual-contributions)
 
 ### Opportunity 115
 
@@ -1459,7 +1459,7 @@ CONCEPT@TOPIC:containers/storage//named-volume · planned · [W3](../plans/plan/
 ### Opportunity 169
 
 CMP:communicate-evidence · planned · [W3](../plans/plan/PLAN-03/README.md) · software-project · Development process · timing unknown · practise · performance explain · guidance unknown · Document reproducible development setup · Containers are one option.
-The lab can supply evidence about required mounts. · external/swp_26/Artifact_Requirements.md#L574
+The lab can supply evidence about required mounts. · [development setup](../external.md#development-setup)
 
 ### Opportunity 170
 
@@ -1572,7 +1572,7 @@ LVL@CMP:trace-behavior//correlate-response/basic · planned · [W4](../plans/pla
 ### Opportunity 197
 
 CMP:verify-deployment · planned · [W4](../plans/plan/PLAN-04/README.md) · software-project · Sprint release · timing unknown · practise · performance apply · guidance unknown · Make the released increment accessible to the customer and TA · Agreed access method allowed.
-One laptop check cannot establish continued availability. · external/swp_26/Assignment_04.md#L233-L244
+One laptop check cannot establish continued availability. · [sprint release](../external.md#sprint-release)
 
 ### Opportunity 198
 
@@ -1600,7 +1600,7 @@ Match response ID to application event · planned · [W5](../plans/plan/PLAN-05/
 
 ### Opportunity 204
 
-CMP:verify-deployment · planned · [W5](../plans/plan/PLAN-05/README.md) · software-project · 2026 customer access · timing unknown · practise · performance apply · guidance unknown · Provide customer and TA access to the increment · No owner-only poll rule specified. · external/swp_26/Assignment_05.md#L279
+CMP:verify-deployment · planned · [W5](../plans/plan/PLAN-05/README.md) · software-project · 2026 customer access · timing unknown · practise · performance apply · guidance unknown · Provide customer and TA access to the increment · No owner-only poll rule specified. · [customer access](../external.md#customer-access)
 
 ### Opportunity 205
 
@@ -1621,12 +1621,12 @@ TOOL@TOPIC:backend//python-debugger · planned · [W6](../plans/plan/PLAN-06/REA
 ### Opportunity 209
 
 CMP:trace-behavior · planned · [W6](../plans/plan/PLAN-06/README.md) · software-project · 2026 assignments · timing unknown · practise · performance explain · guidance unknown · Explain a multi-component request and its boundaries · SWP requires a sequence diagram.
-Week 6 traces supplied code only. · external/swp_26/Assignment_05.md#L189-L199
+Week 6 traces supplied code only. · [sequence diagrams](../external.md#sequence-diagrams)
 
 ### Opportunity 210
 
 CMP:judge-compliance · planned · [W6](../plans/plan/PLAN-06/README.md) · software-project · 2026 assignments · timing unknown · practise · performance apply · guidance unknown · Verify maintenance acceptance criteria before merge · Keep affected tests current.
-Running supplied checks samples only part of this work. · external/swp_26/Assignment_06.md#L212-L220
+Running supplied checks samples only part of this work. · [maintenance](../external.md#maintenance)
 
 ### Opportunity 211
 
@@ -1900,7 +1900,7 @@ LVL@CMP:evaluate-check//strengthen-check/basic · planned · [W7](../plans/plan/
 ### Opportunity 273
 
 CMP:judge-compliance · planned · [W7](../plans/plan/PLAN-07/README.md) · software-project · 2026 verification · timing unknown · practise · performance apply · guidance unknown · Verify acceptance criteria before merge · Maintain affected tests.
-The local exercise compares functions only. · external/swp_26/Assignment_06.md#L216-L220
+The local exercise compares functions only. · [merge checks](../external.md#merge-checks)
 
 ### Opportunity 274
 
@@ -1924,12 +1924,12 @@ TOOL@TOPIC:testing//pytest · planned · [W8](../plans/plan/PLAN-08/README.md) �
 
 ### Opportunity 279
 
-CMP:interpret-ci-run · planned · [W8](../plans/plan/PLAN-08/README.md) · software-project · 2026 release acceptance · timing unknown · practise · performance apply · guidance unknown · Verify protected-branch CI evidence · Run links, reports and documented exceptions required. · external/swp_26/Assignment_04.md#L223-L227
+CMP:interpret-ci-run · planned · [W8](../plans/plan/PLAN-08/README.md) · software-project · 2026 release acceptance · timing unknown · practise · performance apply · guidance unknown · Verify protected-branch CI evidence · Run links, reports and documented exceptions required. · [continuous integration](../external.md#continuous-integration)
 
 ### Opportunity 280
 
 CMP:judge-compliance · planned · [W8](../plans/plan/PLAN-08/README.md) · software-project · 2026 release acceptance · timing unknown · practise · performance apply · guidance unknown · Document customer acceptance runs · Three active scenarios.
-One browser replay samples only a single journey. · external/swp_26/Assignment_04.md#L257-L271
+One browser replay samples only a single journey. · [acceptance testing](../external.md#acceptance-testing)
 
 ### Opportunity 281
 
@@ -1950,7 +1950,7 @@ TOOL@TOPIC:observability//openobserve · planned · [W9](../plans/plan/PLAN-09/R
 ### Opportunity 285
 
 CMP:communicate-evidence · planned · [W9](../plans/plan/PLAN-09/README.md) · software-project · Customer trial · timing unknown · practise · performance apply · guidance unknown · Record customer use and turn reported problems into traceable actions · Historical trial expectation.
-Telemetry can support follow-up without establishing the customer's experience. · external/swp_26/Assignment_06.md#L198-L206
+Telemetry can support follow-up without establishing the customer's experience. · [customer trial](../external.md#customer-trial)
 
 ### Opportunity 286
 
@@ -1983,9 +1983,9 @@ PRIN@TOPIC:database//latest-accepted-update · planned · [W10](../plans/plan/PL
 ### Opportunity 293
 
 CMP:communicate-evidence · planned · [W10](../plans/plan/PLAN-10/README.md) · software-project · 2026 bug report · timing unknown · practise · performance apply · guidance unknown · Document reproducible steps, environment, expected and actual behavior and fix criteria · Template requirement.
-No prior proficiency inferred. · external/swp_26/Repository_Requirements.md#L126-L132
+No prior proficiency inferred. · [bug reports](../external.md#bug-reports)
 
 ### Opportunity 294
 
 CMP:communicate-evidence · planned · [W11](../plans/plan/PLAN-11/README.md) · software-project · 2026 customer handover · timing unknown · practise · performance explain · guidance unknown · Communicate troubleshooting guidance and known limitations · Historical customer-facing documentation requirement.
-Oral reasoning samples only part of this work. · external/swp_26/Artifact_Requirements.md#L584-L595
+Oral reasoning samples only part of this work. · [customer handover](../external.md#customer-handover)

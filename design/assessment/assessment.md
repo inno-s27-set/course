@@ -629,7 +629,7 @@ No inbound connection to the laptop is needed.
   Students can edit or copy the file, so even a valid all-pass submission cannot certify the laptop's state.
   A CI rerun exercises the runner's environment.
 
-For later labs, time one short entry during an investigation using the [earlier Toolkit report](../../external/inno-se-toolkit/se-toolkit-lab-8/REPORT.md) as a reference.
+For later labs, time one short entry during an investigation using the [earlier Toolkit report](../external.md#checkpoint-report) as a reference.
 Allow five minutes within the investigation budget and measure the actual time.
 Use the entry to give feedback on the student’s interpretation.
 Avoid duplicating output the checker already collects.

@@ -54,9 +54,8 @@ Show which service needs attention, recover it and verify the request and the ex
 
 ## Help at the point of failure
 
-Follow the pattern in Toolkit lab 8, especially the [setup port conflict](../../external/inno-se-toolkit/se-toolkit-lab-8/lab/setup/setup-simple.md#L229) and [task 2 service checks](../../external/inno-se-toolkit/se-toolkit-lab-8/lab/tasks/required/task-2.md#L119).
-See also the earlier [task writing conventions](../../external/inno-se-toolkit/se-toolkit-lab-8/contributing/conventions/writing/tasks.md#419-recovery-guidance).
-The examples require the local external checkout.
+Follow the pattern in Toolkit lab 8, especially the [setup port conflict](../external.md#port-conflict) and [task 2 service checks](../external.md#service-checks).
+See also the earlier [task writing conventions](../external.md#recovery-guidance).
 
 - **Unexpected blocker.**
   Immediately after the expected result, add a short troubleshooting section for the two or three most likely failures.
@@ -127,8 +126,8 @@ Use two routes into the same material.
 Link lab steps directly to relevant sections and give students a searchable symptom index for unexpected failures.
 A concept page should explain the idea, connect it to adjacent concepts, give an observable example and link back to relevant symptoms.
 
-The previous [devShell page](../../external/inno-se-toolkit/se-toolkit-lab-8/wiki/nix-devshell.md) links tools, environment variables, shell sessions and development environments.
-The [SSH page](../../external/inno-se-toolkit/se-toolkit-lab-4/wiki/ssh.md#permission-denied-publickey) indexes errors by their actual messages.
+The previous [devShell page](../external.md#concept-pages) links tools, environment variables, shell sessions and development environments.
+The [SSH page](../external.md#error-index) indexes errors by their actual messages.
 Reuse these patterns.
 Check any copied commands against this year's supported environments.
 

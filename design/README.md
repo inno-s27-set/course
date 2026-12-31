@@ -2,6 +2,7 @@
 
 Start with [instructor findings](views/README.md) to decide what needs attention across weeks.
 Use [curriculum intent](curriculum/README.md) to set targets and [weekly plans](plans/README.md) to teach them.
+See [historical sources](external.md) for Software Project requirements, technology choices and Toolkit examples.
 Consult [assessment policy](assessment/assessment.md) for passing rules and [student revision](../students/revision.md) for quiz preparation.
 
 [Lecture Polls](course-decisions/cdr/evaluate-lecture-polls.md#teaching-project) is the proposed teaching application for SET.

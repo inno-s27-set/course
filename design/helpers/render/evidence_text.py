@@ -52,5 +52,12 @@ def describe(event, prefix="", *, labels=False):
         fields.append("instructor demonstration")
     elif event.legacy_intro:
         fields.append("form unspecified")
+
+    def format_field(value):
+        if value == event.source and value.startswith("external.md#"):
+            title = value.split("#", 1)[1].replace("-", " ")
+            return f"[{title}]({prefix}{value})"
+        return plain(value)
+
     return (f"[W{event.week}]({prefix}plans/plan/{plan}/README.md) · {fields[0]} · "
-            + " · ".join(plain(s) for s in fields[1:] if s))
+            + " · ".join(format_field(s) for s in fields[1:] if s))

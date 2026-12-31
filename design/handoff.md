@@ -73,8 +73,7 @@ Timings, marking procedures and the availability of the extra session still need
 The checker, web interface and deployment workflows are design decisions and proposals, not implementations delivered in this session.
 
 - Run `git status --short` before editing.
-  Preserve the existing index and unrelated local changes in `syllabus.md`, `meetings`, `lab-vms`, `TODO.md`, `external/` and `labs/`.
-  Local external references may be absent in another checkout.
+  Preserve the existing index and all unrelated local changes, including optional source checkouts.
 - Edit [teaching plans](plans/README.md) for weekly records and [teaching rationale](curriculum/overview.md) for scope decisions.
   Update the relevant handwritten notes alongside them.
   Regenerate [schedule.md](views/schedule.md) from the repository root with `uv run python design/helpers/render/render_scope.py` (the uv environment supplies Python 3.13).
@@ -95,10 +94,8 @@ The checker, web interface and deployment workflows are design decisions and pro
 3. [Draft syllabus](../syllabus.md) for rationale and candidate skills.
    Later interview decisions supersede conflicting draft choices.
    See the [weekly plans](plans/README.md) for scheduled work and the [investigation cases](README.md#teaching-and-assessment-materials) for pilot ideas.
-4. The local `external/swp_26` describes 2026 assignments.
-   The adjacent `external/swp-2026` contains a technology inventory for 47 teams.
-   Neither establishes the 2027 rules or which skills students struggled with.
-   Old linked wiki examples are in `external/inno-se-toolkit/se-toolkit-lab-8/wiki/`.
+4. See [historical sources](external.md) for the 2026 Software Project requirements, technology inventory and earlier Toolkit examples.
+   The 2026 evidence does not establish the 2027 rules or which skills students struggled with.
 
 ## Decisions to preserve
 
