@@ -50,7 +50,7 @@ def registry_bindings(articles, spec, root):
             raise ValueError(f'Expected TOPIC:{name}, got {header["id"]}')
         records.setdefault("topics", {})[name] = f'import {json.dumps(name + ".ncl")}'
         for group in header["fields"]:
-            if group in ("id", "article"):
+            if group in ("id", "entity-type", "article"):
                 continue
             if group not in ("concepts", "principles", "tools"):
                 raise ValueError(f"{name}: unexpected field {group}")

@@ -4,6 +4,7 @@ let Name = std.string.Matches "^%{segment}$" in
 let Source = std.string.Matches "^(%{segment}/)*%{segment}\\.ncl$" in
 let Unique = std.contract.from_predicate (fun xs => xs == std.array.dedup xs) in
 let prefixes = { concept = "CONCEPT", principle = "PRIN", tool = "TOOL" } in
+let termTypes = { concept = 'Concept, principle = 'Principle, tool = 'Tool } in
 let Kind = std.contract.from_predicate (fun k => std.record.has_field k prefixes) in
 # Resolve against the registry generated from this manifest. Preserve the canonical
 # fields for Nickel, but serialize only the link so reciprocal terms remain finite.
@@ -80,6 +81,10 @@ in
 let TermFields =
   Content
   & {
+    entity-type
+      | std.contract.from_predicate (fun tag => tag == termTypes."%{kind}")
+      | default
+      = termTypes."%{kind}",
     course-term | doc "Expose this term in the course registry." | optional | Bool,
     kind | doc "Classify the term as a concept, principle or tool." | String | Kind,
     definition | doc "Short explanation shown immediately below the heading." | Text,
@@ -164,6 +169,7 @@ let terms = fun topic =>
 in
 {
   Topic = {
+    entity-type | [| 'Topic |] | default = 'Topic,
     id | Text,
     concepts | optional | { _ | TermSource } | terms id,
     principles | optional | { _ | TermSource } | terms id,
@@ -175,7 +181,13 @@ in
   Article = ArticleContract,
   TopicReference = TopicRef,
   Link = link,
-  Example = { title | Text, body | Text, topics | References TopicRef, terms | References ExampleTerm },
+  Example = {
+    entity-type | [| 'Example |] | default = 'Example,
+    title | Text,
+    body | Text,
+    topics | References TopicRef,
+    terms | References ExampleTerm,
+  },
   Wiki = WikiContract,
   Prefixes = prefixes,
 }

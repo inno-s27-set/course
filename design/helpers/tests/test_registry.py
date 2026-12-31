@@ -51,6 +51,37 @@ class RegistryTests(unittest.TestCase):
         self.assertNotIn("outcomes", export(self.output))
         self.assertNotIn("plans/plan/", self.output.read_text())
 
+    def test_entity_types_match_direct_definitions(self):
+        registry = export(self.output)
+        topic = export(self.concept)
+        example = export(self.course / "wiki/examples/meal-counts.ncl")
+        cmp = export(self.design / "competencies/cmp/inspect-stored-state.ncl")
+        rows = cmp["indicators"]["compare-rows"]
+        for tag, record, path in [
+            ("Topic", topic, "topics.database"),
+            ("Concept", topic["concepts"]["composite-key"], "concepts.composite-key"),
+            ("Principle", topic["principles"]["latest-accepted-update"], "principles.latest-accepted-update"),
+            ("Tool", topic["tools"]["postgresql"], "tools.postgresql"),
+            ("Example", example, "examples.meal-counts"),
+            ("Competency", cmp, "competencies.inspect-stored-state"),
+            ("Indicator", rows, "competencies.inspect-stored-state.indicators.compare-rows"),
+            ("IndicatorLevel", rows["levels"]["basic"],
+             "competencies.inspect-stored-state.indicators.compare-rows.levels.basic"),
+        ]:
+            with self.subTest(tag=tag):
+                bound = registry
+                for field in path.split("."):
+                    bound = bound[field]
+                self.assertEqual(record["entity-type"], tag)
+                self.assertEqual(bound["entity-type"], tag)
+                if tag in ("Concept", "Principle", "Tool"):
+                    self.assertEqual(record["kind"], tag.lower())
+                probe = self.design / "conflict.ncl"
+                probe.write_text(f"""let r = import "registry.ncl" in
+                    (r.{path} & {{ entity-type = 'Wrong }}).entity-type""")
+                with self.assertRaisesRegex(ValueError, "Wrong"):
+                    export(probe)
+
     def test_competency_binding_includes_authored_fields(self):
         record = export(self.design / "competencies/cmp/trace-behavior.ncl")
         self.assertEqual(record["id"], "CMP:trace-behavior")

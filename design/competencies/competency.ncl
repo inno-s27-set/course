@@ -20,6 +20,7 @@ let CourseTool =
   ]
 in
 let CompetencyLevel = {
+  entity-type | [| 'IndicatorLevel |] | default = 'IndicatorLevel,
   id | optional | String,
   tools
     | doc "All wiki tools used together for this performance. Use [] for none."
@@ -44,6 +45,7 @@ let Expectations =
   ]
 in
 let Indicator = {
+  entity-type | [| 'Indicator |] | default = 'Indicator,
   id | optional | String,
   action | doc "Short phrase naming the action at all three levels." | contracts.title,
   expectations | Expectations,
@@ -66,6 +68,7 @@ let Indicator = {
 }
 in
 let Competency = {
+  entity-type | [| 'Competency |] | default = 'Competency,
   id
     | doc "Stable course reference in the form CMP:<key>."
     | contracts.competency-id
@@ -103,21 +106,18 @@ in
 std.contract.Sequence [
   Competency,
   std.contract.custom (fun _ cmp =>
-    let indicators =
+    # Merge only IDs so the field contracts still reject conflicting tags on registry records.
+    let identities =
       std.record.map
         (fun key indicator =>
           let path = "%{cmp.id}//%{key}" in
-          let levels =
-            std.record.map
-              (fun name level =>
-                level & { id = "LVL@%{path}/%{name}" }
-              )
-              indicator.levels
-          in
-          (std.record.update "levels" levels indicator) & { id = "IND@%{path}" }
+          {
+            id = "IND@%{path}",
+            levels = std.record.map (fun name _ => { id = "LVL@%{path}/%{name}" }) indicator.levels,
+          }
         )
         cmp.indicators
     in
-    'Ok (std.record.update "indicators" indicators cmp)
+    'Ok (cmp & { indicators = identities })
   ),
 ]

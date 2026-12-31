@@ -403,6 +403,14 @@ Some relationships require judgment.
 
 ### Catalogue
 
+The [wiki contracts](../wiki/contracts.ncl) give each topic and worked investigation the `entity-type` values `Topic` and `Example`, respectively.
+A term's existing `kind` determines its type.
+The values `concept`, `principle` and `tool` map to `Concept`, `Principle` and `Tool`.
+The [competency contract](competencies/competency.ncl) supplies `Competency` for the record, `Indicator` for each keyed action and `IndicatorLevel` for each level.
+Authors can omit these tags. The contracts reject conflicting values.
+The [course registry](registry.ncl) preserves the types on definitions.
+Links still export only the fields their readers need.
+
 Each [wiki article](../wiki/CONTRIBUTING.md#writing-a-topic-article) groups the terms it defines.
 Use its `members` field to include terms defined elsewhere.
 Catalogue backlinks, index entries and incidental mentions help readers navigate.
