@@ -1,5 +1,5 @@
 """Check the assumption contract and generated pages and index."""
-from shutil import copy, copytree
+from shutil import copytree
 
 import pytest
 
@@ -8,9 +8,7 @@ from render.render_assumption_records import HELPERS, generate
 
 @pytest.fixture
 def source(tmp_path):
-    copy(HELPERS.parent / "contracts.ncl", tmp_path)
-    copy(HELPERS.parent / "catalog-contracts.ncl", tmp_path)
-    copy(HELPERS.parent / "registry-ids.ncl", tmp_path)
+    (tmp_path / "contracts.ncl").write_text(f'import "{HELPERS.parent}/contracts.ncl"')
     folder = copytree(HELPERS.parent / "assumptions", tmp_path / "assumptions")
     return folder / "asm/group-schedule.ncl"
 

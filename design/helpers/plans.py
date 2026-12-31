@@ -329,9 +329,10 @@ def export_nickel(path, contract=None):
     # pristine value is never handed out: every return is a deep copy.
     resolved = Path(path).resolve()
     # Nickel identifies contracts by import path. Keep the checkout’s symlink spelling
-    # so repeated imports share the same registry-to-ID conversion.
+    # so repeated imports share the same contract.
     resolved_contract = Path(contract).absolute() if contract else None
-    sources = [resolved] + ([resolved_contract] if resolved_contract else [])
+    projection = HELPERS / "export.ncl"
+    sources = [resolved, projection] + ([resolved_contract] if resolved_contract else [])
     lab = lab_source(resolved)
     if lab:
         identity = lab_identity(lab.parents[1])
@@ -352,6 +353,7 @@ def export_nickel(path, contract=None):
             expression = f"let source = {expression} in {qualify} source"
         else:
             expression = f'let plan = {expression} in std.record.update "lab" ({qualify} plan.lab) plan'
+    expression = f"(import {json.dumps(str(projection))}) ({expression})"
     # py-nickel searches the process cwd before nested relative imports;
     # run from the file's directory so same-directory imports win.
     cwd = Path.cwd()

@@ -6,8 +6,6 @@ let Unique = catalog.unique in
 let Strings = catalog.strings in
 let LocalId = catalog.key in
 let CompetencyId = catalog.competency-id in
-let ToolId = catalog.tool-id in
-let ItemId = catalog.item-id in
 let Order = catalog.order in
 let Segment = catalog.segment in
 let TopicPath = catalog.topic-path in
@@ -85,19 +83,37 @@ let Evidence =
     refines | optional | Bool,
   }
 in
-# Resolve direct references before comparing IDs. The registry itself imports
-# these contracts when building competency records.
+# Resolve by registry key, then verify the complete ID (including the topic).
+# Levels have no global key. Their ID names the competency, indicator and rank.
+let registry = import "registry.ncl" in
+let Canonical = fun target =>
+  if std.string.is_match "^LVL@" target.id then
+    let path = std.string.split "//" (std.string.replace "LVL@CMP:" "" target.id) in
+    let name = std.array.at 0 path in
+    let parts = std.string.split "/" (std.array.at 1 path) in
+    let indicator = std.array.at 0 parts in
+    let rank = std.array.at 1 parts in
+    registry.competencies."%{name}".indicators."%{indicator}".levels."%{rank}"
+  else
+    let kind = std.record.get_or "kind" "competency" target in
+    let group = if kind == "competency" then "competencies" else "%{kind}s" in
+    registry."%{group}"."%{target.key}"
+in
 let Registered = fun reference =>
   std.contract.Sequence [
     reference,
-    std.contract.from_predicate (fun id => std.array.elem id (import "registry-ids.ncl")),
+    std.contract.custom (fun _ target =>
+      let canonical = Canonical target in
+      if std.array.elem target.id (import "registry-ids.ncl") && canonical.id == target.id then
+        'Ok canonical
+      else
+        'Error { message = "Expected a registered course reference" }
+    ),
   ]
 in
-let Direct = fun reference =>
-  std.contract.Sequence [std.contract.from_predicate std.is_record, Registered reference]
-in
+let Direct = fun reference => std.contract.Sequence [Registered reference, catalog.export-id] in
 let Term = Direct (Reference "^(CONCEPT|PRIN)@TOPIC:%{TopicPath}//%{Segment}$") in
-let ToolList = std.contract.Sequence [ Array (Direct ToolId), Unique] in
+let ToolList = std.contract.Sequence [ Array (Direct catalog.tool-id), catalog.unique-refs] in
 let KnowledgeGroups = fun Items =>
   std.contract.Sequence [
     { _ : Items },
@@ -107,20 +123,26 @@ let KnowledgeGroups = fun Items =>
   ]
 in
 let LearningTargets = {
-  knowledge | optional | KnowledgeGroups (std.contract.Sequence [Array Term, Unique]),
+  knowledge | optional | KnowledgeGroups (std.contract.Sequence [ Array Term, catalog.unique-refs]),
   tools | optional | ToolList,
-  levels | optional | Array (Direct LevelRef) | Unique,
+  levels | optional | Array (Direct LevelRef) | catalog.unique-refs,
 }
 in
-let OperationItems = fun Knowledge => {
-  knowledge | optional | Knowledge,
-  levels | optional | Array (Direct LevelRef),
-}
+let OperationItems = fun Knowledge =>
+  {
+    knowledge | optional | Knowledge,
+    levels | optional | Array (Direct LevelRef),
+  }
 in
 let Performances = OperationItems (KnowledgeGroups (Array Term)) in
 # An empty action denotes exposure or an exact level.
 let Pairs = fun group =>
-  let pairs = fun name => std.array.map (fun ref => { item = ref, action = name }) in
+  # The coverage index also processes exported plans, whose edges are IDs.
+  let pairs = fun name =>
+    std.array.map (fun ref =>
+      { item = if std.is_record ref then ref.id else ref, action = name }
+    )
+  in
   let knowledge = std.record.get_or "knowledge" {} group in
   let terms =
     if std.is_array knowledge then
@@ -383,7 +405,10 @@ in
   # An exercise `id` is its local EX-NN key or the full EX@ identity.
   lab-exercise-ref = std.string.Matches "^(EX-[0-9]{2}|EX@LAB-[0-9]{2}//EX-[0-9]{2})$",
   local-id = LocalId,
-  item-id = ItemId,
+  item-id = Registered catalog.item-id,
+  level = Registered LevelRef,
+  export-id = catalog.export-id,
+  unique-refs = catalog.unique-refs,
   knowledge-actions = Actions,
   learning-targets = LearningTargets,
   operation-id = OperationId,
@@ -400,7 +425,7 @@ in
   tos-id = std.string.Matches "^TOS:%{Segment}$",
   risk-id = std.string.Matches "^RISK:%{Segment}$",
   decision-id = std.string.Matches "^CDR:%{Segment}$",
-  tool-id = ToolId,
+  tool-id = Registered catalog.tool-id,
   teaching = Teaching,
   slide = Slide,
   slide-definitions = std.contract.Sequence [WithLocalIds, { _ : Slide }],

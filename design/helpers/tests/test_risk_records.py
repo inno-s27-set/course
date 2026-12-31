@@ -1,5 +1,5 @@
 """Check risk source validation, generated pages and review order."""
-from shutil import copy, copytree
+from shutil import copytree
 
 import pytest
 
@@ -9,9 +9,7 @@ from render.render_risk_records import HELPERS, generate, priority
 
 @pytest.fixture
 def source(tmp_path):
-    copy(HELPERS.parent / "contracts.ncl", tmp_path)
-    copy(HELPERS.parent / "catalog-contracts.ncl", tmp_path)
-    copy(HELPERS.parent / "registry-ids.ncl", tmp_path)
+    (tmp_path / "contracts.ncl").write_text(f'import "{HELPERS.parent}/contracts.ncl"')
     folder = copytree(HELPERS.parent / "risks", tmp_path / "risks")
     return folder / "risk/ai-dependency.ncl"
 

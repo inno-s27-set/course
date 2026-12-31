@@ -1,5 +1,5 @@
 """Check CDR generation and validation independently of the other catalogues."""
-from shutil import copy, copytree
+from shutil import copytree
 
 import pytest
 
@@ -9,9 +9,7 @@ from render.render_decision_records import HELPERS, generate
 
 @pytest.fixture
 def source(tmp_path):
-    copy(HELPERS.parent / "contracts.ncl", tmp_path)
-    copy(HELPERS.parent / "catalog-contracts.ncl", tmp_path)
-    copy(HELPERS.parent / "registry-ids.ncl", tmp_path)
+    (tmp_path / "contracts.ncl").write_text(f'import "{HELPERS.parent}/contracts.ncl"')
     folder = copytree(HELPERS.parent / "course-decisions", tmp_path / "course-decisions")
     return folder / "cdr/live-defense.ncl"
 

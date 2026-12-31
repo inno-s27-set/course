@@ -181,7 +181,8 @@ Write a different `performance` for each level while keeping the decision the sa
 - **Advanced** (`levels.advanced`).
   Introduce ambiguity or an unfamiliar case and describe how the student adapts the method and explains its limits.
 
-Select an indicator or level through the [registry](../registry.ncl) and use its `id` for references.
+Select an indicator or level through the [registry](../registry.ncl).
+Pass the level record in plans and operations and use its `id` for identity comparisons.
 The contract derives both IDs from the competency ID and local keys.
 Changing a key changes the reference, while editing prose or display order preserves it.
 
@@ -346,10 +347,14 @@ Use `.title` for a display label.
 
 > **Example.**
 > In a plan’s assumed inputs, write `tools = [r.tools.docker-compose]`.
-> The [shared reference contract](../catalog-contracts.ncl) currently converts the record to its ID during validation.
-> Weekly `readings` still requires an array of strings.
+> After validation, `(std.array.at 0 plan.inputs.assumed.tools).title` is still `"Docker Compose"`.
+> The exported array contains `"TOOL@TOPIC:containers/storage//docker-compose"`.
 
-The migration in Backlog doc-30 moves that conversion to export.
+The [shared contracts](../contracts.ncl) validate record kinds and registered IDs and compare references by ID wherever targets must be unique.
+Plan inputs and outcomes, operation targets and competency tools keep their metadata throughout validation.
+The [export helper](plans.py) runs a [Nickel projection](export.ncl) before JSON serialization.
+Only relationships marked by `export-id` become IDs.
+Registry definitions remain records.
 When adding a relationship, preserve the record through validation and select the fields each consumer needs before serialization.
 An explorer edge can use the ID alone, while a rendered link needs a label and destination.
 Topics and worked examples use the same [path-based bindings](../../wiki/CONTRIBUTING.md#writing-a-topic-article) as the wiki.
@@ -496,7 +501,7 @@ Weeks 1–10 import their lecture from `lectures/lecture-NN/session.ncl`.
 For a [summary](../../lectures/lecture-01/session.ncl), give the focus and budget and omit `activities` until individual steps are planned.
 Edit timing, activity order, roles and prerequisites in the [Week 3](../../lectures/lecture-03/session.ncl) and [Week 7](../../lectures/lecture-07/session.ncl) sessions.
 Select indicator levels for each lecture operation in `session.ncl`.
-Use direct registry references in operations and let the contract export their IDs.
+Use direct registry references in operations and let the export helper select their IDs.
 
 In a lecture session, define each slide as a field of `slide-by-id` under `contracts.slide-definitions`.
 The field name supplies the slide ID.
@@ -594,7 +599,7 @@ Never add `inputs.checked`.
 Group direct concept and principle references under `knowledge.recognize`, `knowledge.recall`, `knowledge.explain` or `knowledge.apply`.
 An item can appear under several actions and in both groups, but only once per action in each group.
 List direct tool references in `tools` and exact indicator levels in `levels` when the intended performance and help are clear.
-The plan contract exports IDs.
+The export helper selects their IDs.
 Omit undecided categories.
 Use `knowledge = {}`, `levels = []` or `tools = []` for a deliberate choice of none.
 Use `scope` to record the task, conditions and limits, including any choice of tools or supplied help.

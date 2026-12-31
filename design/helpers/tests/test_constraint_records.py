@@ -8,9 +8,7 @@ from render.render_constraint_records import HELPERS, generate
 
 @pytest.fixture
 def catalog(tmp_path):
-    shutil.copy(HELPERS.parent / "contracts.ncl", tmp_path)
-    shutil.copy(HELPERS.parent / "catalog-contracts.ncl", tmp_path)
-    shutil.copy(HELPERS.parent / "registry-ids.ncl", tmp_path)
+    (tmp_path / "contracts.ncl").write_text(f'import "{HELPERS.parent}/contracts.ncl"')
     shutil.copytree(HELPERS.parent / "constraints", tmp_path / "constraints")
     return tmp_path
 

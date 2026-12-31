@@ -138,6 +138,18 @@ class RegistryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "run-known-revision.ncl"):
             export(self.design / "competencies/cmp/run-known-revision.ncl")
 
+    def test_course_tool_cannot_forge_membership(self):
+        source = self.course / "wiki/devshell.ncl"
+        text = source.read_text()
+        start = text.index("nix = {")
+        source.write_text(text[:start] + text[start:].replace("course-term = true,", "", 1))
+        competency = self.design / "competencies/cmp/run-known-revision.ncl"
+        competency.write_text(competency.read_text().replace(
+            "topics.devshell.tools.nix", "(topics.devshell.tools.nix & { course-term = true })"
+        ))
+        with self.assertRaisesRegex(ValueError, "Expected a wiki tool marked"):
+            export(competency)
+
     def test_operation_index_tracks_registry(self):
         index = self.design / "registry-ids.ncl"
         registry = export(self.output)

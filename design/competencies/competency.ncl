@@ -5,22 +5,25 @@ let Cell = std.contract.Sequence [contracts.text, std.string.Matches "^[^|\\r\\n
 let tools = (import "../../wiki/registry.ncl").tools in
 let CourseTool =
   std.contract.Sequence [
-    std.contract.from_predicate (fun tool => std.is_record tool && tool.kind == "tool"),
     contracts.tool-id,
-    std.contract.from_predicate (fun id =>
-      std.array.any (fun topic =>
-        std.array.any (fun tool =>
-          tool.id == id && std.record.get_or "course-term" false tool
-        ) (std.record.values topic)
-      ) (std.record.values tools)
+    std.contract.custom (fun _ tool =>
+      let parts = std.string.split "//" (std.string.replace "TOOL@TOPIC:" "" tool.id) in
+      let topic = std.array.at 0 parts in
+      let key = std.array.at 1 parts in
+      let canonical = tools."%{topic}"."%{key}" in
+      if tool.key == key && std.record.get_or "course-term" false canonical then
+        'Ok canonical
+      else
+        'Error { message = "Expected a wiki tool marked for course use" }
     ),
+    contracts.export-id,
   ]
 in
 let CompetencyLevel = {
   id | optional | String,
   tools
     | doc "All wiki tools used together for this performance. Use [] for none."
-    | std.contract.Sequence [Array CourseTool, contracts.unique],
+    | std.contract.Sequence [ Array CourseTool, contracts.unique-refs],
   performance | doc "Conditions, guidance and the action the student performs." | contracts.text,
   evidence | doc "Work an observer can inspect at this level." | contracts.text,
 }
