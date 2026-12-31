@@ -121,8 +121,12 @@ The contract derives each ID as `PREFIX@TOPIC:article-path//key`.
 The catalog checks the prefix (`CONCEPT`, `PRIN` or `TOOL`), article path and key.
 For example, the concept named `bind-mount` in `containers/storage.ncl` gets `CONCEPT@TOPIC:containers/storage//bind-mount`.
 The binding `r.concepts."containers/storage".bind-mount` returns the term record.
-Use `.id` for links and `.title` for its display name.
-Use registry fields in `related`.
+Pass the record when a helper accepts it and select `.title` for its display name.
+The [wiki contracts](contracts.ncl) currently require IDs in `related`, shared `members`, resolved prerequisite items and the `topics` and `terms` of worked investigations.
+Select `.id` from the registry in those fields.
+
+When adding support for records, keep the target available through validation and export only the link details the renderer needs.
+The two server definitions link to each other, so recursively exporting both targets would follow a cycle.
 For example, a section about a web service can link to both meanings of server.
 
 ```nickel

@@ -339,9 +339,19 @@ The same renderer generates the [ID index](../registry-ids.ncl) used by operatio
 This lets Nickel reject unknown references without importing competency records back into their own contracts.
 Competency indicators validate tools directly against wiki entries marked for course use so the registry can be rebuilt even when the ID index is stale.
 All bindings expose records.
-Use `.id` where a string reference is required.
-Use `r.tools.docker-compose.title` for a label and `r.tools.docker-compose.id` for a string reference.
-Lab contracts also accept term records in tool and learning item lists and export their IDs.
+Pass the registry record wherever the field accepts one.
+This keeps its kind, title and other metadata available to the code that receives it.
+Select `.id` for identity comparisons, string keys and fields that still require an ID.
+Use `.title` for a display label.
+
+> **Example.**
+> In a plan’s assumed inputs, write `tools = [r.tools.docker-compose]`.
+> The [shared reference contract](../catalog-contracts.ncl) currently converts the record to its ID during validation.
+> Weekly `readings` still requires an array of strings.
+
+The migration in Backlog doc-30 moves that conversion to export.
+When adding a relationship, preserve the record through validation and select the fields each consumer needs before serialization.
+An explorer edge can use the ID alone, while a rendered link needs a label and destination.
 Topics and worked examples use the same [path-based bindings](../../wiki/CONTRIBUTING.md#writing-a-topic-article) as the wiki.
 List them in a plan’s optional `readings` array to link them from the weekly plan.
 
@@ -386,7 +396,7 @@ Run `uv run pytest design/helpers/tests/test_navigation.py` with `nls` on PATH a
 ### Reference format
 
 Declare each identity once in the source that owns it.
-Use the evaluated `.id` in references and the local `.key` for lookups within a parent.
+Use the [registry record](#shared-nickel-registry) for relationships, the evaluated `.id` for global identity and the local `.key` for lookups within a parent.
 Array position never determines identity.
 
 | Source               | What to author                                                           | What Nickel supplies                                                                                                  |
@@ -503,6 +513,7 @@ The plan schedules that quiz once with `quiz = "QUIZ-NN"`.
 Use `checks` and list every local key once in `checks-order`.
 Apply the [quiz contract](../assessment/quiz.ncl) to the whole source to derive the quiz format, guidance and scoped IDs.
 Keep the source week in `week`, the Bloom level in `level` and the broad competency reference in `competency`.
+The quiz contract currently requires a string in `competency`, so select `.id` from the registry record.
 The source competency checks eligibility against the teaching week.
 Describe the demand, scope and available help in `sampling`.
 For each quiz operation, omit `tools` and [group knowledge by action](#activity-operations) separately in `requires` and `assesses`.

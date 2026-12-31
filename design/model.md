@@ -46,7 +46,9 @@ Competencies can draw on other competencies.
 
 Read the [knowledge expectations](curriculum/knowledge.md) independently of the weekly schedule.
 Record SET targets in [knowledge.ncl](curriculum/knowledge.ncl).
-Select the canonical `.id` of a concept or principle from the [registry](registry.ncl).
+Pass the [registry](registry.ncl) record to `propose` for a trial expectation.
+The helper selects the ID for you.
+When writing a decision directly, its `item` field currently requires the concept or principle’s `.id`.
 Keep the definition in the wiki and use the existing [indicator expectations](curriculum/expectations.md) for competency proficiency.
 Derive tool use from the exact indicator levels on each operation.
 
@@ -277,7 +279,8 @@ Flag cycles and uncatalogued items for review.
 ### Recording prerequisite evidence in Nickel
 
 Follow the [coverage contracts](curriculum/coverage-types.ncl) and [source guide](curriculum/reviews/README.md).
-Use [registry](registry.ncl) IDs for concepts, principles, tools and competencies (select `.id`).
+The coverage contract currently requires the [registry](registry.ncl) ID in each resolved `item` field.
+Select `.id` there and pass the [whole record](helpers/README.md#shared-nickel-registry) in fields that accept it, including plan inputs and outcomes.
 Derive teaching and demands from the schedule.
 Missing mappings leave coverage unknown.
 
