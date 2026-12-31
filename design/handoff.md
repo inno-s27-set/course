@@ -1,8 +1,8 @@
 # SET design handoff · 16 December 2026
 
-> This handoff preserves the earlier project discussion.
-> Its readiness checks do not apply to the [Lecture Polls pilot](course-decisions/cdr/evaluate-lecture-polls.md).
-> See the [individual investigation and live defense](assessment/exam.md) for the current direction.
+The [original interview](https://github.com/inno-s27-set/course/blob/3e46d9baaa0e092ac6fab47a2fdf0ad1e7608cce/design/handoff.md) preserves the recorded project and the week 7 submission-counting pilot.
+Question numbers below follow that interview.
+For current plans, see the [Lecture Polls evaluation](course-decisions/cdr/evaluate-lecture-polls.md) and the [individual exam](assessment/exam.md).
 
 ## Resume at question 179
 
@@ -29,65 +29,23 @@ Continue the interview one material decision at a time.
 Explain tradeoffs, recommend an option, wait for the instructor’s choice and record it in the relevant design files.
 The goal is a first-year spring course another instructor can teach with minimal consultation.
 
-See the [week 7 pilot inventory](plans/plan/PLAN-07/README.md) before considering expansion.
+## Course decisions
 
-### Week 7 pilot
+- For lab preparation and delivery, see [repository layout](course-decisions/cdr/private-labs-repository.md), [release of changes](course-decisions/cdr/release-changes-together.md) and [staging deployment](course-decisions/cdr/deploy-from-source.md).
+- For scheduling, see [lab time allocation](course-decisions/cdr/allocate-lab-time.md) and the [weekly schedule](views/schedule.md).
+- For the exam, see [incident selection](course-decisions/cdr/staff-prepared-incident.md), [repair evaluation](course-decisions/cdr/evaluate-supplied-repairs.md), [supervised investigation](course-decisions/cdr/supervised-investigation.md) and [live defense](course-decisions/cdr/live-defense.md).
 
-Review the [paper walkthrough and draft outcomes](delivery/trace-vote.md#week-7-paper-walkthrough) before expanding the inventory.
-Pilot the proposed 45 and 55 minutes, including the report and simulated claim review.
+## Editing workflow
 
-### Latest decisions
+Start with the [assessment design](assessment/assessment.md) and [interview decisions](#interview-decisions).
+Follow the [design editing guide](AGENTS.md) for source files, regeneration and checks.
 
-- Questions 174–178 set [outage extensions](assessment/assessment.md#submission-outages) for all affected students.
-  Preserve server receipts and allow at least 24 hours after recovery.
-- Questions 161–173 set [checkpoint questions and the request queue](assessment/assessment.md#exercise-checkpoints), TA discretion and an offline fallback.
-  The [TA workload study](studies/ta-workload/README.md) uses hypothetical requests for one TA and 25 students.
-- Questions 154–160 produced the [week 7 inventory](plans/plan/PLAN-07/README.md) and revised the lab pass requirements.
-  Students need 24/30 and both [individual practical checks](assessment/assessment.md#formative-practical-checks).
-  Guided demonstrations count and performance is ungraded.
-  Export both completion statuses to Moodle weekly alongside available marks.
-- Questions 144–153 set [attendance and early departure](assessment/assessment.md#attendance-and-early-departure) for labs 1–9.
-  Students scan at the end or obtain TA permission to leave early and receive manual attendance in the university system.
-  See [the decision log](#interview-decisions) for the review rules and infrastructure exception.
-- Questions 141–143 produced the week 7 paper walkthrough and provisional outcomes.
-  No live trial has taken place.
-- Questions 125–140 developed the [paired counting investigations](curriculum/week-7.md#week-7-example-to-pilot), [scoring](assessment/assessment.md#week-7-counting-checks) and formative prompts.
-  Labs 2–9 now schedule independent exercises within the 100-minute work budget.
-  Introduce [OpenObserve](delivery/evaluate-evidence.md#introducing-openobserve) hands-on in week 4.
-- Questions 96–109 set [passing and reassessment rules](assessment/assessment.md#passing-criteria).
-  All component minimums together yield 59/100, one point below the provisional course pass mark.
-  Distinguish reassessment of a failed component from recovery of an overall shortfall.
-- Questions 110–115 set [two formative checks](assessment/assessment.md#formative-practical-checks) per student.
-  Publish the prompts inline and let TAs record completion without typing.
-- Questions 116–124 define the [recording and defense pilot](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#recording-and-defense-pilot).
-  For up to 50 students per TA, test a three-minute student video, a verified timestamped summary, a question prepared in advance and selective replay.
-  The separate [continuous recording of each group’s live defenses](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#evidence-from-the-live-defense) requires university approval.
-
-## Current state and editing workflow
-
-Start with the [generated schedule](views/schedule.md), [assessment design](assessment/assessment.md) and [question log](#interview-decisions).
-The instructor chose breadth first.
-The scope covers ten lectures and eleven three-hour sessions, including the project workshop in session 10 and defenses in session 11.
-The 81-hour budget balances arithmetically.
-Timings, marking procedures and the availability of the extra session still need validation.
-The checker, web interface and deployment workflows are design decisions and proposals, not implementations delivered in this session.
-
-- Run `git status --short` before editing.
-  Preserve the existing index and all unrelated local changes, including optional source checkouts.
-- Edit [teaching plans](plans/README.md) for weekly records and [teaching rationale](curriculum/overview.md) for scope decisions.
-  Update the relevant handwritten notes alongside them.
-  Regenerate [schedule.md](views/schedule.md) from the repository root with `uv run python design/helpers/render/render_scope.py` (the uv environment supplies Python 3.13).
-  The same command generates [counting guide](plans/plan/PLAN-07/README.md) from [plan.ncl](plans/plan/PLAN-07/plan.ncl) and the weekly schedule.
-  Keep both generated files with their inputs.
-- Run `uv run python design/helpers/render/render_scope.py --check` to validate references, prerequisites, scheduled minutes, the budget and output freshness.
-  Use `.vscode/eslint/node_modules/.bin/eslint` on changed Markdown files when available.
-  Check staged and unstaged changes separately.
-- Run `uv run python design/helpers/simulate_workload.py --all` to review the workload scenarios across teaching plans.
-  If the model changes, reconcile the results with the [TA workload study](studies/ta-workload/README.md).
+Run `uv run python design/helpers/simulate_workload.py --all` to review the workload scenarios across teaching plans.
+If the model changes, reconcile the results with the [TA workload study](studies/ta-workload/README.md).
 
 ## Reading order
 
-1. [Course design](README.md), [eleven-session plan](curriculum/scenarios.md), [assessment](assessment/assessment.md) and [final](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md).
+1. [Course design](README.md), [eleven-session plan](curriculum/scenarios.md), [assessment](assessment/assessment.md) and [exam](assessment/exam.md).
 2. [SWP evidence](curriculum/swp-evidence.md) and the [December planning report](../meetings/meetings/14-12-26/report.md).
    Colleagues need a concrete inventory of problems, topics, depth, integrations, tradeoffs and estimated hours.
    The [November report](../meetings/meetings/30-11-26/report.md) explains earlier decisions.
@@ -108,32 +66,27 @@ The checker, web interface and deployment workflows are design decisions and pro
   The wiki interface remains open.
   Course documentation is authoritative.
   Flag any deliberately questionable artifact explicitly.
-- Each of the nine graded labs has its own repository with a complete runnable teaching application, pinned dependencies and visible patches.
+- Keep dependencies pinned.
   Reduce diagnostic guidance over time.
   Mix independent and chained failures.
   Default to two substantial investigations in labs 2–9, or three when shorter cases fit.
-  Students fork each repo, protect main, discuss in pairs, open and approve PRs.
+  Students protect main, discuss in pairs, open and approve PRs.
   Keep descriptions optional.
   No agent access is assumed.
 - Ten lectures and eleven three-hour sessions, 250 students in ten groups, one TA per group.
   Each TA may cover up to two groups (50 students).
-  Nine closed-book conceptual quizzes start labs 2–10.
+  Quizzes are closed-book and conceptual.
   Typical prepared students should finish in class.
-  Lab 0 is advance setup and lab 1 remains mainly setup.
   Three credits give 81 clock hours including 48 scheduled hours.
-  The proposed independent budget is 20 hours for setup and catch-up, 4.5 for quiz review, 5 for the project and 3.5 reserve.
+  The earlier independent budget allowed 20 hours for setup and catch-up, 4.5 for quiz review and 3.5 in reserve.
 - Linux or macOS laptops, dual boot recommended for Windows users, WSL allowed.
   Provided Nix devShell supplies package managers.
-  GitHub Actions builds and tests.
-  Students deploy from their fork over SSH to individual NixOS staging VMs with 4 GB RAM and two CPUs.
+  Each student has a NixOS staging VM with 4 GB RAM and two CPUs.
   Staging uses HTTP through Caddy on the university network by IP and port with disposable credentials.
   VM artifacts are disposable after assessment.
   SET has no production environment.
-- FastAPI modular monolith, cookie sessions, PostgreSQL, Docker Compose and OpenObserve.
-  Staff provide instrumentation, tests, patches and configuration.
+- Staff provide instrumentation, tests and configuration.
   Required work does not involve executing peers' submissions.
-  The product should support a course under 300 students.
-  Execution isolation and workload assumptions remain open.
 - Labs 30%, quizzes 40%, final 30%.
   Passing requires overall and component minimums.
   Passing labs requires 80% across weighted labs and two completed practical checks.
@@ -143,34 +96,20 @@ The checker, web interface and deployment workflows are design decisions and pro
   Prioritize deployed state and configuration.
   Peer review history and CI activity are secondary.
   VM checks cannot certify individual reasoning or local tool operation.
-- Each student designs a bug in the teaching application itself, records a reproducible investigation crossing an architectural boundary and answers a changed scenario in an individual defense.
-  No peer solution required.
-  The student must use evidence from both sides.
-  Counting commands invites gaming.
-- Course staff maintain product ADRs with the application and course decisions here.
-  See [decision records](course-decisions/README.md).
-  Students see a requirements lifecycle example.
+- Students see a requirements lifecycle example.
   They do not maintain requirements or architecture documentation.
-
-## Follow-up after the week 7 paper pilot
-
-1. Review the [inventory](plans/plan/PLAN-07/evidence.md#curriculum-inventory), [activity schedule](plans/plan/PLAN-07/activities.md#activity-schedule) and [assessment coverage](plans/plan/PLAN-07/evidence.md#assessment-coverage) before expanding to other weeks.
-   The generator already checks IDs, references, prerequisites, coverage, checkpoints, shared activity minutes and output freshness.
-2. When Lecture Polls is ready, pilot both investigations with a first-year student.
-   Measure TA time separately and compare actual queues with the [simulated scenarios](studies/ta-workload/README.md).
-   Ask a second instructor to teach or grade from the material.
-3. Reconcile broad topic lists with the finite schedule.
-   Identify any practical claim assessed solely by a conceptual quiz.
 
 ## Open decisions with consequences
 
-- The instructor will clarify the university appeal procedure, deadlines and [live recording retention and deletion](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#evidence-from-the-live-defense).
+- The instructor will clarify university appeal procedures, deadlines and rules for recording, retention and deletion.
 - Confirm institutional pass and reassessment rules.
   Confirm whether SET is pass/fail or awards a grade and whether the provisional 60% overall minimum applies.
 - How much time can TAs spend observing practical work?
   Pilot the time needed for two formative checks per student and clustered early departure requests.
   Test GitHub review discovery with replacements, a report-only update and a later source change.
-  Pilot the defense schedule, the three-minute demonstration and the estimated two minutes of marking per submission.
+- Verify [defense capacity](assessment/exam.md#defense-capacity) and confirm the timetable.
+- Check whether any practical skill is assessed solely by a conceptual quiz.
+  Ask a second instructor to teach or grade from the materials.
 - Confirm weekly ordering.
   Lab activation scripts, submodules, advanced Git recovery and the exact wiki delivery method are conditional ideas.
 
@@ -179,8 +118,7 @@ The checker, web interface and deployment workflows are design decisions and pro
 ### Labs and deployment · Questions 46–58
 
 Question 46 chose a broad scope review before a detailed pilot.
-Question 47 established manual deployment in week 4 and a student-run command every week thereafter.
-Question 53 brought the first scripted deployment forward to week 2.
+Questions 47 and 53 scheduled the first scripted deployment in week 2, manual deployment in week 4 and a student-run command each week thereafter.
 Question 48 assigned routine cleanup to the deployment script.
 Stop the previous project on switch and retain its data until assessment is confirmed.
 See the [proposed recovery cases](delivery/lab-lifecycle.md#repeatable-staging-deployment-proposal).
@@ -193,35 +131,12 @@ Question 51 adopted troubleshooting at likely failure points, optional progressi
 See [help at the point of failure](delivery/reference.md#help-at-the-point-of-failure).
 Question 52 assigned technical credit to verified behavior and configuration.
 TA spot checks are formative.
-Question 54 confirmed both student deployments in week 2 on a basic VM.
-Students clone their own fork and run the commands.
-Question 55 confirmed public lab forks and [HTTPS checkout on staging](delivery/verify-release.md#getting-the-script-onto-a-basic-vm) without GitHub credentials.
+Question 54 scheduled both student deployments on a basic VM in week 2.
 The shared Thursday deadline clarified during question 177 supersedes the original next-session deadline.
 Question 56 requires [short reports](assessment/assessment.md#required-lab-reports) with automatic completeness checks and occasional TA feedback.
 Question 57 allocates 90% of each graded lab to technical results and 10% to report completeness.
 Question 58 requires both passing local readiness results and GitHub workflow checks for full week 1 technical credit.
 The nine graded labs close by session 10.
-
-### Project and defense · Questions 59–71
-
-Question 59 confirmed an individual recorded demo assessed in advance by the TA and a short live defense.
-No paired activity is scheduled during defenses.
-A student who asks a partner to try solving the exercise must mention that request in the submission.
-Question 60 sets the recording deadline 48 hours before the group's defense session.
-Question 61 adopted the [project workshop and defense schedule](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#project-workshop-and-defense-schedule).
-Use session 10 for the quiz, consultations and implementation, then reserve session 11 for 25 six-minute slots plus 30 minutes of buffer.
-Confirm timetable and staffing availability separately.
-Question 62 requires an individual TA consultation during session 10.
-Students may start immediately and decide how to act on feedback.
-Question 63 requires an asynchronous written consultation before project submission if the workshop consultation is missed.
-Question 64 allows reversing the introduced change for full repair credit with an explanation and verification of the trigger and comparison case.
-Question 65 established a dedicated [final project repository](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#starting-repository) with a common tested revision published by week 6.
-Question 66 allows a local or staging demonstration under the same rubric.
-Question 67 requires two Git commits from the shared baseline, one introducing the defect and the next repairing it.
-Question 68 assigns the recording and repository link to Moodle and technical documentation to GitHub.
-Question 69 adopted the [10-point rubric](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#final-grading-rubric) with whole points for design (2), investigation (3), explanation (2), repair (1) and defense (2).
-Question 70 requires 5/10 overall, 2/3 for investigation and 1/2 for defense to pass the final.
-Question 71 adopted [targeted final reassessment](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#targeted-reassessment) subject to university rules.
 
 ### Checker and lab weights · Questions 72–79
 
@@ -238,11 +153,11 @@ Question 79 gives lab 1 a 2% course weight and each of labs 2–9 a 3.5% weight.
 ### Quiz design · Questions 80–91
 
 Question 80 counts the best eight of nine quiz percentages at 5% each, with missed quizzes entered as zero.
-Question 81 sets five one-point questions per 15-minute quiz.
+Question 81 sets five one-point questions per quiz.
 Question 82 specifies four options and exactly one correct answer per question.
 Question 83 assigns all five questions to week 1 in session 2, then four to the previous week and one to an earlier week in sessions 3–10.
 Question 84 provides outcomes, wiki links and explained practice questions while keeping the graded question bank private.
-Question 85 requires paper quizzes without electronic devices.
+Question 85 prohibits electronic devices during quizzes.
 Question 86 distributes equivalent paper variants across groups, with one per distinct start time as the working plan.
 Question 88 replaced question 87’s peer marking proposal with TA grading after class.
 Question 89 releases answers and explanations for each used variant after all groups finish the quiz.
@@ -252,7 +167,7 @@ Question 91 adds individual scores, aggregate, released answers and explanations
 ### Grade records and thresholds · Questions 92–109
 
 Question 92 limits the custom interface to lab and quiz assessment with grade export to Moodle.
-Moodle holds the official gradebook and final submissions.
+Moodle holds the official gradebook.
 Defer the learning outcome dashboard from question 91.
 Question 93 revised after considering shutdown.
 Keep all 18 lab and quiz marks in Moodle.
@@ -267,7 +182,6 @@ Question 99 lets students who meet every component minimum but fall short overal
 Question 100 keeps the higher passing component score when reassessing an overall shortfall.
 Question 101 gives students choosing [quiz reassessment for an overall shortfall](assessment/assessment.md#extra-quiz-for-an-overall-shortfall) one additional cumulative five-question quiz and counts the best eight of ten.
 Question 102 allows [resubmission of up to two labs](assessment/assessment.md#lab-resubmissions-for-an-overall-shortfall) of the student’s choice for an overall shortfall, retaining the best complete attempt per lab.
-Question 103 lets students [improving a passing final](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#improving-a-passing-final) repeat only the defense with a new scenario or revise the recording and defend again.
 Question 104 reopens all nine labs for [students below 24/30](assessment/assessment.md#reassessment-below-the-lab-minimum) during a designated window.
 Students choose which labs to improve under the original checks and scoring rules.
 Question 105 adopts a [60-minute cumulative closed-book paper test](assessment/assessment.md#reassessment-below-the-quiz-minimum) for students below 20/40 on quizzes.
@@ -291,33 +205,6 @@ Question 114 counts guided demonstrations as completed checks and flags them sep
 Question 115 makes [verbal feedback](assessment/assessment.md#giving-feedback) standard and allows an optional written practice suggestion visible to the student.
 TAs can record a check without typing.
 
-### Final recording and defense · Questions 116–124
-
-Question 116 originally set a five-minute maximum, revised for the pilot in question 119.
-Question 117 permits cutting or speeding up waiting time while keeping relevant actions, evidence and state changes visible and readable.
-Question 118 uses a [structured summary](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#investigation-summary) in the existing GitHub documentation and a TA question prepared while grading in advance.
-Question 119 adopts a [three-minute recording pilot](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#recording-and-defense-pilot) with a TA-verified timestamped summary and selective replay.
-Test recall after two days and compare with full replay.
-Question 120 provides [reusable templates](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#reusable-question-templates) and an [optional AI drafting prompt](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#optional-ai-drafting-prompt), subject to university data rules.
-The TA verifies and selects the question and grades the response.
-Question 121 allows full credit after a neutral reminder and caps the defense at 1/2 after a [diagnostic hint](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#prompting-during-the-defense).
-Question 122 leaves [grading judgment](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#ta-judgment-and-feedback) with the TA using the rubric and examples.
-Require a brief written justification for a failing final and allow optional consultation with another TA.
-Question 123 releases [confirmed final assessment results](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#releasing-results) in Moodle after each group’s defense session.
-Question 124 adopts [one continuous private screen and audio recording](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md#evidence-from-the-live-defense) per group’s defense session as standard, subject to university approval.
-
-### Week 7 pilot · Questions 125–128
-
-Question 125 pairs the two counting investigations in a pilot originally estimated at 55 minutes and expanded in question 135.
-Follow the student from the initial count of four through the intermediate count of three to the correct count of two.
-Review checker results and TA feedback at both repairs.
-Question 126 gives students the reported count of four and the distinct-students-per-exercise requirement.
-Students derive the expected count from stored submissions before applying a repair.
-Question 127 starts with a visual count in pgAdmin, followed by a supplied SQL query that students adapt to filter by exercise.
-Time both steps within the first investigation.
-Question 128 uses the HTTP request and application log to narrow down the first fault, then source inspection to confirm its cause.
-Provide progressive hints for request inspection, log lookup and source navigation.
-
 ### Earlier observability practice · Questions 129–130
 
 Question 129 introduces [hands-on OpenObserve use](delivery/evaluate-evidence.md#introducing-openobserve) in week 4 over an SSH tunnel after a week 1 demonstration and week 3 Compose logs.
@@ -326,59 +213,14 @@ Keep dashboard evaluation, traces and load evidence in week 9.
 Question 130 adopts a [guided comparison](delivery/verify-release.md#locate-a-failed-connection-from-the-laptop) of VM and laptop requests with application logs before and after repair.
 Use a successful request to check log visibility and inspect the published address to explain the failure.
 
-### Week 7 verification · Questions 131–134
-
-Question 131 requires both a supplied repository integration test and a fresh OpenObserve event for the patched staging request.
-The repository returns the three expected submissions while the dashboard still shows three students.
-Question 132 requires a brief report before the second investigation.
-Record both counts, explain the passing test, propose a cause and predict what the next check would show.
-Question 133 compares row and distinct student counts in SQL, then uses the local debugger to confirm how the service computes the result before applying the second patch.
-Question 134 combines regression and integration tests with [dashboard verification before and after a repeat submission](curriculum/week-7.md#verify-the-second-repair).
-Confirm the extra attempt was stored and provide a repeatable fixture reset.
-
 ### Investigation workload · Question 135
 
 Question 135 sets [two or three required investigations](delivery/rehearsal.md#investigation-structure) for labs 2–9.
 The proposed schedule groups existing work into two per lab except week 9, which has three.
-Week 7 folds the claim review into the second repair and makes the history join optional.
 
 ### Database scope · Question 136
 
-Question 136 includes a [supplied join](curriculum/week-7.md#inspect-the-votes) in the first investigation.
-Students match submissions to names and count by student ID.
-Independent join authoring and repair remain outside the required scope.
-
-### Week 7 grading · Questions 137–138
-
-Question 137 uses [published API cases](assessment/assessment.md#week-7-counting-checks) for filtering, distinct students and their interaction.
-Award independent credit for each isolated behavior.
-Keep implementation tests as investigation tools.
-Question 138 assigns 40 points to filtering, 40 to distinct counting and 10 to their interaction.
-A complete report adds 10 points to the same attempt.
-
-### Week 7 formative checks · Questions 139–140
-
-Question 139 combines a demonstration of the first repair with an explanation of the remaining discrepancy.
-The [TA guide](assessment/assessment.md#verify-the-first-repair) accepts a supported hypothesis before debugger confirmation.
-Question 140 asks students to [demonstrate that another attempt was stored](assessment/assessment.md#verify-the-second-repair) while the displayed student count stayed unchanged.
-Place the prompt before the fixture reset.
-
-### Walkthrough and outcomes · Question 141
-
-Question 141 takes the student walkthrough first, then revises the design and drafts the week 7 outcomes.
-The paper walkthrough is complete.
-Student timings remain unverified.
-
-### Live pilot readiness · Question 142
-
-Question 142 requires a fully working teaching application before the [live pilot](delivery/trace-vote.md#week-7-live-pilot-prerequisites).
-The instructor will discuss requirements separately and then build the product.
-Verify the working revision before introducing the teaching faults in the week 7 lab copy.
-
-### Product discussion · Question 143
-
-Question 143 collects course-driven requirements for the separate product session.
-Distinguish working product behavior from the lab faults, course infrastructure and assessment procedures.
+Question 136 keeps independent join authoring and repair outside the required scope.
 
 ### Lab attendance · Questions 144–153
 
@@ -406,12 +248,6 @@ Question 153 keeps attendance for university purposes only.
 Absence adds no SET penalty, attendance threshold or make-up demonstration.
 Existing deadlines, quiz scoring and formative follow-up still apply.
 
-### Week 7 outcome inventory · Question 154
-
-Question 154 formalizes [five provisional outcomes](delivery/trace-vote.md#provisional-outcomes-after-the-walkthrough) before the live pilot.
-Each specifies prerequisites, practice, depth limits, satisfactory evidence and assessment coverage under shared rules for assistance.
-Keep the two investigation estimates provisional and count each activity once.
-
 ### Required participation · Questions 155–159
 
 Question 155 requires [both practical checks](assessment/assessment.md#frequency) in addition to 24/30 for a lab pass.
@@ -420,19 +256,12 @@ Incorrect answers cost no points.
 Offer [make-up opportunities](assessment/assessment.md#missed-practical-checks) for missed checks.
 Attendance itself still carries no SET penalty.
 
-Question 156 schedules [make-up checks](assessment/assessment.md#missed-practical-checks) during subsequent labs and then alongside the week 10 project consultation.
+The [current assessment rules](assessment/assessment.md#missed-practical-checks) replace the project arrangements in questions 156–157.
+Offer pending checks at the next opportunity.
 Any checks still outstanding go to formal reassessment, subject to university rules.
-The written alternative to a missed consultation covers the project discussion only.
-Question 157 uses the running final project for week 10 make-up checks without reopening earlier labs.
 Question 158 adds [two student-visible, zero-weight items in Moodle](assessment/assessment.md#moodle-grade-export), one for each practical check period.
 Keep detailed TA observations private and update the original period after a make-up.
 Question 159 includes both practical check statuses in the weekly Moodle export alongside available lab and quiz scores.
-
-### Structured inventory · Question 160
-
-Question 160 pilots a [curriculum inventory](plans/plan/PLAN-07/evidence.md#curriculum-inventory), [activity schedule](plans/plan/PLAN-07/activities.md#activity-schedule) and [assessment coverage](plans/plan/PLAN-07/evidence.md#assessment-coverage) for week 7 only.
-Review the structure before expanding to other weeks.
-Timings remain unverified.
 
 ### Practical check questions and requests · Questions 161–168
 
@@ -460,7 +289,7 @@ Require two distinct demonstrations and record each completion separately.
 Question 168 requires all practical checks due today or overdue for [early departure](assessment/assessment.md#attendance-and-early-departure).
 Optional early requests do not block departure and pending checks can carry over at the scheduled end.
 
-### TA workload · Question 169
+### TA workload · Questions 169–173
 
 Question 169 authorized a week 7 paper simulation for one TA and 25 students.
 Run `uv run python design/helpers/simulate_workload.py --plan PLAN-07` to reproduce the [TA workload study](studies/ta-workload/README.md) scenarios.
