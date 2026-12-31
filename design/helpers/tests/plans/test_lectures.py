@@ -30,6 +30,60 @@ class LectureTests(PlanTestCase):
                     probe.write_text(f'(import "../../lectures/{name}/session.ncl").slide-by-id')
                     self.assertEqual(export_nickel(probe), {s["id"]: s for s in session["slides"]})
 
+    def test_teaching_records_survive_validation_until_export(self):
+        probe = self.root / "teaching.ncl"
+        probe.write_text("""
+            let session = import "../../lectures/lecture-08/session.ncl" in
+            let pilot = import "../../lectures/lecture-07/session.ncl" in
+            let first = std.array.at 0 in
+            let link = first session.slide-by-id.wrong-split.teaching in
+            let activity = first pilot.activities.keys.teaching in
+            {
+              introduction = (first session.introduce).title,
+              mentioned = (first session.mentioned-tools).title,
+              demonstrated = (first session.demonstrated-tools).key,
+              slide = [link.item.title, link.role],
+              step = [activity.item.title, activity.role],
+              summary = session,
+            }
+        """)
+        data = export_nickel(probe)
+        self.assertEqual(data["introduction"], "Test oracle")
+        self.assertEqual(data["mentioned"], "GitHub Actions")
+        self.assertEqual(data["demonstrated"], "pytest")
+        self.assertEqual(data["slide"], ["Test oracle", "introduce"])
+        self.assertEqual(data["step"], ["Composite key", "introduce"])
+        session = data["summary"]
+        self.assertEqual(session["slides"][0]["teaching"], {session["introduce"][0]: "introduce"})
+        self.assertEqual(session["mentioned-tools"], ["TOOL@TOPIC:integration//github-actions"])
+        self.assertEqual(session["demonstrated-tools"], ["TOOL@TOPIC:testing//pytest"])
+
+    def test_invalid_lecture_relationships(self):
+        probe = self.root / "invalid-links.ncl"
+        probe.write_text("""
+            let r = import "../registry.ncl" in
+            { teaching = [{ item = r.concepts.test-oracle, role = "guided" }] } | (import "session.ncl")
+        """)
+        self.assertEqual(export_nickel(probe)["teaching"], {"CONCEPT@TOPIC:testing//test-oracle": "guided"})
+        for field in [
+            'introduce = [r.tools.git]',
+            'mentioned-tools = [r.concepts.test-oracle]',
+            'demonstrated-tools = [r.tools.git, r.tools.git]',
+            'teaching = [{ item = r.concepts.test-oracle, role = "graded" }]',
+            'teaching = [{ item = r.tools.git, role = "introduce" }]',
+            'teaching = [link, link]',
+            'teaching = [link, { item = r.concepts.test-oracle, role = "independent" }]',
+            'slides = [{ id = "demo", teaching = [link, link] }]',
+        ]:
+            with self.subTest(field=field):
+                probe.write_text(f"""
+                    let r = import "../registry.ncl" in
+                    let link = {{ item = r.concepts.test-oracle, role = "guided" }} in
+                    {{ {field} }} | (import "session.ncl")
+                """)
+                with self.assertRaises(ValueError):
+                    export_nickel(probe)
+
     def test_slide_order_requires_each_key_once(self):
         source = (self.root.parents[1] / "lectures/lecture-02/session.ncl").read_text()
         probe = self.root / "session.ncl"

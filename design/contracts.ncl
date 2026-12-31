@@ -9,18 +9,11 @@ let CompetencyId = catalog.competency-id in
 let Order = catalog.order in
 let Segment = catalog.segment in
 let TopicPath = catalog.topic-path in
-let ItemPattern = catalog.item-pattern in
 let Reference = catalog.reference in
 let Scope = "(PLAN-[0-9]{2}|LAB-[0-9]{2}//EX-[0-9]{2})//" in
 let ActivityOperationId = std.string.Matches "^(%{Segment}|OP@%{Scope}ACT:%{Segment}//%{Segment})$" in
 let OperationId = std.string.Matches "^(%{Segment}|OP@%{Scope}ACT:%{Segment}//%{Segment}|OP@(LAB-[0-9]{2}//EX-[0-9]{2}|QUIZ-[0-9]{2})//CHECK:%{Segment}//%{Segment})$" in
 let Role = Choice ["assume", "introduce", "guided", "independent", "practise"] in
-let Teaching =
-  std.contract.Sequence [
-    { _ : Role },
-    std.record.FieldsMatch ItemPattern,
-  ]
-in
 let Sections =
   std.contract.Sequence [
     Array { heading | Title, text | Text },
@@ -116,6 +109,15 @@ let Evidence =
   }
 in
 let ToolList = std.contract.Sequence [ Array (Direct catalog.tool-id), catalog.unique-refs] in
+let Teaching =
+  std.contract.Sequence [
+    Array { item | Registered catalog.item-id, role | Role },
+    std.contract.from_predicate (fun links =>
+      let ids = std.array.map (fun link => link.item.id) links in
+      ids == std.array.dedup ids
+    ),
+  ]
+in
 let KnowledgeGroups = fun Items =>
   std.contract.Sequence [
     { _ : Items },
@@ -301,7 +303,7 @@ let SlideCoverage = {
   subject | String,
   method | String,
   level | [| 'Remember, 'Understand, 'Apply, 'Analyze, 'Evaluate, 'Create |],
-  teaching | Teaching | default = {},
+  teaching | Teaching | default = [],
   boppps | optional | BopppsPhase,
   connection | String | optional,
   tradeoff | optional,
@@ -385,8 +387,17 @@ let WithLocalIds =
 in
 let Slide = {
   id | LocalId,
-  teaching | Teaching | default = {},
+  teaching | Teaching | default = [],
   boppps | optional | BopppsPhase,
+}
+in
+let LectureLinks = {
+  introduce | optional | Array (Direct catalog.item-id) | catalog.unique-refs,
+  mentioned-tools | optional | ToolList,
+  demonstrated-tools | optional | ToolList,
+  teaching | optional | Teaching,
+  slides | optional | Array Slide,
+  ..
 }
 in
 {
@@ -449,12 +460,15 @@ in
   order = Order,
   lab-activities = Activities 'Lab,
   lecture-activity = LectureActivity,
-  lecture = {
-    plan | not_exported | std.string.Matches "^PLAN-[0-9]{2}$",
-    activities-order | Order activities,
-    activities | Activities 'Lecture plan | { _ : LectureActivity } | { _ : ActivityActor },
-    ..
-  },
+  lecture-links = LectureLinks,
+  lecture =
+    LectureLinks
+    & {
+      plan | not_exported | std.string.Matches "^PLAN-[0-9]{2}$",
+      activities-order | Order activities,
+      activities | Activities 'Lecture plan | { _ : LectureActivity } | { _ : ActivityActor },
+      ..
+    },
   quiz-checks = Checks 'Quiz,
   quiz-question = Check QuizStep & Software,
   check-ref = std.string.Matches "^(%{Segment}|CHECK@(LAB-[0-9]{2}//EX-[0-9]{2}|QUIZ-[0-9]{2})//%{Segment})$",

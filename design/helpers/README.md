@@ -1015,11 +1015,14 @@ A verified directory establishes only that the path exists.
 ### Granular teaching links
 
 See the [persistence plan](../plans/plan/PLAN-03/plan.ncl) and its [generated table](../plans/plan/PLAN-03/evidence.md#teaching-links).
-Use CONCEPT, PRIN and CMP IDs from the catalogues.
+Select concept, principle and competency records from the [registry](../registry.ncl).
 Membership and reading links never supply teaching roles.
 
-- List lecture exposure in `lecture.introduce`.
-- For learning across a lecture activity, use `teaching`, for example `teaching = { "%{r.principles.replacement-reuses-mounted-data.id}" = "guided" }`.
+- List lecture exposure in `lecture.introduce` and tools in `mentioned-tools` or `demonstrated-tools`.
+  Use `contracts.lecture-links` for a summary session and `contracts.lecture` for a session with activities.
+- For learning across a lecture activity or slide, list each target once in `teaching`.
+  Give each item one role from `assume`, `introduce`, `guided`, `independent` or `practise`.
+  The export helper converts the list to a map from item IDs to roles.
   Record narrower links on the [operation](#activity-operations) where they apply.
   Activity `requires` orders earlier activities.
   Operation `requires` names prior learning.
@@ -1027,6 +1030,11 @@ Membership and reading links never supply teaching roles.
   Choose `guided`, `independent` or `unknown` for the check’s `guidance`.
   Classify checks in [competencies.ncl](../curriculum/competencies.ncl) under `checks.<plan key>`.
   Use `pilot` for the counting week and the **Week 7 pilot** shortcut to review its published checks.
+
+> **Example.**
+> In [Lecture 08](../../lectures/lecture-08/session.ncl), `introduce` includes `r.concepts.test-oracle`.
+> The session lists `mentioned-tools = [r.tools.github-actions]` and `demonstrated-tools = [r.tools.pytest]`.
+> The first slide declares `teaching = [{ item = r.concepts.test-oracle, role = "introduce" }]`.
 
 ## Weekly planning review
 

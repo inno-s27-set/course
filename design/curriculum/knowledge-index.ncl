@@ -39,7 +39,8 @@ in
 let activity = fun week step =>
   let anchor = if std.string.is_match "^ACT@" step.id then step.id else "ACT@%{week}//%{step.id}" in
   let context = { plan = week, source = anchor } in
-  let teaching = get "teaching" {} step in
+  let links = get "teaching" {} step in
+  let teaching = if std.is_array links then (import "../catalog-contracts.ncl").teaching-map links else links in
   each
     (fun ref =>
       let role = teaching."%{ref}" in

@@ -68,6 +68,8 @@ in
   reference = Reference,
   export-id = ExportId,
   unique-refs = UniqueRefs,
+  # Use only at an export or index boundary, after validating each teaching list.
+  teaching-map = std.array.fold_left (fun acc link => acc & { "%{link.item.id}" = link.role }) {},
   status = Choice ["current", "proposed", "retired"],
   key-fields = std.record.FieldsMatch "^%{Segment}$",
 }

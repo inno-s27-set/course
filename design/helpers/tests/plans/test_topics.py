@@ -124,7 +124,7 @@ class TopicTests(PlanTestCase):
         write_draft(folder)
         self.assertNotIn("introduce", load_plans(self.root)[self.draft_id]["lecture"])
         with (folder / "plan.ncl").open("a") as source:
-            source.write('& { lecture = { introduce = ["CONCEPT@TOPIC:containers/storage//named-volume"] } }\n')
+            source.write('& { lecture = { introduce = [(import "../../../registry.ncl").concepts.named-volume] } }\n')
         evidence = CourseEvidence(load_plans(self.root))
         item = "CONCEPT@TOPIC:containers/storage//named-volume"
         self.assertIn((self.draft_id, item, "introduce"), evidence.mapped)
