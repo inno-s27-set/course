@@ -53,7 +53,7 @@ let r = import "registry.ncl" in
         "%
         },
       ],
-      related = [r.concepts.database.composite-key.id],
+      related = [r.concepts.database.composite-key],
     },
   },
 
@@ -61,7 +61,7 @@ let r = import "registry.ncl" in
     latest-accepted-update = {
       prerequisites = [
         {
-          item = concepts.current-state-and-event-history.id,
+          item = concepts.current-state-and-event-history,
           performance = "explain",
           reason = "Selecting the last accepted update per key requires distinguishing the current value from the sequence of updates.",
           source = "wiki/database.md#latest-accepted-update",
@@ -85,7 +85,7 @@ let r = import "registry.ncl" in
       "%
         }
       ],
-      related = [r.concepts.database.composite-key.id, r.concepts.database.current-state-and-event-history.id],
+      related = [r.concepts.database.composite-key, r.concepts.database.current-state-and-event-history],
     },
     moving-preserves-total = {
       kind = "principle",
@@ -107,7 +107,7 @@ let r = import "registry.ncl" in
       "%
         }
       ],
-      related = [r.concepts.testing.test-oracle.id],
+      related = [r.concepts.testing.test-oracle],
     },
   },
 

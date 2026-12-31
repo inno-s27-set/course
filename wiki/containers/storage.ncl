@@ -19,7 +19,7 @@ let r = import "../registry.ncl" in
       "%
         }
       ],
-      related = [r.concepts."containers/storage".named-volume.id],
+      related = [r.concepts."containers/storage".named-volume],
     },
     container-mount = {
       kind = "concept",
@@ -41,7 +41,7 @@ let r = import "../registry.ncl" in
           "%,
         }
       ],
-      related = [r.concepts."containers/storage".named-volume.id, r.concepts."containers/storage".bind-mount.id],
+      related = [r.concepts."containers/storage".named-volume, r.concepts."containers/storage".bind-mount],
     },
     named-volume = {
       kind = "concept",
@@ -77,7 +77,7 @@ let r = import "../registry.ncl" in
       "%
         }
       ],
-      related = [r.concepts."containers/storage".named-volume.id],
+      related = [r.concepts."containers/storage".named-volume],
     },
   },
 
@@ -85,7 +85,7 @@ let r = import "../registry.ncl" in
     restart-preserves-writable-layer = {
       prerequisites = [
         {
-          item = concepts.container-writable-layer.id,
+          item = concepts.container-writable-layer,
           performance = "explain",
           reason = "The restart guarantee concerns writes in the retained container layer.",
           source = "wiki/containers/storage.md#restart-preserves-writable-layer",
@@ -108,12 +108,12 @@ let r = import "../registry.ncl" in
       "%
         }
       ],
-      related = [r.concepts."containers/storage".container-writable-layer.id],
+      related = [r.concepts."containers/storage".container-writable-layer],
     },
     replacement-reuses-mounted-data = {
       prerequisites = [
         {
-          item = concepts.container-mount.id,
+          item = concepts.container-mount,
           performance = "explain",
           reason = "A repeated destination alone cannot identify the retained source. A named volume and a host directory are alternatives.",
           source = "wiki/containers/storage.md#replacement-reuses-mounted-data",
@@ -133,7 +133,7 @@ let r = import "../registry.ncl" in
       "%
         }
       ],
-      related = [r.concepts."containers/storage".named-volume.id, r.concepts."containers/storage".bind-mount.id],
+      related = [r.concepts."containers/storage".named-volume, r.concepts."containers/storage".bind-mount],
     },
   },
 
@@ -160,7 +160,7 @@ let r = import "../registry.ncl" in
 
   article = {
     title = "Where containers store data",
-    members = [r.concepts.networking.published-port.id],
+    members = [r.concepts.networking.published-port],
     sections = [
       concepts.container-writable-layer,
       concepts.container-mount,

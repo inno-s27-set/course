@@ -1,8 +1,8 @@
 let r = import "../registry.ncl" in
 {
   title = "A fast download with the wrong file",
-  topics = [r.topics.quality.id, r.topics.testing.id, r.topics.access.id],
-  terms = [r.concepts.testing.measurement-boundary.id, r.concepts.testing.test-oracle.id, r.concepts.access.authorization.id],
+  topics = [r.topics.quality, r.topics.testing, r.topics.access],
+  terms = [r.concepts.testing.measurement-boundary, r.concepts.testing.test-oracle, r.concepts.access.authorization],
   body = m%"
     A fictional photo archive reports that 39 of 40 downloads passed.
     On an isolated copy of build 8, two signed-in photographers use separate sessions and synthetic images.
@@ -55,4 +55,4 @@ let r = import "../registry.ncl" in
     The short replays now pass.
     Run the full workload again before claiming the revised build meets the latency target.
   "%,
-}
+} | (import "../contracts.ncl").Example

@@ -1,12 +1,12 @@
 let r = import "../registry.ncl" in
 {
   title = "Two shipping repairs pass the original checks",
-  topics = [r.topics.requirements.id, r.topics.testing.id, r.topics.repairs.id, r.topics.evidence.id],
+  topics = [r.topics.requirements, r.topics.testing, r.topics.repairs, r.topics.evidence],
   terms = [
-    r.concepts.testing.boundary-value-analysis.id,
-    r.concepts.repairs.distinguishing-case.id,
-    r.concepts.repairs.counterexample.id,
-    r.concepts.repairs.regression.id,
+    r.concepts.testing.boundary-value-analysis,
+    r.concepts.repairs.distinguishing-case,
+    r.concepts.repairs.counterexample,
+    r.concepts.repairs.regression,
   ],
   body = m%"
     A fictional shop charges 500 cents for shipping on orders below 5,000 cents.
@@ -53,4 +53,4 @@ let r = import "../registry.ncl" in
     Keep the three adjacent amounts as regression checks.
     These runs leave discounts and multi-item subtotal calculations untested.
   "%,
-}
+} | (import "../contracts.ncl").Example

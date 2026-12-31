@@ -5,6 +5,68 @@ let Source = std.string.Matches "^(%{segment}/)*%{segment}\\.ncl$" in
 let Unique = std.contract.from_predicate (fun xs => xs == std.array.dedup xs) in
 let prefixes = { concept = "CONCEPT", principle = "PRIN", tool = "TOOL" } in
 let Kind = std.contract.from_predicate (fun k => std.record.has_field k prefixes) in
+# Resolve against the registry generated from this manifest. Preserve the canonical
+# fields for Nickel, but serialize only the link so reciprocal terms remain finite.
+let registry = import "registry.ncl" in
+let link = fun target fields =>
+  std.array.fold_left
+    (fun acc key =>
+      if std.record.has_field key fields then
+        acc
+      else
+        acc & { "%{key}" | not_exported = target."%{key}" }
+    )
+    fields
+    (std.record.fields target)
+in
+let TopicRef =
+  std.contract.custom (fun _ ref =>
+    if !(std.is_record ref && std.record.has_field "article" ref && std.string.is_match "^TOPIC:" ref.id) then
+      'Error { message = "Expected a wiki topic" }
+    else
+      let name = std.string.replace "TOPIC:" "" ref.id in
+      let topic = registry.topics."%{name}" in
+      if topic.id == ref.id then
+        'Ok (link topic { id = topic.id, title = topic.article.title, page = "%{name}.md" })
+      else
+        'Error { message = "Unknown wiki topic" }
+  )
+in
+let TermRef =
+  std.contract.custom (fun _ ref =>
+    if !(std.is_record ref && std.record.has_field "kind" ref && std.record.has_field ref.kind prefixes) then
+      'Error { message = "Expected a wiki term" }
+    else
+      let prefix = prefixes."%{ref.kind}" in
+      let name = std.array.at 0 (std.string.split "//" (std.string.replace "%{prefix}@TOPIC:" "" ref.id)) in
+      let term = registry."%{ref.kind}s"."%{name}"."%{ref.key}" in
+      if term.id == ref.id && term.kind == ref.kind then
+        'Ok (
+          link
+            term
+            {
+              id = term.id,
+              title = term.title,
+              page = "%{name}.md",
+              target = std.record.get_or "target" term.key term,
+            }
+        )
+      else
+        'Error { message = "Unknown wiki term" }
+  )
+in
+let UniqueRefs =
+  std.contract.from_predicate (fun refs =>
+    let ids = std.array.map (fun ref => ref.id) refs in
+    ids == std.array.dedup ids
+  )
+in
+let ExampleTerm =
+  std.contract.Sequence [
+    TermRef,
+    std.contract.from_predicate (fun term => term.kind == "concept" || term.kind == "principle"),
+  ]
+in
 let Content = {
   title | doc "Name used in links and as the default heading." | Text,
   heading | doc "Override the heading shown on the wiki page." | optional | Text,
@@ -12,7 +74,7 @@ let Content = {
   examples | doc "Inline examples in reading order." | optional | Array { body | Text, context | optional | Text },
   body | doc "Additional explanation after the examples." | optional | Text,
   continue-paragraph | doc "Append the body to the preceding paragraph when there are no examples." | optional | Bool,
-  related | doc "Term IDs to link under See also." | optional | Array Text | Unique,
+  related | doc "Terms to link under See also." | optional | Array TermRef | UniqueRefs,
 }
 in
 let TermFields =
@@ -25,7 +87,7 @@ let TermFields =
       | doc "Prior knowledge needed to use the term and why it matters."
       | optional
       | Array {
-        item | std.contract.any_of [Text, { unresolved | Text }],
+        item | std.contract.any_of [{ unresolved | Text }, TermRef],
         performance | Text,
         reason | Text,
         source | Text,
@@ -39,7 +101,7 @@ in
 let TermContract = TermFields & { id | Text, key | Name } in
 let SectionContract = std.contract.any_of [Content, TermContract] in
 let Page = {
-  members | optional | Array Text,
+  members | optional | Array TermRef,
   sections | Array SectionContract,
   footer | optional | Bool,
 }
@@ -58,10 +120,10 @@ let ArticleContract =
     UniqueKeys,
   ]
 in
-let References =
+let References = fun reference =>
   std.contract.Sequence [
-    Array Text,
-    Unique,
+    Array reference,
+    UniqueRefs,
     std.contract.from_predicate (fun refs => std.array.length refs > 0),
   ]
 in
@@ -111,7 +173,7 @@ in
   Term = TermContract,
   Section = SectionContract,
   Article = ArticleContract,
-  Example = { title | Text, body | Text, topics | References, terms | References },
+  Example = { title | Text, body | Text, topics | References TopicRef, terms | References ExampleTerm },
   Wiki = WikiContract,
   Prefixes = prefixes,
 }

@@ -76,7 +76,7 @@ let r = import "registry.ncl" in
       kind = "concept",
       title = "Server",
       definition = "A server responds to client requests.",
-      related = [r.concepts.infrastructure.server.id],
+      related = [r.concepts.infrastructure.server],
     },
   },
   article = {
@@ -122,24 +122,25 @@ The catalog checks the prefix (`CONCEPT`, `PRIN` or `TOOL`), article path and ke
 For example, the concept named `bind-mount` in `containers/storage.ncl` gets `CONCEPT@TOPIC:containers/storage//bind-mount`.
 The binding `r.concepts."containers/storage".bind-mount` returns the term record.
 Pass the record when a helper accepts it and select `.title` for its display name.
-The [wiki contracts](contracts.ncl) currently require IDs in `related`, shared `members`, resolved prerequisite items and the `topics` and `terms` of worked investigations.
-Select `.id` from the registry in those fields.
+Pass registry records in `related`, shared `members`, resolved prerequisite items and the `topics` and `terms` of worked investigations.
+For a local prerequisite, set `item = concepts.loopback-address` in the requirement.
 
-When adding support for records, keep the target available through validation and export only the link details the renderer needs.
+Nickel validates each reference against the registry and keeps its metadata available.
+The exported link contains the identity, title, page and, for terms, the anchor.
 The two server definitions link to each other, so recursively exporting both targets would follow a cycle.
 For example, a section about a web service can link to both meanings of server.
 
 ```nickel
-related = [r.concepts.architecture.server.id, r.concepts.infrastructure.server.id],
+related = [r.concepts.architecture.server, r.concepts.infrastructure.server],
 ```
 
 Each topic includes the terms defined on its article and in its sections.
-To share a term defined elsewhere, add an article field such as `members = [r.concepts.networking.published-port.id],`.
+To share a term defined elsewhere, add an article field such as `members = [r.concepts.networking.published-port],`.
 Each term counts once per topic.
 Ordinary links and `related` do not add members.
 The article links shared terms to their original definitions.
 
-In topic articles, use `r` only in `related` and `members`.
+Use `r` for references across articles and local fields for prerequisites in the same article.
 The contracts in `contracts.ncl` check the manifest, articles, sections and terms.
 Run `uv run python build.py` after adding a topic or the first term of a kind in an article to refresh editor navigation.
 The builder generates fresh bindings in a temporary directory and compares them with the terms that `catalog.ncl` finds in the published articles.
@@ -174,10 +175,10 @@ Supply a title, a Markdown body, one or more topics and the specific concepts an
 For example, these fields connect a storage investigation to the terms behind its checks.
 
 ```nickel
-topics = [r.topics."containers/storage".id, r.topics.database.id],
+topics = [r.topics."containers/storage", r.topics.database],
 terms = [
-  r.concepts."containers/storage".named-volume.id,
-  r.principles."containers/storage".replacement-reuses-mounted-data.id,
-  r.concepts.database.composite-key.id,
+  r.concepts."containers/storage".named-volume,
+  r.principles."containers/storage".replacement-reuses-mounted-data,
+  r.concepts.database.composite-key,
 ],
 ```

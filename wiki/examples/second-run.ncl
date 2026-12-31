@@ -1,11 +1,11 @@
 let r = import "../registry.ncl" in
 {
   title = "A thumbnail job succeeds on its second run",
-  topics = [r.topics.experiments.id, r.topics."containers/storage".id],
+  topics = [r.topics.experiments, r.topics."containers/storage"],
   terms = [
-    r.concepts.experiments.baseline.id,
-    r.principles.experiments.isolate-runs.id,
-    r.concepts."containers/storage".named-volume.id,
+    r.concepts.experiments.baseline,
+    r.principles.experiments.isolate-runs,
+    r.concepts."containers/storage".named-volume,
   ],
   body = m%"
     A fictional photo service must generate a thumbnail on the first request for a new album.
@@ -41,4 +41,4 @@ let r = import "../registry.ncl" in
     The result supports a dependency on directory existence.
     Inspect the order of creation and writing before blaming a particular line of code.
   "%,
-}
+} | (import "../contracts.ncl").Example

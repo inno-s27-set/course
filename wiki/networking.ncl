@@ -36,7 +36,7 @@ let r = import "registry.ncl" in
       "%
         }
       ],
-      related = [r.concepts.networking.loopback-address.id],
+      related = [r.concepts.networking.loopback-address],
     },
   },
 
@@ -44,13 +44,13 @@ let r = import "registry.ncl" in
     loopback-only-publication = {
       prerequisites = [
         {
-          item = concepts.loopback-address.id,
+          item = concepts.loopback-address,
           performance = "explain",
           reason = "Whether the destination is local depends on where the client runs.",
           source = "wiki/networking.md#loopback-only-publication",
         },
         {
-          item = concepts.published-port.id,
+          item = concepts.published-port,
           performance = "explain",
           reason = "The host address of the publication determines which direct requests can use it.",
           source = "wiki/networking.md#loopback-only-publication",
@@ -69,7 +69,7 @@ let r = import "registry.ncl" in
       "%
         }
       ],
-      related = [r.concepts.networking.published-port.id, r.concepts.networking.loopback-address.id],
+      related = [r.concepts.networking.published-port, r.concepts.networking.loopback-address],
     },
   },
 

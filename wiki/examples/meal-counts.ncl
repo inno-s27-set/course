@@ -1,13 +1,13 @@
 let r = import "../registry.ncl" in
 {
   title = "A meal change with the right total",
-  topics = [r.topics.database.id, r.topics.testing.id],
+  topics = [r.topics.database, r.topics.testing],
   terms = [
-    r.concepts.database.composite-key.id,
-    r.concepts.database.current-state-and-event-history.id,
-    r.principles.database.latest-accepted-update.id,
-    r.principles.database.moving-preserves-total.id,
-    r.concepts.testing.test-oracle.id,
+    r.concepts.database.composite-key,
+    r.concepts.database.current-state-and-event-history,
+    r.principles.database.latest-accepted-update,
+    r.principles.database.moving-preserves-total,
+    r.concepts.testing.test-oracle,
   ],
   body = m%"
     On flight 42, two passengers ordered soup and one ordered rice.
@@ -63,4 +63,4 @@ let r = import "../registry.ncl" in
     This explains the old printout.
     If a fresh report still disagreed, compare the rows the reporting query actually returned with the quantities it calculated.
   "%,
-}
+} | (import "../contracts.ncl").Example

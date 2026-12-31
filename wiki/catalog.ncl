@@ -34,14 +34,7 @@ fun sources investigations =>
         (fun source =>
           {
             topic = source.name,
-            id =
-              source.load.id
-                | std.contract.custom (fun _ id =>
-                  if id == "TOPIC:%{source.name}" then
-                    'Ok id
-                  else
-                    'Error { message = "Expected topic ID TOPIC:%{source.name}" }
-                ),
+            id = source.load.id,
             article = source.load.article | C.Article,
           }
         )
@@ -58,7 +51,7 @@ fun sources investigations =>
             path = ["topics", name],
             page = "%{name}.md",
             title = item.article.title,
-            members = std.array.dedup (local @ shared),
+            members = std.array.dedup (local @ std.array.map (fun ref => ref.id) shared),
           }
         )
         articles,

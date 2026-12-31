@@ -160,8 +160,8 @@ Subsequent explanation.""")
         root = self.checkout()
         storage = root / "containers/storage.ncl"
         storage.write_text(storage.read_text().replace(
-            "members = [", 'members = [r.concepts."containers/storage".bind-mount.id, '
-            "r.concepts.networking.published-port.id, "))
+            "members = [", 'members = [r.concepts."containers/storage".bind-mount, '
+            "r.concepts.networking.published-port, "))
         updated = build.load(root)["topics"]
         members = next(t["members"] for t in updated if t["id"] == "TOPIC:containers/storage")
         self.assertEqual(members, topics["TOPIC:containers/storage"])
@@ -200,29 +200,73 @@ Subsequent explanation.""")
         manifest.write_text(manifest.read_text().replace(f'"examples/{key}.ncl",', ''))
         self.assertEqual(build.load(root)["topics"], self.spec["topics"])
 
-    def test_invalid_investigation_references(self):
+    def test_invalid_references(self):
         root = self.checkout()
-        path = root / "examples/data-loss-after-redeployment.ncl"
-        source = path.read_text()
-        for old, new, error in [
-            ("r.topics.database.id", '"TOPIC:missing"', "unknown topic"),
-            ("r.topics.database.id", "r.concepts.database.composite-key.id", "unknown topic"),
-            ("r.concepts.database.composite-key.id", '"CONCEPT@TOPIC:database//missing"', "concept or principle"),
-            ('r.principles."containers/storage".restart-preserves-writable-layer.id',
-             '"PRIN@TOPIC:containers/storage//missing"', "concept or principle"),
-            ("r.concepts.database.composite-key.id", "r.tools.python.uv.id", "concept or principle"),
+        example = "examples/data-loss-after-redeployment.ncl"
+        for name, old, new in [
+            (example, "r.topics.database", 'std.record.update "id" "TOPIC:missing" r.topics.database'),
+            (example, "r.topics.database", "r.concepts.database.composite-key"),
+            (example, "r.concepts.database.composite-key", "r.tools.python.uv"),
+            (example, "r.concepts.database.composite-key", 'r.concepts.database.composite-key.id'),
+            (example, "r.concepts.database.composite-key", 'r.concepts."containers/storage".named-volume'),
+            ("containers/storage.ncl", "r.concepts.networking.published-port",
+             'std.record.update "id" "CONCEPT@TOPIC:networking//unknown" r.concepts.networking.published-port'),
+            ("containers/storage.ncl", "r.concepts.networking.published-port", "r.topics.database"),
+            ("architecture.ncl", "r.concepts.infrastructure.server", "r.topics.infrastructure"),
+            ("architecture.ncl", "r.concepts.infrastructure.server",
+             'std.record.update "kind" "tool" r.concepts.infrastructure.server'),
+            ("networking.ncl", "item = concepts.loopback-address", "item = r.topics.networking"),
+            ("networking.ncl", "item = concepts.loopback-address",
+             'item = std.record.update "id" "CONCEPT@TOPIC:networking//unknown" concepts.loopback-address'),
         ]:
-            with self.subTest(new=new), self.assertRaisesRegex(ValueError, error):
+            path = root / name
+            source = path.read_text()
+            with self.subTest(name=name, new=new):
+                self.assertIn(old, source)
                 path.write_text(source.replace(old, new))
-                build.load(root)
+                try:
+                    with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                        build.load(root)
+                finally:
+                    path.write_text(source)
 
-    def test_unknown_member(self):
+    def test_links_retain_metadata_only_in_nickel(self):
+        result = build.nickel('''
+            let r = import "registry.ncl" in
+            let first = std.array.at 0 in
+            let server = first r.concepts.architecture.server.related in
+            let storage = first r.examples.data-loss-after-redeployment.topics in
+            let prior = (first r.principles.networking.loopback-only-publication.prerequisites).item in
+            {
+              other = server,
+              back = first server.related,
+              article = storage.article.title,
+              topic = storage,
+              member = first storage.article.members,
+              prior-kind = prior.kind,
+              prior-link = prior,
+              example-kind = (first r.examples.data-loss-after-redeployment.terms).kind,
+            }
+        ''', build.ROOT)
+        for name in ("other", "back", "member", "prior-link"):
+            self.assertEqual(set(result[name]), {"id", "title", "page", "target"})
+        self.assertEqual(result["other"]["page"], "infrastructure.md")
+        self.assertEqual(result["back"]["page"], "architecture.md")
+        self.assertEqual(result["member"]["target"], "published-port")
+        self.assertEqual(result["prior-kind"], "concept")
+        self.assertEqual(result["example-kind"], "concept")
+        self.assertEqual(result["topic"], {"id": "TOPIC:containers/storage",
+                                          "page": "containers/storage.md", "title": result["article"]})
+
+    def test_link_uses_canonical_title_and_anchor(self):
         root = self.checkout()
-        storage = root / "containers/storage.ncl"
-        storage.write_text(storage.read_text().replace(
-            "r.concepts.networking.published-port.id", '"CONCEPT@TOPIC:networking//unknown"'))
-        with self.assertRaisesRegex(ValueError, "unknown member CONCEPT@TOPIC:networking//unknown"):
-            build.load(root)
+        path = root / "architecture.ncl"
+        path.write_text(path.read_text().replace(
+            "r.concepts.infrastructure.server", 'std.record.update "title" "Spoof" r.concepts.infrastructure.server'))
+        target = root / "infrastructure.ncl"
+        target.write_text(target.read_text().replace('server = {', 'server = { heading = "Custom", target = "custom",'))
+        pages, _ = build.render(build.load(root))
+        self.assertIn("[Server (machine)](infrastructure.md#custom)", pages["architecture.md"])
 
     def test_course_term_includes_tools(self):
         root = self.checkout()
@@ -252,10 +296,6 @@ Subsequent explanation.""")
             self.assertIn(f"{domain}.md#server", pages["README.md"])
             self.assertIn(f"{domain}.md#server", pages[other + ".md"])
             self.assertEqual(pages[domain + ".md"].count('id="server"'), 1)
-        for bad in ("server", "CONCEPT@TOPIC:shell//server"):
-            self.spec["articles"]["architecture"]["sections"][0]["related"] = [bad]
-            with self.assertRaisesRegex(ValueError, "unknown term"):
-                build.render(self.spec)
 
     def test_nickel_contracts(self):
         term = '{title="X", id="CONCEPT@TOPIC:article//x", key="x", kind="concept", definition="Example"}'
@@ -296,6 +336,7 @@ Subsequent explanation.""")
 
     def test_manifest_contract(self):
         root = self.checkout()
+        (root / "registry.ncl").write_text("{}")
         manifest = root / "wiki.ncl"
         original = manifest.read_text()
         for invalid in ('"../private.ncl"', '"shell.ncl"', '"bad_name.ncl"', '"examples/extra.ncl"', '42'):
@@ -331,7 +372,7 @@ Subsequent explanation.""")
               id = "TOPIC:networking/http",
               concepts = {server = {title = "Server", kind = "concept",
                  definition = "An HTTP server responds to HTTP requests.",
-                 related = [r.concepts.architecture.server.id]}},
+                 related = [r.concepts.architecture.server]}},
               article = {title = "HTTP", sections = [
                 concepts.server,
                 {title = "Troubleshooting", body = "Check the status code."},

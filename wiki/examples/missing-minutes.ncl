@@ -1,11 +1,11 @@
 let r = import "../registry.ncl" in
 {
   title = "Three explanations for a shortened journey",
-  topics = [r.topics.investigation.id, r.topics.observability.id, r.topics.evidence.id],
+  topics = [r.topics.investigation, r.topics.observability, r.topics.evidence],
   terms = [
-    r.concepts.investigation.hypothesis.id,
-    r.principles.investigation.shared-prediction.id,
-    r.concepts.evidence.observation.id,
+    r.concepts.investigation.hypothesis,
+    r.principles.investigation.shared-prediction,
+    r.concepts.evidence.observation,
   ],
   body = m%"
     A fictional trip planner shows 60 minutes for a direct journey from 09:00 to 10:15 on the same day in UTC.
@@ -48,4 +48,4 @@ let r = import "../registry.ncl" in
     The replay establishes the mechanism on build 7 with these inputs.
     It leaves journeys across midnight untested.
   "%,
-}
+} | (import "../contracts.ncl").Example

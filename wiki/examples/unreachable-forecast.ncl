@@ -1,11 +1,11 @@
 let r = import "../registry.ncl" in
 {
   title = "A forecast only the VM can reach",
-  topics = [r.topics.networking.id, r.topics.integration.id],
+  topics = [r.topics.networking, r.topics.integration],
   terms = [
-    r.concepts.networking.loopback-address.id,
-    r.concepts.networking.published-port.id,
-    r.principles.networking.loopback-only-publication.id,
+    r.concepts.networking.loopback-address,
+    r.concepts.networking.published-port,
+    r.principles.networking.loopback-only-publication,
   ],
   body = m%"
     After a staging deployment, the weather station’s smoke test passes on the VM.
@@ -36,4 +36,4 @@ let r = import "../registry.ncl" in
     It now returns the same forecast and build ID.
     The deployment and published port stayed unchanged throughout the test.
   "%,
-}
+} | (import "../contracts.ncl").Example

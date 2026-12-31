@@ -4,7 +4,7 @@ let r = import "registry.ncl" in
 
   article = {
     title = "Evaluating quality claims",
-    members = [r.concepts.testing.measurement-boundary.id],
+    members = [r.concepts.testing.measurement-boundary],
     sections = [
       {
         title = "Find the applicable requirement",

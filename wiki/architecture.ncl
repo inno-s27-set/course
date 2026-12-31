@@ -15,7 +15,7 @@ let r = import "registry.ncl" in
       "%
         }
       ],
-      related = [r.concepts.infrastructure.server.id],
+      related = [r.concepts.infrastructure.server],
     },
   },
 

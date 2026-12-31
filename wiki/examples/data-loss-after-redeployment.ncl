@@ -1,12 +1,12 @@
 let r = import "../registry.ncl" in
 {
   title = "Data loss after redeployment",
-  topics = [r.topics."containers/storage".id, r.topics.database.id],
+  topics = [r.topics."containers/storage", r.topics.database],
   terms = [
-    r.concepts."containers/storage".named-volume.id,
-    r.principles."containers/storage".restart-preserves-writable-layer.id,
-    r.principles."containers/storage".replacement-reuses-mounted-data.id,
-    r.concepts.database.composite-key.id,
+    r.concepts."containers/storage".named-volume,
+    r.principles."containers/storage".restart-preserves-writable-layer,
+    r.principles."containers/storage".replacement-reuses-mounted-data,
+    r.concepts.database.composite-key,
   ],
   body = m%"
     A fictional greenhouse keeps a SQLite database at `/data/plants.db`.
@@ -59,4 +59,4 @@ let r = import "../registry.ncl" in
     It says nothing about other trays or writes made on `summer`.
     If the query succeeded but the display stayed empty, the next check would be which database file the application opened.
   "%,
-}
+} | (import "../contracts.ncl").Example

@@ -1,8 +1,8 @@
 let r = import "../registry.ncl" in
 {
   title = "A passing test and an old download",
-  topics = [r.topics.integration.id, r.topics.testing.id],
-  terms = [r.concepts.testing.test-oracle.id],
+  topics = [r.topics.integration, r.topics.testing],
+  terms = [r.concepts.testing.test-oracle],
   body = m%"
     A museum’s catalog export should quote titles that contain commas.
     The branch is green, but a fresh download still splits `Blue, Winter` into two columns.
@@ -35,4 +35,4 @@ let r = import "../registry.ncl" in
     This verifies the case on both paths.
     If only the external download were stale, compare the proxy’s selected upstream and cache responses.
   "%,
-}
+} | (import "../contracts.ncl").Example

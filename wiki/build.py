@@ -41,13 +41,15 @@ def nickel(expression, root):
 
 def registry_bindings(articles, spec, root):
     # Inspect only the outer fields. Links may refer to the registry being built.
-    fields = nickel(f"std.array.map (fun s => std.record.fields s.load) {articles}", root)
+    headers = nickel(f"std.array.map (fun s => {{id = s.load.id, fields = std.record.fields s.load}}) {articles}", root)
     names = [path.removesuffix(".ncl") for path in spec["articles"]]
     # NLS can follow references through explicit records but loses dotted definitions.
     records = {}
-    for name, groups in zip(names, fields, strict=True):
+    for name, header in zip(names, headers, strict=True):
+        if header["id"] != f"TOPIC:{name}":
+            raise ValueError(f'Expected TOPIC:{name}, got {header["id"]}')
         records.setdefault("topics", {})[name] = f'import {json.dumps(name + ".ncl")}'
-        for group in groups:
+        for group in header["fields"]:
             if group in ("id", "article"):
                 continue
             if group not in ("concepts", "principles", "tools"):
@@ -84,7 +86,6 @@ def check_registry(actual, expected, path="r"):
 
 def load(root=None):
     root = ROOT if root is None else root
-    spec = nickel('import "wiki.ncl"', root)
 
     def sources(paths, prefix=""):
         items = []
@@ -96,37 +97,27 @@ def load(root=None):
             items.append(f'{{name = "{name}", load = import "{source}"}}')
         return "[\n  " + ",\n  ".join(items) + ",\n]" if items else "[]"
 
-    articles_expr = sources(spec["articles"])
-    examples_expr = sources(spec["examples"], "examples/")
-    catalog = f'(import "catalog.ncl") {articles_expr} {examples_expr}'
-    # Resolve imports against fresh bindings even on a first build or --check.
+    # Bootstrap the manifest and all references without consulting stale bindings.
     with tempfile.TemporaryDirectory() as directory:
         stage = Path(directory)
-        for name in ["contracts.ncl", "catalog.ncl", *spec["articles"], *spec["examples"]]:
+        registry = stage / "registry.ncl"
+        registry.write_text("{}")
+        for name in ["wiki.ncl", "README.ncl", "contracts.ncl", "catalog.ncl"]:
+            (stage / name).write_bytes((root / name).read_bytes())
+        spec = nickel('import "wiki.ncl"', stage)
+        articles_expr = sources(spec["articles"])
+        examples_expr = sources(spec["examples"], "examples/")
+        catalog = f'(import "catalog.ncl") {articles_expr} {examples_expr}'
+        for name in [*spec["articles"], *spec["examples"]]:
             dest = stage / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes((root / name).read_bytes())
-        registry = stage / "registry.ncl"
-        registry.write_text("{}")
         bindings = registry_bindings(articles_expr, spec, stage)
         registry.write_text(bindings)
         model = nickel(catalog, stage)
         actual = nickel('import "registry.ncl"', stage)
         check_registry(actual, model["registry"])
     articles = {item["topic"]: item["article"] for item in model["articles"]}
-    known_terms = {entry["id"] for entry in model["entries"]}
-    for topic in model["topics"]:
-        for ref in topic["members"]:
-            if ref not in known_terms:
-                raise ValueError(f'{topic["id"]}: unknown member {ref}')
-    known_topics = {topic["id"] for topic in model["topics"]}
-    for example in model["examples"]:
-        for ref in example["topics"]:
-            if ref not in known_topics:
-                raise ValueError(f'{example["id"]}: unknown topic {ref}')
-        for ref in example["terms"]:
-            if ref not in known_terms or not ref.startswith(("CONCEPT@", "PRIN@")):
-                raise ValueError(f'{example["id"]}: expected a concept or principle, got {ref}')
     terms = {}
     keys = set()
     for entry in model["entries"]:
@@ -148,7 +139,7 @@ def slug(heading):
 
 def link(term, aliases=False, directory="."):
     page = posixpath.relpath(term["page"], directory)
-    target = page + "#" + term.get("target", term["key"])
+    target = page + "#" + (term.get("target") or term["key"])
     label = f'[{term["title"]}]({target})'
     if aliases and term.get("aliases"):
         label += " (" + ", ".join(term["aliases"]) + ")"
@@ -192,21 +183,19 @@ def page_link(entry, directory):
 def render(spec):
     terms = {e["id"]: {**e["section"], "page": e["page"]} for e in spec["entries"]}
     pages = {"README.md": index_page(spec["index"], terms, spec["topics"])}
-    topics = {t["id"]: t for t in spec["topics"]}
     backlinks = {}
     items = []
     for example in spec["examples"]:
         items.append("- " + page_link(example, "examples"))
         for ref in example["topics"] + example["terms"]:
-            backlinks.setdefault(ref, []).append(example)
+            backlinks.setdefault(ref["id"], []).append(example)
         blocks = ["# " + example["title"], example["body"],
-                  "Topics · " + " · ".join(page_link(topics[r], "examples") for r in example["topics"]),
-                  "Terms · " + " · ".join(link(terms[r], directory="examples") for r in example["terms"]),
+                  "Topics · " + " · ".join(page_link(r, "examples") for r in example["topics"]),
+                  "Terms · " + " · ".join(link(r, directory="examples") for r in example["terms"]),
                   "[All worked examples](README.md)"]
         pages[example["page"]] = "\n\n".join(blocks) + "\n"
     pages["examples/README.md"] = ("# Worked examples\n\n" + "\n".join(items)
                                    + "\n\n[All topics](../README.md#topics)\n")
-    term_ids = {(term["page"], term["key"]): ref for ref, term in terms.items()}
     for entry in spec["topics"]:
         topic = entry["id"].removeprefix("TOPIC:")
         article = spec["articles"][topic]
@@ -228,24 +217,18 @@ def render(spec):
                     blocks[-1] += "\n" + section["body"]
                 else:
                     blocks.append(section["body"])
-            related = []
-            for ref in section.get("related", []):
-                if ref not in terms:
-                    raise ValueError(f"{topic}: unknown term {ref}")
-                related.append(link(terms[ref], directory=directory))
+            related = [link(ref, directory=directory) for ref in section.get("related", [])]
             if related:
                 blocks.append(spec["related"] + " · " + " · ".join(related))
             if "key" in section:
-                ref = term_ids[entry["page"], section["key"]]
+                ref = section["id"]
                 if ref in backlinks:
                     blocks.append("Worked examples · " + " · ".join(
                         page_link(e, directory) for e in backlinks[ref]))
-        shared = []
-        for ref in entry["members"]:
-            if terms[ref]["page"] != entry["page"]:
-                shared.append(link(terms[ref], directory=directory))
+        shared = {ref["id"]: link(ref, directory=directory) for ref in article.get("members", [])
+                  if ref["page"] != entry["page"]}
         if shared:
-            blocks.append("Shared terms · " + " · ".join(shared))
+            blocks.append("Shared terms · " + " · ".join(shared.values()))
         if entry["id"] in backlinks:
             blocks.extend(["## Worked examples", "\n".join(
                 "- " + page_link(e, directory) for e in backlinks[entry["id"]])])

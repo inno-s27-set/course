@@ -1,8 +1,8 @@
 let r = import "../registry.ncl" in
 {
   title = "A greenhouse at 20 °F",
-  topics = [r.topics.architecture.id, r.topics.browser.id, r.topics.backend.id, r.topics.observability.id],
-  terms = [r.concepts.architecture.server.id],
+  topics = [r.topics.architecture, r.topics.browser, r.topics.backend, r.topics.observability],
+  terms = [r.concepts.architecture.server],
   body = m%"
     A fictional greenhouse dashboard shows 20 °F for sensor 6.
     Its fixed sample is 20 °C.
@@ -59,4 +59,4 @@ let r = import "../registry.ncl" in
     Verify 68 °F and then 20 °C in both the response and the page.
     The second check catches a change that converts every request unconditionally.
   "%,
-}
+} | (import "../contracts.ncl").Example

@@ -25,7 +25,7 @@ let r = import "registry.ncl" in
         It resolves dependencies, creates virtual environments and runs commands in a project’s environment.
       "%,
       examples = [{ body = m%"Run `uv --version` to check the version selected by your shell."% }],
-      related = [r.concepts.shell.path.id, r.concepts.devshell.devshell.id],
+      related = [r.concepts.shell.path, r.concepts.devshell.devshell],
     },
     ruff = {
       kind = "tool",
