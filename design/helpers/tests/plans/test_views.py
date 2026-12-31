@@ -12,7 +12,7 @@ class PlanViewTests(PlanTestCase):
         plans = unchanged_plans()
         pages = views(plans, self.root)
         page = pages[self.root.parent / "views/schedule.md"]
-        self.assertIn("[Lab 0 checklist]", page)
+        self.assertIn("[optional preparation for Lab 1](../plans/plan/PLAN-01/setup.md)", page)
         rows = [line for line in page.splitlines() if line.startswith("| [Week ")]
         self.assertEqual(len(rows), 11)
         for number, (plan, row) in enumerate(zip(plans.values(), rows, strict=True), 1):
@@ -104,7 +104,7 @@ class PlanViewTests(PlanTestCase):
             self.assertNotIn("Target Bloom level", page)
             self.assertIn(plan["outcomes"]["expected"]["scope"], page)
         setup = pages[self.records / "PLAN-01/README.md"]
-        for detail in ("Lab 0", "Docker", "Nix authoring", "Did the tally start"):
+        for detail in ("[optional Lab 1 checklist](setup.md)", "Docker", "Nix authoring", "Did the tally start"):
             self.assertIn(detail, setup)
         for week in range(1, 11):
             page = pages[self.records / f"PLAN-{week:02}/README.md"]

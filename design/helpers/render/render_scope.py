@@ -140,7 +140,7 @@ def schedule(plans, evidence=None):
         totals.append(f"- [Week {plan['week']}](../plans/plan/{plan['id']}/README.md) · {minutes} min")
     return "\n".join([
         HEADER, "", "# Proposed course schedule", "",
-        "Before Week 1, use the [Lab 0 checklist](../plans/plan/PLAN-01/setup.md).",
+        "Offer [optional preparation for Lab 1](../plans/plan/PLAN-01/setup.md).",
         "This preparation counts toward Week 1 independent work and has no separate session.", "",
         "Open a week for the full outcomes and checks. Session links lead to the activities.",
         "Prerequisites list the earlier weeks required directly by each plan.", "",
@@ -213,7 +213,7 @@ def weekly_pages(plan, prior, course):
     if plan.get("context"):
         overview.extend([plan["context"], ""])
     if plan["key"] == "setup":
-        overview.extend(["Use the proposed [Lab 0 checklist](setup.md) "
+        overview.extend(["Offer the [optional Lab 1 checklist](setup.md) "
                          "for Git, Nix and Docker. Ask students to bring their first unresolved error.", ""])
     for row in plan.get("inputs", {}).get("assumed", {}).get("background", []):
         overview.extend([row["scope"], ""])

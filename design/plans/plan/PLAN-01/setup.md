@@ -2,14 +2,15 @@
 
 Use these proposals alongside the [scheduled activities](activities.md).
 
-## Lab 0 and the first meeting
+## Lab 1 setup and recovery
 
 Publish setup instructions before the first lecture.
-Ask students to start before class and bring the first unresolved error.
+Offer the checks as optional preparation for Lab 1.
+Students who try them early can bring their first unresolved error.
 Reserve the first lab primarily for installation, troubleshooting and verification.
 The same checklist continues in class so students who finish early can proceed without repeating setup.
 
-### Proposed preparation checklist
+### Optional preparation checklist
 
 Share the [Week 1 setup and recovery checklist](../../../../students/setup.md) with students.
 Provide platform-specific installation instructions, including a separate guide for dual boot.

@@ -13,7 +13,7 @@ Regenerate with render_tools.py.
 
 Search the [explorer](explorer.html) for later weeks.
 Missing records can hide earlier exposure or later reuse.
-Check [Lab 0 setup](../plans/plan/PLAN-01/setup.md) and [staff provisioning](../delivery/lab-lifecycle.md#environment-responsibilities) separately.
+Check [Lab 1 setup](../plans/plan/PLAN-01/setup.md) and [staff provisioning](../delivery/lab-lifecycle.md#environment-responsibilities) separately.
 Installing software or supplying a VM alone earns no practice credit.
 Week 1 Docker practice depends on installation.
 A failed shell lookup gives no Docker evidence.

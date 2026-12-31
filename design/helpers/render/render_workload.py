@@ -123,7 +123,7 @@ def render_student(plans):
         f"The routine allows {routine}. The [quiz](../quizzes.md) has a **{ROUTINE[0][0]}-minute limit**. "
         "In Week 10 it opens the investigation session instead. "
         "Unknown means the plan has no estimate yet.",
-        f"Include [before-class setup](../setup.md#before-class) in Week 1’s {CATCH_UP} minutes. "
+        f"Include any [before-class setup](../setup.md#before-class) in Week 1’s {CATCH_UP} minutes. "
         "Use the revision allowance before each quiz, including any earlier material.",
     ]
     rows = ["| Week | Lecture | Lab block | Routine inside lab | Setup and catch-up | Quiz revision |",
@@ -188,7 +188,7 @@ The last column flags deviations from session lengths and lab allocations. A fit
 | --- | ---: | ---: | ---: | ---: | --- | ---: | ---: | --- |
 {chr(10).join(student_row(w, weeks.get(w, {})) for w in range(1, 12))}
 
-The [independent allowance](../delivery/rehearsal.md#timing-assumptions) reserves {10 * CATCH_UP / 60:g} hours for setup and catch-up, including [Lab 0](../plans/plan/PLAN-01/setup.md) in Week 1.
+The [independent allowance](../delivery/rehearsal.md#timing-assumptions) reserves {10 * CATCH_UP / 60:g} hours for setup and catch-up, including [optional Lab 1 preparation](../plans/plan/PLAN-01/setup.md) in Week 1.
 Splitting the revision budget equally gives {REVISION} minutes before each of nine quizzes ({9 * REVISION / 60:g} hours).
 That leaves {reserve / 60:g} unallocated hours across the course.
 No observed student durations are available here. Time [setup and verification](../delivery/rehearsal.md#practice-budget) with first-year students before relying on the estimates.

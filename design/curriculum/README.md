@@ -38,7 +38,7 @@ Use the [review index](reviews/README.md) for evidence sources.
 
 ## Teaching proposals to rehearse
 
-- [Lab 0 and the first meeting](../plans/plan/PLAN-01/setup.md) covers installation failures and the opening demonstration.
+- [Lab 1 setup and recovery](../plans/plan/PLAN-01/setup.md) covers installation failures and the opening demonstration.
 - [Weekly scenarios](scenarios.md) pair earlier problems with individual observations.
 - [Rehearsal guidance](../delivery/rehearsal.md) covers independent exercises, timing, contingency cuts and the proposed three-period staffing trial.
   The [two-check policy](../assessment/assessment.md#frequency) still applies.

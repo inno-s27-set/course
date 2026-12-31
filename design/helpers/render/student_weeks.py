@@ -45,7 +45,7 @@ def schedule_row(plan, plans, last_quiz):
     prep = ", ".join(f"[Week {plans[key]['week']}](views/weeks.md#week-{plans[key]['week']})"
                      for key in plan.get("requires", [])) or "To be confirmed"
     if plan["key"] == "setup":
-        prep = "[Setup](setup.md#before-class)"
+        prep = "[Optional setup](setup.md#before-class)"
     quiz = "None" if plan["key"] in ("setup", "defense") else "To be confirmed"
     if plan.get("quiz"):
         label = "Last quiz" if week == last_quiz else "Quiz"
@@ -65,7 +65,7 @@ def catch_up(plan, plans):
     else:
         yield problem
     if key == "setup":
-        yield "[Check your setup](../setup.md#before-class) and bring the first error to class."
+        yield "You can [check your setup](../setup.md#before-class) before class or start in Lab 1."
     elif plan.get("requires"):
         prior = [plans[k] for k in plan["requires"]]
         yield "**Revisit these earlier goals**\n\n" + "\n".join(

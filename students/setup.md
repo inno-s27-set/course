@@ -1,8 +1,8 @@
 # Week 1 setup and recovery
 
-Start on your own laptop before class.
+You can start setup on your own laptop during Lab 1 or try the checks below before class.
 If a step fails, [record the first problem](#what-to-bring-if-blocked) and come to the lab for help.
-You can start these checks before the lab repository opens.
+The before-class checks work even if the lab repository is still closed.
 
 ## Before class
 
@@ -31,7 +31,7 @@ You can start these checks before the lab repository opens.
 
 ## In class
 
-Resume at your first unfinished step.
+Start with the checks above or resume at your first unfinished step.
 Use the published lab README for the exact commands and expected results.
 
 1. Fork the released repository, clone your fork and open the checkout in a terminal.

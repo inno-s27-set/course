@@ -6,7 +6,7 @@ Regenerate with render_scope.py.
 
 # Proposed course schedule
 
-Before Week 1, use the [Lab 0 checklist](../plans/plan/PLAN-01/setup.md).
+Offer [optional preparation for Lab 1](../plans/plan/PLAN-01/setup.md).
 This preparation counts toward Week 1 independent work and has no separate session.
 
 Open a week for the full outcomes and checks.

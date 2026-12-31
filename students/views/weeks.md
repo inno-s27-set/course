@@ -17,7 +17,7 @@ Use Moodle for official dates and [check missed work separately](../faq.md#misse
 A teammate clones Lecture Polls and tries to run the vote counter for one voter who switches from A to B.
 Did the tally start, and did it count the latest vote?
 
-[Check your setup](../setup.md#before-class) and bring the first error to class.
+You can [check your setup](../setup.md#before-class) before class or start in Lab 1.
 
 **Your goal** — Use the supplied commands locally, predict both counts and distinguish a missing script from a completed run with stale A by citing both streams and status.
 

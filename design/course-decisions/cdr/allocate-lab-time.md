@@ -12,7 +12,7 @@ Its logistics and rubric remain open.
 
 ## Lab time
 
-Within the [course budget](../../constraints/con/course-workload.md), have lab 0 share the week 1 setup allowance and reserve most of lab 1 for setup and recovery.
+Within the [course budget](../../constraints/con/course-workload.md), reserve most of lab 1 for setup and recovery.
 This leaves [800 minutes of investigation](../../constraints/con/investigation-time.md) across labs 2–9.
 Revisit the allocation if setup on student machines takes longer.
 The [earlier setup report](../../pain-points/pp/setup-delays.md) gives a reason to test this allowance, but supplies no duration for sizing it.

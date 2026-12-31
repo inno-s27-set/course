@@ -41,7 +41,7 @@ A fit covers the budget only.
 | [10](../plans/plan/PLAN-10/activities.md) |      90 | 180 |       0 |   15 | 15 + 75 + 75 = 165                     |                120 |       30 | Fits         |
 | [11](../plans/plan/PLAN-11/activities.md) |       0 | 180 |       0 |    0 | 150 + 30 (slots and buffer) = 180      |                  0 |        0 | Fits         |
 
-The [independent allowance](../delivery/rehearsal.md#timing-assumptions) reserves 20 hours for setup and catch-up, including [Lab 0](../plans/plan/PLAN-01/setup.md) in Week 1.
+The [independent allowance](../delivery/rehearsal.md#timing-assumptions) reserves 20 hours for setup and catch-up, including [optional Lab 1 preparation](../plans/plan/PLAN-01/setup.md) in Week 1.
 Splitting the revision budget equally gives 30 minutes before each of nine quizzes (4.5 hours).
 That leaves 8.5 unallocated hours across the course.
 No observed student durations are available here.

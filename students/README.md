@@ -5,7 +5,8 @@
 ## Start here
 
 See [what you’ll investigate in SET](course.md) and how it helps in Software Project.
-Follow the [Week 1 setup checklist](setup.md#before-class) before class and [verify your local setup](setup.md#in-class) in the lab.
+You can start the [setup checklist](setup.md#before-class) early or during Lab 1.
+[Verify your local setup](setup.md#in-class) in the lab.
 
 ## Find my week
 

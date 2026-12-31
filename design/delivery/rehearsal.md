@@ -34,7 +34,7 @@ Use separate schedules for setup, the supervised investigation and defenses.
 
 A typical prepared student should finish all required lab work during the 180-minute session, including verification, automated submission where applicable and partner approval.
 Keep the two hours of independent lab time available for catch-up and extra practice.
-Lab 0 preparation shares this allowance in week 1.
+Optional preparation for Lab 1 shares this allowance in week 1.
 
 The proposed weeks 2–9 schedule leaves 100 minutes for investigation, repair and verification.
 Estimate each case from reading the symptom through checking the result.
@@ -106,7 +106,7 @@ Staff use the last two columns for follow-up and help.
 
 - Typical lecture — 10 minutes for the symptom, 30 for concepts, 20 for comparing decisions, 20 for a demonstration and 10 for a prediction and debrief.
 - Week 1 lab — use the setup schedule above.
-  Count Lab 0 and any follow-up together against the two hours of week 1 independent lab work.
+  Count optional preparation and any follow-up together against the two hours of week 1 independent lab work.
   Measure actual installation time before making this estimate a prerequisite.
 - Weeks 2–9 labs — 15 minutes for the [quiz](../assessment/assessment.md#quiz-weights), 20 for fork and setup, 100 for the practice budget above, 25 for peer review and 20 for recovery and debrief.
   Schedule [two required practical checks per student](../assessment/assessment.md#frequency) across these eight labs, one in each four-week period.

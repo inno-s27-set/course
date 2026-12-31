@@ -18,7 +18,7 @@ The [quiz](../quizzes.md) has a **15-minute limit**.
 In Week 10 it opens the investigation session instead.
 Unknown means the plan has no estimate yet.
 
-Include [before-class setup](../setup.md#before-class) in Week 1’s 120 minutes.
+Include any [before-class setup](../setup.md#before-class) in Week 1’s 120 minutes.
 Use the revision allowance before each quiz, including any earlier material.
 
 | Week                        | Lecture | Lab block | Routine inside lab | Setup and catch-up | Quiz revision                          |

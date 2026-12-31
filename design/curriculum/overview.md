@@ -116,9 +116,9 @@ Each of the first ten weeks includes a 90-minute lecture and a 180-minute lab.
 Session 10 includes the last quiz and the supervised investigation.
 Session 11 reserves three hours per group for individual defenses, subject to timetable and staffing confirmation.
 Weeks 2–10 begin the lab with a quiz.
-[Lab 0](../plans/plan/PLAN-01/setup.md) gives students a head start on setup.
+Students can start [Lab 1 setup](../plans/plan/PLAN-01/setup.md) before class or in the lab.
 Most of the first scheduled lab is reserved for completing setup and resolving problems.
-Lab 0 shares the week 1 independent work allocation.
+Any preparation before class counts toward the week 1 independent work allocation.
 A tutorial after the lecture is optional in the design and has no time allocation yet.
 
 The approved three credits provide 108 academic hours, or 81 clock hours at 45 minutes each.
@@ -129,7 +129,7 @@ Time the investigation and submission within the 165 minutes after the quiz and 
 | ---------------------------------- | ---------------------- | ----------------: |
 | Lectures                           | 10 × 90 min            |                15 |
 | Labs including quizzes and defense | 11 × 180 min           |                33 |
-| Lab 0, catch-up and extra practice | Up to 2 hours per week |                20 |
+| Setup, catch-up and extra practice | Up to 2 hours per week |                20 |
 | Review for quizzes                 | 9 × 30 min             |               4.5 |
 | Unallocated time                   |                        |               8.5 |
 | Total                              |                        |                81 |
