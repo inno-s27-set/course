@@ -39,31 +39,53 @@
 - [x] Add Nickel to tools
 - [x] `introduces` operation may happen not only during lectures
 - [x] add repo with feedback
+- [x] retire separate tools 
+  - introduce competencies about tools
+  - associate tools with competencies
+- [x] Add competencies for tools?
+- [x] What is reading-evidence?
+  - removed
+- [x] Some tasks about problems with students' submissions using Python's vulnerabilities?
+  - We don't use debugging gym
+- [x] Or, getting root where you shouldn't using linux vulnerabilities?
+  - We don't use debugging gym
+- [x] Don't split into investigation and evidence and evaluation and repair.
+    - They repair in each lab
+    - removed
+- [x] Decompose topics
+  - Topics moved to wiki
+- [x] Acquaintance level with tools
+  - We have competency indicator levels for tools
+- [x] What are paper-based predictions?
+  - Nothing
+- [x] Store instructors' readmes in private labs?
+  - Yes
+- [x] Replace weeks with plans
+- [x] Remove references to local notes in PP
+- [x] Activities should be inside exercises, not lab plans
+- [x] Do we need briefs?
+  - Yes, we have no other place to store week overviews
+  - And briefs don't spoil too much, I assume
 - [ ] GitHub Actions - use repository variables to compose a .env for GitHub Actions
 - [ ] dev, build, staging - no prod because no users
 - [ ] consider dns for VM
-- [ ] lab 1 - pretest, check initial knowledge of students (placement test kinda)
+- [ ] lab 1 - pretest at the start, check initial knowledge of students (placement test kinda)
 - [ ] think about security of our systems so that students don't hack them
 - [ ] and if they hack, we should be able to identify who did that
 - [ ] What to discuss with TAs weekly?
-- [ ] Some tasks about problems with students' submissions using Python's vulnerabilities?
-- [ ] Or, getting root where you shouldn't using linux vulnerabilities?
-- [ ] Seems to do another course - oral spot check
-- [ ] oral spot check - reproduce or explain why this patch, not that
+- [ ] Formalize spot check - it's a checkpoint - TA approaches and asks checkpoint and follow-up questions
+- [ ] Should checkpoint aks which patch was selected?
 - [ ] As much time as possible in a controlled environment (in the class)
 - [ ] Need not to vaste this time -> need to make exercises to the point and a reliable infrastructure
 - [ ] TAs are humans - hard to talk 6 hours in a row (2 labs per day) - need to decide how many spot checks to expect
   - TA may withstand more but we shouldn't force
 - [ ] Introduce debugger earlier
-- [ ] Don't split into investigation and evidence and evaluation and repair.
-      They repair in each lab
 - [ ] Choose when which competencies will be introduced and which tools
+  - We have views for this?
 - [ ] Identify things that we need to check
+  - We have views for problems (what needs instructors' attention first)
 - [ ] Revise which competencies the exam can check
-- [ ] Decompose topics
-- [ ] Acquaintance level with tools
 - [ ] Revise proposed vs existing
-- [ ] Replace weeks with plans
 - [ ] We have repos and technologies in external.
       Maybe we could use this in justification for the choice of technologies for set.
       Then, we'll need to store info inside course repo.
@@ -74,29 +96,25 @@
 
   What could be layout that supports several years
 
-- [ ] Class polls?
-- [ ] Justify with evidence from swp
-- [ ] remove references to local notes in PP
+- [ ] Polls for students during lectures for practice?
 - [ ] Decision
   - [ ] reproducible Nix-based env on the VM
-  - [ ] Nix devshell not required in dev environment on the developer's machine - support both ways
-  - [ ] libpq if use psycopg - where to get?
+  - [ ] Nix devshell not required in dev environment on the developer's machine
+    - support both ways
+  - [ ] libpq if use psycopg locally - where to get?
 - [ ] Decision
   - [ ] Svelte used for readability despite react the most popular choice
 - [ ] What should students know about Python and Typescript and Svelte and SQL and clean architecture by lab 7?
 - [ ] Diagram that explains the repository
 - [ ] Installation instructions (setup)
-- [ ] Reconsider lecture approach
+- [ ] Reconsider lecture approach - theory vs practice ratio
 - [ ] What is /predict in LAB-07/EX-03/predict?
-- [ ] What are paper-based predictions?
-- [ ] Which Nickel contracts have special cases?
+- [ ] Which Nickel contracts still have special cases?
 - [ ] How did design/helpers/README.md become an authoritative doc?
-- [ ] Activities should be inside exercises, not lab plans
-- [ ] Which coverage do we want to see?
-- [ ] Do we need briefs?
-- [ ] Store instructors' readmes in private labs?
+- [ ] Which type of coverage do we want to see?
 - [ ] Make temporary directory for slop (unformalized docs) inside design
-- [ ] TOS - 100% of Must concepts and principles are taught in lectures and labs before being practiced
+- [ ] Add TOS
+  - 100% of Must concepts and principles are taught in lectures and labs before being practiced
 - [ ] Redistribute handoff
 - [ ] Move tools to wiki
 - [ ] Provide troubleshooting in wiki
@@ -148,8 +166,6 @@
 - [ ] Move more logic from Python to Nickel
 - [ ] Refactor Nickel to extract rendering logic
 - [ ] Support changed scenarios in checks to support knowledge transfer?
-- [ ] Add competencies for tools?
-- [ ] What is reading-evidence?
 - [ ] We agreed that assigned reading may count to provide prerequisite knowledge but how do we express assigned reading?
 - [ ] Get rid of registry-ids.ncl assuming lazy evaluation will work
 - [ ] Implement labs
@@ -170,6 +186,12 @@
 - [ ] need to show students how much time we expect each exercise to take
 - [ ] students write reports for checkpoints?
 - [ ] We define expectations about knowledge and competencies for each lab?
+- [ ] retire tool-indicators and tool-procedures
+- [ ] examples in levels like change-container - use accessor
+- [ ] retire lab 0
+- [ ] exercise report is answers to checkpoint
+- [ ] sample using autochecker after everyone has submitted
+- [ ] get rid of "legacy" in Python code
 
 ## Indicators
 
