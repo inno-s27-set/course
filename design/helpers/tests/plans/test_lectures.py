@@ -47,6 +47,10 @@ class LectureTests(PlanTestCase):
         for plan in plans.values():
             week = plan["week"]
             if week == 11:
+                source = self.records / plan["id"] / "plan.ncl"
+                defense = "labs/lab-10/lab/defense.ncl"
+                self.assertIn(f'import "../../../../{defense}"', source.read_text())
+                self.assertEqual(export_nickel(source)["lab"], export_nickel(self.root.parents[1] / defense))
                 self.assertNotIn("lecture", plan)
                 self.assertEqual(plan["lab"]["minutes"], 180)
                 continue

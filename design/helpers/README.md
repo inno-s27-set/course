@@ -514,7 +514,7 @@ When no target fits, write `assesses = {}` with a private `review-gap` explainin
 Keep mapping reasons, prompts, solution steps and sampling prose private.
 A check counts once per distinct target across steps and supplies no individual attainment judgment.
 Use the full scheduled check ID in competency mappings and coverage reviews.
-Keep the defense schedule in [PLAN-11](../plans/plan/PLAN-11/plan.ncl).
+Keep the Week 11 defense schedule in `labs/lab-10/lab/defense.ncl` and import it in [PLAN-11](../plans/plan/PLAN-11/plan.ncl).
 
 The [operation-based check fixture](fixtures/operation-checks.ncl) shows both an exercise checkpoint and a quiz.
 Use `expected` for the overall acceptance criteria and `operations-order` for one valid solution.

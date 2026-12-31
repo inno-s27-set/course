@@ -21,12 +21,5 @@ let claims = import "../../../assumptions/coverage.ncl" in
   software-requirements = [
     "Reproduce the student’s frozen Week 10 submission with its original inputs and repairs. Keep the working source, fault changes and both repairs available. Support a changed input, requirement or observation so students can justify predictions for both repairs before running their chosen check. Preserve the submitted revision and keep any replay changes separate.",
   ],
-  lab = {
-    minutes = 180,
-    focus = "Reproduce decisive evidence from the frozen submission. Respond to a changed input, requirement or observation under the same independence rules as lab 10.",
-    tasks = [
-      [150, "Time 25 individual slots of six minutes each, including scoring and transitions"],
-      [30, "Allow for delays and overruns"],
-    ],
-  },
+  lab = import "../../../../labs/lab-10/lab/defense.ncl",
 }
