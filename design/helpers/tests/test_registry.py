@@ -195,6 +195,24 @@ class RegistryTests(unittest.TestCase):
         generate(self.design, check=False)
         self.assertEqual(export(index), sorted(ids))
 
+    def test_registered_reference_checks_index_and_canonical_id(self):
+        copy(HELPERS.parent / "contracts.ncl", self.design)
+        probe = self.design / "reference.ncl"
+        probe.write_text('''
+            let git = (import "registry.ncl").tools.git in
+            git | (import "contracts.ncl").coverage-item
+        ''')
+        self.assertEqual(export(probe), "TOOL@TOPIC:integration//git")
+        index = self.design / "registry-ids.ncl"
+        index.write_text('["TOOL@TOPIC:database//git"]')
+        with self.assertRaisesRegex(ValueError, "Expected a registered course reference"):
+            export(probe)
+        probe.write_text(probe.read_text().replace(
+            "git |", 'std.record.update "id" "TOOL@TOPIC:database//git" git |'
+        ))
+        with self.assertRaisesRegex(ValueError, "Expected a registered course reference"):
+            export(probe)
+
     def test_stale_registry(self):
         self.output.write_text(self.output.read_text().replace("wiki.concepts.database", "wiki.concepts.unknown"))
         with self.assertRaisesRegex(ValueError, "Stale"):

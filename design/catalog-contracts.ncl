@@ -13,18 +13,22 @@ let Reference = fun pattern =>
   std.contract.from_predicate (fun value =>
     std.is_record value
     && std.record.has_field "id" value
+    && std.record.has_field "entity-type" value
     && std.string.is_match pattern value.id
     && (
-      if std.string.is_match "^CONCEPT@" value.id then
-        value.kind == "concept"
-      else if std.string.is_match "^PRIN@" value.id then
-        value.kind == "principle"
-      else if std.string.is_match "^TOOL@" value.id then
-        value.kind == "tool"
-      else if std.string.is_match "^CMP:" value.id then
-        !(std.record.has_field "kind" value) && value.id == "CMP:%{value.key}"
-      else
-        !(std.record.has_field "kind" value) && std.record.has_field "performance" value
+      let term = fun prefix kind =>
+        std.string.is_match prefix value.id
+        && value.kind == kind
+        && value.key == std.array.at 1 (std.string.split "//" value.id)
+      in
+      (match {
+        'Concept => term "^CONCEPT@" "concept",
+        'Principle => term "^PRIN@" "principle",
+        'Tool => term "^TOOL@" "tool",
+        'Competency => value.id == "CMP:%{value.key}" && !(std.record.has_field "kind" value),
+        'IndicatorLevel => std.string.is_match "^LVL@" value.id && !(std.record.has_field "kind" value),
+        _ => false,
+      }) value.entity-type
     )
   )
 in

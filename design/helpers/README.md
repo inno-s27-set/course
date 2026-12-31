@@ -342,6 +342,9 @@ Competency indicators validate tools directly against wiki entries marked for co
 All bindings expose records.
 Pass the registry record wherever the field accepts one.
 This keeps its kind, title and other metadata available to the code that receives it.
+The [reference contracts](../catalog-contracts.ncl) use the record’s [entity type](../model.md#entity-types-and-identity) to validate its ID, key and applicable domain kind.
+The [course contracts](../contracts.ncl) look up the canonical definition by type and check the full ID against both the registry and its index.
+For an indicator level, the ID supplies the competency, indicator and level names.
 Select `.id` for identity comparisons, string keys and fields that still require an ID.
 Use `.title` for a display label.
 

@@ -59,17 +59,19 @@ let Timing = Choice ["before-session", "before-lecture", "quiz-start", "before-l
 # Levels have no global key. Their ID names the competency, indicator and rank.
 let registry = import "registry.ncl" in
 let Canonical = fun target =>
-  if std.string.is_match "^LVL@" target.id then
-    let path = std.string.split "//" (std.string.replace "LVL@CMP:" "" target.id) in
-    let name = std.array.at 0 path in
-    let parts = std.string.split "/" (std.array.at 1 path) in
-    let indicator = std.array.at 0 parts in
-    let rank = std.array.at 1 parts in
-    registry.competencies."%{name}".indicators."%{indicator}".levels."%{rank}"
-  else
-    let kind = std.record.get_or "kind" "competency" target in
-    let group = if kind == "competency" then "competencies" else "%{kind}s" in
-    registry."%{group}"."%{target.key}"
+  (match {
+    'Concept => registry.concepts."%{target.key}",
+    'Principle => registry.principles."%{target.key}",
+    'Tool => registry.tools."%{target.key}",
+    'Competency => registry.competencies."%{target.key}",
+    'IndicatorLevel =>
+      let path = std.string.split "//" (std.string.replace "LVL@CMP:" "" target.id) in
+      let name = std.array.at 0 path in
+      let parts = std.string.split "/" (std.array.at 1 path) in
+      let indicator = std.array.at 0 parts in
+      let rank = std.array.at 1 parts in
+      registry.competencies."%{name}".indicators."%{indicator}".levels."%{rank}",
+  }) target.entity-type
 in
 let Registered = fun reference =>
   std.contract.Sequence [

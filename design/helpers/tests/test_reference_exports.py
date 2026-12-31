@@ -43,6 +43,32 @@ def test_reference_metadata_and_export(tmp_path):
     }
 
 
+@pytest.mark.parametrize("reference", [
+    'std.record.remove "entity-type" r.tools.git',
+    'std.record.remove "entity-type" cmp',
+    'std.record.remove "entity-type" level',
+    'std.record.update "entity-type" \'IndicatorLevel cmp',
+    'std.record.update "entity-type" \'Competency level',
+    'std.record.update "entity-type" \'Topic r.tools.git',
+    'std.record.update "entity-type" \'Principle r.concepts.composite-key',
+    'std.record.update "key" "trace-behavior" cmp',
+    'std.record.update "key" "psql" r.tools.git',
+    'std.record.update "id" "TOOL@TOPIC:database//git" r.tools.git',
+    'cmp & { kind = "concept" }',
+    'level & { kind = "tool" }',
+])
+def test_coverage_requires_typed_registry_identity(tmp_path, reference):
+    probe = tmp_path / "identity.ncl"
+    probe.write_text(f'''
+        let r = import "{DESIGN}/registry.ncl" in
+        let cmp = r.competencies.run-known-revision in
+        let level = cmp.indicators.connect-host.levels.basic in
+        ({reference}) | (import "{DESIGN}/contracts.ncl").coverage-item
+    ''')
+    with pytest.raises(ValueError, match="identity.ncl"):
+        export_nickel(probe)
+
+
 @pytest.mark.parametrize("field", [
     'tools = [std.record.update "kind" "concept" r.tools.git]',
     'knowledge.apply = [std.record.update "kind" "principle" r.concepts.composite-key]',
