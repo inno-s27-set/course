@@ -198,26 +198,29 @@ class KnowledgeTests(unittest.TestCase):
             source = Path(directory) / "knowledge.ncl"
 
             def validate(*rows):
-                source.write_text("[" + ", ".join(
-                    f'{{ item = "{item}", expectation = {json.dumps(value)} }}'
+                source.write_text(f'let r = import "{HELPERS.parent}/registry.ncl" in [' + ", ".join(
+                    f'{{ item = {item}, expectation = {json.dumps(value)} }}'
                     for item, value in rows
                 ) + "]")
                 return export_nickel(source, CURRICULUM / "knowledge-contract.ncl")
 
+            volume = "r.concepts.named-volume"
+            reuse = "r.principles.replacement-reuses-mounted-data"
             self.assertEqual(validate(), [])
-            validate((VOLUME, ["recall"]), (REUSE, ["apply", "explain"]))
-            target = (VOLUME, ["apply"])
+            validate((volume, ["recall"]), (reuse, ["apply", "explain"]))
+            target = (volume, ["apply"])
             for rows in [
-                [(VOLUME + "-missing", ["apply"])],
-                [("CMP:diagnose-discrepancy", "excluded")],
-                [("TOOL@TOPIC:containers/storage//docker", "pending")],
-                [(REUSE, [])],
-                [(REUSE, ["procedure"])],
-                [(VOLUME, ["apply", "excluded"])],
-                [(VOLUME, ["apply", "explain", "apply"])],
+                [(f'std.record.update "id" "{VOLUME}-missing" {volume}', ["apply"])],
+                [(json.dumps(VOLUME), ["apply"])],
+                [("r.competencies.diagnose-discrepancy", "excluded")],
+                [("r.tools.git", "pending")],
+                [(reuse, [])],
+                [(reuse, ["procedure"])],
+                [(volume, ["apply", "excluded"])],
+                [(volume, ["apply", "explain", "apply"])],
                 [target, target],
-                [target, (REUSE, "pending"), (VOLUME, "excluded")],
-                [target, (VOLUME, ["explain"])],
+                [target, (reuse, "pending"), (volume, "excluded")],
+                [target, (volume + " & { alias = true }", ["explain"])],
             ]:
                 with self.subTest(rows=rows), self.assertRaises(ValueError):
                     validate(*rows)

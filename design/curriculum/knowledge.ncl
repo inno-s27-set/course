@@ -1,7 +1,7 @@
 # See reviews/knowledge-pilot.md for the rationale and open questions.
 let r = import "../registry.ncl" in
 let Expectations = import "knowledge-contract.ncl" in
-let propose = fun term actions => { item = term.id, expectation = actions, proposed = true } in
+let propose = fun term actions => { item = term, expectation = actions, proposed = true } in
 let decisions =
   [
     propose r.concepts.container-writable-layer ["apply"],
@@ -14,7 +14,7 @@ let decisions =
     propose r.concepts.composite-key ["apply", "explain"],
     propose r.concepts.current-state-and-event-history ["apply"],
     propose r.principles.latest-accepted-update ["apply", "explain"],
-    { item = r.principles.moving-preserves-total.id, expectation = "pending" },
+    { item = r.principles.moving-preserves-total, expectation = "pending" },
     propose r.concepts.test-oracle ["apply", "explain"],
   ] | Expectations
 in

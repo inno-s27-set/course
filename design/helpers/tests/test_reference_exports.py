@@ -79,3 +79,51 @@ def test_plan_lab_and_coverage_keep_ids():
         ("CONCEPT@TOPIC:database//composite-key", "assume"),
         ("LVL@CMP:inspect-stored-state//query-psql/basic", "practise"),
     ]
+
+
+def test_curriculum_records_before_and_after_projection(tmp_path):
+    probe = tmp_path / "curriculum.ncl"
+    probe.write_text(f'''
+        let first = std.array.at 0 in
+        let row = first (import "{HELPERS}/fixtures/knowledge.ncl") in
+        let deps = (import "{DESIGN}/curriculum/competencies.ncl").prerequisites in
+        let claim = (import "{DESIGN}/assumptions/coverage.ncl").inspect-container in
+        let swp = first (import "{DESIGN}/curriculum/swp-evidence.ncl").defense in
+        let plan = (import "{DESIGN}/plans/plan/PLAN-02/plan.ncl") | (import "{DESIGN}/plans/plan.ncl") in
+        let practice = first plan.practice-evidence in
+        {{
+          metadata = [row.item.title, (first deps).item.key, (first (first deps).requires).item.kind,
+                      claim.item.kind, swp.item.key, practice.item.key],
+          targets = [row.item, (first deps).item, (first (first deps).requires).item,
+                     claim.item, swp.item, practice.item],
+          open = (first (std.array.at 2 deps).requires).item,
+        }}
+    ''')
+    data = export_nickel(probe)
+    assert data["metadata"] == ["Named volume", "verify-deployment", "concept", "tool",
+                                "communicate-evidence", "communicate-evidence"]
+    assert data["targets"] == [
+        "CONCEPT@TOPIC:containers/storage//named-volume", "CMP:verify-deployment",
+        "CONCEPT@TOPIC:integration//revision-identity", "TOOL@TOPIC:containers/storage//docker-compose",
+        "CMP:communicate-evidence", "CMP:communicate-evidence",
+    ]
+    assert data["open"] == {"unresolved": "Follow calls from an entry point to the responsible operation"}
+
+
+@pytest.mark.parametrize("expression", [
+    '[{ item = unknown, scope = "Scope", source = "Source" }] | types.Assumptions',
+    '[{ item = unknown, role = "practise", evidence = "planned" }] | c.evidence',
+    '[{ item = r.tools.git, requires = [{ item = unknown, performance = "apply", '
+    'source = "Source", reason = "Reason" }] }] | types.Prerequisites',
+])
+def test_unknown_curriculum_targets_fail(tmp_path, expression):
+    probe = tmp_path / "unknown.ncl"
+    probe.write_text(f'''
+        let c = import "{DESIGN}/contracts.ncl" in
+        let types = import "{DESIGN}/curriculum/coverage-types.ncl" in
+        let r = import "{DESIGN}/registry.ncl" in
+        let unknown = std.record.update "id" "TOOL@TOPIC:integration//missing" r.tools.git in
+        {expression}
+    ''')
+    with pytest.raises(ValueError, match="unknown.ncl"):
+        export_nickel(probe)

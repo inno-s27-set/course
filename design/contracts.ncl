@@ -62,27 +62,6 @@ in
 let Guidance = Choice ["guided", "independent", "unknown"] in
 let Performance = Choice ["recognize", "explain", "procedure", "apply", "changed-case", "unknown"] in
 let Timing = Choice ["before-session", "before-lecture", "quiz-start", "before-lab", "entry", "week-end", "unknown"] in
-# The enclosing owner supplies the point and file. A locator selects a passage
-# within it. An explicit source cites a different file.
-let Evidence =
-  Array {
-    location | optional | Choice ["exam", "quiz"],
-    item | std.contract.any_of [Text, { unresolved | Text }],
-    role | Choice ["mention", "introduce", "demonstrate", "practise", "assume"],
-    evidence | Choice ["planned", "authored"],
-    performance | optional | Performance,
-    guidance | optional | Guidance,
-    support | optional | Text,
-    reason | optional | Text,
-    scope_id | optional | LocalId,
-    scope | optional | Text,
-    source | optional | Text,
-    locator | optional | Text,
-    anchor | optional | Text,
-    timing | optional | Timing,
-    refines | optional | Bool,
-  }
-in
 # Resolve by registry key, then verify the complete ID (including the topic).
 # Levels have no global key. Their ID names the competency, indicator and rank.
 let registry = import "registry.ncl" in
@@ -113,6 +92,29 @@ let Registered = fun reference =>
 in
 let Direct = fun reference => std.contract.Sequence [Registered reference, catalog.export-id] in
 let Term = Direct (Reference "^(CONCEPT|PRIN)@TOPIC:%{TopicPath}//%{Segment}$") in
+let CoverageItem = Direct (std.contract.any_of [catalog.item-id, catalog.tool-id, LevelRef]) in
+let EvidenceTarget = std.contract.any_of [CoverageItem, { unresolved | Text }] in
+# The enclosing owner supplies the point and file. A locator selects a passage
+# within it. An explicit source cites a different file.
+let Evidence =
+  Array {
+    location | optional | Choice ["exam", "quiz"],
+    item | EvidenceTarget,
+    role | Choice ["mention", "introduce", "demonstrate", "practise", "assume"],
+    evidence | Choice ["planned", "authored"],
+    performance | optional | Performance,
+    guidance | optional | Guidance,
+    support | optional | Text,
+    reason | optional | Text,
+    scope_id | optional | LocalId,
+    scope | optional | Text,
+    source | optional | Text,
+    locator | optional | Text,
+    anchor | optional | Text,
+    timing | optional | Timing,
+    refines | optional | Bool,
+  }
+in
 let ToolList = std.contract.Sequence [ Array (Direct catalog.tool-id), catalog.unique-refs] in
 let KnowledgeGroups = fun Items =>
   std.contract.Sequence [
@@ -393,6 +395,9 @@ in
   choice = Choice,
   guidance = Guidance,
   evidence = Evidence,
+  coverage-item = CoverageItem,
+  evidence-target = EvidenceTarget,
+  term = Term,
   performance = Performance,
   timing = Timing,
   unique = Unique,

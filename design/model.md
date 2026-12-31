@@ -47,8 +47,8 @@ Competencies can draw on other competencies.
 Read the [knowledge expectations](curriculum/knowledge.md) independently of the weekly schedule.
 Record SET targets in [knowledge.ncl](curriculum/knowledge.ncl).
 Pass the [registry](registry.ncl) record to `propose` for a trial expectation.
-The helper selects the ID for you.
-When writing a decision directly, its `item` field currently requires the concept or principle’s `.id`.
+When writing a decision directly, pass the concept or principle record in `item`.
+The knowledge index uses its ID to join decisions to scheduled activities.
 Keep the definition in the wiki and use the existing [indicator expectations](curriculum/expectations.md) for competency proficiency.
 Derive tool use from the exact indicator levels on each operation.
 
@@ -104,8 +104,8 @@ These prompts illustrate each action for the concept and the principle.
 The [hypothetical decisions](helpers/fixtures/knowledge.ncl) include these two rows.
 
 ```nickel
-{ item = r.concepts.named-volume.id, expectation = ["recognize", "explain"] },
-{ item = r.principles.replacement-reuses-mounted-data.id, expectation = ["explain"] },
+{ item = r.concepts.named-volume, expectation = ["recognize", "explain"] },
+{ item = r.principles.replacement-reuses-mounted-data, expectation = ["explain"] },
 ```
 
 Suppose the only exercise asking students to explain reuse is removed.
@@ -279,8 +279,12 @@ Flag cycles and uncatalogued items for review.
 ### Recording prerequisite evidence in Nickel
 
 Follow the [coverage contracts](curriculum/coverage-types.ncl) and [source guide](curriculum/reviews/README.md).
-The coverage contract currently requires the [registry](registry.ncl) ID in each resolved `item` field.
-Select `.id` there and pass the [whole record](helpers/README.md#shared-nickel-registry) in fields that accept it, including plan inputs and outcomes.
+Pass the [whole registry record](helpers/README.md#shared-nickel-registry) in each resolved `item` field.
+The export helper selects the ID after validation.
+
+> **Example.**
+> For `item = r.competencies.verify-deployment`, the first requirement uses `item = r.concepts.revision-identity`.
+
 Derive teaching and demands from the schedule.
 Missing mappings leave coverage unknown.
 

@@ -83,8 +83,10 @@ let scheduled = fun entry =>
   @ each (fun ex => each (assess "checkpoint") (many "checks" (get "checkpoint" {} ex))) exercises
 in
 fun decisions weeks =>
+  # The index also accepts the compact decisions from exported datasets.
+  let key-of = fun row => if std.is_record row.item then row.item.id else row.item in
   let uses = each scheduled weeks in
-  let ids = std.array.dedup (std.array.map (fun row => row.item) (decisions @ uses)) in
+  let ids = std.array.dedup (std.array.map key-of (decisions @ uses)) in
   let level = std.string.is_match "^LVL@" in
   let index = std.array.fold_left (fun acc key => acc & { "%{key}" = {} }) {} ids in
   let grouped =
@@ -99,7 +101,7 @@ fun decisions weeks =>
         let decision =
           std.array.fold_left
             (fun acc row =>
-              if row.item == key then std.record.remove "item" row else acc
+              if key-of row == key then std.record.remove "item" row else acc
             )
             {}
             decisions

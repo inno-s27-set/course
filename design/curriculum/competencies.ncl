@@ -1,12 +1,13 @@
 let r = import "../registry.ncl" in
-let cmp = std.record.map (fun _ value => value.id) r.competencies in
+let c = import "../contracts.ncl" in
+let cmp = r.competencies | { _ | c.export-id } in
 {
   prerequisites = [
     {
       item = cmp.verify-deployment,
       requires = [
         {
-          item = r.concepts.revision-identity.id,
+          item = r.concepts.revision-identity,
           performance = "apply",
           reason = "Verifying the serving build requires matching its identifier to the intended revision even when behavior looks correct.",
           source = "design/competencies/cmp/verify-deployment.md#L12-L19",
@@ -17,7 +18,7 @@ let cmp = std.record.map (fun _ value => value.id) r.competencies in
       item = cmp.verify-access-rule,
       requires = [
         {
-          item = r.concepts.authorization.id,
+          item = r.concepts.authorization,
           performance = "apply",
           reason = "Choosing permitted and restricted controls requires applying the action and resource rule to each actor.",
           source = "design/competencies/cmp/verify-access-rule.md#L12-L18",
@@ -39,7 +40,7 @@ let cmp = std.record.map (fun _ value => value.id) r.competencies in
       item = cmp.evaluate-check,
       requires = [
         {
-          item = r.concepts.test-oracle.id,
+          item = r.concepts.test-oracle,
           performance = "apply",
           reason = "To identify a violation that escapes a check, determine which observed values decide whether it passes.",
           source = "design/competencies/cmp/evaluate-check.md#L12-L20",
@@ -50,7 +51,7 @@ let cmp = std.record.map (fun _ value => value.id) r.competencies in
       item = cmp.interpret-ci-run,
       requires = [
         {
-          item = r.concepts.ci-outcome.id,
+          item = r.concepts.ci-outcome,
           performance = "recognize",
           reason = "A conclusion about which checks ran depends on distinguishing a test result from unavailable evidence.",
           source = "design/competencies/cmp/interpret-ci-run.md#L12-L18",
@@ -72,7 +73,7 @@ let cmp = std.record.map (fun _ value => value.id) r.competencies in
       item = cmp.diagnose-discrepancy,
       requires = [
         {
-          item = r.competencies.trace-behavior.id,
+          item = r.competencies.trace-behavior,
           performance = "apply",
           reason = "The course diagnosis criterion requires matching observations across a boundary for the same input to discriminate between explanations.",
           source = "design/competencies/cmp/diagnose-discrepancy.md#L12-L18",
@@ -256,26 +257,26 @@ let cmp = std.record.map (fun _ value => value.id) r.competencies in
 
   # What remains open even if the proposed checks succeed.
   gaps = {
-    "%{cmp.reproduce-discrepancy}" = "One assigned incident leaves reproduction in a different environment untested.",
-    "%{cmp.trace-behavior}" = "The exam samples one boundary. A matched log does not show that the student can trace a database write.",
-    "%{cmp.diagnose-discrepancy}" = "Distinguishing two causes from matched observations cannot establish unaided discovery of a known fault.",
-    "%{cmp.evaluate-repairs}" = "Recognizing a reversal cannot justify a verdict. Every exam incident has a qualifying repair, so rejecting both remains untested.",
-    "%{cmp.judge-compliance}" = "A verdict on supplied criteria leaves other workloads and quality attributes open.",
-    "%{cmp.evaluate-check}" = "Both repairs can pass a known example. Even a check that distinguishes them leaves other inputs untested.",
-    "%{cmp.run-known-revision}" = "A guided checkout can succeed without the student noticing a revision mismatch.",
-    "%{cmp.explain-transformation}" = "Showing a value after a hint leaves independent prediction through code untested.",
-    "%{cmp.verify-deployment}" = "A student may verify a link without matching the reviewed, tested and running revisions.",
-    "%{cmp.prepare-change}" = "A guided patch can include unrelated edits. No individual staging decision is checked.",
-    "%{cmp.communicate-evidence}" = "The exam requires explanations. A teammate’s ability to replay the handover remains untested.",
-    "%{cmp.inspect-stored-state}" = "The student may follow a supplied lookup or trace a different boundary in the exam.",
-    "%{cmp.localize-reachability-failure}" = "A guided demonstration can supply the next probe and its location.",
-    "%{cmp.verify-access-rule}" = "Explaining a denial leaves the legitimate owner’s access and resulting state unchecked.",
-    "%{cmp.locate-code}" = "Tracing a disclosed line leaves independent search for a responsibility outside the diff unobserved.",
-    "%{cmp.interpret-ci-run}" = "A green run can be explained without distinguishing a skipped job from a failed one.",
-    "%{cmp.recover-service}" = "Supplied probes can carry the student through recovery without an independent choice.",
-    "%{cmp.prevent-credential-disclosure}" = "No scheduled check asks the student to identify an exposed secret and decide what to revoke.",
-    "%{cmp.reconcile-metric}" = "Correct counts can come from supplied repairs without reconciling the metric with individual records.",
-    "%{cmp.determine-requirement}" = "Using a supplied rule leaves selection between conflicting versions untested.",
+    "%{cmp.reproduce-discrepancy.id}" = "One assigned incident leaves reproduction in a different environment untested.",
+    "%{cmp.trace-behavior.id}" = "The exam samples one boundary. A matched log does not show that the student can trace a database write.",
+    "%{cmp.diagnose-discrepancy.id}" = "Distinguishing two causes from matched observations cannot establish unaided discovery of a known fault.",
+    "%{cmp.evaluate-repairs.id}" = "Recognizing a reversal cannot justify a verdict. Every exam incident has a qualifying repair, so rejecting both remains untested.",
+    "%{cmp.judge-compliance.id}" = "A verdict on supplied criteria leaves other workloads and quality attributes open.",
+    "%{cmp.evaluate-check.id}" = "Both repairs can pass a known example. Even a check that distinguishes them leaves other inputs untested.",
+    "%{cmp.run-known-revision.id}" = "A guided checkout can succeed without the student noticing a revision mismatch.",
+    "%{cmp.explain-transformation.id}" = "Showing a value after a hint leaves independent prediction through code untested.",
+    "%{cmp.verify-deployment.id}" = "A student may verify a link without matching the reviewed, tested and running revisions.",
+    "%{cmp.prepare-change.id}" = "A guided patch can include unrelated edits. No individual staging decision is checked.",
+    "%{cmp.communicate-evidence.id}" = "The exam requires explanations. A teammate’s ability to replay the handover remains untested.",
+    "%{cmp.inspect-stored-state.id}" = "The student may follow a supplied lookup or trace a different boundary in the exam.",
+    "%{cmp.localize-reachability-failure.id}" = "A guided demonstration can supply the next probe and its location.",
+    "%{cmp.verify-access-rule.id}" = "Explaining a denial leaves the legitimate owner’s access and resulting state unchecked.",
+    "%{cmp.locate-code.id}" = "Tracing a disclosed line leaves independent search for a responsibility outside the diff unobserved.",
+    "%{cmp.interpret-ci-run.id}" = "A green run can be explained without distinguishing a skipped job from a failed one.",
+    "%{cmp.recover-service.id}" = "Supplied probes can carry the student through recovery without an independent choice.",
+    "%{cmp.prevent-credential-disclosure.id}" = "No scheduled check asks the student to identify an exposed secret and decide what to revoke.",
+    "%{cmp.reconcile-metric.id}" = "Correct counts can come from supplied repairs without reconciling the metric with individual records.",
+    "%{cmp.determine-requirement.id}" = "Using a supplied rule leaves selection between conflicting versions untested.",
   },
 
   # Initial review of decisions in the weekly prompts. Each row applies only to
@@ -325,4 +326,4 @@ let cmp = std.record.map (fun _ value => value.id) r.competencies in
       ["Independent assessment", [cmp.diagnose-discrepancy, cmp.evaluate-repairs, cmp.communicate-evidence], "Students justify both predictions aloud before running a changed case, independently choose and interpret one check and explain the next. A choice supplied by a hint needs a fresh independent demonstration."],
     ],
   },
-}
+} | { prerequisites | (import "coverage-types.ncl").Prerequisites, .. }

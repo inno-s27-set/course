@@ -23,7 +23,7 @@ let r = import "../../../registry.ncl" in
   },
   practice-evidence = [
     {
-      item = r.competencies.communicate-evidence.id,
+      item = r.competencies.communicate-evidence,
       role = "practise",
       evidence = "planned",
       performance = "explain",

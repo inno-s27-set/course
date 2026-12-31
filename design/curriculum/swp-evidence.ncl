@@ -4,7 +4,7 @@ let r = import "../registry.ncl" in
 {
   defense = [
     {
-      item = r.competencies.communicate-evidence.id,
+      item = r.competencies.communicate-evidence,
       role = "practise",
       evidence = "planned",
       performance = "explain",
@@ -21,7 +21,7 @@ let r = import "../registry.ncl" in
   ],
   workshop = [
     {
-      item = r.competencies.communicate-evidence.id,
+      item = r.competencies.communicate-evidence,
       role = "practise",
       evidence = "planned",
       performance = "apply",
@@ -38,7 +38,7 @@ let r = import "../registry.ncl" in
   ],
   telemetry = [
     {
-      item = r.competencies.communicate-evidence.id,
+      item = r.competencies.communicate-evidence,
       role = "practise",
       evidence = "planned",
       performance = "apply",
@@ -55,7 +55,7 @@ let r = import "../registry.ncl" in
   ],
   quality = [
     {
-      item = r.competencies.interpret-ci-run.id,
+      item = r.competencies.interpret-ci-run,
       role = "practise",
       evidence = "planned",
       performance = "apply",
@@ -67,7 +67,7 @@ let r = import "../registry.ncl" in
       support = "Run links, reports and documented exceptions required.",
     },
     {
-      item = r.competencies.judge-compliance.id,
+      item = r.competencies.judge-compliance,
       role = "practise",
       evidence = "planned",
       performance = "apply",
@@ -84,7 +84,7 @@ let r = import "../registry.ncl" in
   ],
   count = [
     {
-      item = r.competencies.judge-compliance.id,
+      item = r.competencies.judge-compliance,
       role = "practise",
       evidence = "planned",
       performance = "apply",
@@ -101,7 +101,7 @@ let r = import "../registry.ncl" in
   ],
   handler = [
     {
-      item = r.competencies.trace-behavior.id,
+      item = r.competencies.trace-behavior,
       role = "practise",
       evidence = "planned",
       performance = "explain",
@@ -116,7 +116,7 @@ let r = import "../registry.ncl" in
       "%,
     },
     {
-      item = r.competencies.judge-compliance.id,
+      item = r.competencies.judge-compliance,
       role = "practise",
       evidence = "planned",
       performance = "apply",
@@ -133,7 +133,7 @@ let r = import "../registry.ncl" in
   ],
   access = [
     {
-      item = r.competencies.verify-deployment.id,
+      item = r.competencies.verify-deployment,
       role = "practise",
       evidence = "planned",
       performance = "apply",
@@ -145,7 +145,7 @@ let r = import "../registry.ncl" in
       support = "No owner-only poll rule specified.",
     },
     {
-      item = r.competencies.prevent-credential-disclosure.id,
+      item = r.competencies.prevent-credential-disclosure,
       role = "assume",
       evidence = "planned",
       performance = "apply",
@@ -159,7 +159,7 @@ let r = import "../registry.ncl" in
   ],
   staging = [
     {
-      item = r.competencies.verify-deployment.id,
+      item = r.competencies.verify-deployment,
       role = "practise",
       evidence = "planned",
       performance = "apply",
@@ -176,7 +176,7 @@ let r = import "../registry.ncl" in
   ],
   persistence = [
     {
-      item = r.competencies.communicate-evidence.id,
+      item = r.competencies.communicate-evidence,
       role = "practise",
       evidence = "planned",
       performance = "explain",
@@ -193,7 +193,7 @@ let r = import "../registry.ncl" in
   ],
   revision = [
     {
-      item = r.tools.git.id,
+      item = r.tools.git,
       role = "practise",
       evidence = "planned",
       performance = "apply",
@@ -205,7 +205,7 @@ let r = import "../registry.ncl" in
       support = "Historical individual requirement.",
     },
     {
-      item = r.tools.github.id,
+      item = r.tools.github,
       role = "practise",
       evidence = "planned",
       performance = "apply",
@@ -222,7 +222,7 @@ let r = import "../registry.ncl" in
   ],
   setup = [
     {
-      item = r.competencies.run-known-revision.id,
+      item = r.competencies.run-known-revision,
       role = "practise",
       evidence = "planned",
       performance = "apply",
@@ -237,7 +237,7 @@ let r = import "../registry.ncl" in
       "%,
     },
     {
-      item = r.tools.github.id,
+      item = r.tools.github,
       role = "practise",
       evidence = "planned",
       performance = "apply",

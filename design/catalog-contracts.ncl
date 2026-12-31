@@ -12,6 +12,7 @@ let ItemPattern = "^(((CONCEPT|PRIN)@TOPIC:%{TopicPath}//%{Segment})|CMP:%{Segme
 let Reference = fun pattern =>
   std.contract.from_predicate (fun value =>
     std.is_record value
+    && std.record.has_field "id" value
     && std.string.is_match pattern value.id
     && (
       if std.string.is_match "^CONCEPT@" value.id then

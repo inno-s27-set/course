@@ -1,11 +1,11 @@
 # Hypothetical records for contract checks only.
 let types = import "../../curriculum/coverage-types.ncl" in
 let r = import "../../registry.ncl" in
-let port = r.concepts.published-port.id in
+let port = r.concepts.published-port in
 {
   intrinsic = [
     {
-      item = r.principles.loopback-only-publication.id,
+      item = r.principles.loopback-only-publication,
       requires = [
         {
           item = port,
