@@ -69,8 +69,10 @@ Independent technology selection belongs to SWP.
 
 ### Teaching materials and course structure
 
-Follow the system across weeks, organize labs around problems, teach concepts and tradeoffs in lectures, and provide a linked wiki from day one.
-The wiki interface remains open.
+Use tutorials rather than purely theoretical lectures.
+Teach concepts, principles, tradeoffs in tutorials.
+Organize labs around problems that motivate exercises.
+Provide a wiki with course terms from day one.
 Course documentation is authoritative.
 Flag any deliberately questionable artifact explicitly.
 
@@ -80,40 +82,54 @@ Keep dependencies pinned.
 
 ### Investigation design
 
-Reduce diagnostic guidance over time.
+Reduce guidance over time for what was taught.
 Mix independent and chained failures.
-Default to two substantial investigations in labs 2–9, or three when shorter cases fit.
+Plan exercises to be doable during the lab.
+Choose an appropriate number of exercises
 
 ### Peer review and access to agents
 
-Students protect main, discuss in pairs, open and approve PRs.
-Keep descriptions optional.
-No agent access is assumed.
+Students protect main to not push commits without a PR.
+Students open and approve a PR for each exercise.
+Students get an approve for PRs from their neighbor.
+The PR template provides minimum acceptance criteria.
+
+Students complete tasks without agents.
+There's no free agent that we can provide them.
 
 ### Class size and staffing
 
-Ten lectures and eleven three-hour sessions, 250 students in ten groups, one TA per group.
+Ten lectures and eleven three-hour (astronomic hour) sessions, 250 students in ten groups, one TA per group.
 Each TA may cover up to two groups (50 students).
+Each group comes in their slot.
+One TA's groups come in different slots.
 
 ### Quiz format and timing
 
 Quizzes are closed-book and conceptual.
+Quizzes are at the start of the lab.
 Typical prepared students should finish in class.
+There's a quiz in the first lab like a placement test that checks Python knowledge.
 
 ### Student workload
 
-Three credits give 81 clock hours including 48 scheduled hours.
-The earlier independent budget allowed 20 hours for setup and catch-up, 4.5 for quiz review and 3.5 in reserve.
+Three credits (allocated for this course) give 108 academic hours (or 81 astronomic hours).
 
 ### Laptop setup
 
 Linux or macOS laptops, dual boot recommended for Windows users, WSL allowed.
+WSL slows down processes.
+
 Provided Nix devShell supplies package managers.
+Using Nix devshell on student's machines is optional.
+Unless we set up a Cache that students can use.
 
 ### Staging environment
 
 Each student has a NixOS staging VM with 4 GB RAM and two CPUs.
-Staging uses HTTP through Caddy on the university network by IP and port with disposable credentials.
+In some labs, staging uses HTTP through Caddy on the university network by IP and port.
+No HTTPS in university network.
+Staging uses disposable credentials.
 VM artifacts are disposable after assessment.
 SET has no production environment.
 
@@ -126,23 +142,28 @@ Required work does not involve executing peers' submissions.
 
 Labs 30%, quizzes 40%, final 30%.
 Passing requires overall and component minimums.
-Passing labs requires 80% across weighted labs and two completed practical checks.
-No individual lab has a score minimum.
-The quiz floor is 50% across the best eight quizzes.
+For checks, TA asks checkpoint questions.
 
 ### Checker retries and evidence
 
-Unlimited checker retries before the deadline.
-Prioritize deployed state and configuration.
-Peer review history and CI activity are secondary.
+Unlimited autochecker retries before the deadline.
+Autocheck deployed state and configuration.
+Peer reviews affect the grade (participation). 
+CI activity doesn't affect grading.
 VM checks cannot certify individual reasoning or local tool operation.
 
 ### Requirements and architecture documentation
 
-Students see a requirements lifecycle example.
-They do not maintain requirements or architecture documentation.
+Students see a requirements lifecycle example in lab repos.
+Students do not maintain requirements or architecture documentation.
 
 ## Open decisions with consequences
+
+### Grading details
+
+Passing labs requires 80% across weighted labs and two completed practical checks during labs.
+No individual lab has a score minimum.
+The quiz floor is 50% across the best eight quizzes.
 
 ### Appeals and record retention
 
