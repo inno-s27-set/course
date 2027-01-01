@@ -20,3 +20,6 @@
 [submodule "feedback"]
 	path = feedback
 	url = https://github.com/inno-s27-set/feedback.git
+[submodule "portal"]
+	path = portal
+	url = https://github.com/inno-s27-set/portal.git
