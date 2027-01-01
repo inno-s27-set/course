@@ -26,7 +26,7 @@
         Start with seeded users and page refreshes.
         Defer live updates, registration and external integrations.
 
-        Use [independent variants](../../labs/README.md#exercise-layout) to isolate Python rules, storage or HTTP as students learn to inspect them.
+        Use [self-contained labs](keep-labs-self-contained.md) to isolate Python rules, storage or HTTP as students learn to inspect them.
         Keep one traceable path from browser through API and service to SQL in the [full pilot](../../delivery/full-pilot.md).
         Retain staging exercises for deployment, persistence and networking.
       "%,

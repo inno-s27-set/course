@@ -23,6 +23,6 @@
     Record where they need help and check the remaining skills before their first use.
     Use the [timed exercise](../../delivery/independent-work.md#timed-exercise) to check how much practice to allow.
   "%,
-  design-implications = "Use the results to adjust [tool instruction](../../course-decisions/cdr/evaluate-supplied-repairs.md#what-to-teach-first) within the [time available to learn tools](../../constraints/con/tool-learning-time.md).",
+  design-implications = "Use the results to adjust [tool instruction](../../course-decisions/cdr/design-investigations.md#what-to-teach-first) within the [time available to learn tools](../../constraints/con/tool-learning-time.md).",
   evidence = "No verification result recorded.",
 } | (import "../assumption.ncl")

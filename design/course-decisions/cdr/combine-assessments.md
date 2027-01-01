@@ -6,19 +6,15 @@ Regenerate with render_decision_records.py.
 
 # CDR:combine-assessments · Require both component minimums and an overall pass
 
+Check each component separately and then check the overall score.
 Use the [working weights](../../assessment/assessment.md#working-grading-model) of 30% labs, 40% quizzes and 30% individual exam for planning.
 
 ## Why check the components separately?
 
 A weighted total alone lets strength in one area hide missing evidence in another.
-[Lab results](grade-lab-results.md) show what worked, closed-book quizzes sample conceptual reasoning and the [exam](../../assessment/exam.md) tests individual investigation and evaluation.
-Check each component separately and then check the overall score.
-A student with a high total can still need reassessment.
-
-For [practical checks](../../assessment/assessment.md#exercise-checkpoints), the TA chooses a published question at a completed exercise checkpoint and asks the student to demonstrate the step.
-Both [scheduled checks](../../assessment/assessment.md#frequency) are required for a lab pass, and a guided demonstration counts.
-The answer earns no points.
-Keep these demonstrations separate from [peer approval](review-in-pairs.md).
+Strong [lab results](grade-lab-results.md) cannot make up for missing evidence of [conceptual reasoning](assess-concepts-on-paper.md) or [individual investigation](../../assessment/exam.md).
+Conversely, a student who meets each component minimum can still fall short of the proposed overall mark.
+A lab pass also depends on [practical check participation](require-practical-checks.md).
 
 ## Status and review
 

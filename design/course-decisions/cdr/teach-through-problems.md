@@ -12,7 +12,7 @@ Use the [scheduled lectures](../../constraints/con/course-workload.md) as tutori
 
 Teach concepts, principles and tradeoffs by working through a decision.
 Ask students to predict what will happen and explain what they would check.
-Build each lab around problems that motivate the [exercises](../../labs/README.md#exercise-layout).
+Build each lab around problems that motivate [independently reproducible exercises](isolate-exercises.md).
 Give students the [wiki of course terms](../../../wiki/README.md) from day one so they can look up a term or procedure when they need it.
 
 A theory-only lecture can cover more terms.

@@ -60,7 +60,7 @@ The TA workload study cannot establish timings for Lecture Polls.
 - Compare the [teaching notes](curriculum/scenarios.md), [schedule](views/schedule.md) and [competency catalogue](views/explorer.html) with the current targets.
 - Check the [assumptions about incoming students](assumptions/asm/prior-tool-experience.md) when sizing [independent work](delivery/independent-work.md#what-students-change).
 - Consult the [assessment handoff](handoff.md) for open assessment questions.
-- Review the [grading baseline](assessment/assessment.md), [TA grading guide](assessment/grading.md) and [comparison of exam formats](course-decisions/cdr/supervised-investigation.md).
+- Review the [grading baseline](assessment/assessment.md), [TA grading guide](assessment/grading.md) and decisions on [supervision](course-decisions/cdr/supervised-investigation.md) and the [written exam report](course-decisions/cdr/submit-exam-report.md).
 - See [delivery](delivery/) for lab operations, [worked examples](../wiki/examples/README.md) for investigations and the [TA workload study](studies/ta-workload/README.md) for workload estimates.
 
 ### Topics and teaching plans

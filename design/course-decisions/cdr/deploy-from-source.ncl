@@ -15,7 +15,7 @@
       heading = "Decision",
       text = m%"
         Use GitHub Actions for builds and tests.
-        Students connect over SSH, update the checkout from [their practice fork](#practice-forks) and run Docker Compose on the VM.
+        Students connect over SSH, update the checkout from [their practice fork](use-practice-forks.md) and run Docker Compose on the VM.
         They verify the deployed revision and troubleshoot failures.
 
         The [lab plan](../../delivery/verify-release.md#early-staging-exercises-proposal) introduces a supplied command before students perform the steps manually.
@@ -23,20 +23,10 @@
       "%,
     },
     {
-      heading = "Practice forks",
-      text = m%"
-        Students fork [practice repositories](../../labs/lifecycle.md#repository-isolation) into personal GitHub accounts.
-        A public fork lets the VM [clone over HTTPS](../../delivery/verify-release.md#getting-the-script-onto-a-basic-vm) without GitHub credentials.
-        Keep unreleased incidents and solutions out of public forks.
-        The [exam](../../assessment/exam.md#lab-10) uses an assigned repository.
-      "%,
-    },
-    {
       heading = "Environment checks",
       text = m%"
-        Test [laptop setup](support-laptop-setup.md) before making it a prerequisite.
         Build from the [pinned inputs](pin-lab-dependencies.md) and run the application and checker together within the [VM budget](../../constraints/con/staging-vm-resources.md).
-        See [HTTP on staging](use-http-on-staging.md) for the limits on credentials, data and cleanup.
+        Check [application access](use-http-on-staging.md) and rehearse [switching labs on the same VM](discard-staging-state.md).
       "%,
     },
     {
@@ -55,16 +45,13 @@
     {
       heading = "S27 review",
       text = m%"
-        Checking the deployed revision helps students connect a change to observed behavior for [TOS:cohort-attainment](../../threshold-of-success/tos/cohort-attainment.md).
+        [Checking the deployed revision](verify-deployed-work.md) helps students connect a change to observed behavior for [TOS:cohort-attainment](../../threshold-of-success/tos/cohort-attainment.md).
         It can expose a stale checkout in [RISK:staging-build-failure](../../risks/risk/staging-build-failure.md), though rebuilding still costs time.
       "%,
     },
     {
       heading = "Revisit when",
-      text = m%"
-        If a practice repository must contain restricted material, reassess public forks before distributing it.
-        Reconsider image delivery if rebuilding regularly exceeds the lab budget or the course needs to demonstrate promotion of an identical tested artifact.
-      "%,
+      text = "Reconsider image delivery if rebuilding regularly exceeds the lab budget or the course needs to demonstrate promotion of an identical tested artifact.",
     },
   ],
 } | (import "../decision.ncl")

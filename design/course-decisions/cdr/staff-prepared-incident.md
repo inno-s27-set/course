@@ -13,16 +13,14 @@ Current exam direction, revised 22 December 2026.
 In the [earlier project](https://github.com/inno-s27-set/course/blob/a4737b215210eae62c58049b11966ddf07735115/design/assessment/final.md), students designed their own defect.
 That exercises causal reasoning, but the author already knows where to look.
 On 20 December we chose an unseen staff-prepared incident to reduce rehearsal while keeping the application familiar.
-That precaution could never establish unaided discovery.
-Students can read [all changes](release-changes-together.md) and may know the cause before running the system.
+Under the [release decision](release-changes-together.md), staff must now design for students who may already know the cause.
 
 ## Decision and consequences
 
 Keep a small documented change to a [familiar application](evaluate-lecture-polls.md) for [lab 10](../../assessment/exam.md#lab-10).
 Staff can control the scope, trial the investigation within the [exam window](../../constraints/con/exam-timetable.md) and check that two causes fit the symptom alone.
-The incident can be familiar.
-Ask students to [explain the mechanism](../../competencies/cmp/diagnose-discrepancy.md), distinguish the predictions with matched evidence and account for a working comparison.
-In the [live defense](live-defense.md), change a condition and observe which check the student chooses and how they interpret it.
+Choose an incident that supports a [causal explanation](../../competencies/cmp/diagnose-discrepancy.md), matched evidence for competing predictions and a working comparison.
+Prepare a variation for the [live defense](live-defense.md).
 
 ## Revisit when
 

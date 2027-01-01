@@ -6,7 +6,7 @@ Regenerate with render_decision_records.py.
 
 # CDR:pin-lab-dependencies · Pin dependencies for each lab release
 
-Each [self-contained lab](private-labs-repository.md) owns the inputs needed to reproduce its starting state.
+Each [self-contained lab](keep-labs-self-contained.md) owns the inputs needed to reproduce its starting state.
 
 ## Decision and cost
 

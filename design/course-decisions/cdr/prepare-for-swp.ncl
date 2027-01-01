@@ -8,6 +8,7 @@
       heading = "What every student should be able to do",
       text = m%"
         Expect every student to perform routine operations, investigate common failures and explain engineering decisions in a familiar system.
+        Use [past SWP tasks](../../curriculum/swp-evidence.md) to choose examples of responsibilities teams share across roles.
         For each [observable outcome](../../curriculum/overview.md#working-agreement-on-individual-proficiency), specify a level in the revised Bloom taxonomy and what the student must choose unaided.
 
         For [engineering decisions](../../curriculum/overview.md#engineering-decisions-and-tradeoffs), ask students to explain the problem, the chosen approach and a cost (Understand).

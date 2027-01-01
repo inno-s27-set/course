@@ -4,7 +4,7 @@
   topic = "Environment and assessment",
   status = "retired",
   body = m%"
-    **Retired** — Personal practice forks are a [deployment choice](../../course-decisions/cdr/deploy-from-source.md#practice-forks).
+    **Retired** — See the decision on [personal practice forks](../../course-decisions/cdr/use-practice-forks.md).
     This ID remains available for earlier references.
   "%,
 } | (import "../constraint.ncl")

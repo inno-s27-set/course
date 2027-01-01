@@ -2,7 +2,7 @@
   key = "pin-lab-dependencies",
   title = "Pin dependencies for each lab release",
   status = "Current release practice",
-  introduction = "Each [self-contained lab](private-labs-repository.md) owns the inputs needed to reproduce its starting state.",
+  introduction = "Each [self-contained lab](keep-labs-self-contained.md) owns the inputs needed to reproduce its starting state.",
   sections = [
     {
       heading = "Decision and cost",

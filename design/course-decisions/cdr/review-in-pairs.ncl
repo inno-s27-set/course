@@ -1,8 +1,8 @@
 {
   key = "review-in-pairs",
   title = "Require students to author and review pull requests",
-  status = "Review frequency and grading unresolved",
-  introduction = "Students practise [both sides of a review](../../../students/labs.md#take-both-roles) in their own practice forks.",
+  status = "Review frequency unresolved",
+  introduction = "Students practise [both sides of a review](../../../students/labs.md#take-both-roles) in their [individual practice forks](use-practice-forks.md).",
   sections = [
     {
       heading = "Decision",
@@ -12,9 +12,10 @@
         Each student opens a pull request (PR) and asks their neighbor to approve it.
         In turn, each reviews the neighbor’s PR and approves it when ready.
         Put the minimum acceptance criteria in the PR template.
-        Students can inspect a diff and discuss evidence without having to execute a peer’s submission.
+        Students inspect the diff and discuss evidence.
+        No required task asks them to execute a peer’s submission.
 
-        Sharing one fork would reduce setup but could leave [one partner doing all the work](../../pain-points/pp/unequal-participation.md).
+        A demonstration by the TA would take less time but would leave students without practice making an approval decision.
         Approvals show participation, while the quality of the discussion remains unobserved.
         Allow [replacement reviewers](../../../students/labs.md#when-a-partner-is-absent-or-still-working) so an absent or delayed partner need not block a merge.
       "%,
