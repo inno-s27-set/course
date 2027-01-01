@@ -132,8 +132,6 @@ Each exercise in a lab will be worth the same percentage of the lab grade.
 
 90 divided by 2, 3, 4, 5, 6 produces a terminating decimal so we'll be able to distribute percents equally if we have 2 to 6 exercises.
 
-Participation for a partner of a student - partner approves all PRs that student requested to approve during the lab time.
-
 #### Q72 · Best complete attempt
 
 As a grade for the lab, use a completed attempt with the highest total (grade for the technical implementation + report).
@@ -238,10 +236,6 @@ Course portal shall support exporting grades to Moodle.
 Moodle shall store the official gradebook.
 Grades shall be uploaded to Moodle weekly to not lose significant progress accidentally.
 
-#### Course portal and BAAM
-
-Course portal shall support uploads of attendance from BAAM.
-
 #### Course coverage and planning materials
 
 Don't provide exact quiz questions in the course repo.
@@ -286,41 +280,267 @@ The portal shall let them enter the score and optional follow-up notes.
 
 #### Q115 · Feedback
 
-The TA shall give verbal feedback to finish the checkpoint defense.
+The TA shall give verbal feedback before finishing the checkpoint defense.
+
+### Appeals
+
+Appeal for a lab: if a student reports that an exercise is unsolvable and staff confirms that, all students get full points for that exercise regardless of their progress in that exercise.
+
+Appeal for a quiz: if a student reports that there's no correct answer for a question and the staff confirms that, all students get full points for that question.
+
+Appeal for a checkpoint defense: the student discusses their checkpoint report with the TA.
+TA reviews the version available at the time of the defense.
+It's closest to what the student answered during the defense.
+
+#### Third checkpoint defense
+
+TA may ask to defend any one checkpoint.
+
+#### When to publish a lab
+
+Students have labs at different slots.
+If we publish a lab for one group, a group at a later slot may access it.
+That later group may solve a lab before their slot starts.
+To give groups equal chances, staff shall publish a lab as soon as the lab is ready.
+Staff may retain a lab in a private repo before publishing where they can test things.
+
+#### Practice merging
+
+We can assume that for each exercise, the solution shall be known before the lab starts.
+Therefore, we shouldn't hide it.
+Students should practice merging branches from PRs.
+To ensure mergeability, the patch for the next exercise should assume changes made in the previous exercise.
+The patch for an exercise will reveal the solution to the previous exercise because it'll only be applicable when for the previous exercise, the change and the correct solution are applied.
+The risk is that a broken exercise may prevent mergeability of subsequent patches.
+Staff will try to avoid this risk by checking all exercises before publishing a lab.
+If a broken exercise is published, staff will release a patch that fixes the exercise to make it mergeable.
+If a broken exercise is reported during a slot, all groups that are working with a broken version get full points for that exercise and all subsequent exercises affected by this exercise. 
+Groups that work with a correct exercise version don't automatically get full points for that exercise and subsequent exercises.
+The staff should release a patch as soon as possible.
+
+### Deadlines
+
+The portal will show for each student when they can submit their lab.
+The portal will let extend deadlines for multiple students.
+Extending deadline for multiple students may be necessary in case the portal was unavailable.
+
+The deadline for each student is determined based on their group slot.
+
+The views for students shall provide information about appeal procedures, deadlines, and other course info.
+
+#### Checkpoint defense
+
+Around 6-7 minutes (depends on the checkpoint).
+
+#### Attendance
+
+No mandatory attendance.
+However, the quiz and checkpoint defenses are offline only.
+
+#### Checkpoint defense start
+
+Conditions for starting a defense:
+- The TA isn't busy
+- The student hasn't yet defended in that checkpoint's period (weeks 2-5, weeks 6-9, or weeks 10-11)
+- The student has committed and pushed the checkpoint report
+- The exercise has been accepted by the portal
+
+#### Checkpoint defense setup
+
+At the start of the checkpoint, the student should prepare the state as it was at the start of the exercise.
+
+#### PR review
+
+Exercises are very sequential.
+The partner may not be available when the student is ready with an exercise.
+
+Student sets themselves as an assignee for a PR.
+
+Students will practice more GitHub in SWP.
+They'll need reviews when they have several people to contribute changes.
+
+If a student doesn't depend on the partner, they can spare time not waiting for an approval.
+
+### Participation points
+
+None.
+
+#### Work in pairs (discarded)
+
+One idea was about working in pairs.
+Participation for a partner of a student - partner approves all PRs that the student requested to approve during the lab time.
+However, dependency on the partner may block the student so this idea was discarded.
+
+#### Attendance is participation
+
+Another idea - attendance=participation.
+But there's no real point in enforcing attendance.
+Sitting in a class may let students communicate faster.
+But they can as well sit outside of the class and communicate.
+So, this idea was also discarded.
+
+#### When attendance is useful
+
+Students should attend quizzes to be able to get a grade for them.
+Students should attend the lab when they've completed a checkpoint and want to defend it.
+They'll have a better chance to catch the TA when they're free if they sit at the lab.
+Another reason to sit in a lab is that the student wants to get TA's or classmate's assistance.
+
+### Checkpoint defense capacity and timetable
+
+Students shall see on the portal that they should defend at a particular lab.
+They should confirm before the lab that they're going to defend.
+Otherwise, the TA is free to reorder the defenses order.
+The TA will probably be able to conduct up to 8 defenses per lab.
+Students should plan accordingly and not skip their slots.
+
+### Assessment coverage
+
+First method - the most trustworthy and uniform assessment method - is quizzes.
+Each student answers the questions that touch the same set of competencies and knowledge.
+
+Second method - third defense.
+TAs assess the competencies in the hardest tasks.
+Depending on the checkpoint, a different group of competencies is assessed.
+
+Third method - first two defenses.
+Students can be partitioned into groups based on which checkpoint they defend.
+There is a large variability in the sets of competencies assessed because checkpoints come from different weeks.
+
+Fourth method - sampling and assessing checkpoint reports.
+The exercise may be annulled if the report is confirmed by the staff to be suspicious.
+This random sampling might encourage students to write good reports and write them on their own.
+
+### Annulling exercise result
+
+If a suspicious checkpoint report is discovered, TA may ask the student to defend that checkpoint in a next lab.
+If the student is unable to do that, the exercise result is annulled.
+
+### Help for TAs
+
+Each lab repo provides additional information for TA help.
+
+### Help for students
+
+See [help at the point of failure](delivery/reference.md#help-at-the-point-of-failure).
+
+### Checkpoint defense grading
+
+Defenses are graded.
+
+### Week 1
+
+The portal checks GitHub state and CI results.
+And the reports readiness.
+
+### Lab design
+
+A lab consists of several exercises.
+
+Each exercise has a canonical solution.
+
+Each solution is a sequence of activities.
+
+Activities are ordered to go through all candidate fix patches that address the problem introduced in the change patch.
+
+Activities are usually abstract.
+Completing an activity requires performing operations.
+We assume there's a canonical sequence of operations.
+
+We mostly let students think about the operations to use for each activity.
+However, for operations that we want to teach, we may provide detailed instructions.
+
+Other operations from the canonical sequence are only hinted at.
+Such operations are guided.
+
+Students aren't required to follow the canonical solution if they know another solution.
+Students should be ready to defend any solution at the checkpoint.
+
+### Labs complexity
+
+We aim at giving students a chance to work independently.
+Therefore, we're not going to write detailed instructions for each operations in the published labs.
+However, we'll have them in the private version.
+
+### Attendance
+
+Attendance is tracked based on quizzes.
+
+### Leaving early
+
+We don't require students to stay till the end of the lab.
+Students may leave early.
+They shouldn't leave early if they need to defend today.
+They can see that on the portal.
+We don't require them to defend if they want to leave.
+They don't need to ask for a permission to leave.
+
+### Quiz attendance
+
+Students may not leave during the quiz.
+
+### Checkpoint defense
+
+If it's student's slot today to defend, they can defend any checkpoint.
+Whichever is more convenient when the TA is available to conduct a defense.
+
+### Moodle gradebook
+
+Gradebook has entries for
+- defenses
+- labs
+- quizzes
+
+### Portal export
+
+Export matches moodle
+
+### Checkpoint defense questions
+
+TA asks all checkpoint questions and maybe follow-ups if time allows.
+
+#### Q162 · Defense requests
+
+Some students may want to defend ahead of time in the defense period.
+They may ask the TA to defend if the TA isn't busy.
+The portal shall let TAs mark them ahead of time.
+The portal shall reschedule checks in subsequent labs for that group for that TA.
+It's the duty of students to request defenses timely.
+The TA shall not approach students and suggest a defense.
+
+#### Group slots
+
+Students can defend or write quiz only in their group's lab slot.
+They may join other groups' slots otherwise, e.g. to work with friends.
+
+#### Overdue defense
+
+Not permitted unless the student has a legal excuse.
+In this case, the defense is based on the labs for that defense' period.
+Only in this case there can be two defenses during one lab.
+
+#### Technical help
+
+The TA shall balance unblocking students (helping them resolve technical problems) and defenses.
+
+#### Q173 · Offline checkpoint defenses
+
+Export and send to the course group the defenses schedule before labs start.
+If the portal goes offline, TAs will be able to download the schedule and conduct defenses.
 
 ## Unreviewed interview decisions
 
-### Appeals and record retention
+### Lab helper scripts
 
-The instructor will clarify university appeal procedures, deadlines and rules for recording, retention and deletion.
+Do we provide `./lab`?
 
-### Grading and reassessment rules
+What does it do?
 
-Confirm institutional pass and reassessment rules.
-Confirm whether SET is pass/fail or awards a grade and whether the provisional 60% overall minimum applies.
+Ideas:
 
-### TA observation time
-
-How much time can TAs spend observing practical work?
-Pilot the time needed for two formative checks per student and clustered early departure requests.
-
-### Peer review verification
-
-Test GitHub review discovery with replacements, a report-only update and a later source change.
-
-### Defense capacity and timetable
-
-Verify [defense capacity](assessment/exam.md#defense-capacity) and confirm the timetable.
-
-### Assessment coverage and independent review
-
-Check whether any practical skill is assessed solely by a conceptual quiz.
-Ask a second instructor to teach or grade from the materials.
-
-### Weekly sequence and optional tools
-
-Confirm weekly ordering.
-Lab activation scripts, submodules, advanced Git recovery and the exact wiki delivery method are conditional ideas.
+- Full setup for an exercise
+- Applying a change patch
+- Applying a fix patch
 
 ### Labs and deployment
 
@@ -415,175 +635,22 @@ The proposed schedule groups existing work into two per lab except week 9, which
 
 ### Database scope
 
-#### Q136 · Join authoring and repair
-
-Keep independent join authoring and repair outside the required scope.
-
 ### Lab attendance
-
-#### Q144 · Permission to leave early
-
-Require students to stay until the session ends or [ask the TA to verify completion on the assessment site](assessment/assessment.md#attendance-and-early-departure) before leaving early.
-Include peer review and any scheduled formative check.
-Guided checks count and missed checks receive priority at the next opportunity.
-
-#### Q145 · Completion evidence for early departure
-
-Require all technical checks to pass and the report to be complete in one official attempt for early departure.
-TAs may make an exception for infrastructure failures or checker outages without changing grades.
-
-#### Q146 · Replacement reviewers
-
-Let students [arrange replacement reviews](delivery/collaboration.md#when-a-partner-is-absent-or-still-working) themselves when a partner is absent or still working.
-Track approval received and approval given for the lab independently of the original pairing.
-
-#### Q147 · Approval discovery
-
-Adopt [automatic discovery and verification of approvals](assessment/assessment.md#automatic-peer-review-verification) across registered forks for each lab.
-A student can supply a missed PR link for the same automated verification.
-
-#### Q148 · Fresh approval after changes
-
-Require fresh approval when the latest PR head differs from the approved revision outside the lab’s designated report paths.
-Use the same file comparison as for deployment verification.
-
-#### Q149 · Credit for the reviewer
-
-Reviewers keep credit for their approval if the author later changes the PR.
-Only the author needs to obtain fresh approval for changes outside designated report paths.
-
-#### Q150 · Timestamped departure approval
-
-**Superseded by [Q152](#q152--departure-status-on-the-roster).**
-The original rule required timestamped TA approval on the SET site.
-
-#### Q151 · Attendance recording
-
-Adopt [end-of-lab QR attendance](assessment/assessment.md#recording-lab-attendance) for labs 1–9.
-Students on a break must return for the scan.
-The TA manually marks students present in the university system when granting early departure.
-
-#### Q152 · Departure status on the roster
-
-Retain only **In progress** and **Ready to leave** on the SET roster.
-Remove the approval button, timestamp and permission record.
-Only the TA can grant permission.
-
-#### Q153 · Effect of absence
-
-Keep attendance for university purposes only.
-Absence adds no SET penalty, attendance threshold or make-up demonstration.
-Existing deadlines, quiz scoring and formative follow-up still apply.
 
 ### Required participation
 
-#### Q155 · Checkpoint defenses required to pass
-
-Require [both checkpoint defenses](assessment/assessment.md#frequency) in addition to 24/30 for a lab pass.
-Independent and guided demonstrations count equally.
-Incorrect answers cost no points.
-Offer [make-up opportunities](assessment/assessment.md#missed-checkpoint-defenses) for missed checks.
-Attendance itself still carries no SET penalty.
-
-#### Q156 · Make-up schedule
-
-**Superseded.**
-The original schedule offered make-up checks in later labs and at the week 10 project consultation.
-Under the [current assessment rules](assessment/assessment.md#missed-checkpoint-defenses), offer pending checks at the next opportunity.
-Any checks still outstanding go to formal reassessment, subject to university rules.
-
-#### Q157 · Project-based make-up checks
-
-**Superseded.**
-The week 10 make-up used the running final project without reopening earlier labs.
-See [Q156](#q156--make-up-schedule) for the current procedure.
-
-#### Q158 · Checkpoint defense records in Moodle
-
-Add [two student-visible, zero-weight items in Moodle](assessment/assessment.md#moodle-grade-export), one for each checkpoint defense period.
-Keep detailed TA observations private and update the original period after a make-up.
-
-#### Q159 · Weekly grade export
-
-Include both checkpoint defense statuses in the weekly Moodle export alongside available lab and quiz scores.
-
 ### Checkpoint defense questions and requests
-
-#### Q161 · Exercise checkpoints
-
-The [exercise checkpoint policy](assessment/assessment.md#exercise-checkpoints) supersedes the original distinction in Q161.
-Each exercise ends with one checkpoint.
-A TA may ask any published question there.
-The TA chooses the question and guided demonstrations count.
-
-#### Q162 · Check requests
-
-Adopt a [request queue on the SET site](assessment/assessment.md#requesting-a-checkpoint-defense).
-Show students their scheduled lab, checkpoints, published questions and personal request and completion status.
-Show TAs the queue and scheduled students who have yet to request a check.
-Students keep working while queued.
-
-#### Q163 · Switching checkpoints
-
-Let students switch to another completed checkpoint without losing their queue position.
-The TA can choose another completed checkpoint or ask the student to reproduce a relevant operation after finishing the lab.
-
-#### Q164 · Breaks and missed calls
-
-Let students cancel before a break and require the TA to remove a request if the student is away when called.
-In either case the student rejoins at the back on return.
-The check stays pending without a point deduction.
-
-#### Q165 · Early requests
-
-Permit early requests within the same four-week period.
-Serve scheduled and overdue requests first.
-Early completion satisfies that period and an unserved early request leaves the original schedule intact.
-
-#### Q166 · Assignment of check dates
-
-Automatically [assign one lab per student per period](assessment/assessment.md#frequency) using independent random draws balanced within each group.
-Publish both assignments at course start and track actual completion separately.
-
-#### Q167 · Two checks in one visit
-
-Allow an overdue first-period check and a scheduled second-period check [during one visit](assessment/assessment.md#missed-checkpoint-defenses) in weeks 6–9.
-Require two distinct demonstrations and record each completion separately.
-
-#### Q168 · Checks before early departure
-
-Require all checkpoint defenses due today or overdue for [early departure](assessment/assessment.md#attendance-and-early-departure).
-Optional early requests do not block departure and pending checks can carry over at the scheduled end.
 
 ### TA workload
 
 #### Q169 · Week 7 workload simulation
 
+<!-- TODO need a new simulation with live requests (without a queue on the portal) -->
+
 The instructor approved a week 7 paper simulation for one TA and 25 students.
 Run `uv run python design/helpers/simulate_workload.py --plan PLAN-07` to reproduce the [TA workload study](studies/ta-workload/README.md) scenarios.
 Moving six visits earlier cleared the required queue in the late rush scenario.
 The arrival times, service durations and service order across different kinds of requests are assumptions for the pilot.
-
-#### Q170 · TA-initiated checks
-
-Allow [TA-initiated checks](assessment/assessment.md#ta-initiated-checks) when a TA notices a checkpoint during ordinary lab work.
-The TA may record completion directly without requiring the student to join the queue first.
-
-#### Q171 · Request channels
-
-Keep all student requests for checkpoint defenses on the SET site.
-Students may raise a hand for technical help.
-TAs may initiate an unqueued check when both queue sections are empty.
-
-#### Q172 · Balancing help and checks
-
-Give TAs [discretion to balance help and checkpoint defenses](assessment/assessment.md#balancing-help-and-checkpoint-defenses).
-Prioritize blocked students and revisit the queue regularly.
-
-#### Q173 · Offline checkpoint defenses
-
-Keep [checkpoint defenses running offline](assessment/assessment.md#offline-checkpoint-defenses) during a SET site outage.
-TAs download the roster before class, record demonstrations manually and reconcile completions after recovery.
 
 ### Submission outages
 
