@@ -6,7 +6,6 @@ Regenerate with render_decision_records.py.
 
 # CDR:private-lectures-repository · Keep lecture sources in one private repository
 
-Accepted on 25 December 2026.
 Pin [the lectures repository](https://github.com/inno-s27-set/lectures) as the `lectures/` course submodule with `update = none`.
 
 ## Why keep the source private?

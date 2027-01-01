@@ -6,8 +6,7 @@ Regenerate with render_decision_records.py.
 
 # CDR:keep-labs-self-contained · Keep each lab’s student files in its own directory
 
-Accepted on 23 December 2026 as part of the [private labs layout](private-labs-repository.md).
-Each `lab-NN/` directory owns its application code, requirements, instructions, configuration, dependencies, fixtures, checks and patches.
+Under the [private labs layout](private-labs-repository.md), each `lab-NN/` directory owns its application code, requirements, instructions, configuration, dependencies, fixtures, checks and patches.
 
 ## Why copy even identical files?
 

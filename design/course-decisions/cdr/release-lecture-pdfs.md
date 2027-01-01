@@ -6,7 +6,6 @@ Regenerate with render_decision_records.py.
 
 # CDR:release-lecture-pdfs · Publish each student PDF after its lecture
 
-Accepted on 25 December 2026.
 Release one lecture per week after teaching it.
 Publish only the student PDF without instructor notes as a GitHub release on the public course repository.
 

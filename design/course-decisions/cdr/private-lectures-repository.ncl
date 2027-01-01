@@ -3,7 +3,6 @@
   title = "Keep lecture sources in one private repository",
   status = "Accepted",
   introduction = m%"
-    Accepted on 25 December 2026.
     Pin [the lectures repository](https://github.com/inno-s27-set/lectures) as the `lectures/` course submodule with `update = none`.
   "%,
   sections = [

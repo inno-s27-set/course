@@ -3,7 +3,6 @@
   title = "Publish each student PDF after its lecture",
   status = "Accepted",
   introduction = m%"
-    Accepted on 25 December 2026.
     Release one lecture per week after teaching it.
     Publish only the student PDF without instructor notes as a GitHub release on the public course repository.
   "%,

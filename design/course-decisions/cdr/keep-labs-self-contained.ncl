@@ -3,8 +3,7 @@
   title = "Keep each lab’s student files in its own directory",
   status = "Accepted",
   introduction = m%"
-    Accepted on 23 December 2026 as part of the [private labs layout](private-labs-repository.md).
-    Each `lab-NN/` directory owns its application code, requirements, instructions, configuration, dependencies, fixtures, checks and patches.
+    Under the [private labs layout](private-labs-repository.md), each `lab-NN/` directory owns its application code, requirements, instructions, configuration, dependencies, fixtures, checks and patches.
   "%,
   sections = [
     {

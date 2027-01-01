@@ -6,7 +6,6 @@ Regenerate with render_decision_records.py.
 
 # CDR:private-labs-repository · Keep all lab sources in one private repository
 
-Accepted on 23 December 2026.
 Supersedes [CDR:independent-lab-histories](independent-lab-histories.md).
 
 ## Why one repository?

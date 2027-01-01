@@ -3,7 +3,6 @@
   title = "Keep all lab sources in one private repository",
   status = "Accepted",
   introduction = m%"
-    Accepted on 23 December 2026.
     Supersedes [CDR:independent-lab-histories](independent-lab-histories.md).
   "%,
   sections = [
