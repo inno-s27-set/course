@@ -70,9 +70,26 @@ If the model changes, reconcile the results with the [TA workload study](studies
 
 ### Grading details
 
-Passing labs requires 80% across weighted labs and two completed practical checks during labs.
-No individual lab has a score minimum.
-The quiz floor is 50% across the best eight quizzes.
+Course grading has 3 components: quizzes, labs, practical checks.
+
+Course - 100 points.
+
+- 10 quizzes: 40 points.
+- 10 labs: 40 points.
+  - technical solutions: 24 points
+  - reports: 16 points
+- 3 practical checks: 20 points
+  - 2 checks before week 10: each 5 points
+  - 1 check during weeks 10-11: 10 points
+
+Components have a passing threshold at 70%:
+- labs: 28 points
+- quizzes: 28 points
+- practical checks: 14 points
+
+Course pass is at 70 points.
+
+No individual lab, quiz, practical check has a passing threshold.
 
 ### Appeals and record retention
 
@@ -106,7 +123,206 @@ Ask a second instructor to teach or grade from the materials.
 Confirm weekly ordering.
 Lab activation scripts, submodules, advanced Git recovery and the exact wiki delivery method are conditional ideas.
 
-## Interview decisions
+## Decisions to preserve
+
+### Q49 · Independent operation selection
+
+Students solve tasks on their own.
+Students are provided with guidance in tasks where necessary.
+Students choose operations necessary for solving a task on their own.
+Students can look up syntax in the wiki or on the Internet.
+Students should avoid using LLMs to solve tasks.
+Guided tasks may include runnable commands inline.
+
+#### Q50 · Fading guidance
+
+Guidance fades both within and across labs.
+The amount of guidance depends on competencies required for solving an exercise - whether they were taught/checked before.
+Guide new operations even in later weeks.
+Routine setup is explicit (what to clone, which rules to apply on GitHub).
+
+#### Q51 · Troubleshooting support
+
+Provide troubleshooting instructions at likely failure points.
+Provide optional progressive hints about exercises to make them solvable.
+
+#### Q52 · Technical credit
+
+Automatically check deployed behavior and configuration (what's deployed matches what's on GitHub).
+
+#### Q56 · Lab reports
+
+Students write a report - answer checkpoint questions in given sections.
+Completeness (sections non-empty) is checked automatically by the autochecker.
+
+After the deadline, submissions are sampled (initially - 10% of the course) and checked using an LLM.
+An exercise may be annulled if its report is inadequate.
+
+#### Q57 · Lab scoring
+
+Allocate 60% of each graded lab to technical results and 30% to report completeness and 10% to participation.
+
+Each exercise in a lab will be worth the same percentage of the lab grade.
+
+90 divided by 2, 3, 4, 5, 6 produces a terminating decimal so we'll be able to distribute percents equally if we have 2 to 6 exercises.
+
+Participation for a partner of a student - partner approves all PRs that student requested to approve during the lab time.
+
+#### Q72 · Best complete attempt
+
+As a grade for the lab, use a completed attempt with the highest total (grade for the technical implementation + report).
+
+#### Q73 · Partial credit
+
+No partial credit for an exercise unless the problem is on staff side.
+If the problem is on the staff side, give full grade for an exercise (technical implementation, report) automatically.
+Don't redistribute percents between valid exercises.
+
+#### Q74 · Public checks and private infrastructure
+
+Publish all graded checks, source, cases, expected results and scoring rules (publish course portal implementation).
+Official runs use a course-controlled copy and keep infrastructure, credentials and grades private.
+
+#### Q75 · Official checker interface
+
+Create a course portal for students and instructors.
+Students can authenticate, specify the VM address, request checks.
+TAs can enter grades, see for which students to conduct a practical check today.
+Host one component (executor) on the university VM.
+Host another component (portal, DB, monitoring, alerting) on the public VM.
+Provide HTTPS access to the public version.
+
+#### Q76 · Receipt time and commit selection
+
+Record the submission time on the server.
+Record the commit on github at the request time.
+Use the recorded time when deciding whether the submission arrived before the deadline.
+
+#### Q77 · Running revision
+
+Require the running revision on the VM to match the submitted commit.
+Report mismatches in the autochecker feedback.
+
+### Quiz design
+
+#### Q81 · Quiz length
+
+Use 10 multiple-choice questions for each quiz.
+
+30 minutes for a quiz.
+
+#### Q82 · Answer choices
+
+Specify four options and exactly one correct answer per question.
+
+#### Quiz variants
+
+For each question, specify required competencies and knowledge.
+Generate question variants that match these competencies and knowledge.
+
+Create two quiz variants per time slot (some groups attend at the same time, some at a different time) so that the neighbor has a different variant and subsequent groups have different variants.
+
+#### Q83 · Weekly coverage
+
+8 questions are about the last week.
+
+2 questions are about the weeks before the last one.
+
+#### Q84 · Practice materials
+
+Provide outcomes, wiki links and explained practice questions while keeping the graded question bank private.
+
+#### Q85 · Electronic devices
+
+Prohibit electronic devices during quizzes.
+
+#### Q86 · Paper variants
+
+Distribute equivalent paper variants across groups, with one per distinct start time as the working plan.
+
+All questions are on one A4 page.
+
+There shall be a grid for answers at the top of the page.
+
+#### Q88 · TA grading
+
+TAs grade quizzes when it's convenient for them.
+
+TAs enter grades on the course portal.
+
+The portal calculates grades.
+
+#### Quiz 1
+
+Quiz during the lab 1 is a placement test that is used to assess existing student's knowledge.
+
+It gives them 100% automatically but still shows their errors in answers.
+
+#### Q89 · Answer release
+
+Release answers and explanations for each used variant after all groups finish their quiz.
+
+#### Q91 · Student feedback
+
+Show individual scores, the aggregate score, released answers and explanations (with references to competencies and knowledge).
+
+#### Q92 · Course portal and Moodle
+
+Course portal shall support exporting grades to Moodle.
+Moodle shall store the official gradebook.
+Grades shall be uploaded to Moodle weekly to not lose significant progress accidentally.
+
+#### Course portal and BAAM
+
+Course portal shall support uploads of attendance from BAAM.
+
+#### Course coverage and planning materials
+
+Don't provide exact quiz questions in the course repo.
+Required competencies and knowledge are allowed.
+
+#### Exercise checks
+
+The portal shall allow students check individual exercises.
+The portal shall allow students to specify the PR in their repository that contains the exercise solution.
+The portal shall retain till the end of the course the information about each submission (not the snapshot; other relevant information like the PR link, branch, commit etc.)
+
+### Grade records and thresholds
+
+#### Q99 · Choice of reassessment component
+
+Students who get minimum for each component pass the course.
+There won't be any reassessment opportunity of any component (e.g. write an extra quiz or re-submit a lab after the deadline).
+
+### Practical checks
+
+#### Q110 · Question selection
+
+TAs ask questions from a checkpoint.
+They may ask follow-up questions.
+
+#### Q111 · Check frequency
+
+The first check is in weeks 2-5.
+The second check is in weeks 6-9.
+The third in weeks 10-11.
+The check in week 11 is based on checkpoints in the lab 10.
+
+#### Q112 · Published questions and private guidance
+
+Publish checkpoint questions.
+Keep expected responses and TA hints in the private labs repo.
+
+#### Q113 · TA roster
+
+The portal shall show to the TA for whom of the students a practical check is due today.
+The portal shall let them enter the score and optional follow-up notes.
+
+#### Q115 · Feedback
+
+The TA shall give verbal feedback to finish the practical check.
+
+## Unreviewed interview decisions
 
 ### Labs and deployment
 
@@ -125,24 +341,13 @@ Stop the previous project on switch and retain its data until assessment is conf
 See the [proposed recovery cases](delivery/lab-lifecycle.md#repeatable-staging-deployment-proposal).
 Week 3 proposes targeted service recovery with a forced-stop demonstration.
 
-#### Q49 · Independent operation selection
-
-Students choose the operation and target independently with syntax lookup allowed.
-Guided tasks include runnable commands inline.
-
-#### Q50 · Fading guidance
-
-Guidance fades both within and across labs.
-Guide new operations even in later weeks and keep routine setup explicit.
-
 #### Q51 · Troubleshooting support
 
-Adopt troubleshooting at likely failure points, optional progressive hints, peer and TA help and a complete repair sequence available during the lab.
+peer and TA help and a complete repair sequence available during the lab.
 See [help at the point of failure](delivery/reference.md#help-at-the-point-of-failure).
 
 #### Q52 · Technical credit
 
-Assign technical credit to verified behavior and configuration.
 TA spot checks are formative.
 
 #### Q53 · First scripted deployment
@@ -156,11 +361,7 @@ The shared Thursday deadline clarified during Q177 supersedes the original next-
 
 #### Q56 · Lab reports
 
-Require [short reports](assessment/assessment.md#required-lab-reports) with automatic completeness checks and occasional TA feedback.
-
-#### Q57 · Lab scoring
-
-Allocate 90% of each graded lab to technical results and 10% to report completeness.
+Require [short reports](assessment/assessment.md#required-lab-reports) with occasional TA feedback.
 
 #### Q58 · Week 1 technical credit
 
@@ -168,31 +369,6 @@ Require both passing local readiness results and GitHub workflow checks for full
 The nine graded labs close by session 10.
 
 ### Checker and lab weights
-
-#### Q72 · Best complete attempt
-
-Keep the highest total from one completed lab attempt, including the report.
-
-#### Q73 · Partial credit
-
-Weight investigations and award partial credit for individual observable requirements.
-
-#### Q74 · Public checks and private infrastructure
-
-Publish all graded checks, source, cases, expected results and scoring rules.
-Official runs use a course-controlled copy and keep infrastructure, credentials and grades private.
-
-#### Q75 · Official checker interface
-
-Choose a [web interface](assessment/assessment.md#lab-submission-web-interface) for official lab checks and feedback.
-
-#### Q76 · Receipt time and commit selection
-
-Make the server receipt time decisive for deadline eligibility and pin the submitted commit at request time.
-
-#### Q77 · Running revision
-
-Require the running revision to match the submitted commit and report mismatches.
 
 #### Q78 · Report-only changes
 
@@ -204,162 +380,20 @@ Give lab 1 a 2% course weight and each of labs 2–9 a 3.5% weight.
 
 ### Quiz design
 
-#### Q80 · Quiz weights
-
-Count the best eight of nine quiz percentages at 5% each, with missed quizzes entered as zero.
-
-#### Q81 · Quiz length
-
-Use five one-point questions per quiz.
-
-#### Q82 · Answer choices
-
-Specify four options and exactly one correct answer per question.
-
-#### Q83 · Weekly coverage
-
-Assign all five questions to week 1 in session 2, then four to the previous week and one to an earlier week in sessions 3–10.
-
-#### Q84 · Practice materials
-
-Provide outcomes, wiki links and explained practice questions while keeping the graded question bank private.
-
-#### Q85 · Electronic devices
-
-Prohibit electronic devices during quizzes.
-
-#### Q86 · Paper variants
-
-Distribute equivalent paper variants across groups, with one per distinct start time as the working plan.
-
 #### Q87 · Peer marking proposal
 
 **Superseded by [Q88](#q88--ta-grading).**
 The original proposal had students mark each other’s quizzes.
 
-#### Q88 · TA grading
-
-TAs grade quizzes after class.
-
-#### Q89 · Answer release
-
-Release answers and explanations for each used variant after all groups finish the quiz.
-
 #### Q90 · Response entry and scoring
 
 Assign response entry to TAs and automatic scoring by variant to the web interface.
 
-#### Q91 · Student feedback
-
-Show individual scores, the aggregate score, released answers and explanations.
-The proposal for revision suggestions by learning outcome was deferred in [Q92](#q92--assessment-interface-and-official-gradebook).
-
-### Grade records and thresholds
-
-#### Q92 · Assessment interface and official gradebook
-
-Limit the custom interface to lab and quiz assessment with grade export to Moodle.
-Moodle holds the official gradebook.
-Defer the learning outcome dashboard from question 91.
-
-#### Q93 · Moodle marks after shutdown
-
-Keep all 18 lab and quiz marks in Moodle.
-
-#### Q94 · Retained lab evidence
-
-Retain [all lab attempt results](assessment/assessment.md#evidence-to-retain-after-shutdown) and submitted materials for the highest-scoring eligible complete attempt only.
-Confirm archive ownership, access and institutional retention rules.
-
-#### Q95 · Weighted lab minimum
-
-Set the weighted lab minimum at 80% (24/30).
-
-#### Q96 · Individual lab scores
-
-Make the [weighted lab minimum](assessment/assessment.md#lab-weights) the only lab score requirement.
-
-#### Q97 · Quiz minimum
-
-Set the [quiz minimum](assessment/assessment.md#quiz-weights) at 50% across the best eight of nine quizzes (20/40).
-
-#### Q98 · Provisional overall minimum
-
-Provisionally set the overall pass mark at 60% in addition to all component minimums.
-The official grading format remains open.
-
-#### Q99 · Choice of reassessment component
-
-Let students who meet every component minimum but fall short overall [choose one component for reassessment](assessment/assessment.md#reassessment-for-an-overall-shortfall), subject to university rules.
-
-#### Q100 · Score after reassessment
-
-Keep the higher passing component score when reassessing an overall shortfall.
-
-#### Q101 · Extra quiz for an overall shortfall
-
-Give students choosing [quiz reassessment for an overall shortfall](assessment/assessment.md#extra-quiz-for-an-overall-shortfall) one additional cumulative five-question quiz and count the best eight of ten.
-
-#### Q102 · Lab resubmissions for an overall shortfall
-
-Allow [resubmission of up to two labs](assessment/assessment.md#lab-resubmissions-for-an-overall-shortfall) of the student’s choice for an overall shortfall, retaining the best complete attempt per lab.
-
-#### Q104 · Reassessment below the lab minimum
-
-Reopen all nine labs for [students below 24/30](assessment/assessment.md#reassessment-below-the-lab-minimum) during a designated window.
-Students choose which labs to improve under the original checks and scoring rules.
-
-#### Q105 · Reassessment below the quiz minimum
-
-Adopt a [60-minute cumulative closed-book paper test](assessment/assessment.md#reassessment-below-the-quiz-minimum) for students below 20/40 on quizzes.
-Scale 20 questions to 40 points and require at least 10 correct answers.
-
-#### Q106 · Passing cumulative test
-
-Count the full scaled score for a passing cumulative test.
-The scaled score replaces the original quiz contribution without a cap at 20/40.
-
-#### Q107 · Failed cumulative test
-
-Keep the higher of the original quiz contribution and the scaled cumulative test score if both fall below 20/40.
-The quiz component remains failed.
-
-#### Q108 · Remaining overall shortfall
-
-Allow the [overall shortfall procedure](assessment/assessment.md#reassessment-for-an-overall-shortfall) in the same round once reassessment brings every component up to its minimum, subject to university rules.
-
-#### Q109 · Extra quiz after a passing cumulative test
-
-Award exactly one additional course point for at least 3/5 on the [extra quiz](assessment/assessment.md#extra-quiz-for-an-overall-shortfall) after a passing cumulative test.
-A lower score leaves the contribution unchanged.
-
 ### Practical checks
-
-#### Q110 · Question selection
-
-Adopt a [staff question bank organized by milestone](assessment/assessment.md#choosing-a-question).
-Ask about a completed step, falling back to a previous lab or returning later if needed.
-
-#### Q111 · Check frequency
-
-Schedule [two formative checks](assessment/assessment.md#frequency) per student, one in weeks 2–5 and one in weeks 6–9.
-
-#### Q112 · Published questions and private guidance
-
-Publish [exact spot-check questions](assessment/assessment.md#placement-in-lab-tasks) at the relevant checkpoints and keep expected responses and TA hints in the instructor guide.
-
-#### Q113 · TA roster
-
-Put the [group roster](assessment/assessment.md#spot-check-roster) in the assessment web interface with check status, observed milestone and optional follow-up notes, separate from grades.
 
 #### Q114 · Guided demonstrations
 
 Count guided demonstrations as completed checks and flag them separately for follow-up when possible.
-
-#### Q115 · Feedback
-
-Make [verbal feedback](assessment/assessment.md#giving-feedback) standard and allow an optional written practice suggestion visible to the student.
-TAs can record a check without typing.
 
 ### Earlier observability practice
 
