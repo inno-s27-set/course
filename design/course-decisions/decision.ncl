@@ -12,6 +12,7 @@ let Cell = std.contract.Sequence [contracts.text, std.string.Matches "^[^|\\r\\n
   title
     | doc "Chosen action shown in the page heading and index."
     | Cell,
+  active | Bool | default = true,
   status
     | doc "Short description of the decision's current standing for the index."
     | Cell,

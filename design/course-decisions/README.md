@@ -7,10 +7,12 @@ Use a course decision record (CDR) to explain which option we chose, what it cos
 <!-- Course-Decisions -->
 
 <!--
-This table is generated. Do not edit it directly.
+This index is generated. Do not edit it directly.
 Edit design/course-decisions/cdr/*.ncl or their imports instead.
 Regenerate with render_decision_records.py.
 -->
+
+## Active decisions
 
 | CDR                                                                       | Course decision                                                   | Status                                      |
 | ------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------- |
@@ -25,7 +27,6 @@ Regenerate with render_decision_records.py.
 | [CDR:evaluate-supplied-repairs](cdr/evaluate-supplied-repairs.md)         | Prioritize diagnosis and evaluation of supplied repairs           | Current exam direction                      |
 | [CDR:fit-practice-in-class](cdr/fit-practice-in-class.md)                 | Size required practice to fit the lab session                     | Current planning target                     |
 | [CDR:grade-lab-results](cdr/grade-lab-results.md)                         | Score technical results and report completeness in practice labs  | Peer and CI credit unresolved               |
-| [CDR:independent-lab-histories](cdr/independent-lab-histories.md)         | Prepare labs with independent histories                           | Superseded by CDR:private-labs-repository   |
 | [CDR:isolate-exercises](cdr/isolate-exercises.md)                         | Let students start each exercise independently                    | Current lab design                          |
 | [CDR:keep-labs-self-contained](cdr/keep-labs-self-contained.md)           | Keep each lab’s student files in its own directory                | Accepted                                    |
 | [CDR:live-defense](cdr/live-defense.md)                                   | Check individual reasoning in a live defense                      | Current exam direction, capacity unverified |
@@ -49,6 +50,12 @@ Regenerate with render_decision_records.py.
 | [CDR:use-http-on-staging](cdr/use-http-on-staging.md)                     | Use HTTP for disposable staging exercises                         | Practice labs using Caddy                   |
 | [CDR:use-practice-forks](cdr/use-practice-forks.md)                       | Give each student a fresh fork for each practice lab              | Current practice labs                       |
 | [CDR:verify-deployed-work](cdr/verify-deployed-work.md)                   | Check the running deployment against the submitted configuration  | Practice labs using staging                 |
+
+## Inactive decisions
+
+| CDR                                                               | Course decision                         | Status                                    |
+| ----------------------------------------------------------------- | --------------------------------------- | ----------------------------------------- |
+| [CDR:independent-lab-histories](cdr/independent-lab-histories.md) | Prepare labs with independent histories | Superseded by CDR:private-labs-repository |
 
 <!-- End course-decisions -->
 
@@ -99,8 +106,9 @@ Students need no ADR writing assignment.
 
 ## Maintaining the records
 
-Edit [one Nickel source per decision](../helpers/README.md#edit-a-course-decision) and regenerate the pages and table.
-When replacing a decision, retain the previous record, mark it superseded and link its successor.
+Edit [one Nickel source per decision](../helpers/README.md#edit-a-course-decision) and regenerate the pages and tables.
+Set `active = false` to move a record to the inactive decisions table.
+When replacing a decision, keep the previous record, mark it inactive, identify its successor in the status and link to the successor in the introduction.
 
 Keep product architecture decision records (ADRs) in the respective product repository.
 When a course decision affects a product, link to the relevant ADR by ID and include its revision in the lab release.

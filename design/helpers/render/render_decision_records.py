@@ -1,4 +1,4 @@
-"""Generate course decision pages and the index table from CDR sources."""
+"""Generate course decision pages and the index tables from CDR sources."""
 if not __package__:
     import _bootstrap
 
@@ -17,12 +17,17 @@ def render(ref, record):
 
 
 def table(records):
-    rows = [("CDR", "Course decision", "Status")]
+    header = ("CDR", "Course decision", "Status")
+    active, inactive = [header], [header]
     for ref, record in records.items():
+        rows = active if record["active"] else inactive
         rows.append((f"[{ref}](cdr/{record['key']}.md)", record["title"], record["status"]))
     notice = generated_notice("render_decision_records.py", "design/course-decisions/cdr/*.ncl",
-                              subject="table")
-    return index_table(notice, rows)
+                              subject="index")
+    parts = [notice, index_table("## Active decisions", active)]
+    if len(inactive) > 1:
+        parts.append(index_table("## Inactive decisions", inactive))
+    return "\n\n".join(parts)
 
 
 def generate(design=HELPERS.parent, check=False):

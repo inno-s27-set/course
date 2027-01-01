@@ -30,6 +30,22 @@ def test_regenerate_decision_and_index(tmp_path, source):
     generate(tmp_path, check=True)
 
 
+def test_inactive_decision_moves_between_tables(tmp_path, source):
+    guide = source.parents[1] / "README.md"
+    link = "[CDR:live-defense](cdr/live-defense.md)"
+    original = source.read_text()
+    source.write_text(original.replace("  key =", "  active = false,\n  key =", 1))
+    generate(tmp_path)
+    active, inactive = guide.read_text().split("## Inactive decisions")
+    assert link not in active
+    assert link in inactive
+    source.write_text(original)
+    generate(tmp_path)
+    active, inactive = guide.read_text().split("## Inactive decisions")
+    assert link in active
+    assert link not in inactive
+
+
 def test_each_source_applies_contract(source):
     for path in source.parent.glob("*.ncl"):
         path.write_text(path.read_text().replace('key = "', 'id = "CMP:wrong", key = "', 1))

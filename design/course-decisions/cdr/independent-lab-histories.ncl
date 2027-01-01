@@ -1,6 +1,7 @@
 {
   key = "independent-lab-histories",
   title = "Prepare labs with independent histories",
+  active = false,
   status = "Superseded by CDR:private-labs-repository",
   introduction = m%"
     Selected for a release trial on 22 December 2026.
