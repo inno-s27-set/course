@@ -314,7 +314,7 @@ Assume all unspecified conditions match Q1.
 A single passing run supports a statement about the measured conditions.
 It cannot establish that the system will always meet the threshold in production.
 
-See [testing and analysis](../delivery/evaluate-evidence.md#expose-a-test-that-misses-a-vote-change) for practical checks and coverage.
+See [testing and analysis](../delivery/evaluate-evidence.md#expose-a-test-that-misses-a-vote-change) for checkpoint defenses and coverage.
 
 ### Proposed patch review exercise
 

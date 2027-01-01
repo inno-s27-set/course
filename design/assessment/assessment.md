@@ -1,6 +1,6 @@
 # Assessment and passing criteria
 
-Direct students to [lab and practical-check requirements](../../students/assessment.md#labs-and-practical-checks), [missed checks](../../students/assessment.md#absences-and-missed-checks) and [quiz scoring](../../students/assessment.md#quizzes-and-missed-quizzes).
+Direct students to [lab and checkpoint defense requirements](../../students/assessment.md#labs-and-checkpoint-defenses), [missed checks](../../students/assessment.md#absences-and-missed-checks) and [quiz scoring](../../students/assessment.md#quizzes-and-missed-quizzes).
 Use the handbook for [missing results](../../students/assessment.md#missing-or-pending-results) and the [status of overall grading and reassessment](../../students/assessment.md#overall-result-and-reassessment).
 
 <h2>Table of contents</h2>
@@ -44,10 +44,10 @@ Use the handbook for [missing results](../../students/assessment.md#missing-or-p
   - [Week 7 report after the first repair](#week-7-report-after-the-first-repair)
 - [Attendance and early departure](#attendance-and-early-departure)
   - [Recording lab attendance](#recording-lab-attendance)
-- [Formative practical checks](#formative-practical-checks)
+- [Formative checkpoint defenses](#formative-checkpoint-defenses)
   - [Exercise checkpoints](#exercise-checkpoints)
-  - [Requesting a practical check](#requesting-a-practical-check)
-  - [Balancing help and practical checks](#balancing-help-and-practical-checks)
+  - [Requesting a checkpoint defense](#requesting-a-checkpoint-defense)
+  - [Balancing help and checkpoint defenses](#balancing-help-and-checkpoint-defenses)
   - [TA-initiated checks](#ta-initiated-checks)
   - [Choosing a question](#choosing-a-question)
     - [Worked example — Deployment questions](#worked-example--deployment-questions)
@@ -55,9 +55,9 @@ Use the handbook for [missing results](../../students/assessment.md#missing-or-p
     - [Verify the second repair](#verify-the-second-repair)
   - [Placement in lab tasks](#placement-in-lab-tasks)
   - [Frequency](#frequency)
-  - [Missed practical checks](#missed-practical-checks)
+  - [Missed checkpoint defenses](#missed-checkpoint-defenses)
   - [Spot-check roster](#spot-check-roster)
-  - [Offline practical checks](#offline-practical-checks)
+  - [Offline checkpoint defenses](#offline-checkpoint-defenses)
   - [Giving feedback](#giving-feedback)
 
 ## Grading baseline for the individual exam
@@ -72,7 +72,7 @@ Resolve submission recovery and reassessment procedures and confirm institutiona
 For planning, compute each component as a percentage and calculate 0.30 × labs + 0.40 × quizzes + 0.30 × individual exam.
 Check the [component and overall requirements](#passing-criteria) separately.
 Trial the [three exam minimums](grading.md#proposed-minimums) separately from the numerical grade.
-Passing labs requires participation in both [individual practical checks](#formative-practical-checks).
+Passing labs requires participation in both [individual checkpoint defenses](#formative-checkpoint-defenses).
 Performance during the checks is ungraded.
 Confirm whether the university records SET as pass/fail or awards a grade.
 Verify the overall pass mark and university reassessment rules before publication.
@@ -80,7 +80,7 @@ Verify the overall pass mark and university reassessment rules before publicatio
 ## Assessment systems
 
 The custom web interface handles automated lab checks, attempt history, diagnostics, paper quiz entry, scoring and feedback.
-Students see their own lab attempts, quiz scores and practical-check statuses there.
+Students see their own lab attempts, quiz scores and checkpoint defense statuses there.
 Moodle holds the official gradebook, overall course grades, announcements and deadlines.
 GitHub hosts course materials, the wiki and lab repositories.
 Leave the overall course dashboard to Moodle.
@@ -88,7 +88,7 @@ Leave the overall course dashboard to Moodle.
 ### Moodle grade export
 
 Moodle holds the official gradebook.
-Each student sees one zero-weight practical-check item for weeks 2–5 and one for weeks 6–9.
+Each student sees one zero-weight checkpoint defense item for weeks 2–5 and one for weeks 6–9.
 Each item shows **Pending** or **Complete** for that student.
 A guided demonstration counts the same as an independent one.
 Neither item changes the numerical grade.
@@ -143,7 +143,7 @@ The table gives the maximum contribution in percentage points of the course grad
 Multiply each lab’s best complete score out of 100 by its course weight and divide by 100.
 Add the nine contributions to get the lab contribution out of 30.
 For the lab component percentage, divide that total by 30 and multiply by 100.
-Students need at least 24 of the 30 course points and [both practical checks](#frequency) to pass labs.
+Students need at least 24 of the 30 course points and [both checkpoint defenses](#frequency) to pass labs.
 There is no minimum score for any individual lab.
 
 ## Quiz weights
@@ -256,7 +256,7 @@ No regular coursework is due after the final session.
 
 | Component            | Minimum                                                                                     | Status                                                                                  |
 | -------------------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Labs                 | 80% of the weighted lab component (24/30) and both [practical checks](#frequency) completed | Agreed.                                                                                 |
+| Labs                 | 80% of the weighted lab component (24/30) and both [checkpoint defenses](#frequency) completed | Agreed.                                                                                 |
 | Quizzes              | 50% across the best eight quizzes (20/40)                                                   | Agreed.                                                                                 |
 | Individual exam      | Investigation, evaluation and independence must each be demonstrated in the exam pilot      | [Compare TA judgments](grading.md#pilot-before-setting-policy) before setting minimums. |
 | Overall course score | 60/100 in addition to all component minimums                                                | Provisional pending university confirmation.                                            |
@@ -343,7 +343,7 @@ Recalculate the weighted total and apply the same 24/30 minimum.
 
 Keep the submission interface, checker and [staging VMs](../delivery/lab-lifecycle.md) available during the window.
 
-A student with 24/30 or more and a missing practical check only needs to complete the outstanding check or checks.
+A student with 24/30 or more and a missing checkpoint defense only needs to complete the outstanding check or checks.
 Keep the earned score and any completed check.
 Students below 24/30 who also missed a check must satisfy both requirements.
 
@@ -351,7 +351,7 @@ Students below 24/30 who also missed a check must satisfy both requirements.
 
 Share the [student submission guide](../../students/submissions.md) for labs 1–9, including [corrections](../../students/submissions.md#fix-a-problem-and-try-again) and [outages](../../students/submissions.md#if-the-site-or-checker-is-down).
 Students use a course web interface to request official checks and view their results for labs 1–9.
-The same interface handles [requests for individual practical checks](#requesting-a-practical-check).
+The same interface handles [requests for individual checkpoint defenses](#requesting-a-checkpoint-defense).
 The [exam submission](../../students/exam.md#session-10-investigation) is separate from lab checking.
 
 ### Proposed student workflow
@@ -673,7 +673,7 @@ Ask the TA to check your status on the assessment site before leaving early.
 All required technical checks must pass and the report must be complete in the same official attempt.
 Obtain approval on your PR and review another student’s PR for this lab.
 If your partner is absent or still working, [arrange a replacement review](../../students/labs.md#when-a-partner-is-absent-or-still-working) yourself.
-Before leaving early, complete every practical check due today or overdue from an earlier lab.
+Before leaving early, complete every checkpoint defense due today or overdue from an earlier lab.
 
 > **Example.**
 > If you missed your week 3 check, complete it before leaving week 4 early even if no new check is scheduled.
@@ -689,8 +689,8 @@ Prioritize students who missed a check at the next opportunity.
 A missed check remains pending for follow-up.
 The quality of a demonstration does not affect grades or permission to leave.
 
-For early departure, use the [staff roster](#spot-check-roster) to review the current lab and confirm that required work, peer review and all practical checks due today or overdue are complete.
-Show technical results, report completeness and the assigned lab and completion status for each practical check.
+For early departure, use the [staff roster](#spot-check-roster) to review the current lab and confirm that required work, peer review and all checkpoint defenses due today or overdue are complete.
+Show technical results, report completeness and the assigned lab and completion status for each checkpoint defense.
 Keep readiness at **In progress** while any check due today or overdue remains pending, including while the student is queued.
 Show [approval received and approval given](#automatic-peer-review-verification) separately, allowing different peers for each role.
 Distinguish pending results, failed checks and infrastructure errors.
@@ -721,7 +721,7 @@ The SET site has no departure approval button and stores no permission record or
 
 The [supervised exam and individual defense](exam.md) follow their own schedule.
 
-## Formative practical checks
+## Formative checkpoint defenses
 
 Conduct brief individual demonstrations during ordinary lab work.
 Participation in both checks is required to pass labs.
@@ -740,10 +740,10 @@ In labs 2–9, choose questions that let students demonstrate the [skill for tha
 One demonstration completes the check for the period.
 If a student needs help, guide them through the demonstration and record it as guided.
 
-### Requesting a practical check
+### Requesting a checkpoint defense
 
-Show students [how to request a practical check](../../students/labs.md#request-a-practical-check).
-During an [assessment site outage](#offline-practical-checks), the TA works from the group roster.
+Show students [how to request a checkpoint defense](../../students/labs.md#request-a-checkpoint-defense).
+During an [assessment site outage](#offline-checkpoint-defenses), the TA works from the group roster.
 
 On the SET site, show each student their own scheduled lab and completion status for each period.
 List the current lab’s checkpoints with their published questions.
@@ -755,9 +755,9 @@ A queued request leaves the check pending for the [weekly Moodle export](#moodle
 An optional early request does not make a future check due today for [early departure](#attendance-and-early-departure).
 Only the TA can record completion.
 
-### Balancing help and practical checks
+### Balancing help and checkpoint defenses
 
-TAs balance queued practical checks against students who cannot continue without help.
+TAs balance queued checkpoint defenses against students who cannot continue without help.
 Students who cannot continue come first.
 Queued checks keep their order when TAs resume them.
 
@@ -829,23 +829,23 @@ Exclude students who completed the period early from the list of checks due on t
 - Weeks 2–5 — Ask the student to find their running service or identify the checked-out revision and show how they verified it.
 - Weeks 6–9 — Ask the student to repeat a request and locate its corresponding parameter, database record or log entry.
 
-### Missed practical checks
+### Missed checkpoint defenses
 
 A missed check stays pending.
 It is offered again at the next opportunity, even after its original period ends.
 Each period needs its own demonstration.
 A student who missed both checks demonstrates both skills.
-The exam defense alone does not complete a practical check.
+The exam defense alone does not complete a checkpoint defense.
 Outstanding checks are offered in formal reassessment, subject to university rules.
 
 ### Spot-check roster
 
-TAs track both practical checks on a staff roster in the assessment interface.
+TAs track both checkpoint defenses on a staff roster in the assessment interface.
 That roster also shows checks due today and overdue checks for early departure.
 Follow-up notes and the level of help given stay private.
 Only completion of each period decides whether the lab check requirement is met.
 
-### Offline practical checks
+### Offline checkpoint defenses
 
 If the assessment site is unavailable, TAs work from an offline copy of the group roster.
 A demonstration completed offline counts and is entered after the site recovers.

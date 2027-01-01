@@ -179,7 +179,7 @@ def instructor_view(notice, tools, appearances, weeks, warnings):
                   "Mentions and demonstrations record exposure. Assumptions require a performance. "
                   "Practice describes a planned student attempt. Each performance contributes the tools on its exact level. "
                   "A tool-free level explicitly requires no interface. An operation without a level makes no tool claim.",
-                  "Practice checks are optional. Individual practical checks sample students. "
+                  "Practice checks are optional. Individual checkpoint defenses sample students. "
                   "See the [assessment review](assessment.md) for eligibility and unresolved targets.", "",
                   "### Assumptions and checks without earlier practice at the same level", "",
                   *(warnings or ["No warnings in the mapped operations."])])

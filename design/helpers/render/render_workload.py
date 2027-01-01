@@ -197,7 +197,7 @@ No observed student durations are available here. Time [setup and verification](
 
 One TA covers [one group of {GROUP}](../constraints/con/group-staffing.md).
 Staff setup, fixture preparation, quiz entry and [marking frozen work](../assessment/grading.md#pilot-before-setting-policy) need separate measurements. Their durations are unavailable.
-[Practical checks](../assessment/assessment.md#frequency) run alongside student work. Six or seven two-minute visits would take 12–14 minutes before transitions and follow-up.
+[Checkpoint defenses](../assessment/assessment.md#frequency) run alongside student work. Six or seven two-minute visits would take 12–14 minutes before transitions and follow-up.
 The [workload study](../studies/ta-workload/README.md) instead models {config['check-minutes']}-minute checks with help requests, optional checks and departure reviews.
 Its [hypothetical arrivals](../studies/ta-workload/scenarios.ncl) leave {config['briefing']} minutes for briefing after the quiz and {config['closing']} for closing.
 Compare required visits served with requests. Clustering can leave requests unanswered even when total minutes appear sufficient.

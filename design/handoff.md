@@ -43,7 +43,7 @@ Use the linked records to check which choices still need confirmation.
 - For staging, see [deployment](course-decisions/cdr/deploy-from-source.md), [HTTP](course-decisions/cdr/use-http-on-staging.md), [deployed evidence](course-decisions/cdr/verify-deployed-work.md) and [VM cleanup](course-decisions/cdr/discard-staging-state.md).
 - For scheduling, see [student workload](constraints/con/course-workload.md), [group staffing](constraints/con/group-staffing.md), [lab 1 setup and the proposed diagnostic](course-decisions/cdr/allocate-lab-time.md) and the [weekly schedule](views/schedule.md).
 - For quizzes, see [question format](course-decisions/cdr/assess-concepts-on-paper.md) and [timing](course-decisions/cdr/schedule-opening-quizzes.md).
-- For grading, see [component and overall minimums](course-decisions/cdr/combine-assessments.md), [practical checks](course-decisions/cdr/require-practical-checks.md), [lab scores](course-decisions/cdr/grade-lab-results.md) and [checker retries](course-decisions/cdr/allow-checker-retries.md).
+- For grading, see [component and overall minimums](course-decisions/cdr/combine-assessments.md), [checkpoint defenses](course-decisions/cdr/require-checkpoint-defenses.md), [lab scores](course-decisions/cdr/grade-lab-results.md) and [checker retries](course-decisions/cdr/allow-checker-retries.md).
 - For the exam, see [incident selection](course-decisions/cdr/staff-prepared-incident.md), [repair evaluation](course-decisions/cdr/evaluate-supplied-repairs.md), [supervision](course-decisions/cdr/supervised-investigation.md), the [report](course-decisions/cdr/submit-exam-report.md) and [live defense](course-decisions/cdr/live-defense.md).
 
 ## Editing workflow
@@ -70,7 +70,7 @@ If the model changes, reconcile the results with the [TA workload study](studies
 
 ### Grading details
 
-Course grading has 3 components: quizzes, labs, practical checks.
+Course grading has 3 components: quizzes, labs, checkpoint defenses.
 
 Course - 100 points.
 
@@ -78,18 +78,18 @@ Course - 100 points.
 - 10 labs: 40 points.
   - technical solutions: 24 points
   - reports: 16 points
-- 3 practical checks: 20 points
+- 3 checkpoint defenses: 20 points
   - 2 checks before week 10: each 5 points
   - 1 check during weeks 10-11: 10 points
 
 Components have a passing threshold at 70%:
 - labs: 28 points
 - quizzes: 28 points
-- practical checks: 14 points
+- checkpoint defenses: 14 points
 
 Course pass is at 70 points.
 
-No individual lab, quiz, practical check has a passing threshold.
+No individual lab, quiz, checkpoint defense has a passing threshold.
 
 ### Q49 · Independent operation selection
 
@@ -153,7 +153,7 @@ Official runs use a course-controlled copy and keep infrastructure, credentials 
 
 Create a course portal for students and instructors.
 Students can authenticate, specify the VM address, request checks.
-TAs can enter grades, see for which students to conduct a practical check today.
+TAs can enter grades, see for which students to conduct a checkpoint defense today.
 Host one component (executor) on the university VM.
 Host another component (portal, DB, monitoring, alerting) on the public VM.
 Provide HTTPS access to the public version.
@@ -260,7 +260,7 @@ The portal shall retain till the end of the course the information about each su
 Students who get minimum for each component pass the course.
 There won't be any reassessment opportunity of any component (e.g. write an extra quiz or re-submit a lab after the deadline).
 
-### Practical checks
+### Checkpoint defenses
 
 #### Q110 · Question selection
 
@@ -281,12 +281,12 @@ Keep expected responses and TA hints in the private labs repo.
 
 #### Q113 · TA roster
 
-The portal shall show to the TA for whom of the students a practical check is due today.
+The portal shall show to the TA for whom of the students a checkpoint defense is due today.
 The portal shall let them enter the score and optional follow-up notes.
 
 #### Q115 · Feedback
 
-The TA shall give verbal feedback to finish the practical check.
+The TA shall give verbal feedback to finish the checkpoint defense.
 
 ## Unreviewed interview decisions
 
@@ -387,7 +387,7 @@ The original proposal had students mark each other’s quizzes.
 
 Assign response entry to TAs and automatic scoring by variant to the web interface.
 
-### Practical checks
+### Checkpoint defenses
 
 #### Q114 · Guided demonstrations
 
@@ -477,19 +477,19 @@ Existing deadlines, quiz scoring and formative follow-up still apply.
 
 ### Required participation
 
-#### Q155 · Practical checks required to pass
+#### Q155 · Checkpoint defenses required to pass
 
-Require [both practical checks](assessment/assessment.md#frequency) in addition to 24/30 for a lab pass.
+Require [both checkpoint defenses](assessment/assessment.md#frequency) in addition to 24/30 for a lab pass.
 Independent and guided demonstrations count equally.
 Incorrect answers cost no points.
-Offer [make-up opportunities](assessment/assessment.md#missed-practical-checks) for missed checks.
+Offer [make-up opportunities](assessment/assessment.md#missed-checkpoint-defenses) for missed checks.
 Attendance itself still carries no SET penalty.
 
 #### Q156 · Make-up schedule
 
 **Superseded.**
 The original schedule offered make-up checks in later labs and at the week 10 project consultation.
-Under the [current assessment rules](assessment/assessment.md#missed-practical-checks), offer pending checks at the next opportunity.
+Under the [current assessment rules](assessment/assessment.md#missed-checkpoint-defenses), offer pending checks at the next opportunity.
 Any checks still outstanding go to formal reassessment, subject to university rules.
 
 #### Q157 · Project-based make-up checks
@@ -498,16 +498,16 @@ Any checks still outstanding go to formal reassessment, subject to university ru
 The week 10 make-up used the running final project without reopening earlier labs.
 See [Q156](#q156--make-up-schedule) for the current procedure.
 
-#### Q158 · Practical check records in Moodle
+#### Q158 · Checkpoint defense records in Moodle
 
-Add [two student-visible, zero-weight items in Moodle](assessment/assessment.md#moodle-grade-export), one for each practical check period.
+Add [two student-visible, zero-weight items in Moodle](assessment/assessment.md#moodle-grade-export), one for each checkpoint defense period.
 Keep detailed TA observations private and update the original period after a make-up.
 
 #### Q159 · Weekly grade export
 
-Include both practical check statuses in the weekly Moodle export alongside available lab and quiz scores.
+Include both checkpoint defense statuses in the weekly Moodle export alongside available lab and quiz scores.
 
-### Practical check questions and requests
+### Checkpoint defense questions and requests
 
 #### Q161 · Exercise checkpoints
 
@@ -518,7 +518,7 @@ The TA chooses the question and guided demonstrations count.
 
 #### Q162 · Check requests
 
-Adopt a [request queue on the SET site](assessment/assessment.md#requesting-a-practical-check).
+Adopt a [request queue on the SET site](assessment/assessment.md#requesting-a-checkpoint-defense).
 Show students their scheduled lab, checkpoints, published questions and personal request and completion status.
 Show TAs the queue and scheduled students who have yet to request a check.
 Students keep working while queued.
@@ -547,12 +547,12 @@ Publish both assignments at course start and track actual completion separately.
 
 #### Q167 · Two checks in one visit
 
-Allow an overdue first-period check and a scheduled second-period check [during one visit](assessment/assessment.md#missed-practical-checks) in weeks 6–9.
+Allow an overdue first-period check and a scheduled second-period check [during one visit](assessment/assessment.md#missed-checkpoint-defenses) in weeks 6–9.
 Require two distinct demonstrations and record each completion separately.
 
 #### Q168 · Checks before early departure
 
-Require all practical checks due today or overdue for [early departure](assessment/assessment.md#attendance-and-early-departure).
+Require all checkpoint defenses due today or overdue for [early departure](assessment/assessment.md#attendance-and-early-departure).
 Optional early requests do not block departure and pending checks can carry over at the scheduled end.
 
 ### TA workload
@@ -571,18 +571,18 @@ The TA may record completion directly without requiring the student to join the 
 
 #### Q171 · Request channels
 
-Keep all student requests for practical checks on the SET site.
+Keep all student requests for checkpoint defenses on the SET site.
 Students may raise a hand for technical help.
 TAs may initiate an unqueued check when both queue sections are empty.
 
 #### Q172 · Balancing help and checks
 
-Give TAs [discretion to balance help and practical checks](assessment/assessment.md#balancing-help-and-practical-checks).
+Give TAs [discretion to balance help and checkpoint defenses](assessment/assessment.md#balancing-help-and-checkpoint-defenses).
 Prioritize blocked students and revisit the queue regularly.
 
-#### Q173 · Offline practical checks
+#### Q173 · Offline checkpoint defenses
 
-Keep [practical checks running offline](assessment/assessment.md#offline-practical-checks) during a SET site outage.
+Keep [checkpoint defenses running offline](assessment/assessment.md#offline-checkpoint-defenses) during a SET site outage.
 TAs download the roster before class, record demonstrations manually and reconcile completions after recovery.
 
 ### Submission outages

@@ -22,7 +22,7 @@ These plans leave [grading and eligibility](../assessment/assessment.md#evidence
 
 - **Quiz** · Individual reasoning about supplied evidence on the assigned variant. The source week and competency identify eligible material. Only assessed operations establish a target. A selected answer cannot establish independent tool use.
 - **Optional practice** · Anyone can rehearse a checkpoint. Its presence gives no evidence that every student attempted it.
-- **Sample** · A TA chooses a question at a completed checkpoint. Each student must participate in [one individual practical check per period](../assessment/assessment.md#frequency), in Weeks 2–5 and 6–9. [Guided completion counts](../assessment/assessment.md#formative-practical-checks) and earns no points. Only the selected action is observed.
+- **Sample** · A TA chooses a question at a completed checkpoint. Each student must participate in [one individual checkpoint defense per period](../assessment/assessment.md#frequency), in Weeks 2–5 and 6–9. [Guided completion counts](../assessment/assessment.md#formative-checkpoint-defenses) and earns no points. Only the selected action is observed.
 - **Lab result** · Automatic checks test behavior and report completeness. Students may use the full repair sequence. A shared result or coverage across a group cannot identify each student's decisions.
 
 Read **guided** as help with the decision and **independent** as leaving the decision to the student. Actual assistance needs a separate record.

@@ -34,7 +34,7 @@ The defense also creates a [capacity risk](../../risks/risk/defense-capacity.md)
 ## Revisit when
 
 Confirm the [group assignments](../../assumptions/asm/group-schedule.md) and rehearse with no early volunteers.
-[Time the full slot](../../assessment/exam.md#defense-capacity), including scoring and transitions, and allow for [outstanding practical checks](../../assessment/assessment.md#missed-practical-checks).
+[Time the full slot](../../assessment/exam.md#defense-capacity), including scoring and transitions, and allow for [outstanding checkpoint defenses](../../assessment/assessment.md#missed-checkpoint-defenses).
 If the group cannot fit in lab 11 without cutting the prediction, explanation or check, arrange extra assessment time before publishing the schedule.
 Reconsider the format if staff cannot give every student that opportunity.
 If independent reviewers disagree about whether a hint supplied the answer, revise the prompt and repeat calibration before grading.

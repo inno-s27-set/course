@@ -109,12 +109,12 @@ Staff use the last two columns for follow-up and help.
   Count optional preparation and any follow-up together against the two hours of week 1 independent lab work.
   Measure actual installation time before making this estimate a prerequisite.
 - Weeks 2–9 labs — 15 minutes for the [quiz](../assessment/assessment.md#quiz-weights), 20 for fork and setup, 100 for the practice budget above, 25 for peer review and 20 for recovery and debrief.
-  Schedule [two required practical checks per student](../assessment/assessment.md#frequency) across these eight labs, one in each four-week period.
-  Prioritize [missed checks](../assessment/assessment.md#missed-practical-checks) at the next opportunity.
+  Schedule [two required checkpoint defenses per student](../assessment/assessment.md#frequency) across these eight labs, one in each four-week period.
+  Prioritize [missed checks](../assessment/assessment.md#missed-checkpoint-defenses) at the next opportunity.
   At two minutes per check, six or seven students per session take 12–14 TA minutes before transitions and follow-up.
-  Use the [TA workload study](../studies/ta-workload/README.md) to plan measurements of help requests, practical checks and clustered early departures.
+  Use the [TA workload study](../studies/ta-workload/README.md) to plan measurements of help requests, checkpoint defenses and clustered early departures.
 - Session 10 — Allow 15 minutes for the last quiz and 165 for investigation, verification and submission.
-  Test whether staff can supervise while handling early defenses and [outstanding practical checks](../assessment/assessment.md#missed-practical-checks).
+  Test whether staff can supervise while handling early defenses and [outstanding checkpoint defenses](../assessment/assessment.md#missed-checkpoint-defenses).
 - Session 11 — Time 25 six-minute slots including transitions and 30 minutes for overruns.
   [Check capacity](../assessment/exam.md#defense-capacity) without assuming any students pass early.
 

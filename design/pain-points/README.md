@@ -87,7 +87,7 @@ Consider the following gaps when deciding what to measure.
   Include Windows and WSL setups in these checks.
 - Distinguish a student's ability to explain configuration and diagnose a fault from having seen a worked example.
   Investigate SWP preparation with the affected cohort before attributing those gaps to SET.
-- The [individual practical checks](../assessment/assessment.md#formative-practical-checks) and [exam grading guide](../assessment/grading.md#proposed-minimums) seek evidence from each student.
+- The [individual checkpoint defenses](../assessment/assessment.md#formative-checkpoint-defenses) and [exam grading guide](../assessment/grading.md#proposed-minimums) seek evidence from each student.
   The [proposed proxy exercise](pp/unequal-participation.md) assumes paired work.
   It would not establish independent reasoning on its own.
 - Review quiz wording against the supplied materials and inspect which variants students actually receive.

@@ -111,7 +111,7 @@ The legacy HTML card fragments also resolved.
 The following references would break on removal without migration.
 
 - The pinned Week 7 lecture links to the topic table.
-  The pinned practical check guide links to both repair headings in the earlier teaching plan.
+  The pinned checkpoint defense guide links to both repair headings in the earlier teaching plan.
   Keep working routes for the lecture and assessment owners until their pins move.
 - Update the Nickel sources for the workload constraint, Lecture Polls decision, cohort attainment threshold and PLAN-05 background claim, including its `#L78` reference.
   Regenerate their outputs.
@@ -132,7 +132,7 @@ Private input text and comparison files stay outside this review.
 ## Updated consumers
 
 The [Week 7 lecture](../../../lectures/lecture-07/README.md) now links directly to the [offline explorer](../../views/explorer.html) and the [counting rule](../../views/schedule.md#linked-teaching-minutes).
-The [practical check guide](../../../assessment/practical-checks.md) links to the [first](../week-7.md#verify-the-first-repair) and [second](../week-7.md#verify-the-second-repair) repair checkpoints in the Week 7 pilot.
+The [checkpoint defense guide](../../../assessment/checkpoint-defenses.md) links to the [first](../week-7.md#verify-the-first-repair) and [second](../week-7.md#verify-the-second-repair) repair checkpoints in the Week 7 pilot.
 The [navigation tests](../../helpers/tests/test_instructor_index.py) check these destinations against the pinned repositories.
 
 The [Week 5 scenario](../scenarios.md#weekly-plan), [Week 1 setup](../../plans/plan/PLAN-01/setup.md), [rehearsal guidance](../../delivery/rehearsal.md) and [linked teaching minutes](../../views/schedule.md#linked-teaching-minutes) now have permanent destinations.

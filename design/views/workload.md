@@ -52,7 +52,7 @@ Time [setup and verification](../delivery/rehearsal.md#practice-budget) with fir
 One TA covers [one group of 25](../constraints/con/group-staffing.md).
 Staff setup, fixture preparation, quiz entry and [marking frozen work](../assessment/grading.md#pilot-before-setting-policy) need separate measurements.
 Their durations are unavailable.
-[Practical checks](../assessment/assessment.md#frequency) run alongside student work.
+[Checkpoint defenses](../assessment/assessment.md#frequency) run alongside student work.
 Six or seven two-minute visits would take 12–14 minutes before transitions and follow-up.
 The [workload study](../studies/ta-workload/README.md) instead models 3-minute checks with help requests, optional checks and departure reviews.
 Its [hypothetical arrivals](../studies/ta-workload/scenarios.ncl) leave 5 minutes for briefing after the quiz and 10 for closing.

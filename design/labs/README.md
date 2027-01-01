@@ -13,7 +13,7 @@ Use the [instructor lifecycle](lifecycle.md) to check out sources, prepare a rel
 | Course         | The [syllabus](../../syllabus.md), course-wide policies and links to published labs                                                 |
 | Weekly plan    | Teaching context, quiz scheduling and coordination of lectures and labs                                                             |
 | Lab            | Its student README, environment, runnable software, dependencies, software tests, shared setup, exercise order and total time       |
-| Exercise       | Its instructions, activities, minutes, prerequisites, practical checks, evidence requirements, fixtures, patches and reset steps    |
+| Exercise       | Its instructions, activities, minutes, prerequisites, checkpoint defenses, evidence requirements, fixtures, patches and reset steps    |
 | Course design  | Shared [lab](lab.ncl) and [exercise](exercise.ncl) contracts, authoring conventions and instructor procedures                       |
 | Course tooling | Validation, rendering, release staging and [tests of those operations](../helpers/tests/test_labs.py), including the public fixture |
 

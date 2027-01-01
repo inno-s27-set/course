@@ -41,10 +41,10 @@ Give them access to approve it and keep branch protection in place.
 Review and approve another student’s PR for this lab when ready.
 You can give and receive approval with different classmates.
 
-## Request a practical check
+## Request a checkpoint defense
 
 Check your scheduled lab on the SET site.
-You need [one individual demonstration in each period](assessment.md#labs-and-practical-checks), weeks 2–5 and weeks 6–9.
+You need [one individual demonstration in each period](assessment.md#labs-and-checkpoint-defenses), weeks 2–5 and weeks 6–9.
 You can request a check earlier within its period.
 Keep your scheduled lab if the TA cannot fit you in early.
 
@@ -55,12 +55,12 @@ Keep your scheduled lab if the TA cannot fit you in early.
    Use **Update checkpoint** to change checkpoints without losing your place.
 3. Demonstrate the step yourself and answer the TA’s question.
    Look for **Complete** after the TA records the demonstration.
-   [Guided demonstrations count](../design/assessment/assessment.md#formative-practical-checks) and an incorrect answer costs no points.
+   [Guided demonstrations count](../design/assessment/assessment.md#formative-checkpoint-defenses) and an incorrect answer costs no points.
 
 Use **Cancel request** before a break.
 If you cancel or miss the TA’s visit, request again when you return and rejoin at the back of your queue section.
 A [missed check](assessment.md#absences-and-missed-checks) stays pending until you demonstrate it.
-If the site is down, ask the TA for an [offline check](../design/assessment/assessment.md#offline-practical-checks).
+If the site is down, ask the TA for an [offline check](../design/assessment/assessment.md#offline-checkpoint-defenses).
 It counts without a repeat.
 
 ## Attendance and early departure
@@ -75,7 +75,7 @@ Check that you have all of the following.
 
 - Passing technical checks and a complete report in the same official attempt.
 - One approval received on your PR and one given on a classmate’s PR for this lab.
-- All due or overdue practical checks complete.
+- All due or overdue checkpoint defenses complete.
 
 An optional request for a future check can wait.
 Even if the site shows **Ready to leave**, wait for TA permission.

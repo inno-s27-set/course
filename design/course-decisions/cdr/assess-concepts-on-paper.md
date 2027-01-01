@@ -14,7 +14,7 @@ Use [closed-book paper quizzes](../../assessment/assessment.md#quiz-weights) wit
 Asking for a command from memory would be quicker to read but could reward recall without understanding.
 Supplying the command lets students reason about what a different input or constraint would change.
 A correct answer still gives no direct evidence of tool use.
-[Practical checks](require-practical-checks.md) give students a chance to demonstrate the operation.
+[Checkpoint defenses](require-checkpoint-defenses.md) give students a chance to demonstrate the operation.
 
 ## Revisit when
 

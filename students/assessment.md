@@ -4,7 +4,7 @@ Open SET in **Moodle** for your official grades, deadlines and announcements.
 The [confirmed component rules](../design/assessment/assessment.md#passing-criteria) below let you check labs and quizzes separately.
 Meeting both leaves the individual exam and [overall course result](#overall-result-and-reassessment) to consider.
 
-## Labs and practical checks
+## Labs and checkpoint defenses
 
 You need **both** of the following to pass labs.
 
@@ -12,7 +12,7 @@ You need **both** of the following to pass labs.
   Lab 1 is worth 2 points and each later lab is worth 3.5.
   Your [best single completed attempt](submissions.md#fix-a-problem-and-try-again) for each lab counts, including technical results and report completeness.
   There is no minimum for an individual lab.
-- **Take part in two individual practical checks**, one for weeks 2–5 and one for weeks 6–9.
+- **Take part in two individual checkpoint defenses**, one for weeks 2–5 and one for weeks 6–9.
   Your performance earns no points and costs none.
   A guided demonstration counts.
   Joining the queue alone leaves the check pending.
@@ -26,7 +26,7 @@ You need **both** of the following to pass labs.
 SET has no attendance minimum or grade deduction for absence.
 [Attendance and early departure](labs.md#attendance-and-early-departure), lab deadlines and quiz scoring are separate.
 
-If you miss a practical check, [request it](labs.md#request-a-practical-check) at the next opportunity, even if the original period has ended.
+If you miss a checkpoint defense, [request it](labs.md#request-a-checkpoint-defense) at the next opportunity, even if the original period has ended.
 If you missed both, demonstrate each skill separately.
 The exam defense cannot replace either check.
 
@@ -58,7 +58,7 @@ Use [ordinary lab retries](submissions.md#fix-a-problem-and-try-again) before th
 
 ## Missing or pending results
 
-Compare Moodle with your own attempt history, quiz results or practical-check status on the SET site where available.
+Compare Moodle with your own attempt history, quiz results or checkpoint defense status on the SET site where available.
 
 - For a queued or interrupted lab run, [check your receipt and follow the outage guidance](submissions.md#if-the-site-or-checker-is-down).
 - If a paper you submitted shows as missed, a demonstration you completed still shows as pending or a released mark is missing, ask a TA or the instructor privately to check the record.

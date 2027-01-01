@@ -16,7 +16,7 @@ Open the SET course in Moodle for announcements, lecture slides and official dat
 Use the published lab repository shared by your instructor.
 Fork it and follow its README for commands, checkpoints and the report template.
 You don’t need access to the private course repositories.
-See [how to work in pairs](labs.md), [request a practical check](labs.md#request-a-practical-check) and [check what help is allowed](independent-work.md).
+See [how to work in pairs](labs.md), [request a checkpoint defense](labs.md#request-a-checkpoint-defense) and [check what help is allowed](independent-work.md).
 
 ## Get unstuck
 

@@ -13,7 +13,7 @@
         A weighted total alone lets strength in one area hide missing evidence in another.
         Strong [lab results](grade-lab-results.md) cannot make up for missing evidence of [conceptual reasoning](assess-concepts-on-paper.md) or [individual investigation](../../assessment/exam.md).
         Conversely, a student who meets each component minimum can still fall short of the proposed overall mark.
-        A lab pass also depends on [practical check participation](require-practical-checks.md).
+        A lab pass also depends on [checkpoint defense participation](require-checkpoint-defenses.md).
       "%,
     },
     {

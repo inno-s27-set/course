@@ -14,7 +14,7 @@
         Scoring how independently they reached a result could discourage them from asking for help and would require staff to observe every attempt.
         The checker can verify [deployed work](verify-deployed-work.md) against published requirements.
         It cannot establish how a student used a local tool or reasoned about the fault.
-        Use [formative demonstrations](require-practical-checks.md) for feedback and the [live defense](live-defense.md) for evidence of independent reasoning.
+        Use [formative demonstrations](require-checkpoint-defenses.md) for feedback and the [live defense](live-defense.md) for evidence of independent reasoning.
       "%,
     },
     {

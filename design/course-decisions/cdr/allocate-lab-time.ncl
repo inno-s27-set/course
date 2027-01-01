@@ -15,7 +15,7 @@
         Under the [course budget](../../constraints/con/course-workload.md), the current allocation leaves [800 minutes of investigation](../../constraints/con/investigation-time.md) across labs 2–9.
         Use those minutes to [size the practice work](fit-practice-in-class.md).
 
-        For the exam sessions, check [the last quiz’s effect on investigation time](schedule-opening-quizzes.md) and [defense capacity with outstanding practical checks](live-defense.md#revisit-when).
+        For the exam sessions, check [the last quiz’s effect on investigation time](schedule-opening-quizzes.md) and [defense capacity with outstanding checkpoint defenses](live-defense.md#revisit-when).
       "%,
     },
     {

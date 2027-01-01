@@ -17,8 +17,8 @@ These plans leave [grading and eligibility](../assessment/assessment.md#evidence
 - **Optional practice** · Anyone can rehearse a checkpoint.
   Its presence gives no evidence that every student attempted it.
 - **Sample** · A TA chooses a question at a completed checkpoint.
-  Each student must participate in [one individual practical check per period](../assessment/assessment.md#frequency), in Weeks 2–5 and 6–9.
-  [Guided completion counts](../assessment/assessment.md#formative-practical-checks) and earns no points.
+  Each student must participate in [one individual checkpoint defense per period](../assessment/assessment.md#frequency), in Weeks 2–5 and 6–9.
+  [Guided completion counts](../assessment/assessment.md#formative-checkpoint-defenses) and earns no points.
   Only the selected action is observed.
 - **Lab result** · Automatic checks test behavior and report completeness.
   Students may use the full repair sequence.

@@ -37,7 +37,7 @@ Regenerate with render_decision_records.py.
 | [CDR:private-lectures-repository](cdr/private-lectures-repository.md)     | Keep lecture sources in one private repository                    | Accepted                                    |
 | [CDR:release-changes-together](cdr/release-changes-together.md)           | Make working source, fault changes and repairs available together | Labs and exam                               |
 | [CDR:release-lecture-pdfs](cdr/release-lecture-pdfs.md)                   | Publish each student PDF after its lecture                        | Accepted                                    |
-| [CDR:require-practical-checks](cdr/require-practical-checks.md)           | Require two practical demonstrations without scoring answers      | Current lab pass requirement                |
+| [CDR:require-checkpoint-defenses](cdr/require-checkpoint-defenses.md)     | Require two practical demonstrations without scoring answers      | Current lab pass requirement                |
 | [CDR:review-in-pairs](cdr/review-in-pairs.md)                             | Require students to author and review pull requests               | Review frequency unresolved                 |
 | [CDR:schedule-opening-quizzes](cdr/schedule-opening-quizzes.md)           | Keep the opening quiz in lab 10                                   | Provisional schedule                        |
 | [CDR:staff-prepared-incident](cdr/staff-prepared-incident.md)             | Use a staff-prepared incident even when the cause is known        | Revised exam direction                      |

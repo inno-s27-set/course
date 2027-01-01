@@ -65,7 +65,7 @@ def test_pinned_consumers_reach_the_replacements():
     lecture = DESIGN.parent / "lectures/lecture-07/README.md"
     follow(lecture, "../../design/views/explorer.html")
     follow(lecture, "../../design/views/schedule.md#linked-teaching-minutes")
-    assessment = DESIGN.parent / "assessment/practical-checks.md"
+    assessment = DESIGN.parent / "assessment/checkpoint-defenses.md"
     for ordinal in ("first", "second"):
         anchor = f"#verify-the-{ordinal}-repair"
         follow(assessment, "../design/curriculum/week-7.md" + anchor)

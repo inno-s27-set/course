@@ -28,7 +28,7 @@ Compare all files changed since approval with the [report-only exception](labs.m
 
 ### How do I get a TA to check my work?
 
-[Request a practical check](labs.md#request-a-practical-check) on the SET site and keep working while you wait.
+[Request a checkpoint defense](labs.md#request-a-checkpoint-defense) on the SET site and keep working while you wait.
 
 ## Submission
 
@@ -50,7 +50,7 @@ Check Moodle for a revised deadline and follow the [outage instructions](submiss
 
 Choose the missed week in the [roadmap](schedule.md) and try its self-check after revisiting the earlier goals.
 
-### I missed a practical check. What happens next?
+### I missed a checkpoint defense. What happens next?
 
 Check [how to catch up on a pending demonstration](assessment.md#absences-and-missed-checks) and the [attendance rules](labs.md#attendance-and-early-departure) before leaving early.
 
@@ -78,7 +78,7 @@ Try [choosing between two shipping repairs](practice.md#which-shipping-repair-wo
 
 ### Is a high lab score enough to pass SET?
 
-Check [both lab requirements](assessment.md#labs-and-practical-checks), the [quiz minimum](assessment.md#quizzes-and-missed-quizzes) and [what remains provisional for the overall result and reassessment](assessment.md#overall-result-and-reassessment).
+Check [both lab requirements](assessment.md#labs-and-checkpoint-defenses), the [quiz minimum](assessment.md#quizzes-and-missed-quizzes) and [what remains provisional for the overall result and reassessment](assessment.md#overall-result-and-reassessment).
 
 ### Where can I find my grades and deadlines?
 
