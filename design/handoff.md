@@ -48,7 +48,7 @@ Use the linked records to check which choices still need confirmation.
 
 ## Editing workflow
 
-Start with the [assessment design](assessment/assessment.md) and [interview decisions](#interview-decisions).
+Start with the [assessment design](assessment/assessment.md).
 Follow the [design editing guide](AGENTS.md) for source files, regeneration and checks.
 
 Run `uv run python design/helpers/simulate_workload.py --all` to review the workload scenarios across teaching plans.
@@ -66,7 +66,7 @@ If the model changes, reconcile the results with the [TA workload study](studies
 4. See [historical sources](external.md) for the 2026 Software Project requirements, technology inventory and earlier Toolkit examples.
    The 2026 evidence does not establish the 2027 rules or which skills students struggled with.
 
-## Open decisions with consequences
+## Decisions to preserve
 
 ### Grading details
 
@@ -90,40 +90,6 @@ Components have a passing threshold at 70%:
 Course pass is at 70 points.
 
 No individual lab, quiz, practical check has a passing threshold.
-
-### Appeals and record retention
-
-The instructor will clarify university appeal procedures, deadlines and rules for recording, retention and deletion.
-
-### Grading and reassessment rules
-
-Confirm institutional pass and reassessment rules.
-Confirm whether SET is pass/fail or awards a grade and whether the provisional 60% overall minimum applies.
-
-### TA observation time
-
-How much time can TAs spend observing practical work?
-Pilot the time needed for two formative checks per student and clustered early departure requests.
-
-### Peer review verification
-
-Test GitHub review discovery with replacements, a report-only update and a later source change.
-
-### Defense capacity and timetable
-
-Verify [defense capacity](assessment/exam.md#defense-capacity) and confirm the timetable.
-
-### Assessment coverage and independent review
-
-Check whether any practical skill is assessed solely by a conceptual quiz.
-Ask a second instructor to teach or grade from the materials.
-
-### Weekly sequence and optional tools
-
-Confirm weekly ordering.
-Lab activation scripts, submodules, advanced Git recovery and the exact wiki delivery method are conditional ideas.
-
-## Decisions to preserve
 
 ### Q49 · Independent operation selection
 
@@ -323,6 +289,38 @@ The portal shall let them enter the score and optional follow-up notes.
 The TA shall give verbal feedback to finish the practical check.
 
 ## Unreviewed interview decisions
+
+### Appeals and record retention
+
+The instructor will clarify university appeal procedures, deadlines and rules for recording, retention and deletion.
+
+### Grading and reassessment rules
+
+Confirm institutional pass and reassessment rules.
+Confirm whether SET is pass/fail or awards a grade and whether the provisional 60% overall minimum applies.
+
+### TA observation time
+
+How much time can TAs spend observing practical work?
+Pilot the time needed for two formative checks per student and clustered early departure requests.
+
+### Peer review verification
+
+Test GitHub review discovery with replacements, a report-only update and a later source change.
+
+### Defense capacity and timetable
+
+Verify [defense capacity](assessment/exam.md#defense-capacity) and confirm the timetable.
+
+### Assessment coverage and independent review
+
+Check whether any practical skill is assessed solely by a conceptual quiz.
+Ask a second instructor to teach or grade from the materials.
+
+### Weekly sequence and optional tools
+
+Confirm weekly ordering.
+Lab activation scripts, submodules, advanced Git recovery and the exact wiki delivery method are conditional ideas.
 
 ### Labs and deployment
 
