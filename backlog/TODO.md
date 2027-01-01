@@ -66,6 +66,7 @@
 - [x] Do we need briefs?
   - Yes, we have no other place to store week overviews
   - And briefs don't spoil too much, I assume
+- [x] Keep slug-based ids for CDRs to keep references to them informative like `CDR:private-labs-repository`
 - [ ] GitHub Actions - use repository variables to compose a .env for GitHub Actions
 - [ ] dev, build, staging - no prod because no users
 - [ ] consider dns for VM
@@ -192,6 +193,19 @@
 - [ ] exercise report is answers to checkpoint
 - [ ] sample using autochecker after everyone has submitted
 - [ ] get rid of "legacy" in Python code
+- [ ] Review handoff
+- [ ] Convert handoff items to CDRs
+- [ ] Review CDRs
+- [ ] Make CDRs self-contained
+- [ ] Align other docs with CDRs
+- [ ] Extract course decisions from existing files and move to CDRs
+- [ ] Generate typst and pdfs for quizzes
+- [ ] Choose a set of competencies for each question in a quiz and generate questions, one question for each time slot
+- [ ] Lecture about AI
+  - Need to clearly know which parts of context are trustworthy (axioms)
+  - Make axioms self-contained (mostly)
+  - Need to control the size of this trusted core and not bloat it
+  - Need to derive other decisions from the core
 
 ## Indicators
 
