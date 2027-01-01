@@ -33,8 +33,14 @@ The goal is a first-year spring course another instructor can teach with minimal
 
 ## Current course references
 
-- For lab preparation and delivery, see [repository layout](course-decisions/cdr/private-labs-repository.md), [release of changes](course-decisions/cdr/release-changes-together.md) and [staging deployment](course-decisions/cdr/deploy-from-source.md).
-- For scheduling, see [lab time allocation](course-decisions/cdr/allocate-lab-time.md) and the [weekly schedule](views/schedule.md).
+The [course decision records](course-decisions/README.md) now cover the [decisions listed on 1 January 2027](https://github.com/inno-s27-set/course/blob/41a55d0001a4e49c21830c2183d8ea3127700e36/design/handoff.md#decisions-to-preserve).
+Use the linked records to check which choices still need confirmation.
+
+- For teaching, see [preparation for SWP](course-decisions/cdr/prepare-for-swp.md), [tutorials and lab problems](course-decisions/cdr/teach-through-problems.md), [investigation design](course-decisions/cdr/design-investigations.md) and [what staff supply](course-decisions/cdr/evaluate-supplied-repairs.md#scope-of-lab-work).
+- For lab releases, see [repository layout](course-decisions/cdr/private-labs-repository.md), [pinned dependencies](course-decisions/cdr/pin-lab-dependencies.md) and [release of changes](course-decisions/cdr/release-changes-together.md).
+- For setup and delivery, see [laptop setup](course-decisions/cdr/support-laptop-setup.md), [staging deployment](course-decisions/cdr/deploy-from-source.md) and [HTTP on staging](course-decisions/cdr/use-http-on-staging.md).
+- For scheduling, see [student workload](constraints/con/course-workload.md), [group staffing](constraints/con/group-staffing.md), [lab time and quizzes](course-decisions/cdr/allocate-lab-time.md) and the [weekly schedule](views/schedule.md).
+- For grading, see [component and overall minimums](course-decisions/cdr/combine-assessments.md), [peer review](course-decisions/cdr/review-in-pairs.md) and [checker retries and evidence](course-decisions/cdr/grade-lab-results.md).
 - For the exam, see [incident selection](course-decisions/cdr/staff-prepared-incident.md), [repair evaluation](course-decisions/cdr/evaluate-supplied-repairs.md), [supervised investigation](course-decisions/cdr/supervised-investigation.md) and [live defense](course-decisions/cdr/live-defense.md).
 
 ## Editing workflow
@@ -56,106 +62,6 @@ If the model changes, reconcile the results with the [TA workload study](studies
    See the [weekly plans](plans/README.md) for scheduled work and the [investigation cases](README.md#teaching-and-assessment-materials) for pilot ideas.
 4. See [historical sources](external.md) for the 2026 Software Project requirements, technology inventory and earlier Toolkit examples.
    The 2026 evidence does not establish the 2027 rules or which skills students struggled with.
-
-## Decisions to preserve
-
-### Course outcomes and the boundary with SWP
-
-SET prepares every student to perform routine operations and investigate common failures in a familiar system.
-SWP teams later build customer products without routine technical guidance.
-Use revised Bloom levels per observable outcome.
-Teach students to explain decisions and compare supplied alternatives using given criteria.
-Independent technology selection belongs to SWP.
-
-### Teaching materials and course structure
-
-Use tutorials rather than purely theoretical lectures.
-Teach concepts, principles, tradeoffs in tutorials.
-Organize labs around problems that motivate exercises.
-Provide a wiki with course terms from day one.
-Course documentation is authoritative.
-Flag any deliberately questionable artifact explicitly.
-
-### Pinned dependencies
-
-Keep dependencies pinned.
-
-### Investigation design
-
-Reduce guidance over time for what was taught.
-Mix independent and chained failures.
-Plan exercises to be doable during the lab.
-Choose an appropriate number of exercises
-
-### Peer review and access to agents
-
-Students protect main to not push commits without a PR.
-Students open and approve a PR for each exercise.
-Students get an approve for PRs from their neighbor.
-The PR template provides minimum acceptance criteria.
-
-Students complete tasks without agents.
-There's no free agent that we can provide them.
-
-### Class size and staffing
-
-Ten lectures and eleven three-hour (astronomic hour) sessions, 250 students in ten groups, one TA per group.
-Each TA may cover up to two groups (50 students).
-Each group comes in their slot.
-One TA's groups come in different slots.
-
-### Quiz format and timing
-
-Quizzes are closed-book and conceptual.
-Quizzes are at the start of the lab.
-Typical prepared students should finish in class.
-There's a quiz in the first lab like a placement test that checks Python knowledge.
-
-### Student workload
-
-Three credits (allocated for this course) give 108 academic hours (or 81 astronomic hours).
-
-### Laptop setup
-
-Linux or macOS laptops, dual boot recommended for Windows users, WSL allowed.
-WSL slows down processes.
-
-Provided Nix devShell supplies package managers.
-Using Nix devshell on student's machines is optional.
-Unless we set up a Cache that students can use.
-
-### Staging environment
-
-Each student has a NixOS staging VM with 4 GB RAM and two CPUs.
-In some labs, staging uses HTTP through Caddy on the university network by IP and port.
-No HTTPS in university network.
-Staging uses disposable credentials.
-VM artifacts are disposable after assessment.
-SET has no production environment.
-
-### Staff-provided tools and tests
-
-Staff provide instrumentation, tests and configuration.
-Required work does not involve executing peers' submissions.
-
-### Grades and passing requirements
-
-Labs 30%, quizzes 40%, final 30%.
-Passing requires overall and component minimums.
-For checks, TA asks checkpoint questions.
-
-### Checker retries and evidence
-
-Unlimited autochecker retries before the deadline.
-Autocheck deployed state and configuration.
-Peer reviews affect the grade (participation). 
-CI activity doesn't affect grading.
-VM checks cannot certify individual reasoning or local tool operation.
-
-### Requirements and architecture documentation
-
-Students see a requirements lifecycle example in lab repos.
-Students do not maintain requirements or architecture documentation.
 
 ## Open decisions with consequences
 

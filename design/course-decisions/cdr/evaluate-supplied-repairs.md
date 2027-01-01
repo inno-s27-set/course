@@ -19,7 +19,7 @@ Students need to explain when to improve the check, leave the implementation alo
 
 ## Why supply competing repairs?
 
-Students will take [different roles in SWP](../../constraints/con/swp-roles.md).
+Students will take [different roles in SWP](../../constraints/con/swp-roles.md) but share a [common preparation in SET](prepare-for-swp.md).
 A teammate who reviews a change needs to judge its effects even when someone else wrote it.
 Use [past SWP tasks](../../curriculum/swp-evidence.md) to choose realistic examples of this shared responsibility.
 
@@ -49,9 +49,11 @@ Provide syntax references, tests and patches so implementation speed does not do
 For [consistent delivery](../../constraints/con/consistent-delivery.md), document expected behavior, starting states, resets, permitted help, observable evidence and grading examples.
 
 Start with a supplied Python function.
-For example, if Ana votes twice and Ben once, a function that counts every accepted vote event reports three voters.
-A patch that subtracts one appears to work.
-Ask the student for a counterexample and a prediction before running it.
+
+> **Example — Lecture Polls.**
+> If Ana votes twice and Ben once, a function that counts every accepted vote event reports three voters.
+> A patch that subtracts one appears to work.
+> Ask the student for a counterexample and a prediction before running it.
 
 Move to a [familiar application](evaluate-lecture-polls.md) when the question requires evidence from more than one component.
 If students cannot [trace an ordinary action](../../constraints/con/system-complexity.md), simplify the application before using it to assess diagnosis.
@@ -59,10 +61,20 @@ If students cannot [trace an ordinary action](../../constraints/con/system-compl
 ## Scope of lab work
 
 [CON:ai-assistance](../../constraints/con/ai-assistance.md) prohibits AI assistance in labs and exams.
-Staff supply testable scenarios, acceptance thresholds and working checks.
+SET provides no free coding agent for the cohort.
+Make [every required task feasible without one](../../constraints/con/feasibility-without-ai.md).
+
+Staff supply testable scenarios, acceptance thresholds, instrumentation, configuration and working tests.
+No required task asks students to execute a peer’s submission.
 Students [adapt the checks](../../delivery/independent-work.md#what-students-change), choose evidence and explain the result.
 This leaves less practice in eliciting requirements and writing scripts from scratch, neither of which is required.
 [Patch release timing](release-changes-together.md) is a separate exam decision.
+
+Treat [course documentation](../../curriculum/overview.md#sandbox-and-sources-of-truth) as authoritative.
+Explicitly flag any artifact students should question, including a test or a patch.
+Show the [requirements lifecycle](../../delivery/evaluate-evidence.md#instructor-example--a-requirement-changes) in lab repositories so students can trace a rule from one release to the next and identify the applicable test.
+Staff maintain requirements and architecture documentation.
+Students use those records to judge behavior without having to update them.
 
 When reviewing a proposed lab, name the decision the student makes unaided and the evidence another [instructor](../../constraints/con/consistent-delivery.md) can check.
 Revisit the scope if students can complete the lab by following instructions alone or spend the investigation learning the tools.

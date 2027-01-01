@@ -11,7 +11,6 @@ Regenerate with render_assumption_records.py.
 # ASM:group-schedule · Group time slots and TA assignments
 
 The ten groups will likely meet across four or five time slots.
-A TA may teach two groups at different times.
 
 ## Basis
 
@@ -19,7 +18,7 @@ The [group staffing](../../constraints/con/group-staffing.md) is known, but the 
 
 ## Check
 
-Compare the published timetable with TA assignments.
+Count distinct slots in the published timetable and check TA assignments against the staffing limit.
 
 ## Design implications
 

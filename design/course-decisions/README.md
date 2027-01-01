@@ -15,16 +15,25 @@ Regenerate with render_decision_records.py.
 | CDR                                                                   | Course decision                                                   | Status                                      |
 | --------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------- |
 | [CDR:allocate-lab-time](cdr/allocate-lab-time.md)                     | Reserve setup time and keep the lab 10 quiz                       | Provisional schedule                        |
+| [CDR:combine-assessments](cdr/combine-assessments.md)                 | Require both component minimums and an overall pass               | Provisional grading model                   |
 | [CDR:deploy-from-source](cdr/deploy-from-source.md)                   | Deploy to staging from source over SSH                            | Accepted for practice labs                  |
+| [CDR:design-investigations](cdr/design-investigations.md)             | Reduce guidance as students practise each operation               | Current lab design                          |
 | [CDR:evaluate-lecture-polls](cdr/evaluate-lecture-polls.md)           | Evaluate Lecture Polls as the teaching application                | Application suitability under evaluation    |
 | [CDR:evaluate-supplied-repairs](cdr/evaluate-supplied-repairs.md)     | Prioritize diagnosis and evaluation of supplied repairs           | Current exam direction                      |
+| [CDR:grade-lab-results](cdr/grade-lab-results.md)                     | Allow repeated checks of the submitted lab result                 | Peer and CI credit unresolved               |
 | [CDR:independent-lab-histories](cdr/independent-lab-histories.md)     | Prepare labs with independent histories                           | Superseded by CDR:private-labs-repository   |
 | [CDR:live-defense](cdr/live-defense.md)                               | Check individual reasoning in a live defense                      | Current exam direction, capacity unverified |
+| [CDR:pin-lab-dependencies](cdr/pin-lab-dependencies.md)               | Pin dependencies for each lab release                             | Current release practice                    |
+| [CDR:prepare-for-swp](cdr/prepare-for-swp.md)                         | Teach every student to investigate a familiar system              | Current teaching scope                      |
 | [CDR:private-labs-repository](cdr/private-labs-repository.md)         | Keep self-contained labs in one private repository                | Accepted                                    |
 | [CDR:private-lectures-repository](cdr/private-lectures-repository.md) | Keep lectures in one private repository and release them steadily | Accepted                                    |
 | [CDR:release-changes-together](cdr/release-changes-together.md)       | Make working source, fault changes and repairs available together | Labs and exam                               |
+| [CDR:review-in-pairs](cdr/review-in-pairs.md)                         | Require students to author and review pull requests               | Review frequency and grading unresolved     |
 | [CDR:staff-prepared-incident](cdr/staff-prepared-incident.md)         | Use a staff-prepared incident even when the cause is known        | Revised exam direction                      |
 | [CDR:supervised-investigation](cdr/supervised-investigation.md)       | Conduct the investigation during a supervised lab                 | Current exam direction, timing unverified   |
+| [CDR:support-laptop-setup](cdr/support-laptop-setup.md)               | Offer a Nix development shell on student laptops                  | Shell requirement unresolved                |
+| [CDR:teach-through-problems](cdr/teach-through-problems.md)           | Teach concepts through tutorials and lab problems                 | Current teaching approach                   |
+| [CDR:use-http-on-staging](cdr/use-http-on-staging.md)                 | Use HTTP for disposable staging exercises                         | Practice labs using Caddy                   |
 
 <!-- End course-decisions -->
 

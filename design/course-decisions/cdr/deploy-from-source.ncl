@@ -34,8 +34,9 @@
     {
       heading = "Environment checks",
       text = m%"
-        Test setup on [student machines](../../constraints/con/personal-laptops.md) before making it a prerequisite.
-        Run the application and checker together within the [VM budget](../../constraints/con/staging-vm-resources.md).
+        Test [laptop setup](support-laptop-setup.md) before making it a prerequisite.
+        Build from the [pinned inputs](pin-lab-dependencies.md) and run the application and checker together within the [VM budget](../../constraints/con/staging-vm-resources.md).
+        See [HTTP on staging](use-http-on-staging.md) for the limits on credentials, data and cleanup.
       "%,
     },
     {

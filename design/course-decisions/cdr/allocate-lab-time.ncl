@@ -3,7 +3,8 @@
   title = "Reserve setup time and keep the lab 10 quiz",
   status = "Provisional schedule",
   introduction = m%"
-    Working allocations from the [earlier course plan](../../handoff.md).
+    Plan the [scheduled hours](../../constraints/con/course-workload.md) within the [group staffing limit](../../constraints/con/group-staffing.md).
+    The [distribution of groups across time slots](../../assumptions/asm/group-schedule.md) remains unverified.
     The [individual exam](../../assessment/exam.md) replaces the recorded project in planning.
     Its logistics and rubric remain open.
   "%,
@@ -23,6 +24,20 @@
 
         The in-class exam frees the five independent hours previously [budgeted for a recording](../../curriculum/overview.md#delivery-constraints).
         It places the whole investigation and submission inside lab 10, so time both together before committing to the schedule.
+      "%,
+    },
+    {
+      heading = "Opening quizzes",
+      text = m%"
+        Use [closed-book conceptual questions](../../assessment/assessment.md#quiz-weights) at the start of the lab.
+        Supply the commands and observations so a prepared student can reason about a changed case within the allotted time.
+        Check completion times with a practice paper before fixing the amount of reading.
+
+        The [handoff](https://github.com/inno-s27-set/course/blob/41a55d0001a4e49c21830c2183d8ea3127700e36/design/handoff.md#quiz-format-and-timing) also calls for a Python placement quiz at the start of lab 1.
+        The [current schedule](../../views/workload.md#student-minutes-by-week) allocates all 180 minutes to exercises and the [quiz sequence](../../../students/quizzes.md#what-to-revise) starts in lab 2.
+        A diagnostic could reveal [prior experience](../../assumptions/asm/prior-tool-experience.md) but would take time from setup.
+        Its duration and grading status are unresolved.
+        The current [best-eight calculation](../../assessment/assessment.md#quiz-weights) includes only the nine quizzes in labs 2–10.
       "%,
     },
     {
